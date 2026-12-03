@@ -1,7 +1,7 @@
 // Interactive SVG map drawn from real coordinates. No third-party tiles or trackers.
 // Two modes: a flat plan, and a tilted 3D view where temples rise as gopurams and other places stand as pins.
 import { svg, spriteUrl } from './dom.js';
-import { projector, VIEWS, RINGS, VAIGAI, MEENAKSHI } from './geo.js';
+import { projector, VIEWS, RINGS, VAIGAI, FOCUS } from './geo.js';
 import { TYPES } from './catalog.js';
 
 const H = 600;
@@ -21,10 +21,18 @@ export const LANDMARKS = {
   'avaniyapuram-jallikattu': 'Avaniyapuram jallikattu',
   'palamedu-jallikattu-vadivasal': 'Palamedu jallikattu',
   'jallikattu-arena-alanganallur': 'Jallikattu Arena',
-  'pathu-thoon-ten-pillars': 'Ten Pillars'
+  'pathu-thoon-ten-pillars': 'Ten Pillars',
+  // Chennai
+  'kapaleeshwarar-temple-mylapore': 'Kapaleeshwarar', 'parthasarathy-temple-triplicane': 'Parthasarathy', 'vadapalani-murugan-temple': 'Vadapalani',
+  'marina-beach': 'Marina', 'fort-st-george-museum': 'Fort St George', 'san-thome-basilica': 'San Thome', 'elliots-beach': 'Elliot\'s Beach',
+  'government-museum-egmore': 'Egmore Museum', 'ashtalakshmi-temple-besant-nagar': 'Ashtalakshmi', 'ranganathan-street-t-nagar': 'T. Nagar',
+  'guindy-national-park': 'Guindy Park', 'kalikambal-temple-george-town': 'George Town', 'theosophical-society-adyar': 'Adyar Banyan'
 };
+// The place that stands for the whole city when the map shows 100 km. Set by the home page for the city it shows.
+export const CITY_LABEL = { id: 'meenakshi-amman-temple', name: 'Madurai' };
 export const STAR = new Set(['keeladi-museum', 'alanganallur-jallikattu-vadivasal', 'avaniyapuram-jallikattu', 'palamedu-jallikattu-vadivasal', 'jallikattu-arena-alanganallur', 'pathu-thoon-ten-pillars']);
-export const BIG = new Set(['meenakshi-amman-temple', 'thiruparankundram-murugan-temple', 'kallazhagar-temple-alagar-kovil', 'pazhamudircholai-murugan-temple', 'pandi-muneeswarar-temple']);
+export const BIG = new Set(['meenakshi-amman-temple', 'thiruparankundram-murugan-temple', 'kallazhagar-temple-alagar-kovil', 'pazhamudircholai-murugan-temple', 'pandi-muneeswarar-temple',
+  'kapaleeshwarar-temple-mylapore', 'parthasarathy-temple-triplicane', 'vadapalani-murugan-temple']);
 
 /**
  * @param {SVGSVGElement} root
@@ -71,10 +79,10 @@ export function drawMap(root, { places, view, selected, isOpen, onSelect, me, ti
   // River
   root.append(svg('polyline', { points: pts(VAIGAI.map(([la, ln]) => P(la, ln))), class: 'map-river' }));
   const rl = P(9.9285, view === 'old' ? 78.1135 : 78.098);
-  if (inView(rl)) root.append(svg('text', { x: rl[0], y: rl[1] - 8, class: 'map-label map-label--river' }, 'Vaigai (approx.)'));
+  if (VAIGAI.length && inView(rl)) root.append(svg('text', { x: rl[0], y: rl[1] - 8, class: 'map-label map-label--river' }, 'Vaigai (approx.)'));
 
   // Street squares around the temple
-  const [cx, cy] = flat(MEENAKSHI.lat, MEENAKSHI.lng);
+  const [cx, cy] = flat(FOCUS.lat, FOCUS.lng);
   for (const ring of RINGS) {
     const h = ring.km * flat.scale;
     const c = [T(cx - h, cy - h), T(cx + h, cy - h), T(cx + h, cy + h), T(cx - h, cy + h)];
@@ -149,7 +157,7 @@ export function drawMap(root, { places, view, selected, isOpen, onSelect, me, ti
       top = -r;
     }
     root.append(g);
-    const name = view === 'trips' ? (p.trip ? p.short || p.name : p.id === 'meenakshi-amman-temple' ? 'Madurai' : null) : LANDMARKS[p.id];
+    const name = view === 'trips' ? (p.trip ? p.short || p.name : p.id === CITY_LABEL.id ? CITY_LABEL.name : null) : LANDMARKS[p.id];
     if (name && (view !== 'old' || BIG.has(p.id) || p.id === 'pathu-thoon-ten-pillars') || isSel) labels.push({ x, y: y + top - 6, text: name || p.name, sel: isSel });
   }
 

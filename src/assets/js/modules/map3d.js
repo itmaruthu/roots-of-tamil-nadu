@@ -3,17 +3,18 @@
 // Markers and names are HTML laid over the canvas, so they stay focusable and readable by screen readers.
 // What is real: positions and distances. What is stylised: tower heights, hills, the river's width.
 import * as THREE from '../vendor/three.module.min.js';
-import { VIEWS, RINGS, VAIGAI, MEENAKSHI } from './geo.js';
+import { VIEWS, RINGS, VAIGAI, FOCUS } from './geo.js';
 import { TYPES } from './catalog.js';
 import { skyAt } from './sky.js';
 import { el, icon } from './dom.js';
-import { LANDMARKS, STAR, BIG } from './map.js';
+import { LANDMARKS, STAR, BIG, CITY_LABEL } from './map.js';
 
 const KM_LAT = 110.6;
-const KM_LNG = 111.32 * Math.cos((MEENAKSHI.lat * Math.PI) / 180);
+const KM_LNG = 111.32 * Math.cos((FOCUS.lat * Math.PI) / 180);
 const RAD = Math.PI / 180;
-// World: x east, z south, y up, in km from the Meenakshi temple.
-const world = (lat, lng) => [(lng - MEENAKSHI.lng) * KM_LNG, -(lat - MEENAKSHI.lat) * KM_LAT];
+// World: x east, z south, y up, in km from the city's anchor (the Meenakshi temple in Madurai).
+const world = (lat, lng) => [(lng - FOCUS.lng) * KM_LNG, -(lat - FOCUS.lat) * KM_LAT];
+const MADURAI = () => FOCUS.id === 'madurai';
 const HILLS = /hills|malai|kodaikanal|sathuragiri|thiruparankundram|pazhamudircholai|kallazhagar|kazhugumalai|dindigul-rock|thirumayam-fort/;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -44,7 +45,7 @@ function gopuramParts(tiers) {
 
 export function createMap3d(stage, before) {
   const canvas = el('canvas', { class: 'map3d-canvas', tabindex: '0', role: 'img',
-    'aria-label': '3D map of Madurai. Drag to turn, pinch or use the buttons to zoom. Arrow keys turn and tilt.' });
+    'aria-label': `3D map of ${CITY_LABEL.name}. Drag to turn, pinch or use the buttons to zoom. Arrow keys turn and tilt.` });
   const tags = el('div', { class: 'map3d-tags' });
   const north = el('span', { class: 'map3d-north', 'aria-hidden': 'true' }, 'N');
   const btn = (label, text, fn) => el('button', { type: 'button', class: 'map3d-btn', 'aria-label': label, title: label, on: { click: fn } }, text);
@@ -145,7 +146,7 @@ export function createMap3d(stage, before) {
     goal.r = Math.min(half * 6, Math.max(half * 0.35, goal.r));
   };
   function frame(key, animate) {
-    const v = VIEWS[key], [cx, cz] = world((v.center || MEENAKSHI).lat, (v.center || MEENAKSHI).lng);
+    const v = VIEWS[key], [cx, cz] = world((v.center || FOCUS).lat, (v.center || FOCUS).lng);
     Object.assign(goal, { th: -0.35, ph: 63 * RAD, r: v.halfKm * (key === 'old' ? 0.62 : 1) * (w < 520 ? 4.2 : 2.9), x: cx, z: cz });
     if (!animate || reduced()) Object.assign(cam, goal);
     kick();
@@ -325,7 +326,7 @@ export function createMap3d(stage, before) {
         for (let i = -n; i <= n; i++) pts.push(i * step, 0, -n * step, i * step, 0, n * step, -n * step, 0, i * step, n * step, 0, i * step);
         grid.geometry.dispose(); grid.geometry = new THREE.BufferGeometry(); grid.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
         grid.position.y = half * 0.0004;
-        city.visible = half < 20; complex.visible = viewKey === 'old';
+        city.visible = half < 20 && MADURAI(); complex.visible = viewKey === 'old' && MADURAI(); river.visible = MADURAI();
         frame(viewKey, !first);
         if (first && !reduced()) { cam.ph = 12 * RAD; cam.r = goal.r * 1.5; cam.th = goal.th - 0.5; } // open with a slow descent
         first = false;
@@ -345,7 +346,7 @@ export function createMap3d(stage, before) {
         it.chip.className = `chip3d marker--${it.kind}${p.type === 'temple' ? ' chip3d--temple' : ''}${star ? ' is-star' : ''}${open ? ' is-open' : ''}${sel ? ' is-selected' : ''}`;
         it.chip.setAttribute('aria-label', `${p.name}, ${open ? 'open' : 'closed'}`);
         it.chip.setAttribute('aria-pressed', String(sel));
-        const name = viewKey === 'trips' ? (p.trip ? p.short || p.name : p.id === 'meenakshi-amman-temple' ? 'Madurai' : null) : LANDMARKS[p.id];
+        const name = viewKey === 'trips' ? (p.trip ? p.short || p.name : p.id === CITY_LABEL.id ? CITY_LABEL.name : null) : LANDMARKS[p.id];
         const text = sel ? (name || p.short || p.name) : name;
         if (text) { if (!it.tag) { it.tag = el('span', { class: 'tag3d' }); tags.append(it.tag); } it.tag.textContent = text; it.tag.classList.toggle('is-selected', sel); }
         else if (it.tag) { it.tag.remove(); it.tag = null; }

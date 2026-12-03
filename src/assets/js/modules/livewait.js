@@ -26,7 +26,9 @@ const LEVEL_NAME = { short: 'Short', mid: 'Moderate', long: 'Long' };
 // How busy each temple runs against Meenakshi (1). Illustrative, like the daily pattern below.
 const MEENAKSHI_ID = 'meenakshi-amman-temple';
 const BUSY = { [MEENAKSHI_ID]: 1, 'thiruparankundram-murugan-temple': 0.6, 'kallazhagar-temple-alagar-kovil': 0.5, 'pandi-muneeswarar-temple': 0.5,
-  'pazhamudircholai-murugan-temple': 0.45, 'koodal-azhagar-temple': 0.35 };
+  'pazhamudircholai-murugan-temple': 0.45, 'koodal-azhagar-temple': 0.35,
+  'kapaleeshwarar-temple-mylapore': 0.6, 'parthasarathy-temple-triplicane': 0.55, 'vadapalani-murugan-temple': 0.65, 'ashtalakshmi-temple-besant-nagar': 0.4,
+  'mangadu-kamakshi-amman-temple': 0.5, 'marundeeswarar-temple-thiruvanmiyur': 0.35 };
 const CHITHIRAI = new Set([MEENAKSHI_ID, 'kallazhagar-temple-alagar-kovil']);
 
 /**
@@ -51,7 +53,10 @@ export function initLiveWait(ctx) {
   const temples = ctx.places.filter((p) => p.type === 'temple').sort((a, b) => (BUSY[b.id] || 0) - (BUSY[a.id] || 0) || a.name.localeCompare(b.name));
   let temple = temples.find((p) => p.id === MEENAKSHI_ID) || temples[0];
   const tName = (p) => p.short || p.name;
-  const shops = TOKEN_SHOPS.map((id) => ctx.places.find((p) => p.id === id)).filter(Boolean);
+  // The eateries in the demo: the city's own list, else its first few places to eat.
+  let shops = (ctx.shops || TOKEN_SHOPS).map((id) => ctx.places.find((p) => p.id === id)).filter(Boolean);
+  if (!shops.length) shops = ctx.places.filter((p) => ['meal', 'sweet', 'drink'].includes(p.type)).slice(0, 5);
+  if (!shops.length || !ctx.places.some((p) => p.type === 'temple')) { root.closest('section').hidden = true; return { update() {}, queue() { return null; }, darshan() { return null; } }; }
   // manual: the owner's last tap, kept for the hour it was made in. book: one table request and its answer.
   const fresh = () => ({ manual: null, book: null, people: 4, slot: null });
   const queues = Object.fromEntries(shops.map((p) => [p.id, fresh()]));

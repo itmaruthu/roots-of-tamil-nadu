@@ -2,7 +2,9 @@
 import { el, icon, $, $$, store, prefersReducedMotion, spriteUrl } from './modules/dom.js';
 import { DAYS_SHORT, nowInMadurai, isOpen, status, hoursFor, is24h, formatHour } from './modules/hours.js';
 import { TYPES, GROUPS, groupOf, imageSrc, directionsUrl, busUrl } from './modules/catalog.js';
-import { distanceKm, formatKm, MEENAKSHI, VIEWS } from './modules/geo.js';
+import { distanceKm, formatKm, MEENAKSHI, VIEWS, FOCUS, focusCity } from './modules/geo.js';
+import { setupFor, nearestCity } from './modules/cities.js';
+import { CITY_LABEL } from './modules/map.js';
 import { drawMap } from './modules/map.js';
 import { initSky, paintSky } from './modules/sky.js';
 import { initHostDemo } from './modules/host.js';
@@ -11,8 +13,8 @@ import { initConcierge } from './modules/concierge.js';
 
 const DATA_URL = new URL('../../data/places.json', import.meta.url);
 const PLACE_URL = (id) => new URL(`../../places/${id}.html`, import.meta.url).href;
-const QUICK = [[4, '4 am halwa', 'prema-vilas'], [5, '5 am temple', 'meenakshi-amman-temple'], [13, '1 pm meals', 'jaya-vilas'],
-  [18.75, '6:45 pm light show', 'thirumalai-nayakkar-mahal'], [21, '9 pm palanquin', 'meenakshi-amman-temple'], [23.5, '11:30 pm parotta', 'new-janani-mess']];
+// The city on show: Madurai unless the visitor is elsewhere (live location) or picks another city.
+let city = { id: 'madurai', name: 'Madurai' }, setup = setupFor('madurai', []), regions = [];
 
 const now = nowInMadurai();
 let liveWait = { update() {} };
@@ -36,15 +38,63 @@ async function init() {
   const res = await fetch(DATA_URL, { credentials: 'same-origin' });
   if (!res.ok) throw new Error(`places.json ${res.status}`);
   const data = await res.json();
-  state.places = data.places.filter((p) => !p.city); // the clock and map are Madurai's; other cities have their own pages
-  state.moments = data.moments;
+  regions = [{ id: 'madurai', name: 'Madurai', ta: 'மதுரை', lat: MEENAKSHI.lat, lng: MEENAKSHI.lng }, ...(data.cities || [])];
+  city = chooseCity();
+  state.places = data.places.filter((p) => (p.city || 'madurai') === city.id); // the clock, list and map show one city
+  setup = setupFor(city.id, state.places);
+  const anchor = state.places.find((p) => p.id === setup.anchor);
+  focusCity(city, anchor);
+  Object.assign(CITY_LABEL, { id: setup.anchor, name: city.name });
+  state.selected = setup.anchor;
+  state.moments = city.id === 'madurai' ? data.moments : city.moments || [];
+  // A position found in the last half hour is reused, so distances survive the reload when the city changes.
+  const seen = store.get('roots-me', null);
+  if (seen && Date.now() - seen.at < 30 * 60_000) state.me = { lat: seen.lat, lng: seen.lng };
+  showCity();
   buildControls();
-  const ctx = { state, places: state.places, allPlaces: data.places, cities: data.cities || [], placeUrl: PLACE_URL }; // the guide knows every city
+  const ctx = { state, places: state.places, allPlaces: data.places, cities: data.cities || [], placeUrl: PLACE_URL, shops: setup.shops }; // the guide knows every city
   liveWait = initLiveWait(ctx);
   ctx.liveWait = liveWait; // the guide reads live queue figures from it
   initConcierge(ctx);
   renderFeatured();
   render();
+  autoLocate();
+}
+
+/* ---------- Which city ---------- */
+function chooseCity() {
+  const asked = new URLSearchParams(location.search).get('city') || store.get('roots-city', 'madurai');
+  return regions.find((r) => r.id === asked) || regions[0];
+}
+/** Show another city: the page reloads on it, so the map and lists are built for that city from the start. */
+function goCity(id, why) {
+  store.set('roots-city', id);
+  const u = new URL(location.href);
+  u.searchParams.set('city', id);
+  if (why) u.searchParams.set('why', why); else u.searchParams.delete('why');
+  u.hash = 'clock';
+  location.assign(u.href);
+}
+function showCity() {
+  for (const n of $$('[data-cityname]')) n.textContent = city.name;
+  $('#map-svg').setAttribute('aria-label', `Map of ${city.name} with places marked at their real locations`);
+  const note = $('#map-note');
+  note.textContent = `Every place stands at its real coordinates. In 3D, drag to turn the map, pinch or press + and − to zoom, and move the clock to see the city by day and night. Tower heights and hills are drawn for effect, not to scale. ${setup.note}`;
+  const why = new URLSearchParams(location.search).get('why');
+  $('#city-why').textContent = why === 'here' ? ` · because you are in ${city.name} now` : '';
+  const count = (id) => id === city.id ? state.places.length : null;
+  $('#city-chips').replaceChildren(...regions.map((r) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(r.id === city.id),
+    on: { click: () => { if (r.id !== city.id) goCity(r.id); } } }, r.name, count(r.id) ? el('span', { class: 'n' }, count(r.id)) : '')));
+  $('#city-locate').addEventListener('click', () => locate(false));
+}
+// If the visitor has already allowed location for this site, look once quietly and move to the city they are in.
+async function autoLocate() {
+  if (new URLSearchParams(location.search).has('city')) return; // a city named in the link wins
+  try {
+    if (!navigator.permissions || !('geolocation' in navigator)) return;
+    const s = await navigator.permissions.query({ name: 'geolocation' });
+    if (s.state === 'granted') locate(true);
+  } catch { /* permissions query not supported */ }
 }
 
 /* ---------- Controls ---------- */
@@ -56,7 +106,7 @@ function buildControls() {
   }, d)));
 
   const moments = $('#moments');
-  QUICK.forEach(([h, label, id]) => moments.append(el('button', {
+  setup.quick.forEach(([h, label, id]) => moments.append(el('button', {
     type: 'button', class: 'chip', 'aria-pressed': 'false', dataset: { hour: h },
     on: { click: () => { state.live = false; stop(); setHour(h); state.selected = id; render(); } }
   }, label)));
@@ -108,7 +158,7 @@ function buildControls() {
   }, 20_000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.live) { syncNow(); render(); } });
   $('#play').addEventListener('click', togglePlay);
-  $('#near-me').addEventListener('click', locate);
+  $('#near-me').addEventListener('click', () => locate(false));
   $('#clear-plan').addEventListener('click', () => { state.plan = []; store.set('roots-plan', []); render(); });
 }
 
@@ -161,20 +211,30 @@ function stop() {
   btn.querySelector('span').textContent = 'Play the day';
 }
 
-function locate() {
-  const note = $('#map-note');
-  if (!('geolocation' in navigator)) { note.textContent = 'Location is not available in this browser.'; return; }
-  note.textContent = 'Finding you…';
+/** Find the visitor. If they are in another Roots city, move the page there; otherwise sort by distance from them. */
+function locate(quiet) {
+  const notes = [$('#map-note'), $('#city-note')];
+  const say = (t) => { for (const n of notes) n.textContent = t; };
+  if (!('geolocation' in navigator)) { if (!quiet) say('Location is not available in this browser.'); return; }
+  if (!quiet) say('Finding you…');
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       state.me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      const km = distanceKm(state.me, MEENAKSHI);
-      note.textContent = km > 30
-        ? `You're ${formatKm(km)} from Meenakshi temple. Distances are shown from you.`
-        : 'Sorted by distance from you. Your position stays on this device.';
+      store.set('roots-me', { ...state.me, at: Date.now() });
+      const near = nearestCity(regions, state.me);
+      if (near && near.near && near.city.id !== city.id) {
+        say(`You are in ${near.city.name}. Showing ${near.city.name}…`);
+        goCity(near.city.id, 'here');
+        return;
+      }
+      const km = distanceKm(state.me, FOCUS);
+      say(near && !near.near
+        ? `Roots does not cover where you are yet. The nearest Roots city is ${near.city.name}, ${formatKm(near.km)} away. Distances are shown from you.`
+        : km > 30 ? `You're ${formatKm(km)} ${setup.fromLong.replace(/^from /, 'from ')}. Distances are shown from you.`
+          : `Sorted by distance from you in ${city.name}. Your position stays on this device.`);
       render();
     },
-    () => { note.textContent = 'Location permission was not given, so distances are from Meenakshi temple.'; },
+    () => { if (!quiet) say(`Location permission was not given, so distances are ${setup.fromLong}.`); },
     { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
   );
 }
@@ -182,7 +242,7 @@ function locate() {
 /* ---------- Render ---------- */
 const open = (p) => isOpen(p, state.day, state.hour);
 const visible = (p) => state.filter === 'all' || groupOf(p) === state.filter;
-const origin = () => state.me || MEENAKSHI;
+const origin = () => state.me || FOCUS;
 
 function render() {
   for (const b of $$('#hours .hour')) {
@@ -199,8 +259,7 @@ function render() {
   const firstOpen = (p) => (hoursFor(p, state.day).find(([o]) => o > state.hour) || [99])[0];
   later.sort((a, b) => firstOpen(a) - firstOpen(b));
   // Temples lead the list: the five featured temples first, then the other temples, then everything else.
-  const FEATURED = ['meenakshi-amman-temple', 'thiruparankundram-murugan-temple', 'pazhamudircholai-murugan-temple', 'kallazhagar-temple-alagar-kovil', 'pandi-muneeswarar-temple'];
-  const HIGHLIGHT = ['keeladi-museum', 'alanganallur-jallikattu-vadivasal', 'avaniyapuram-jallikattu', 'palamedu-jallikattu-vadivasal', 'pathu-thoon-ten-pillars', 'jallikattu-arena-alanganallur'];
+  const FEATURED = setup.featured, HIGHLIGHT = setup.highlight;
   const rank = (p) => { const f = FEATURED.indexOf(p.id); if (f >= 0) return f; const h = HIGHLIGHT.indexOf(p.id); return h >= 0 ? 5 + h : p.trip ? 15 : p.type === 'temple' ? 10 : 20; };
   if (!state.me) for (const l of [on, off]) l.sort((a, b) => rank(a) - rank(b));
   if (state.me) { const d = (p) => distanceKm(state.me, p); on.sort((a, b) => d(a) - d(b)); off.sort((a, b) => d(a) - d(b)); }
@@ -305,7 +364,7 @@ function card(p, isOn) {
   const st = status(p, state.day, state.hour);
   const saved = state.plan.includes(p.id);
   const selected = p.id === state.selected;
-  const dist = distanceNote(p, '', 'from Meenakshi');
+  const dist = distanceNote(p, '', setup.from);
   return el('li', {
     class: `ptile${isOn ? '' : ' is-closed'}${selected ? ' is-selected' : ''}`,
     dataset: { id: p.id, group: groupOf(p) }, tabindex: '0', 'aria-label': `${p.name}, ${st.text}`,
@@ -342,7 +401,7 @@ function renderSpot() {
     thumb(p, 'tile', 480),
     el('b', {}, p.name),
     el('span', { class: `status status--${st.state}` }, st.text),
-    el('span', { class: 'note' }, p.area, distanceNote(p, ' · ', 'from Meenakshi temple')),
+    el('span', { class: 'note' }, p.area, distanceNote(p, ' · ', setup.fromLong)),
     el('div', { class: 'spot-actions' },
       el('a', { class: 'btn', href: directionsUrl(p), target: '_blank', rel: 'noopener noreferrer' }, icon('route'), 'Directions'),
       el('a', { class: 'btn btn--ghost', href: busUrl(p), target: '_blank', rel: 'noopener noreferrer' }, icon('bus'), 'Bus route'),

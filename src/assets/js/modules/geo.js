@@ -3,6 +3,9 @@
 
 export const MEENAKSHI = { lat: 9.9195045, lng: 78.1193418 };
 
+// The city the home page is showing. Madurai unless focusCity() moves it; the maps measure from FOCUS.
+export const FOCUS = { id: 'madurai', lat: MEENAKSHI.lat, lng: MEENAKSHI.lng };
+
 export const VIEWS = {
   old:    { label: 'Old city', halfKm: 1.4 },
   city:   { label: 'City',     halfKm: 5.5 },
@@ -53,8 +56,28 @@ export function formatKm(km) {
   return km < 1 ? `${Math.round(km * 1000 / 10) * 10} m` : `${km.toFixed(km < 10 ? 1 : 0)} km`;
 }
 
+// Map views for cities other than Madurai: a central quarter, the city, the region and a 100 km ring.
+const CITY_VIEWS = {
+  chennai: { old: { label: 'Mylapore', halfKm: 1.5, center: { lat: 13.0345, lng: 80.2705 } }, city: { label: 'City', halfKm: 7, center: { lat: 13.055, lng: 80.258 } },
+    region: { label: 'Region', halfKm: 17, center: { lat: 13.05, lng: 80.235 } }, trips: { label: '100 km', halfKm: 55, center: { lat: 12.95, lng: 80.05 } } }
+};
+/**
+ * Point the home page's maps at another city. Madurai's river and street squares are drawn only for Madurai.
+ * Call before the maps are first drawn.
+ */
+export function focusCity(city, anchor) {
+  if (!city || city.id === 'madurai') return;
+  Object.assign(FOCUS, { id: city.id, lat: anchor ? anchor.lat : city.lat, lng: anchor ? anchor.lng : city.lng });
+  const v = CITY_VIEWS[city.id] || {
+    old: { label: 'Centre', halfKm: 1.4, center: { lat: FOCUS.lat, lng: FOCUS.lng } }, city: { label: 'City', halfKm: 5, center: { lat: city.lat, lng: city.lng } },
+    region: { label: 'Region', halfKm: 15, center: { lat: city.lat, lng: city.lng } }, trips: { label: '100 km', halfKm: 48, center: { lat: city.lat, lng: city.lng } } };
+  for (const k of Object.keys(VIEWS)) VIEWS[k] = v[k];
+  RINGS.length = 0;
+  VAIGAI.length = 0;
+}
+
 /** Returns project(lat,lng) -> [x,y] in a size×size box for a view. */
-export function projector(viewKey, size = 600, center = VIEWS[viewKey].center || MEENAKSHI, width = size) {
+export function projector(viewKey, size = 600, center = VIEWS[viewKey].center || FOCUS, width = size) {
   const half = VIEWS[viewKey].halfKm;
   const scale = size / 2 / half; // px per km
   const kx = kmPerDegLng(center.lat);

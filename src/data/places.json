@@ -1037,6 +1037,12 @@
         ]
       ],
       "days": {
+        "0": [
+          [
+            18.5,
+            22
+          ]
+        ],
         "5": [
           [
             18.5,
@@ -1044,12 +1050,6 @@
           ]
         ],
         "6": [
-          [
-            18.5,
-            22
-          ]
-        ],
-        "0": [
           [
             18.5,
             22
@@ -3022,6 +3022,1041 @@
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
       ]
+    },
+    {
+      "id": "vadapalani-murugan-temple",
+      "name": "Vadapalani Murugan Temple",
+      "short": "Vadapalani",
+      "type": "temple",
+      "lat": 13.0524,
+      "lng": 80.2121,
+      "area": "Vadapalani",
+      "address": "Palani Andavar Koil Street, Vadapalani, Chennai 600026",
+      "h": [
+        [
+          5.5,
+          12
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 5:30 am–12 pm and 4–9 pm",
+      "story": "A Murugan shrine that grew from a thatched hut in the 1860s into one of the city's busiest temples, and a favourite place for weddings.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ashtalakshmi-temple-besant-nagar",
+      "name": "Ashtalakshmi Temple",
+      "short": "Ashtalakshmi",
+      "type": "temple",
+      "lat": 13.0003,
+      "lng": 80.2712,
+      "area": "Besant Nagar, on the beach",
+      "address": "Elliot's Beach Road, Besant Nagar, Chennai 600090",
+      "h": [
+        [
+          6.5,
+          12
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 6:30 am–12 pm and 4–9 pm",
+      "story": "A tiered temple by the sea where the eight forms of Lakshmi sit on climbing floors, so you walk up and around to meet each one.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "marundeeswarar-temple-thiruvanmiyur",
+      "name": "Marundeeswarar Temple, Thiruvanmiyur",
+      "short": "Marundeeswarar",
+      "type": "temple",
+      "lat": 12.9862,
+      "lng": 80.2593,
+      "area": "Thiruvanmiyur",
+      "address": "East Coast Road, Thiruvanmiyur, Chennai 600041",
+      "h": [
+        [
+          5.5,
+          12
+        ],
+        [
+          16.5,
+          21
+        ]
+      ],
+      "hours": "About 5:30 am–12 pm and 4:30–9 pm",
+      "story": "Shiva as the healer, the Lord of Medicines, sung by the Thevaram poets. Families come to pray for the sick.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kalikambal-temple-george-town",
+      "name": "Kalikambal Temple",
+      "short": "Kalikambal",
+      "type": "temple",
+      "lat": 13.0919,
+      "lng": 80.2873,
+      "area": "Thambu Chetty Street, George Town",
+      "address": "Thambu Chetty Street, George Town, Chennai 600001",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          17,
+          21
+        ]
+      ],
+      "hours": "About 6 am–12 pm and 5–9 pm",
+      "story": "The old goddess of the merchants' quarter. Tradition says Shivaji worshipped here when he came to the town in 1677.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kandakottam-park-town",
+      "name": "Kandakottam (Kandaswamy Temple)",
+      "short": "Kandakottam",
+      "type": "temple",
+      "lat": 13.0889,
+      "lng": 80.2809,
+      "area": "Rasappa Chetty Street, Park Town",
+      "address": "Rasappa Chetty Street, Park Town, Chennai 600003",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 6 am–12 pm and 4–9 pm",
+      "story": "Murugan's temple in the bazaar streets, where the saint Ramalinga Vallalar sang as a young man.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "thiruvotriyur-thyagarajar-temple",
+      "name": "Thyagarajar Temple, Thiruvottiyur",
+      "short": "Thiruvottiyur",
+      "type": "temple",
+      "lat": 13.1607,
+      "lng": 80.3008,
+      "area": "Thiruvottiyur, north Chennai",
+      "address": "Sannathi Street, Thiruvottiyur, Chennai 600019",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          16,
+          20.5
+        ]
+      ],
+      "hours": "About 6 am–12 pm and 4–8:30 pm",
+      "story": "A Chola-era Shiva temple by the northern shore, sung by the Thevaram poets, with fine inscriptions on its walls.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "mangadu-kamakshi-amman-temple",
+      "name": "Kamakshi Amman Temple, Mangadu",
+      "short": "Mangadu",
+      "type": "temple",
+      "lat": 13.0247,
+      "lng": 80.11,
+      "area": "Mangadu, 20 km west",
+      "address": "Mangadu, Chennai 600122",
+      "h": [
+        [
+          5.5,
+          13.5
+        ],
+        [
+          15,
+          21.5
+        ]
+      ],
+      "hours": "About 5:30 am–1:30 pm and 3–9:30 pm",
+      "story": "Where the goddess is said to have done penance on fire before going to Kanchipuram. Women come on six Tuesdays or Fridays with a vow.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "thousand-lights-mosque",
+      "name": "Thousand Lights Mosque",
+      "type": "heritage",
+      "lat": 13.0595,
+      "lng": 80.2555,
+      "area": "Anna Salai, Thousand Lights",
+      "address": "Anna Salai, Thousand Lights, Chennai 600006",
+      "h": [
+        [
+          5,
+          21
+        ]
+      ],
+      "hours": "Open for prayers through the day · visitors outside prayer times",
+      "story": "A many-domed mosque built in 1810 on a site where a thousand lamps once lit the gathering hall. It gives the area its name.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "wallajah-big-mosque-triplicane",
+      "name": "Wallajah Big Mosque",
+      "type": "heritage",
+      "lat": 13.059,
+      "lng": 80.277,
+      "area": "Triplicane High Road",
+      "address": "Triplicane High Road, Triplicane, Chennai 600005",
+      "h": [
+        [
+          5,
+          21
+        ]
+      ],
+      "hours": "Open for prayers through the day · visitors outside prayer times",
+      "story": "Built in 1795 by the Nawab of the Carnatic in grey granite, with two slender minarets over Triplicane.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "velankanni-church-besant-nagar",
+      "name": "Annai Velankanni Church",
+      "type": "heritage",
+      "lat": 12.9981,
+      "lng": 80.2716,
+      "area": "Besant Nagar, near the beach",
+      "address": "Elliot's Beach Road, Besant Nagar, Chennai 600090",
+      "h": [
+        [
+          6,
+          21
+        ]
+      ],
+      "hours": "About 6 am–9 pm · festival in late August–early September",
+      "story": "Our Lady of Good Health by the sea: candles, a festival flag-hoisting in August and crowds of every faith.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "st-thomas-mount",
+      "name": "St Thomas Mount",
+      "type": "heritage",
+      "lat": 13.005,
+      "lng": 80.195,
+      "area": "St Thomas Mount, near the airport",
+      "address": "Parangimalai, Chennai 600016",
+      "h": [
+        [
+          6,
+          19
+        ]
+      ],
+      "hours": "About 6 am–7 pm",
+      "story": "A small hill where tradition says the apostle Thomas died. Steps climb to a 16th-century church with a view over the airport and the city.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "valluvar-kottam",
+      "name": "Valluvar Kottam",
+      "type": "heritage",
+      "lat": 13.05,
+      "lng": 80.241,
+      "area": "Nungambakkam",
+      "address": "Valluvar Kottam High Road, Nungambakkam, Chennai 600034",
+      "h": [
+        [
+          8,
+          18
+        ]
+      ],
+      "hours": "About 8 am–6 pm · check it is open, it has been under renovation",
+      "story": "A memorial to the poet Thiruvalluvar: a stone temple chariot 39 metres tall and a hall carved with all 1,330 couplets of the Thirukkural.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ripon-building",
+      "name": "Ripon Building",
+      "type": "heritage",
+      "lat": 13.0823,
+      "lng": 80.2745,
+      "area": "Park Town, by Chennai Central",
+      "address": "EVR Periyar Salai, Park Town, Chennai 600003",
+      "h": [
+        [
+          6,
+          22
+        ]
+      ],
+      "hours": "Seen from the road · lit up in the evening",
+      "story": "The gleaming white home of the city corporation, finished in 1913, one of the oldest municipal bodies in the world outside Britain.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "madras-high-court",
+      "name": "Madras High Court",
+      "type": "heritage",
+      "lat": 13.0873,
+      "lng": 80.287,
+      "area": "Parry's Corner, George Town",
+      "address": "High Court Road, Parry's Corner, Chennai 600104",
+      "h": [
+        [
+          10,
+          17
+        ]
+      ],
+      "days": {
+        "0": [],
+        "6": []
+      },
+      "hours": "Seen from outside; heritage walks by arrangement · weekdays",
+      "story": "Red Indo-Saracenic towers and domes from 1892. The old lighthouse still stands in the court grounds.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "vivekananda-house",
+      "name": "Vivekananda House (Ice House)",
+      "type": "heritage",
+      "lat": 13.0496,
+      "lng": 80.2802,
+      "area": "Kamarajar Salai, on the Marina",
+      "address": "Kamarajar Salai, Triplicane, Chennai 600005",
+      "h": [
+        [
+          10,
+          12.5
+        ],
+        [
+          15,
+          19
+        ]
+      ],
+      "days": {
+        "3": []
+      },
+      "hours": "About 10 am–12:30 pm and 3–7 pm · closed on Wednesdays",
+      "story": "Built in 1842 to store ice shipped from America. Swami Vivekananda stayed here in 1897; it is now a museum of his life.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kalakshetra-foundation",
+      "name": "Kalakshetra Foundation",
+      "type": "heritage",
+      "lat": 12.988,
+      "lng": 80.264,
+      "area": "Thiruvanmiyur",
+      "address": "Kalakshetra Road, Thiruvanmiyur, Chennai 600041",
+      "h": [
+        [
+          9,
+          17
+        ]
+      ],
+      "days": {
+        "0": []
+      },
+      "hours": "About 9 am–5 pm · closed on Sundays",
+      "story": "The dance and arts school Rukmini Devi founded in 1936, in a campus of trees. See the weaving centre and, in season, performances.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "theosophical-society-adyar",
+      "name": "Theosophical Society and the Adyar Banyan",
+      "short": "Adyar Banyan",
+      "type": "heritage",
+      "lat": 13.011,
+      "lng": 80.266,
+      "area": "Adyar, by the estuary",
+      "address": "Besant Avenue, Adyar, Chennai 600020",
+      "h": [
+        [
+          8.5,
+          10
+        ],
+        [
+          14,
+          16
+        ]
+      ],
+      "days": {
+        "0": []
+      },
+      "hours": "About 8:30–10 am and 2–4 pm · closed on Sundays",
+      "story": "Quiet gardens on the Adyar estuary around one of the largest banyan trees in India, spreading over about an acre.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "chennai-lighthouse",
+      "name": "Chennai Lighthouse",
+      "type": "heritage",
+      "lat": 13.0393,
+      "lng": 80.2795,
+      "area": "Marina, Mylapore end",
+      "address": "Kamarajar Salai, Mylapore, Chennai 600004",
+      "h": [
+        [
+          10,
+          13
+        ],
+        [
+          15,
+          17
+        ]
+      ],
+      "days": {
+        "1": []
+      },
+      "hours": "About 10 am–1 pm and 3–5 pm · closed on Mondays",
+      "story": "A lift goes up the striped tower for the widest view of the Marina, the fishing hamlets and the city.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "birla-planetarium",
+      "name": "Birla Planetarium",
+      "type": "heritage",
+      "lat": 13.0128,
+      "lng": 80.2414,
+      "area": "Kotturpuram",
+      "address": "Gandhi Mandapam Road, Kotturpuram, Chennai 600025",
+      "h": [
+        [
+          10,
+          17.75
+        ]
+      ],
+      "hours": "About 10 am–5:45 pm · shows at set times",
+      "story": "Sky shows under a dome and a science centre next door. Good for children on a hot afternoon.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "elliots-beach",
+      "name": "Elliot's Beach (Bessie)",
+      "short": "Elliot's Beach",
+      "type": "nature",
+      "lat": 12.999,
+      "lng": 80.2725,
+      "area": "Besant Nagar",
+      "address": "Besant Nagar, Chennai 600090",
+      "h": [
+        [
+          5,
+          22
+        ]
+      ],
+      "hours": "Best at dawn and after 5 pm",
+      "story": "The quieter, cleaner beach at Besant Nagar, with cafés behind and the Schmidt memorial on the sand.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "semmozhi-poonga",
+      "name": "Semmozhi Poonga",
+      "type": "nature",
+      "lat": 13.0505,
+      "lng": 80.2515,
+      "area": "Cathedral Road, Teynampet",
+      "address": "Cathedral Road, Teynampet, Chennai 600086",
+      "h": [
+        [
+          10,
+          19
+        ]
+      ],
+      "hours": "About 10 am–7 pm",
+      "story": "A botanical garden in the middle of the city, named for Tamil as a classical language, with a flower show in winter.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "guindy-national-park",
+      "name": "Guindy National Park and Children's Park",
+      "short": "Guindy Park",
+      "type": "nature",
+      "lat": 13.006,
+      "lng": 80.238,
+      "area": "Guindy",
+      "address": "Sardar Patel Road, Guindy, Chennai 600022",
+      "h": [
+        [
+          9,
+          17.5
+        ]
+      ],
+      "days": {
+        "2": []
+      },
+      "hours": "About 9 am–5:30 pm · closed on Tuesdays",
+      "story": "A scrub forest inside the city with blackbuck and spotted deer, a snake park and a children's park.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "murugan-idli-shop-t-nagar",
+      "name": "Murugan Idli Shop, T. Nagar",
+      "short": "Murugan Idli, T. Nagar",
+      "type": "meal",
+      "diet": "veg",
+      "lat": 13.0446,
+      "lng": 80.24,
+      "area": "G.N. Chetty Road, T. Nagar",
+      "address": "G.N. Chetty Road, T. Nagar, Chennai 600017",
+      "h": [
+        [
+          7,
+          23
+        ]
+      ],
+      "hours": "About 7 am–11 pm",
+      "story": "The Madurai idli house in Chennai: soft idli on a banana leaf with four chutneys and gunpowder in gingelly oil.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "buhari-hotel-anna-salai",
+      "name": "Buhari Hotel, Anna Salai",
+      "short": "Buhari",
+      "type": "meal",
+      "diet": "nonveg",
+      "lat": 13.066,
+      "lng": 80.2705,
+      "area": "Anna Salai",
+      "address": "Anna Salai, Chennai 600002",
+      "h": [
+        [
+          11.5,
+          23.5
+        ]
+      ],
+      "hours": "About 11:30 am–11:30 pm",
+      "since": "1951",
+      "story": "On Mount Road since 1951. The house says it created Chicken 65; come for that, the biryani and parotta late into the night.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "karpagambal-mess-mylapore",
+      "name": "Karpagambal Mess",
+      "type": "meal",
+      "diet": "veg",
+      "lat": 13.0337,
+      "lng": 80.2703,
+      "area": "East Mada Street, Mylapore",
+      "address": "East Mada Street, Mylapore, Chennai 600004",
+      "h": [
+        [
+          6.5,
+          21.5
+        ]
+      ],
+      "hours": "About 6:30 am–9:30 pm",
+      "story": "Beside the Kapaleeshwarar tank: ghee roast, adai-avial, keerai vadai and filter coffee in steel tumblers.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "jannal-kadai-mylapore",
+      "name": "Jannal Kadai",
+      "type": "sweet",
+      "diet": "veg",
+      "lat": 13.0344,
+      "lng": 80.2694,
+      "area": "Mylapore, near the temple",
+      "address": "Ponnambala Vathiyar Street, Mylapore, Chennai 600004",
+      "h": [
+        [
+          16.5,
+          20.5
+        ]
+      ],
+      "hours": "Evenings, about 4:30–8:30 pm",
+      "story": "The \"window shop\": hot bajji, bonda and chutney handed out through a window in a house wall. Evenings only, and a queue.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kalathi-rose-milk-mylapore",
+      "name": "Kalathi Rose Milk",
+      "type": "drink",
+      "diet": "veg",
+      "lat": 13.0331,
+      "lng": 80.2698,
+      "area": "South Mada Street, Mylapore",
+      "address": "South Mada Street, Mylapore, Chennai 600004",
+      "h": [
+        [
+          10,
+          22
+        ]
+      ],
+      "hours": "About 10 am–10 pm",
+      "story": "A tiny shop by the temple famous for one thing, chilled rose milk, poured into glasses all day.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "grand-sweets-adyar",
+      "name": "Grand Sweets and Snacks",
+      "short": "Grand Sweets",
+      "type": "sweet",
+      "diet": "veg",
+      "lat": 13.0042,
+      "lng": 80.2545,
+      "area": "Gandhi Nagar, Adyar",
+      "address": "2nd Main Road, Gandhi Nagar, Adyar, Chennai 600020",
+      "h": [
+        [
+          7,
+          21.5
+        ]
+      ],
+      "hours": "About 7 am–9:30 pm",
+      "story": "Murukku, mixture, puliyodharai and festival sweets. Before Deepavali the queue runs down the street.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "sowcarpet-mint-street",
+      "name": "Sowcarpet street food, Mint Street",
+      "short": "Sowcarpet",
+      "type": "sweet",
+      "diet": "veg",
+      "lat": 13.0935,
+      "lng": 80.2805,
+      "area": "Mint Street, Sowcarpet",
+      "address": "Mint Street, Sowcarpet, Chennai 600079",
+      "h": [
+        [
+          17,
+          23
+        ]
+      ],
+      "hours": "Best in the evening, about 5–11 pm",
+      "story": "The old Marwari and Gujarati quarter: chaat, kachori, jalebi and kulfi from stalls along Mint Street.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ranganathan-street-t-nagar",
+      "name": "Ranganathan Street, T. Nagar",
+      "short": "Ranganathan Street",
+      "type": "dress",
+      "lat": 13.0398,
+      "lng": 80.2315,
+      "area": "T. Nagar",
+      "address": "Ranganathan Street, T. Nagar, Chennai 600017",
+      "h": [
+        [
+          9,
+          22
+        ]
+      ],
+      "hours": "About 9 am–10 pm",
+      "story": "The most crowded shopping street in the city: saris, steel vessels, bangles and wedding shopping, shoulder to shoulder.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "pothys-t-nagar",
+      "name": "Pothys, T. Nagar",
+      "type": "dress",
+      "lat": 13.04,
+      "lng": 80.2328,
+      "area": "T. Nagar",
+      "address": "G.N. Chetty Road area, T. Nagar, Chennai 600017",
+      "h": [
+        [
+          9,
+          22
+        ]
+      ],
+      "hours": "About 9 am–10 pm",
+      "story": "Floors of silk and cotton saris and family clothing, from a Srivilliputhur weaving family's business.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "pondy-bazaar",
+      "name": "Pondy Bazaar",
+      "type": "dress",
+      "lat": 13.042,
+      "lng": 80.24,
+      "area": "Thyagaraya Road, T. Nagar",
+      "address": "Thyagaraya Road, T. Nagar, Chennai 600017",
+      "h": [
+        [
+          10,
+          22
+        ]
+      ],
+      "hours": "About 10 am–10 pm",
+      "story": "A wide walking street of clothes, shoes and street snacks, busiest in the evening.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "mylapore-bazaar",
+      "name": "Mylapore bazaar by the temple tank",
+      "short": "Mylapore bazaar",
+      "type": "market",
+      "lat": 13.0336,
+      "lng": 80.2686,
+      "area": "North and East Mada Streets, Mylapore",
+      "address": "Mada Streets, Mylapore, Chennai 600004",
+      "h": [
+        [
+          7,
+          21
+        ]
+      ],
+      "hours": "About 7 am–9 pm",
+      "story": "Flowers, pooja things, brass lamps, kolam powder and vegetables around the Kapaleeshwarar tank.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "george-town-wholesale",
+      "name": "George Town wholesale bazaar",
+      "short": "George Town bazaar",
+      "type": "grocery",
+      "lat": 13.0915,
+      "lng": 80.286,
+      "area": "Parry's Corner and Godown Street",
+      "address": "Godown Street, George Town, Chennai 600001",
+      "h": [
+        [
+          9,
+          20
+        ]
+      ],
+      "days": {
+        "0": []
+      },
+      "hours": "About 9 am–8 pm · mostly closed on Sundays",
+      "story": "The old trading town behind the High Court: spices, dry fruit, paper, brass and wholesale everything in narrow lanes.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "koyambedu-market",
+      "name": "Koyambedu Market",
+      "type": "vegetable",
+      "lat": 13.071,
+      "lng": 80.195,
+      "area": "Koyambedu",
+      "address": "Koyambedu Wholesale Market Complex, Chennai 600107",
+      "h": [
+        [
+          3,
+          11
+        ]
+      ],
+      "hours": "Busiest before dawn, about 3–11 am",
+      "story": "One of Asia's largest markets for vegetables, fruit and flowers. Lorries from across the south unload before sunrise.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "poompuhar-anna-salai",
+      "name": "Poompuhar, Anna Salai",
+      "short": "Poompuhar",
+      "type": "homeware",
+      "lat": 13.0608,
+      "lng": 80.263,
+      "area": "Anna Salai",
+      "address": "108 Anna Salai, Chennai 600002",
+      "h": [
+        [
+          10,
+          20
+        ]
+      ],
+      "hours": "About 10 am–8 pm",
+      "story": "The state handicrafts showroom: bronze idols, Thanjavur paintings, wooden toys and palm-leaf craft at fixed prices.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "itc-grand-chola",
+      "name": "ITC Grand Chola",
+      "type": "stay",
+      "lat": 13.0106,
+      "lng": 80.2206,
+      "area": "Guindy",
+      "address": "63 Mount Road, Guindy, Chennai 600032",
+      "h": [
+        [
+          0,
+          24
+        ]
+      ],
+      "hours": "Hotel · 24-hour reception",
+      "story": "A vast hotel built to look like a Chola palace, with temple-style halls and pillars.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "mahabalipuram-shore-temple",
+      "name": "Mahabalipuram: the Shore Temple and rathas",
+      "short": "Mahabalipuram",
+      "type": "heritage",
+      "trip": true,
+      "lat": 12.6166,
+      "lng": 80.1992,
+      "area": "Mamallapuram, 55 km south",
+      "address": "Mamallapuram, Chengalpattu district 603104",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "About 6 am–6 pm",
+      "story": "The Pallava port of the 7th and 8th centuries: the Shore Temple, the five rathas and Arjuna's Penance, a whole rock face carved. A World Heritage Site.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "dakshinachitra",
+      "name": "DakshinaChitra",
+      "type": "heritage",
+      "trip": true,
+      "lat": 12.8256,
+      "lng": 80.2414,
+      "area": "East Coast Road, Muttukadu, 25 km south",
+      "address": "East Coast Road, Muttukadu, Chengalpattu district 603118",
+      "h": [
+        [
+          10,
+          18
+        ]
+      ],
+      "days": {
+        "2": []
+      },
+      "hours": "About 10 am–6 pm · closed on Tuesdays",
+      "story": "Old houses from across the south, taken down and rebuilt: a Chettinad mansion, a weaver's home, a potter at work.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kailasanathar-temple-kanchipuram",
+      "name": "Kailasanathar Temple, Kanchipuram",
+      "short": "Kanchipuram",
+      "type": "temple",
+      "trip": true,
+      "lat": 12.8424,
+      "lng": 79.6943,
+      "area": "Kanchipuram, 75 km west",
+      "address": "Pillaiyarpalayam, Kanchipuram 631501",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          16,
+          19.5
+        ]
+      ],
+      "hours": "About 6 am–12 pm and 4–7:30 pm",
+      "story": "The oldest temple in Kanchipuram, built in sandstone by the Pallava king Rajasimha around 700 CE, ringed with small shrines.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kanchipuram-silk-street",
+      "name": "Kanchipuram silk weavers' streets",
+      "short": "Kanchi silk",
+      "type": "dress",
+      "trip": true,
+      "lat": 12.837,
+      "lng": 79.702,
+      "area": "Gandhi Road, Kanchipuram",
+      "address": "Gandhi Road, Kanchipuram 631501",
+      "h": [
+        [
+          9,
+          21
+        ]
+      ],
+      "hours": "About 9 am–9 pm",
+      "story": "Buy the wedding silk where it is woven. Ask a cooperative or a weaver's home to show you the loom and the zari test.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "vedanthangal-bird-sanctuary",
+      "name": "Vedanthangal Bird Sanctuary",
+      "short": "Vedanthangal",
+      "type": "nature",
+      "trip": true,
+      "lat": 12.5447,
+      "lng": 79.856,
+      "area": "Chengalpattu district, 85 km south-west",
+      "address": "Vedanthangal, Chengalpattu district 603314",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "About 6 am–6 pm · best November to March",
+      "story": "India's oldest bird sanctuary, protected by the villagers for centuries: painted storks, pelicans and egrets nest over the tank.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "pulicat-lake",
+      "name": "Pulicat Lake and the Dutch cemetery",
+      "short": "Pulicat",
+      "type": "nature",
+      "trip": true,
+      "lat": 13.4176,
+      "lng": 80.319,
+      "area": "Pazhaverkadu, 60 km north",
+      "address": "Pazhaverkadu, Thiruvallur district 601205",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "About 6 am–6 pm · flamingos in winter",
+      "story": "A great lagoon with flamingos in winter, fishing boats, and a Dutch cemetery from the 1600s with carved tombstones.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "madras-crocodile-bank",
+      "name": "Madras Crocodile Bank",
+      "short": "Croc Bank",
+      "type": "nature",
+      "trip": true,
+      "lat": 12.7433,
+      "lng": 80.249,
+      "area": "East Coast Road, 40 km south",
+      "address": "East Coast Road, Vadanemmeli, Chengalpattu district 603104",
+      "h": [
+        [
+          9,
+          17.5
+        ]
+      ],
+      "days": {
+        "1": []
+      },
+      "hours": "About 9 am–5:30 pm · closed on Mondays",
+      "story": "A reptile park and research centre with crocodiles, gharials and turtles from across the world.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
     }
   ],
   "cities": [
@@ -3068,7 +4103,49 @@
       "district": "chennai",
       "lat": 13.06,
       "lng": 80.27,
-      "line": "Mylapore and Triplicane, the fort, the museum and the Marina"
+      "line": "Mylapore and Triplicane, the fort, the museum and the Marina",
+      "moments": [
+        {
+          "s": 0,
+          "e": 4,
+          "t": "The city sleeps; the night buses to the south are still running."
+        },
+        {
+          "s": 4,
+          "e": 6,
+          "t": "Koyambedu is unloading and the fishing boats come in at Kasimedu."
+        },
+        {
+          "s": 6,
+          "e": 9,
+          "t": "Walkers on the Marina and filter coffee in Mylapore."
+        },
+        {
+          "s": 9,
+          "e": 12,
+          "t": "T. Nagar opens its shutters; the museums open their doors."
+        },
+        {
+          "s": 12,
+          "e": 15,
+          "t": "Lunch: full meals on banana leaves; temples rest after noon."
+        },
+        {
+          "s": 15,
+          "e": 18,
+          "t": "Temples reopen; bajji at the window in Mylapore."
+        },
+        {
+          "s": 18,
+          "e": 21,
+          "t": "The Marina fills with families, sundal and kites."
+        },
+        {
+          "s": 21,
+          "e": 24,
+          "t": "Biryani and parotta on Anna Salai; Sowcarpet still serving."
+        }
+      ]
     }
   ]
 }

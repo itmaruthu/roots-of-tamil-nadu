@@ -1087,3 +1087,12 @@ section[id] { scroll-margin-top: 84px; }
 .join-steps b { font: 500 21px/1.2 var(--font-display); }
 .join-hero h1 { font-weight: 500; }
 .card, .panel, .why, .roots-day, .clock-card, .map-card { border-color: var(--line); }
+
+/* City picker on the home page: the clock, list and map show one city at a time */
+.city-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.city-bar p { margin: 0; }
+.city-now { font-weight: 600; }
+.city-now b { color: var(--accent); }
+#city-why { font-weight: 400; color: var(--muted); }
+#city-note { flex-basis: 100%; }
+#city-note:empty { display: none; }
