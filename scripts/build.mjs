@@ -29,6 +29,7 @@ const FORMS = process.env.FORMS_BACKEND ?? config.formsBackend ?? '';
 const data = JSON.parse(await readFile(join(SRC, 'data/places.json'), 'utf8'));
 const bus = JSON.parse(await readFile(join(SRC, 'data/bus.json'), 'utf8'));
 const festivals = JSON.parse(await readFile(join(SRC, 'data/festivals.json'), 'utf8'));
+const cityHome = JSON.parse(await readFile(join(SRC, 'data/cityhome.json'), 'utf8')).cities;
 const guide = JSON.parse(await readFile(join(SRC, 'data/guide.json'), 'utf8'));
 const districtData = JSON.parse(await readFile(join(SRC, 'data/districts.json'), 'utf8'));
 const credits = existsSync(join(SRC, 'data/credits.json')) ? JSON.parse(await readFile(join(SRC, 'data/credits.json'), 'utf8')) : {};
@@ -378,11 +379,13 @@ function tripsHtml(base) {
 // Beyond Madurai: the other cities on Roots, each with its places grouped by kind.
 function beyondHtml(base) {
   const KINDS = [['temple', 'Temples'], ['heritage', 'Heritage'], ['eat', 'Eat and drink'], ['market', 'Shops and crafts'], ['stay', 'Stay'], ['trips', 'Outdoors']];
-  return cities.map((c) => {
-    const here = allPlaces.filter((p) => p.city === c.id);
+  const madurai = { id: 'madurai', name: 'Madurai', ta: 'மதுரை', district: 'madurai', lat: MEENAKSHI.lat, lng: MEENAKSHI.lng, line: 'The temple city: Meenakshi, jasmine, jigarthanda and food through the night' };
+  return [madurai, ...cities].map((c) => {
+    const here = allPlaces.filter((p) => (p.city || 'madurai') === c.id);
     const groups = KINDS.map(([key, label]) => [label, here.filter((p) => groupOf(p) === key)]).filter(([, list]) => list.length);
-    return `<article class="circuit city" id="beyond-${esc(c.id)}">
-      <h3>${esc(c.name)} <span lang="ta">${esc(c.ta)}</span></h3><p class="circuit-note">${esc(c.line)} · ${Math.round(distanceKm(c, MEENAKSHI) / 5) * 5} km from Madurai</p>
+    return `<article class="circuit city" id="beyond-${esc(c.id)}" data-other="${esc(c.id)}" data-count="${here.length}" data-lat="${c.lat}" data-lng="${c.lng}"${c.id === 'madurai' ? ' hidden' : ''}>
+      <h3>${esc(c.name)} <span lang="ta">${esc(c.ta)}</span></h3><p class="circuit-note">${esc(c.line)}<span class="city-km"> · ${Math.round(distanceKm(c, MEENAKSHI) / 5) * 5} km from Madurai</span></p>
+      <a class="btn btn--sm" href="${base}index.html?city=${esc(c.id)}#clock">Show ${esc(c.name)} on the clock</a>
       ${groups.map(([label, list]) => `<p class="city-kind">${esc(label)}</p><ul>${list.map((p) => `<li><a href="${base}places/${esc(p.id)}.html"><span class="c-name">${esc(p.short || p.name)}</span><span class="c-meta">${esc(p.area)}</span></a></li>`).join('')}</ul>`).join('\n      ')}
       <a class="btn btn--sm btn--ghost" href="${base}roots.html?district=${esc(c.district)}">Plan a homecoming here</a>
     </article>`;
@@ -394,6 +397,150 @@ function festivalsHtml(base) {
       <header><p class="season-range">${esc(s.range)}</p><h3>${esc(s.name)} <span lang="ta">${esc(s.ta)}</span></h3><p class="season-weather">${esc(s.weather)}</p><span class="season-now" hidden>Now</span></header>
       <ul>${s.festivals.map((f) => `<li class="${f.big ? 'is-big' : ''}"><p class="fest-month">${esc(f.month)}</p><p class="fest-name">${f.place ? `<a href="${base}places/${esc(f.place)}.html">${esc(f.name)}</a>` : esc(f.name)}</p><p class="fest-where">${esc(f.where)}</p><p class="fest-text">${esc(f.text)}</p></li>`).join('')}</ul>
     </article>`).join('\n');
+}
+
+/* ---------- the home page for other cities: the same sections, with the city's own content ---------- */
+const placeById = (id) => allPlaces.find((x) => x.id === id);
+const mustPlace = (c, id) => { const p = placeById(id); if (!p) throw new Error(`cityhome.json ${c}: no place "${id}"`); return p; };
+const boldOnly = (s) => esc(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>'); // cityhome.json may bold a phrase, nothing else
+function section(sec, cls, c, inner) {
+  return `  <section id="${sec}-${esc(c)}" class="section${cls ? ` ${cls}` : ''}" data-city="${esc(c)}" data-sec="${sec}" aria-labelledby="${sec}-title-${esc(c)}" hidden>
+    <div class="wrap">
+${inner}
+    </div>
+  </section>`;
+}
+const sectionHead = (sec, c, { eyebrow, title, lead }) => `      <div class="section-head">
+        <p class="eyebrow">${esc(eyebrow)}</p>
+        <h2 id="${sec}-title-${esc(c)}">${esc(title)}</h2>
+        ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
+      </div>`;
+const cityFests = (c) => cityHome[c].festivals.list;
+
+function altTemples(base) {
+  return Object.entries(cityHome).map(([c, h]) => section('temples', '', c, `${sectionHead('temples', c, h.temples)}
+      <div class="features">
+${h.temples.items.map(({ id, tag, why }) => {
+    const p = mustPlace(c, id);
+    const fest = cityFests(c).find((f) => f.place === id && f.big) || cityFests(c).find((f) => f.place === id);
+    return `<article class="feature">
+      <a class="feature-media" href="${base}places/${esc(id)}.html" tabindex="-1" aria-hidden="true">${picture(p, base, 480, '(max-width: 700px) 100vw, 25vw')}</a>
+      <div class="feature-body">
+        <p class="eyebrow">${esc(tag)}</p>
+        <h3><a href="${base}places/${esc(id)}.html">${esc(p.name)}</a></h3>
+        <p>${esc(why)}</p>
+        <dl class="feature-facts">
+          <dt>Where</dt><dd>${esc(p.area)}</dd>
+          ${fest ? `<dt>Festival</dt><dd>${esc(fest.name)} · ${esc(fest.month)}</dd>` : ''}
+          <dt>Hours</dt><dd>${esc(p.hours)}</dd>
+        </dl>
+        <p class="feature-live" data-live="${esc(id)}"></p>
+      </div>
+    </article>`;
+  }).join('\n')}
+      </div>`)).join('\n\n');
+}
+
+function altOnly(base) {
+  return Object.entries(cityHome).map(([c, h]) => section('only', 'only', c, `${sectionHead('only', c, h.only)}
+      <div class="highlights">
+${h.only.items.map((x) => {
+    const p = mustPlace(c, x.id);
+    return `<article class="highlight">
+      <a class="highlight-media" href="${base}places/${esc(x.id)}.html" tabindex="-1" aria-hidden="true">${picture(p, base, 480, '(max-width: 700px) 100vw, 33vw')}</a>
+      <p class="highlight-stat"><b>${esc(x.stat)}</b> <span>${esc(x.unit)}</span></p>
+      <p class="eyebrow">${esc(x.tag)}</p>
+      <h3><a href="${base}places/${esc(x.id)}.html">${esc(x.title)}</a></h3>
+      <p>${esc(x.text)}</p>
+      <dl class="feature-facts">
+        <dt>Where</dt><dd>${esc(p.area)}</dd>
+        <dt>Hours</dt><dd>${esc(p.hours)}</dd>
+      </dl>
+      <div class="chips"><a class="btn btn--sm" href="${base}places/${esc(x.id)}.html">Plan a visit</a></div>
+    </article>`;
+  }).join('\n')}
+      </div>`)).join('\n\n');
+}
+
+function altTrips(base) {
+  return Object.entries(cityHome).map(([c, h]) => section('trips', '', c, `${sectionHead('trips', c, h.trips)}
+      <div class="circuits">
+${h.trips.circuits.map((k) => `<article class="circuit">
+      <h3>${esc(k.name)}</h3><p class="circuit-note">${esc(k.note)}</p>
+      <ul>${k.ids.map((id) => mustPlace(c, id)).map((p) => `<li><a href="${base}places/${esc(p.id)}.html"><span class="c-name">${esc(p.name)}</span><span class="c-meta">${esc(p.area)}${guide[p.id]?.hook ? ` · ${esc(guide[p.id].hook)}` : ''}</span></a></li>`).join('')}</ul>
+    </article>`).join('\n')}
+      </div>`)).join('\n\n');
+}
+
+function altFest(base) {
+  return Object.entries(cityHome).map(([c, h]) => {
+    const f = h.fest;
+    const district = cities.find((x) => x.id === c)?.district || f.plan;
+    return section('chithirai', 'chithirai', c, `${sectionHead('chithirai', c, f)}
+      <ol class="pongal-days fest-days">
+        ${f.days.map(([when, name, ta, text]) => `<li data-when="${esc(when)}"><p class="pd-name">${esc(name)}</p>${ta ? `<p class="pd-ta" lang="ta">${esc(ta)}</p>` : ''}<p>${esc(text)}</p></li>`).join('\n        ')}
+      </ol>
+      <div class="pongal-cta">
+        <p>${boldOnly(f.cta)} See <a href="${base}health.html">Health &amp; safety</a> before you travel.</p>
+        <a class="btn" href="${base}roots.html?district=${esc(district)}">Plan a festival homecoming</a>
+        ${f.links.map(([id, label]) => { mustPlace(c, id); return `<a class="btn btn--ghost" href="${base}places/${esc(id)}.html">${esc(label)}</a>`; }).join('\n        ')}
+      </div>`);
+  }).join('\n\n');
+}
+
+function altFestivals(base) {
+  return Object.entries(cityHome).map(([c, h]) => section('festivals', '', c, `${sectionHead('festivals', c, { eyebrow: 'When to come', title: 'Festivals in every season', lead: h.festivals.lead })}
+      <div class="seasons">
+${festivals.seasons.map((s) => {
+    const list = h.festivals.list.filter((f) => f.season === s.id);
+    if (!list.length) return '';
+    return `<article class="season" data-months="${s.months.join(',')}">
+      <header><p class="season-range">${esc(s.range)}</p><h3>${esc(s.id === 'monsoon' ? 'Monsoon' : s.name)} <span lang="ta">${esc(s.ta)}</span></h3><p class="season-weather">${esc(h.festivals.weather[s.id] || '')}</p><span class="season-now" hidden>Now</span></header>
+      <ul>${list.map((f) => { if (f.place) mustPlace(c, f.place); return `<li class="${f.big ? 'is-big' : ''}"><p class="fest-month">${esc(f.month)}</p><p class="fest-name">${f.place ? `<a href="${base}places/${esc(f.place)}.html">${esc(f.name)}</a>` : esc(f.name)}</p><p class="fest-where">${esc(f.where)}</p><p class="fest-text">${esc(f.text)}</p></li>`; }).join('')}</ul>
+    </article>`;
+  }).filter(Boolean).join('\n')}
+      </div>
+      <p class="note">Festival dates follow the Tamil calendar and move each year; months shown are approximate. Confirm dates with the temple or church before you travel. Highlighted festivals draw the biggest crowds.</p>`)).join('\n\n');
+}
+
+function altPostcards(base) {
+  return Object.entries(cityHome).map(([c, h]) => section('postcards', '', c, `${sectionHead('postcards', c, { eyebrow: 'Postcards', title: h.postcards.title })}
+      <div class="postcards">
+${h.postcards.ids.map((id, i) => {
+    const p = mustPlace(c, id);
+    const wide = i === 0 ? ' postcard--wide' : '';
+    return `        <a class="postcard${wide}" href="${base}places/${p.id}.html" data-group="${groupOf(p)}">
+          <span class="ph">${iconSvg(base, p.type)}${picture(p, base, wide ? 960 : 480, wide ? '(max-width: 960px) 100vw, 600px' : '(max-width: 960px) 50vw, 300px')}</span>
+          <span class="postcard-body"><b>${esc(p.name)}</b><span>${esc(p.area)}${p.since ? ` · since ${esc(p.since)}` : ''}</span></span>
+        </a>`;
+  }).join('\n')}
+      </div>`)).join('\n\n');
+}
+
+function altCabs(base) {
+  return Object.entries(cityHome).map(([c, h]) => `        <article class="panel cab" data-city="${esc(c)}" hidden>
+          <h3>${iconSvg(base, 'car')}Airport taxi</h3>
+          <p>${esc(h.transport.airport)}</p>
+          <a class="btn btn--sm btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=${esc(h.transport.airportQuery)}" target="_blank" rel="noopener noreferrer">Directions</a>
+        </article>
+        <article class="panel cab" data-city="${esc(c)}" hidden>
+          <h3>${iconSvg(base, 'route')}TTDC tours and coaches</h3>
+          <p>Tamil Nadu Tourism Development Corporation, the state's own tourism company, runs package tours and arranges coaches for groups on request, and runs Hotel Tamil Nadu stays in many tourist towns.</p>
+          <p class="cab-tel">Tamil Nadu Tourism toll-free: <b>1800 425 31111</b></p>
+        </article>
+        <article class="panel cab" data-city="${esc(c)}" hidden>
+          <h3>${iconSvg(base, 'bus')}TNSTC and city buses</h3>
+          <p>${boldOnly(h.transport.bus)}</p>
+        </article>`).join('\n');
+}
+
+function altDirectory(base) {
+  return Object.keys(cityHome).map((c) => `      <div class="directory" data-city="${esc(c)}" hidden>
+${Object.entries(GROUPS).map(([key, g]) => {
+    const items = allPlaces.filter((p) => p.city === c && groupOf(p) === key).map((p) => `<li><a href="${base}places/${p.id}.html">${esc(p.name)}</a></li>`).join('');
+    return items ? `        <div data-group="${key}"><h3>${iconSvg(base, g.icon)}${esc(g.label)}</h3><ul>${items}</ul></div>` : '';
+  }).filter(Boolean).join('\n')}
+      </div>`).join('\n');
 }
 
 async function renderHome(base, path) {
@@ -422,7 +569,9 @@ async function renderHome(base, path) {
     highlights: highlightsHtml(base),
     trips: tripsHtml(base),
     festivals: festivalsHtml(base),
-    directory: directory(base)
+    directory: directory(base),
+    altTemples: altTemples(base), altOnly: altOnly(base), altTrips: altTrips(base), altFest: altFest(base),
+    altFestivals: altFestivals(base), altPostcards: altPostcards(base), altCabs: altCabs(base), altDirectory: altDirectory(base)
   });
 }
 
@@ -479,8 +628,8 @@ async function renderPlace(p) {
     group: groupOf(p),
     name: esc(p.name),
     groupLabel: esc(p.city && t.group === 'trips' ? 'Nature' : GROUPS[t.group].label),
-    mapHash: p.city ? `#beyond-${p.city}` : '#explore', mapLabel: p.city ? `More places in ${esc(cityName(p))}` : 'See it on the live map',
-    cityName: esc(cityName(p)), cityHash: p.city ? '#beyond' : '', groupHash: p.city ? `#beyond-${p.city}` : '#explore',
+    mapHash: `?city=${p.city || 'madurai'}#explore`, mapLabel: p.city ? `More places in ${esc(cityName(p))}` : 'See it on the live map',
+    cityName: esc(cityName(p)), cityHash: `?city=${p.city || 'madurai'}#clock`, groupHash: `?city=${p.city || 'madurai'}#explore`,
     kind: esc(kind.charAt(0).toUpperCase() + kind.slice(1)),
     area: esc(p.area),
     since: p.since ? ` · since ${esc(p.since)}` : '',

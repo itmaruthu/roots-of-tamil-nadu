@@ -1,0 +1,355 @@
+{
+  "$comment": "The home-page sections that change with the city the visitor is in. Madurai's are written in the page template; every other Roots city is set here. Festival months follow the Tamil calendar and move each year.",
+  "cities": {
+    "chennai": {
+      "temples": {
+        "eyebrow": "Five temples to plan around",
+        "title": "Beyond the Marina: the temple city inside Chennai",
+        "lead": "Chennai's old villages still sit around their temples: Mylapore round Kapaleeshwarar, Triplicane round Parthasarathy, Thiruvanmiyur round Marundeeswarar. Plan a morning around each.",
+        "items": [
+          { "id": "kapaleeshwarar-temple-mylapore", "tag": "The heart of Mylapore", "why": "Shiva and the goddess Karpagambal, who worshipped him here as a peahen. The tank, the Mada streets and the Panguni procession of the 63 Nayanmars make it Mylapore's centre." },
+          { "id": "parthasarathy-temple-triplicane", "tag": "Krishna the charioteer", "why": "One of the oldest temples in the city, praised by the Alvars. Krishna stands as Arjuna's charioteer, his face marked by the arrows of the war." },
+          { "id": "vadapalani-murugan-temple", "tag": "Chennai's Murugan", "why": "The city's best-loved Murugan temple, where thousands of families hold weddings each year. Busiest on Tuesdays and Krithigai days." },
+          { "id": "ashtalakshmi-temple-besant-nagar", "tag": "On the beach", "why": "Eight forms of Lakshmi on four storeys, climbed in a spiral, with the sea right behind. Pair it with Elliot's Beach at sunset." },
+          { "id": "marundeeswarar-temple-thiruvanmiyur", "tag": "Shiva the healer", "why": "Shiva as the lord of medicines, linked with the sage Valmiki. A calm, old temple a few streets from Kalakshetra." }
+        ]
+      },
+      "only": {
+        "eyebrow": "Only in Chennai",
+        "title": "Where Madras began, and where it still gathers",
+        "lead": "Three things no other city can show you.",
+        "items": [
+          { "id": "fort-st-george-museum", "stat": "1644", "unit": "the fort is finished", "tag": "Fort St George · where Madras began", "title": "Fort St George: the fort the city grew around", "text": "The East India Company's first fort in India, now the Tamil Nadu Secretariat. Inside are St Mary's, the oldest Anglican church east of Suez, and a museum of coins, uniforms and old Madras." },
+          { "id": "marina-beach", "stat": "6 km", "unit": "of sand", "tag": "The Marina · every evening", "title": "The Marina: the whole city on one beach", "text": "From dawn walkers to sundal sellers at dusk, all of Chennai comes to the Marina. The sea is rough: enjoy the sand and do not swim." },
+          { "id": "san-thome-basilica", "stat": "1 of 3", "unit": "churches over an apostle's tomb", "tag": "San Thome · Mylapore", "title": "San Thome: the tomb of St Thomas", "text": "A white Gothic basilica built over the tomb of Thomas the Apostle, who is believed to have died at St Thomas Mount. Visit the tomb chapel and museum beneath it." }
+        ]
+      },
+      "trips": {
+        "eyebrow": "Day trips within 100 km",
+        "title": "Chennai is the gateway to the Pallava coast",
+        "lead": "Use Chennai as your base. In an hour or two you can be at Mamallapuram's shore temple, in Kanchipuram's silk streets, at a lake full of birds or in a village of old Tamil houses. Choose \"100 km\" on the map to see them all.",
+        "circuits": [
+          { "name": "East Coast Road", "note": "Pallava stone, old houses and crocodiles along the sea", "ids": ["mahabalipuram-shore-temple", "dakshinachitra", "madras-crocodile-bank"] },
+          { "name": "Kanchipuram", "note": "The city of a thousand temples, and its silk", "ids": ["kailasanathar-temple-kanchipuram", "kanchipuram-silk-street", "mangadu-kamakshi-amman-temple"] },
+          { "name": "Birds and backwaters", "note": "Best from November to March, when the birds arrive", "ids": ["vedanthangal-bird-sanctuary", "pulicat-lake"] }
+        ]
+      },
+      "fest": {
+        "eyebrow": "The December Season · மார்கழி இசை விழா · December–January",
+        "title": "A month when the whole city sings",
+        "lead": "In the Tamil month of Margazhi, Chennai's sabhas hold hundreds of Carnatic concerts and dance recitals, many of them free. The day starts before dawn with bhajans in the Mada streets and ends with filter coffee in a sabha canteen.",
+        "days": [
+          ["Before dawn", "Margazhi bhajans", "மார்கழி பஜனை", "Groups sing Andal's Thiruppavai through the streets around Kapaleeshwarar and Parthasarathy, and kolams cover every doorstep."],
+          ["Morning", "Lecture demonstrations", "", "Musicians explain a raga or a composer, often free, at the Music Academy and other sabhas."],
+          ["Afternoon", "Young musicians", "", "Free daytime concerts by rising singers and players. The best way to hear many artists in one day."],
+          ["Lunch", "Sabha canteens", "சபா கேண்டீன்", "The caterers at the sabhas are a season of their own: banana-leaf meals, adai avial and filter coffee between concerts."],
+          ["Evening", "Main concerts and dance", "", "Ticketed evening concerts and Bharatanatyam recitals, with Kalakshetra in Thiruvanmiyur for dance."],
+          ["Vaikunta Ekadasi", "The gate of heaven opens", "வைகுண்ட ஏகாதசி", "At Parthasarathy temple the northern gate opens at dawn and crowds queue through the night."]
+        ],
+        "cta": "<b>Come home for the December Season.</b> Roots plans the season for families: an Ooru Nanbar who knows which sabha to sit in, a stay near Mylapore booked months ahead, and the canteen worth queuing for. Schedules are published by the sabhas each November.",
+        "plan": "chennai",
+        "links": [["kapaleeshwarar-temple-mylapore", "Kapaleeshwarar temple"], ["parthasarathy-temple-triplicane", "Parthasarathy temple"], ["kalakshetra-foundation", "Kalakshetra"]]
+      },
+      "festivals": {
+        "lead": "Chennai has a festival in every season, from the Mylapore procession of the 63 saints to the December music season and Pongal on the Marina.",
+        "weather": {
+          "summer": "Hot and humid, often 35–40 °C. Go early and after the sea breeze sets in.",
+          "monsoon": "Chennai stays mostly dry and humid; evenings by the sea are pleasant.",
+          "rains": "The north-east monsoon brings Chennai's heavy rain, mostly in November. Watch for cyclone warnings.",
+          "winter": "The best weather of the year: warm days and mild mornings."
+        },
+        "list": [
+          { "season": "summer", "name": "Panguni Peruvizha", "month": "Panguni · Mar–Apr", "place": "kapaleeshwarar-temple-mylapore", "where": "Kapaleeshwarar, Mylapore", "text": "Ten days of processions; on the eighth the 63 Nayanmars are carried round the Mada streets in the Arubathimoovar festival.", "big": true },
+          { "season": "summer", "name": "Chithirai Brahmotsavam", "month": "Chithirai · Apr–May", "place": "parthasarathy-temple-triplicane", "where": "Parthasarathy, Triplicane", "text": "The temple's great festival, with the chariot pulled round Triplicane." },
+          { "season": "monsoon", "name": "Vinayaka Chathurthi", "month": "Avani · Aug–Sep", "where": "All over the city", "text": "Ganesha idols are set up in every street, then carried to the sea at Pattinapakkam and Ennore." },
+          { "season": "monsoon", "name": "Feast of Our Lady of Velankanni", "month": "29 Aug – 8 Sep", "place": "velankanni-church-besant-nagar", "where": "Besant Nagar", "text": "Ten days of masses and a car procession by the beach." },
+          { "season": "rains", "name": "Navaratri golu", "month": "Purattasi · Sep–Oct", "place": "mylapore-bazaar", "where": "Mylapore", "text": "Homes set out steps of dolls and invite the street in; the Mylapore stalls sell dolls for weeks before." },
+          { "season": "rains", "name": "Margazhi music season", "month": "Margazhi · Dec–Jan", "place": "kalakshetra-foundation", "where": "Sabhas across the city", "text": "Hundreds of Carnatic concerts and dance recitals in a month.", "big": true },
+          { "season": "winter", "name": "Vaikunta Ekadasi", "month": "Margazhi · Dec–Jan", "place": "parthasarathy-temple-triplicane", "where": "Parthasarathy, Triplicane", "text": "The gate of heaven opens at dawn; queues start the night before.", "big": true },
+          { "season": "winter", "name": "Kaanum Pongal", "month": "Thai · mid-January", "place": "marina-beach", "where": "The Marina", "text": "After Pongal, families go out together, and the Marina is at its fullest of the year." }
+        ]
+      },
+      "postcards": { "title": "Four centuries in one city", "ids": ["kapaleeshwarar-temple-mylapore", "fort-st-george-museum", "san-thome-basilica", "parthasarathy-temple-triplicane", "marina-beach", "ripon-building", "madras-high-court", "government-museum-egmore", "ratna-cafe-triplicane", "valluvar-kottam"] },
+      "transport": {
+        "airport": "At Chennai Airport the prepaid taxi counters are in the arrivals hall: you pay a fixed fare first and the receipt names the driver and vehicle. The Metro also runs from the airport to the city.",
+        "airportQuery": "Chennai+International+Airport",
+        "bus": "MTC runs Chennai's city buses, alongside the Metro and the suburban trains. Buses are the cheapest way to reach Mylapore, Triplicane and the Marina. Every place on Roots has a <b>Bus route from my location</b> button."
+      }
+    },
+    "trichy": {
+      "temples": {
+        "eyebrow": "Three temples to plan around",
+        "title": "An island, a rock and the water of the Kaveri",
+        "lead": "Trichy's faith sits on its landmarks: Vishnu reclining on an island in the Kaveri, Ganesha on top of the Rockfort, and Shiva in a temple built over a spring. Plan a day around each.",
+        "items": [
+          { "id": "srirangam-ranganathaswamy-temple", "tag": "First of the 108 Divya Desams", "why": "Vishnu reclines on the serpent Adisesha, on an island between the Kaveri and the Kollidam. Seven walls, 21 gopurams and a whole town living inside the temple." },
+          { "id": "rockfort-ucchi-pillayar-temple", "tag": "Ganesha on the rock", "why": "Climb the rock-cut steps to the Ucchi Pillayar shrine at the top, past the Thayumanavar temple. The view takes in the whole city and the river." },
+          { "id": "jambukeswarar-temple-thiruvanaikaval", "tag": "Shiva as water", "why": "The water element of the five elemental Shiva temples: a spring rises in the sanctum. Its long pillared corridors are some of the most peaceful in Tamil Nadu." }
+        ]
+      },
+      "only": {
+        "eyebrow": "Only in Trichy",
+        "title": "Older than the temples, steadier than the river",
+        "lead": "Three things no other city can show you.",
+        "items": [
+          { "id": "kallanai-grand-anicut", "stat": "2,000", "unit": "years in use", "tag": "Kallanai · Karikala Chola's dam", "title": "Kallanai: the dam that still works", "text": "Built of stone across the Kaveri by the Chola king Karikalan, and still sending water into the delta. Go in the evening when the sluices are open." },
+          { "id": "rockfort-ucchi-pillayar-temple", "stat": "83 m", "unit": "of ancient rock", "tag": "The Rockfort · climb at sunset", "title": "The Rockfort: a temple on top of the town", "text": "A hill of very old rock in the middle of the city, with rock-cut Pallava caves on the way up and Ganesha at the summit." },
+          { "id": "srirangam-ranganathaswamy-temple", "stat": "21", "unit": "gopurams", "tag": "Srirangam · a temple town", "title": "Srirangam: a town inside a temple", "text": "People live, shop and eat inside its seven walls. The Rajagopuram on the south is one of the tallest temple towers in Asia." }
+        ]
+      },
+      "trips": {
+        "eyebrow": "Day trips within 100 km",
+        "title": "Trichy is the gateway to the Kaveri delta",
+        "lead": "Use Trichy as your base. In an hour or two you can be at the Chola Big Temple in Thanjavur, at Thyagaraja's samadhi on the Kaveri or among the temples of Kumbakonam. Choose \"100 km\" on the map to see them all.",
+        "circuits": [
+          { "name": "Thanjavur", "note": "The Chola capital, about an hour east", "ids": ["brihadeeswarar-temple-thanjavur", "thanjavur-palace-saraswathi-mahal", "thyagaraja-samadhi-thiruvaiyaru"] },
+          { "name": "Kumbakonam", "note": "Temple town of the delta, about two hours east", "ids": ["airavatesvara-temple-darasuram", "adi-kumbeswarar-temple", "swamimalai-murugan-temple"] },
+          { "name": "Along the Kaveri", "note": "The old dam, close to the city", "ids": ["kallanai-grand-anicut"] }
+        ]
+      },
+      "fest": {
+        "eyebrow": "Vaikunta Ekadasi at Srirangam · வைகுண்ட ஏகாதசி · December–January",
+        "title": "Twenty days when the gate of heaven opens",
+        "lead": "Srirangam's biggest festival runs for about twenty days in the Tamil month of Margazhi. Ten days of morning processions, then the opening of the Paramapada Vasal, the gate of heaven, then ten nights of festival. Lakhs of people come.",
+        "days": [
+          ["First 10 days", "Pagal Pathu", "பகல் பத்து", "Namperumal, the festival image, is brought each morning to the thousand-pillared hall while the Alvars' hymns are sung."],
+          ["Day 10", "Mohini alankaram", "மோகினி அலங்காரம்", "Namperumal is dressed as Mohini, the enchantress, on the last day before the gate opens."],
+          ["Vaikunta Ekadasi", "Paramapada Vasal opens", "பரமபத வாசல் திறப்பு", "Before dawn the northern gate opens and Namperumal passes through it, followed by the crowd."],
+          ["Next 10 nights", "Ra Pathu", "இராப் பத்து", "Evening processions and recitation of Nammalvar's Thiruvaimozhi."],
+          ["Last day", "Nammalvar Moksham", "நம்மாழ்வார் மோட்சம்", "The festival ends with the poet-saint Nammalvar's liberation, sung at night."]
+        ],
+        "cta": "<b>Come home for Vaikunta Ekadasi.</b> Roots plans the festival for families: an Ooru Nanbar who knows the queues and the gates, a stay booked months ahead and a safe way back across the river at night. Dates follow the Tamil calendar and are announced by the temple each year.",
+        "plan": "tiruchirappalli",
+        "links": [["srirangam-ranganathaswamy-temple", "Srirangam temple"], ["jambukeswarar-temple-thiruvanaikaval", "Thiruvanaikaval"]]
+      },
+      "festivals": {
+        "lead": "Trichy's year follows the Kaveri: chariots in summer, the river festival in monsoon, and the gate of heaven at Srirangam in winter.",
+        "weather": {
+          "summer": "Very hot, often near 40 °C. Climb the Rockfort early or at sunset.",
+          "monsoon": "Hot and dry in town; the Kaveri runs full when the dams upstream open.",
+          "rains": "The north-east monsoon brings rain and greener fields.",
+          "winter": "The best weather of the year: clear, mild days."
+        },
+        "list": [
+          { "season": "summer", "name": "Chithirai chariot festival", "month": "Chithirai · Apr–May", "place": "srirangam-ranganathaswamy-temple", "where": "Srirangam", "text": "The temple chariot is pulled round the Chithirai streets." },
+          { "season": "summer", "name": "Panguni Uthiram", "month": "Panguni · Mar–Apr", "place": "srirangam-ranganathaswamy-temple", "where": "Srirangam", "text": "Ranganathar and Ranganayaki appear together in the Serthi Sevai, once a year." },
+          { "season": "monsoon", "name": "Aadi Perukku", "month": "Aadi 18 · early August", "place": "kallanai-grand-anicut", "where": "Kaveri ghats and Kallanai", "text": "Families thank the river as it rises: offerings, new thali threads and picnics on the banks.", "big": true },
+          { "season": "monsoon", "name": "Vinayaka Chathurthi", "month": "Avani · Aug–Sep", "place": "rockfort-ucchi-pillayar-temple", "where": "Rockfort", "text": "A giant kozhukattai is offered to Ucchi Pillayar and the climb is packed." },
+          { "season": "rains", "name": "Kanda Sashti", "month": "Aippasi · Oct–Nov", "where": "Murugan temples", "text": "Six days of fasting that end with the defeat of Soorapadman." },
+          { "season": "winter", "name": "Vaikunta Ekadasi", "month": "Margazhi · Dec–Jan", "place": "srirangam-ranganathaswamy-temple", "where": "Srirangam", "text": "The gate of heaven opens at dawn; twenty days of festival around it.", "big": true }
+        ]
+      },
+      "postcards": { "title": "A rock, an island and a river", "ids": ["srirangam-ranganathaswamy-temple", "rockfort-ucchi-pillayar-temple", "jambukeswarar-temple-thiruvanaikaval", "kallanai-grand-anicut", "our-lady-of-lourdes-church-trichy", "nsb-road-bazaar-trichy"] },
+      "transport": {
+        "airport": "At Tiruchirappalli Airport, use the prepaid or app taxis at arrivals and note the vehicle number. Srirangam is about 20 minutes away.",
+        "airportQuery": "Tiruchirappalli+International+Airport",
+        "bus": "TNSTC town buses run from the Central and Chatram bus stands to Srirangam, Thiruvanaikaval and the Rockfort. Every place on Roots has a <b>Bus route from my location</b> button."
+      }
+    },
+    "thanjavur": {
+      "temples": {
+        "eyebrow": "Temples to plan around",
+        "title": "The Chola country: temples a thousand years old",
+        "lead": "Thanjavur was the Chola capital, and its kings built in granite to last. The Big Temple stands in the city; the next great Chola temple is half an hour away at Darasuram.",
+        "items": [
+          { "id": "brihadeeswarar-temple-thanjavur", "tag": "The Big Temple", "why": "Built by Rajaraja Chola and finished in 1010 CE, its 66 m tower is solid granite. A World Heritage Site that is still a living temple." },
+          { "id": "airavatesvara-temple-darasuram", "tag": "The jewel of Darasuram", "why": "A smaller Chola temple carved like a chariot, with musical steps and some of the finest stone carving in Tamil Nadu." },
+          { "id": "swamimalai-murugan-temple", "tag": "Fourth of Murugan's six abodes", "why": "Where the boy Murugan taught his father the meaning of Om. Swamimalai is also the village of bronze casters." }
+        ]
+      },
+      "only": {
+        "eyebrow": "Only in Thanjavur",
+        "title": "Older than the books, finer than the strings",
+        "lead": "Three things no other city can show you.",
+        "items": [
+          { "id": "brihadeeswarar-temple-thanjavur", "stat": "1,000+", "unit": "years old", "tag": "Brihadeeswarar · Rajaraja's temple", "title": "The Big Temple at sunset", "text": "Come at the end of the day, when the granite turns gold and the lamps are lit in the sanctum." },
+          { "id": "thanjavur-palace-saraswathi-mahal", "stat": "Palm-leaf", "unit": "manuscripts", "tag": "Saraswathi Mahal · the palace library", "title": "A library of palm leaves", "text": "Started by the Nayak and Maratha kings, it holds manuscripts in Tamil, Sanskrit and Marathi, beside the palace's art gallery and bell tower." },
+          { "id": "veena-makers-south-main-street", "stat": "1", "unit": "jackfruit log per veena", "tag": "Thanjavur veena · GI tagged", "title": "The veena makers of South Main Street", "text": "Families still carve the Thanjavur veena by hand from jackfruit wood. Visit a workshop and hear one played." }
+        ]
+      },
+      "trips": {
+        "eyebrow": "Day trips within 100 km",
+        "title": "Thanjavur is the gateway to the Kaveri delta",
+        "lead": "Use Thanjavur as your base. In under an hour you can be at Thyagaraja's samadhi, in Kumbakonam's temples or at the island temple of Srirangam. Choose \"100 km\" on the map to see them all.",
+        "circuits": [
+          { "name": "Kumbakonam and Darasuram", "note": "Temple town of the delta, about 45 minutes away", "ids": ["airavatesvara-temple-darasuram", "adi-kumbeswarar-temple", "mahamaham-tank", "swamimalai-murugan-temple"] },
+          { "name": "On the Kaveri", "note": "Music and the river", "ids": ["thyagaraja-samadhi-thiruvaiyaru", "kallanai-grand-anicut"] },
+          { "name": "Trichy", "note": "The island temple and the Rockfort, about an hour west", "ids": ["srirangam-ranganathaswamy-temple", "rockfort-ucchi-pillayar-temple"] }
+        ]
+      },
+      "fest": {
+        "eyebrow": "Thyagaraja Aradhana · தியாகராஜ ஆராதனை · January",
+        "title": "Hundreds of musicians, one song, on the bank of the Kaveri",
+        "lead": "Every January, musicians come to Thiruvaiyaru, near Thanjavur, to honour the composer Thyagaraja at his samadhi. For five days the bank of the Kaveri becomes a concert hall, and anyone can sit and listen.",
+        "days": [
+          ["Day 1–4", "Concerts by the river", "", "From dawn to night, musicians famous and unknown each perform a few songs at the samadhi."],
+          ["Last day, morning", "Unchavritti", "உஞ்சவிருத்தி", "Musicians walk through Thiruvaiyaru singing, as Thyagaraja did when he lived on alms."],
+          ["Last day", "Pancharatna kritis", "பஞ்சரத்ன கீர்த்தனைகள்", "Hundreds of musicians sing Thyagaraja's five great songs together, in one voice."],
+          ["Aippasi · Oct–Nov", "Sadhaya Vizha", "சதய விழா", "At the Big Temple, Rajaraja Chola's birth star is celebrated with processions and music."]
+        ],
+        "cta": "<b>Come home for the Aradhana.</b> Roots plans it for families: an Ooru Nanbar who finds you a place on the bank for the Pancharatna, a stay in Thanjavur, and the Big Temple at sunset. Dates follow the Tamil calendar and are announced each year.",
+        "plan": "thanjavur",
+        "links": [["thyagaraja-samadhi-thiruvaiyaru", "Thyagaraja samadhi"], ["brihadeeswarar-temple-thanjavur", "Big Temple"]]
+      },
+      "festivals": {
+        "lead": "Thanjavur celebrates its music and its kings: the Aradhana in winter, Natyanjali at Shivaratri and Rajaraja's birthday in the rains.",
+        "weather": {
+          "summer": "Hot, often 35–40 °C. Visit the Big Temple early or at sunset; the stone floor gets very hot.",
+          "monsoon": "Hot and dry; the delta fills when the Kaveri is released.",
+          "rains": "The north-east monsoon brings the delta's main rain.",
+          "winter": "The best weather of the year, and the festival season."
+        },
+        "list": [
+          { "season": "summer", "name": "Chithirai Brahmotsavam", "month": "Chithirai · Apr–May", "place": "brihadeeswarar-temple-thanjavur", "where": "Big Temple", "text": "The temple's annual festival, with processions round the fort." },
+          { "season": "monsoon", "name": "Aadi Perukku", "month": "Aadi 18 · early August", "place": "thyagaraja-samadhi-thiruvaiyaru", "where": "Kaveri ghats, Thiruvaiyaru", "text": "Families thank the rising river with offerings on the banks." },
+          { "season": "rains", "name": "Sadhaya Vizha", "month": "Aippasi · Oct–Nov", "place": "brihadeeswarar-temple-thanjavur", "where": "Big Temple", "text": "Rajaraja Chola's birthday, with processions, music and dance at the temple he built.", "big": true },
+          { "season": "winter", "name": "Thyagaraja Aradhana", "month": "Thai · January", "place": "thyagaraja-samadhi-thiruvaiyaru", "where": "Thiruvaiyaru", "text": "Five days of music at the composer's samadhi, ending with the Pancharatna kritis.", "big": true },
+          { "season": "winter", "name": "Maha Shivaratri", "month": "Masi · Feb–Mar", "place": "brihadeeswarar-temple-thanjavur", "where": "Big Temple", "text": "An all-night vigil, with dancers performing at the temple." }
+        ]
+      },
+      "postcards": { "title": "A thousand years of the Cholas", "ids": ["brihadeeswarar-temple-thanjavur", "thanjavur-palace-saraswathi-mahal", "schwartz-church-thanjavur", "thyagaraja-samadhi-thiruvaiyaru", "veena-makers-south-main-street", "bombay-sweets-thanjavur"] },
+      "transport": {
+        "airport": "Thanjavur has no regular passenger flights. Fly to Tiruchirappalli, about an hour away, and take a prepaid taxi or a bus.",
+        "airportQuery": "Tiruchirappalli+International+Airport",
+        "bus": "TNSTC buses run from the old and new bus stands in Thanjavur to the Big Temple, Thiruvaiyaru and Kumbakonam. Every place on Roots has a <b>Bus route from my location</b> button."
+      }
+    },
+    "kumbakonam": {
+      "temples": {
+        "eyebrow": "Four temples to plan around",
+        "title": "A temple at every turn of the delta",
+        "lead": "Kumbakonam is a town of temples: Shiva's pot of nectar in the centre, Vishnu's chariot beside it, a Chola masterpiece at Darasuram and Murugan's hill at Swamimalai. Plan a day around them.",
+        "items": [
+          { "id": "adi-kumbeswarar-temple", "tag": "Where the pot of nectar landed", "why": "The town is named after the kumbham, the pot of nectar that Shiva broke here after the flood. The temple is the heart of the town." },
+          { "id": "sarangapani-temple", "tag": "A sanctum shaped like a chariot", "why": "One of the great Divya Desams, its inner shrine carved as a chariot pulled by horses and elephants. Its own chariot is among the largest in Tamil Nadu." },
+          { "id": "airavatesvara-temple-darasuram", "tag": "World Heritage, 4 km away", "why": "A Chola temple carved like a chariot, with musical steps and tiny stone friezes. One of the three Great Living Chola Temples." },
+          { "id": "swamimalai-murugan-temple", "tag": "Fourth of Murugan's six abodes", "why": "Where Murugan taught Shiva the meaning of Om, on a built hill of 60 steps. The village around it casts bronzes the old way." }
+        ]
+      },
+      "only": {
+        "eyebrow": "Only in Kumbakonam",
+        "title": "Older than the coffee, brighter than the brass",
+        "lead": "Three things no other town can show you.",
+        "items": [
+          { "id": "mahamaham-tank", "stat": "12", "unit": "years between Mahamahams", "tag": "Mahamaham tank · the holy bath", "title": "The tank where the rivers bathe", "text": "Every year at Masi Magam, and on a vast scale every 12 years at the Mahamaham, pilgrims bathe in this tank, where India's sacred rivers are believed to come to wash away their sins." },
+          { "id": "sri-mangalambika-vilas-kumbakonam", "stat": "1914", "unit": "since", "tag": "Kumbakonam degree coffee", "title": "The coffee the whole state names after this town", "text": "Fresh-roasted beans, thick decoction and frothy milk poured from a height into a brass davara. Have it in the lane to the temple." },
+          { "id": "nachiarkoil-brass-lamps", "stat": "GI", "unit": "tagged lamps", "tag": "Nachiarkoil · lamp makers", "title": "Brass lamps cast by hand", "text": "Families in Nachiarkoil cast the tall annam lamps in sand moulds. Visit a workshop and carry one home." }
+        ]
+      },
+      "trips": {
+        "eyebrow": "Day trips within 100 km",
+        "title": "Kumbakonam is the gateway to the temple delta",
+        "lead": "Use Kumbakonam as your base. In under an hour you can be in Thanjavur, at Thyagaraja's samadhi or in the silk village of Thirubuvanam; Srirangam is about two hours away. Choose \"100 km\" on the map to see them all.",
+        "circuits": [
+          { "name": "Around Kumbakonam", "note": "Silk, brass and bronze within half an hour", "ids": ["thirubuvanam-silk", "nachiarkoil-brass-lamps", "swamimalai-murugan-temple", "airavatesvara-temple-darasuram"] },
+          { "name": "Thanjavur", "note": "The Chola capital, about 45 minutes away", "ids": ["brihadeeswarar-temple-thanjavur", "thanjavur-palace-saraswathi-mahal", "thyagaraja-samadhi-thiruvaiyaru"] },
+          { "name": "Trichy", "note": "The island temple, about two hours west", "ids": ["srirangam-ranganathaswamy-temple", "kallanai-grand-anicut"] }
+        ]
+      },
+      "fest": {
+        "eyebrow": "Masi Magam and the Mahamaham · மகாமகம் · February–March",
+        "title": "The day the sacred rivers come to bathe",
+        "lead": "On the full moon of the Tamil month of Masi, the gods of Kumbakonam's temples are brought to the Mahamaham tank, and pilgrims bathe with them. Every twelve years the festival becomes the Mahamaham, one of the largest gatherings in South India.",
+        "days": [
+          ["Every year", "Masi Magam", "மாசி மகம்", "The festival images of the town's Shiva temples come to the tank for a holy bath on the full moon."],
+          ["The bath", "Theerthavari", "தீர்த்தவாரி", "Pilgrims bathe in the tank and its wells, then in the Potramarai tank and the Kaveri."],
+          ["Every 12 years", "Mahamaham", "மகாமகம்", "When Jupiter is in Leo, the bath becomes the Mahamaham. The last was in 2016; the next is expected in 2028."]
+        ],
+        "cta": "<b>Come home for Masi Magam.</b> Roots plans it for families: an Ooru Nanbar who knows the bathing times and the safe ghats, a stay booked early, and degree coffee after the bath. Dates follow the Tamil calendar and are announced each year.",
+        "plan": "thanjavur",
+        "links": [["mahamaham-tank", "Mahamaham tank"], ["adi-kumbeswarar-temple", "Adi Kumbeswarar"]]
+      },
+      "festivals": {
+        "lead": "Kumbakonam's festivals move between its temples and its tank, from the chariots of summer to the holy bath of Masi.",
+        "weather": {
+          "summer": "Hot, often 35–40 °C. Temples close at midday; plan mornings and evenings.",
+          "monsoon": "Hot and dry; the canals fill when the Kaveri is released.",
+          "rains": "The north-east monsoon brings the delta's main rain.",
+          "winter": "The best weather of the year, and Masi Magam."
+        },
+        "list": [
+          { "season": "summer", "name": "Chithirai chariot festival", "month": "Chithirai · Apr–May", "place": "sarangapani-temple", "where": "Sarangapani temple", "text": "One of the largest temple chariots in Tamil Nadu is pulled round the town.", "big": true },
+          { "season": "summer", "name": "Vaikasi Visakam", "month": "Vaikasi · May–Jun", "place": "swamimalai-murugan-temple", "where": "Swamimalai", "text": "Murugan's birth star, at his fourth abode." },
+          { "season": "monsoon", "name": "Aadi Perukku", "month": "Aadi 18 · early August", "where": "Kaveri ghats", "text": "Families thank the rising river with offerings on the banks." },
+          { "season": "rains", "name": "Kanda Sashti", "month": "Aippasi · Oct–Nov", "place": "swamimalai-murugan-temple", "where": "Swamimalai", "text": "Six days of fasting ending with the defeat of Soorapadman." },
+          { "season": "winter", "name": "Masi Magam", "month": "Masi · Feb–Mar", "place": "mahamaham-tank", "where": "Mahamaham tank", "text": "The temple gods and the pilgrims bathe together on the full moon. Every 12 years it is the Mahamaham.", "big": true }
+        ]
+      },
+      "postcards": { "title": "Temples, coffee and brass", "ids": ["adi-kumbeswarar-temple", "airavatesvara-temple-darasuram", "sarangapani-temple", "mahamaham-tank", "swamimalai-murugan-temple", "sri-mangalambika-vilas-kumbakonam"] },
+      "transport": {
+        "airport": "Kumbakonam has no airport. Fly to Tiruchirappalli, about two hours away, and take a prepaid taxi or a bus; trains also come from Chennai.",
+        "airportQuery": "Tiruchirappalli+International+Airport",
+        "bus": "TNSTC buses from the Kumbakonam bus stand reach Darasuram, Swamimalai, Thirubuvanam and Thanjavur often. Every place on Roots has a <b>Bus route from my location</b> button."
+      }
+    },
+    "thoothukudi": {
+      "temples": {
+        "eyebrow": "Temples and churches to plan around",
+        "title": "Shore temples and the pearl coast's churches",
+        "lead": "Thoothukudi's faith faces the sea: Murugan's seashore abode at Tiruchendur, the goddess of Kulasekarapattinam, and churches built by the pearl-diving Paravar families.",
+        "items": [
+          { "id": "tiruchendur-murugan-temple", "tag": "Second of Murugan's six abodes", "why": "The only one of the six abodes on the seashore, where Murugan defeated Soorapadman. Pilgrims bathe in the sea before darshan." },
+          { "id": "kulasekarapattinam-mutharamman-temple", "tag": "The goddess of Dasara", "why": "A village temple of the goddess Mutharamman that becomes one of India's great Dasara festivals, with devotees in costume." },
+          { "id": "our-lady-of-snows-basilica", "tag": "The pearl fishers' church", "why": "The Paravar community's great church on the beach road, centuries old, with its famous golden car festival in August." },
+          { "id": "manapad-holy-cross-church", "tag": "On a cliff above the sea", "why": "A church on a sand cliff at Manapad, linked with St Francis Xavier, with a fishing village below." }
+        ]
+      },
+      "only": {
+        "eyebrow": "Only in Thoothukudi",
+        "title": "Older than the port, sweeter than the sea",
+        "lead": "Three things no other city can show you.",
+        "items": [
+          { "id": "adichanallur-archaeological-site", "stat": "3,000", "unit": "years", "tag": "Adichanallur · Iron Age urns", "title": "Adichanallur: an ancient burial ground", "text": "Burial urns, iron tools and bronze found on the bank of the Thamirabarani tell of a people here long before the Sangam poems. A site museum shows the urns where they were found." },
+          { "id": "bharathi-memorial-ettayapuram", "stat": "1882", "unit": "Bharathi is born", "tag": "Ettayapuram · the poet's home", "title": "Where Subramania Bharathi was born", "text": "The house where the poet of Tamil freedom was born, now a memorial with his photographs and writings." },
+          { "id": "ganesh-bakery-thoothukudi", "stat": "Cashew", "unit": "and egg-white macaroons", "tag": "Thoothukudi macaroons", "title": "The macaroons of the pearl city", "text": "Crisp outside and chewy inside, made from cashew and egg white, a sweet the port took from the Portuguese and made its own." }
+        ]
+      },
+      "trips": {
+        "eyebrow": "Day trips within 100 km",
+        "title": "Thoothukudi is the gateway to the pearl coast",
+        "lead": "Use Thoothukudi as your base. Down the coast are Tiruchendur, Kulasekarapattinam and Manapad; inland are Adichanallur and Bharathi's Ettayapuram. Choose \"100 km\" on the map to see them all.",
+        "circuits": [
+          { "name": "The coast road south", "note": "Murugan's shore temple, the Dasara goddess and a church on the cliff", "ids": ["tiruchendur-murugan-temple", "kulasekarapattinam-mutharamman-temple", "manapad-holy-cross-church"] },
+          { "name": "Inland", "note": "Iron Age urns and the poet's birthplace", "ids": ["adichanallur-archaeological-site", "bharathi-memorial-ettayapuram"] }
+        ]
+      },
+      "fest": {
+        "eyebrow": "Kulasekarapattinam Dasara · குலசை தசரா · September–October",
+        "title": "Ten days when a village dresses as gods",
+        "lead": "For Dasara, devotees of Mutharamman take vows and spend the festival dressed as gods, kings, demons and beggars, collecting alms from village to village. On the tenth night the goddess defeats the demon Mahishasura on the beach before lakhs of people.",
+        "days": [
+          ["Day 1", "Kodiyetram", "கொடியேற்றம்", "The flag is raised and devotees put on the kappu thread and begin their vows."],
+          ["Days 2–9", "Vesham", "வேடம்", "Devotees in costume go from village to village collecting alms for the goddess, with drums and dance troupes."],
+          ["Day 10, Vijayadasami", "Mahishasura Samharam", "மகிஷாசுர சம்ஹாரம்", "At midnight the goddess slays the demon on the beach."],
+          ["Day 11", "Return to the temple", "", "The goddess returns, and devotees give up their costumes and offer their alms."]
+        ],
+        "cta": "<b>Come home for Dasara.</b> Roots plans it for families: an Ooru Nanbar who knows where to stand on the beach for the Samharam, a stay in Thoothukudi or Tiruchendur, and a safe way back after midnight. Dates follow the Tamil calendar and are announced by the temple each year.",
+        "plan": "thoothukudi",
+        "links": [["kulasekarapattinam-mutharamman-temple", "Mutharamman temple"], ["tiruchendur-murugan-temple", "Tiruchendur"]]
+      },
+      "festivals": {
+        "lead": "The pearl coast keeps festivals of every faith: Murugan's victory at Tiruchendur, the Dasara goddess, and the feasts of its churches.",
+        "weather": {
+          "summer": "Hot and humid by the sea; mornings and evenings are best.",
+          "monsoon": "Dry, warm and windy; good beach weather.",
+          "rains": "The north-east monsoon brings the year's rain.",
+          "winter": "The best weather of the year: warm days and cool sea breeze."
+        },
+        "list": [
+          { "season": "summer", "name": "Vaikasi Visakam", "month": "Vaikasi · May–Jun", "place": "tiruchendur-murugan-temple", "where": "Tiruchendur", "text": "Murugan's birth star, with pilgrims bathing in the sea." },
+          { "season": "monsoon", "name": "Feast of Our Lady of Snows", "month": "26 Jul – 5 Aug", "place": "our-lady-of-snows-basilica", "where": "Snows Basilica", "text": "The city's great church feast; in some years the golden car is taken out.", "big": true },
+          { "season": "monsoon", "name": "Exaltation of the Holy Cross", "month": "September", "place": "manapad-holy-cross-church", "where": "Manapad", "text": "Pilgrims gather at the church on the cliff." },
+          { "season": "rains", "name": "Kulasekarapattinam Dasara", "month": "Purattasi · Sep–Oct", "place": "kulasekarapattinam-mutharamman-temple", "where": "Kulasekarapattinam", "text": "Ten days of devotees in costume, ending with the Samharam on the beach.", "big": true },
+          { "season": "rains", "name": "Kanda Sashti Soorasamharam", "month": "Aippasi · Oct–Nov", "place": "tiruchendur-murugan-temple", "where": "Tiruchendur beach", "text": "Murugan defeats Soorapadman on the shore before lakhs of people.", "big": true },
+          { "season": "winter", "name": "Masi festival", "month": "Masi · Feb–Mar", "place": "tiruchendur-murugan-temple", "where": "Tiruchendur", "text": "The temple's chariot festival." }
+        ]
+      },
+      "postcards": { "title": "The pearl coast", "ids": ["our-lady-of-snows-basilica", "tiruchendur-murugan-temple", "manapad-holy-cross-church", "kulasekarapattinam-mutharamman-temple", "adichanallur-archaeological-site", "roche-park-beach-thoothukudi"] },
+      "transport": {
+        "airport": "Thoothukudi Airport is at Vagaikulam, about 20 km from the city. Use the taxis at arrivals and agree the fare or check it before you leave.",
+        "airportQuery": "Tuticorin+Airport",
+        "bus": "TNSTC buses from the old and new bus stands run often to Tiruchendur and along the coast. Every place on Roots has a <b>Bus route from my location</b> button."
+      }
+    }
+  }
+}

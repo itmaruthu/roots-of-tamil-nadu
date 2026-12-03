@@ -14,7 +14,7 @@ import { initConcierge } from './modules/concierge.js';
 const DATA_URL = new URL('../../data/places.json', import.meta.url);
 const PLACE_URL = (id) => new URL(`../../places/${id}.html`, import.meta.url).href;
 // The city on show: Madurai unless the visitor is elsewhere (live location) or picks another city.
-let city = { id: 'madurai', name: 'Madurai' }, setup = setupFor('madurai', []), regions = [];
+let city = { id: 'madurai', name: 'Madurai' }, setup = setupFor('madurai', []), regions = [], allPlaces = [];
 
 const now = nowInMadurai();
 let liveWait = { update() {} };
@@ -38,6 +38,7 @@ async function init() {
   const res = await fetch(DATA_URL, { credentials: 'same-origin' });
   if (!res.ok) throw new Error(`places.json ${res.status}`);
   const data = await res.json();
+  allPlaces = data.places;
   regions = [{ id: 'madurai', name: 'Madurai', ta: 'மதுரை', lat: MEENAKSHI.lat, lng: MEENAKSHI.lng }, ...(data.cities || [])];
   city = chooseCity();
   state.places = data.places.filter((p) => (p.city || 'madurai') === city.id); // the clock, list and map show one city
@@ -77,6 +78,23 @@ function goCity(id, why) {
 }
 function showCity() {
   for (const n of $$('[data-cityname]')) n.textContent = city.name;
+  // Each city has its own temples, highlights, trips, festival, postcards, buses and directory; show only this city's.
+  for (const s of $$('[data-city]')) {
+    const on = s.dataset.city === city.id;
+    s.hidden = !on;
+    if (s.dataset.sec) s.id = on ? s.dataset.sec : `${s.dataset.sec}-${s.dataset.city}`; // links to #temples, #festivals… reach the city in view
+  }
+  // Beyond: the other cities, with distances from this one.
+  let others = 0, total = 0;
+  for (const c of $$('[data-other]')) {
+    const on = c.dataset.other !== city.id;
+    c.hidden = !on;
+    if (!on) continue;
+    others += 1; total += Number(c.dataset.count);
+    const km = distanceKm(FOCUS, { lat: Number(c.dataset.lat), lng: Number(c.dataset.lng) });
+    c.querySelector('.city-km').textContent = ` · ${Math.round(km / 5) * 5} km from ${city.name}`;
+  }
+  if (others) { $('#beyond-count').textContent = String(total); $('#beyond-cities').textContent = String(others); }
   $('#map-svg').setAttribute('aria-label', `Map of ${city.name} with places marked at their real locations`);
   const note = $('#map-note');
   note.textContent = `Every place stands at its real coordinates. In 3D, drag to turn the map, pinch or press + and − to zoom, and move the clock to see the city by day and night. Tower heights and hills are drawn for effect, not to scale. ${setup.note}`;
@@ -93,7 +111,8 @@ async function autoLocate() {
   try {
     if (!navigator.permissions || !('geolocation' in navigator)) return;
     const s = await navigator.permissions.query({ name: 'geolocation' });
-    if (s.state === 'granted') locate(true);
+    // Already allowed: look quietly. Never asked and no city chosen yet: ask once, so the page opens on the city they are in.
+    if (s.state === 'granted' || (s.state === 'prompt' && !store.get('roots-city', null))) locate(true);
   } catch { /* permissions query not supported */ }
 }
 
@@ -176,7 +195,7 @@ function markSeason() {
 function renderFeatured() {
   const t = nowInMadurai();
   for (const n of $$('[data-live]')) {
-    const p = state.places.find((x) => x.id === n.dataset.live);
+    const p = allPlaces.find((x) => x.id === n.dataset.live);
     if (!p) continue;
     const st = status(p, t.day, t.hour);
     n.className = `feature-live status--${st.state}`;

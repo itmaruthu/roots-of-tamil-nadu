@@ -149,7 +149,7 @@
     </div>
   </section>
 
-  <section id="temples" class="section" aria-labelledby="temples-title">
+  <section id="temples" class="section" data-city="madurai" data-sec="temples" aria-labelledby="temples-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Five temples to plan around</p>
@@ -162,7 +162,9 @@
     </div>
   </section>
 
-  <section id="only-madurai" class="section only" aria-labelledby="only-title">
+{{altTemples}}
+
+  <section id="only" class="section only" data-city="madurai" data-sec="only" aria-labelledby="only-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Only in Madurai</p>
@@ -174,6 +176,8 @@
       </div>
     </div>
   </section>
+
+{{altOnly}}
 
   <section id="live" class="section livewait" aria-labelledby="live-title">
     <div class="wrap">
@@ -248,7 +252,7 @@
     </div>
   </section>
 
-  <section id="trips" class="section" aria-labelledby="trips-title">
+  <section id="trips" class="section" data-city="madurai" data-sec="trips" aria-labelledby="trips-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Day trips within 100 km</p>
@@ -261,12 +265,14 @@
     </div>
   </section>
 
+{{altTrips}}
+
   <section id="beyond" class="section" aria-labelledby="beyond-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Beyond Madurai · {{beyondCount}} places in {{cityCount}} cities</p>
+        <p class="eyebrow">Beyond <span data-cityname>Madurai</span> · <span id="beyond-count">{{beyondCount}}</span> places in <span id="beyond-cities">{{cityCount}}</span> cities</p>
         <h2 id="beyond-title">Every district next</h2>
-        <p class="lead">Roots starts in Madurai and grows city by city. Here are the temples, monuments, old eating houses, craft streets and stays that families ask for first in Trichy, Thanjavur, Kumbakonam, Thoothukudi and Chennai.</p>
+        <p class="lead">Roots starts in Madurai and grows city by city. Here are the temples, monuments, old eating houses, craft streets and stays that families ask for first in the other cities on Roots.</p>
       </div>
       <div class="circuits">
 {{beyond}}
@@ -275,7 +281,7 @@
     </div>
   </section>
 
-  <section id="chithirai" class="section chithirai" aria-labelledby="chithirai-title">
+  <section id="chithirai" class="section chithirai" data-city="madurai" data-sec="chithirai" aria-labelledby="chithirai-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Chithirai Thiruvizha · <span lang="ta">சித்திரைத் திருவிழா</span> · April–May</p>
@@ -301,7 +307,9 @@
     </div>
   </section>
 
-  <section id="pongal" class="section pongal" aria-labelledby="pongal-title">
+{{altFest}}
+
+  <section id="pongal" class="section pongal" data-city="madurai" aria-labelledby="pongal-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Pongal in the villages · mid-January</p>
@@ -322,7 +330,7 @@
     </div>
   </section>
 
-  <section id="festivals" class="section" aria-labelledby="festivals-title">
+  <section id="festivals" class="section" data-city="madurai" data-sec="festivals" aria-labelledby="festivals-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">When to come</p>
@@ -336,7 +344,9 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="postcards-title">
+{{altFestivals}}
+
+  <section id="postcards" class="section" data-city="madurai" data-sec="postcards" aria-labelledby="postcards-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Postcards</p>
@@ -348,6 +358,8 @@
     </div>
   </section>
 
+{{altPostcards}}
+
   <section id="cabs" class="section" aria-labelledby="cabs-title">
     <div class="wrap">
       <div class="section-head">
@@ -356,20 +368,21 @@
         <p class="lead">Ride only in vehicles the government permits for hire. Roots will list cab operators only after checking their permit, driver badge and insurance.</p>
       </div>
       <div class="cab-grid">
-        <article class="panel cab">
+        <article class="panel cab" data-city="madurai">
           <h3><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#car"/></svg>Airport prepaid taxi</h3>
           <p>At the counter in the Madurai Airport arrivals hall you pay a fixed fare before you leave, and the receipt names the driver and vehicle. Expect roughly ₹400–600 to the temple area; the counter's fare chart is final.</p>
           <a class="btn btn--sm btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Madurai+Airport" target="_blank" rel="noopener noreferrer">Directions</a>
         </article>
-        <article class="panel cab">
+        <article class="panel cab" data-city="madurai">
           <h3><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#route"/></svg>TTDC tours and coaches</h3>
           <p>Tamil Nadu Tourism Development Corporation, the state's own tourism company, runs package tours and arranges coaches for groups on request. Its Madurai base is Hotel Tamil Nadu (Unit 1, West Veli Street; Unit 2, Alagar Kovil Road).</p>
           <p class="cab-tel">Tamil Nadu Tourism toll-free: <b>1800 425 31111</b></p>
         </article>
-        <article class="panel cab">
+        <article class="panel cab" data-city="madurai">
           <h3><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#bus"/></svg>TNSTC city buses</h3>
           <p>The state transport corporation runs Madurai's city buses from Periyar, Mattuthavani and Arappalayam bus stands, including a stop at the airport. The cheapest way to reach the temple and markets. Every place on Roots has a <b>Bus route from my location</b> button.</p>
         </article>
+{{altCabs}}
         <article class="panel cab">
           <h3><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#star"/></svg>Self-drive rentals</h3>
           <p>Only cars under the government Rent-a-Cab scheme may be rented for self-drive. They carry a <b>black number plate with yellow letters</b>. A private white-plate car rented out is illegal and its insurance won't cover you.</p>
@@ -384,7 +397,7 @@
           <li>Outstation trips: ask to see the tourist permit and the driver's badge.</li>
           <li>Use the airport prepaid counter or a well-known app or operator. Note the vehicle number before you start.</li>
         </ul>
-        <p class="note">Run a permitted taxi or rental in Madurai? <a href="{{base}}join.html">List it on Roots</a>. We check the permit, badge, insurance and fitness certificate before listing.</p>
+        <p class="note">Run a permitted taxi or rental in <span data-cityname>Madurai</span>? <a href="{{base}}join.html">List it on Roots</a>. We check the permit, badge, insurance and fitness certificate before listing.</p>
       </div>
     </div>
   </section>
@@ -436,15 +449,16 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="directory-title">
+  <section id="directory" class="section" aria-labelledby="directory-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Directory</p>
-        <h2 id="directory-title">Every place on Roots</h2>
+        <h2 id="directory-title">Every place on Roots in <span data-cityname>Madurai</span></h2>
       </div>
-      <div class="directory">
+      <div class="directory" data-city="madurai">
 {{directory}}
       </div>
+{{altDirectory}}
     </div>
   </section>
 </main>
