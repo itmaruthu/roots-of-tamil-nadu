@@ -1,6 +1,7 @@
 {
   "note": "Compiled from public guides, district tourism pages and food listings. Names are the ones travellers and locals give most; hours, prices and whether a place is still running change, so check on the map before you go.",
   "categories": [
+    ["festivals", "Festivals and events", "star"],
     ["street", "Street food", "streetfood"],
     ["eat", "Restaurants and messes", "meal"],
     ["stay", "Hotels and stays", "stay"],
@@ -13,12 +14,14 @@
   ],
   "districts": {
     "ariyalur": {
+      "festivals": [["Aadi Thiruvathirai", "Aadi · Jul–Aug · Gangaikonda Cholapuram: the state celebrates Rajendra Chola's birth star with music, dance and talks at his temple"], ["Annabhishekam", "Aippasi full moon · Oct–Nov · The giant lingam of Gangaikonda Cholapuram is covered in cooked rice, which is then shared out"]],
       "eat": [["Village meals on a banana leaf", "Small messes around the Ariyalur and Jayankondam bus stands"]],
       "museum": [["Government Fossil Museum, Varanavasi", "Ammonites and sea fossils from the Cretaceous seabed that Ariyalur once was"]],
       "archaeology": [["Gangaikonda Cholapuram", "Rajendra Chola's capital temple, a UNESCO World Heritage site"], ["Fossil beds of Ariyalur", "Kallankurichi and Varanavasi, among India's richest Cretaceous fossil sites"], ["Maaligaimedu", "Excavated remains of the Chola palace near Gangaikonda Cholapuram"]],
       "dam": [["Ponneri (Cholagangam) lake", "The great tank Rajendra Chola dug to celebrate his Ganga campaign"]]
     },
     "chengalpattu": {
+      "festivals": [["Mamallapuram Dance Festival", "Late Dec – Jan · Free classical and folk dance every evening in front of Arjuna's Penance"], ["Pongal at DakshinaChitra", "Thai · mid-January · A village Pongal with kolams, folk arts and cattle for families"], ["Skanda Sashti, Thiruporur", "Aippasi · Oct–Nov · Six days ending in Soorasamharam, Murugan's victory"], ["Bird season at Vedanthangal", "Nov – Feb · Thousands of nesting storks, pelicans and herons"]],
       "street": [["Fish fry stalls on Mamallapuram beach", "Pick the catch, they fry it in masala while you wait"]],
       "eat": [["Moonrakers, Mamallapuram", "The seafood restaurant on Othavadai Street that backpackers have loved for decades"], ["Seafood shacks of Othavadai Street", "Prawns, crab and calamari by the shore"]],
       "stay": [["Taj Fisherman's Cove, Kovalam", "Beach resort on the site of the old Dutch fort"], ["Radisson Blu Resort Temple Bay", "Beach resort beside the Mamallapuram monuments"], ["TTDC Hotel Tamil Nadu Beach Resort", "Government-run cottages on the Mamallapuram shore"]],
@@ -30,6 +33,7 @@
       "shopping": [["Stone carvers of Mamallapuram", "Workshops along the main road carving granite and soapstone"]]
     },
     "chennai": {
+      "festivals": [["Chennai Sangamam · Namma Ooru Thiruvizha", "Pongal week · Free folk-arts festival at about 20 venues, 6–9 pm"], ["Kaanum Pongal on the Marina", "Thai 3 · The biggest crowd of the year by the sea"], ["Chennai Book Fair", "January · YMCA grounds, Nandanam, around two weeks"], ["Margazhi music season", "Dec – Jan · Hundreds of Carnatic concerts and dance recitals in the sabhas"], ["Panguni Peruvizha, Mylapore", "Mar – Apr · The procession of the 63 Nayanmars round Kapaleeshwarar"], ["Madras Week", "Around 22 August · Heritage walks and talks for the city's birthday"]],
       "street": [["Sowcarpet and Mint Street", "Chaat, kachori, jalebi and Marwari sweets"], ["Marina Beach stalls", "Sundal, bajji, raw mango and corn by the sea"], ["Atho stalls, Burma Bazaar", "Burmese noodle salad and mohinga from Parrys"], ["Besant Nagar beach food street", "Late-evening snacks by Elliot's Beach"], ["Jannal Kadai, Mylapore", "Bajji and bonda through a window"]],
       "eat": [["Ratna Cafe, Triplicane", "Idli drowned in sambar since 1948"], ["Murugan Idli Shop", "Soft idli with four chutneys"], ["Buhari Hotel, Anna Salai", "Said to be the birthplace of chicken 65"], ["Nair Mess, Chepauk", "Unlimited meals with fish fry"], ["Rayar's Mess, Mylapore", "A tiny morning tiffin house"], ["Saravana Bhavan", "The vegetarian chain that began in K. K. Nagar"]],
       "stay": [["Taj Connemara", "A heritage hotel on Binny Road since the 1850s"], ["ITC Grand Chola, Guindy", "Luxury in Chola temple style"], ["Taj Coromandel, Nungambakkam", "Central classic luxury"], ["The Leela Palace, MRC Nagar", "Sea-facing luxury"]],
@@ -41,6 +45,7 @@
       "shopping": [["Ranganathan Street, T. Nagar", "The busiest shopping street in Chennai"], ["Pondy Bazaar", "Clothes, footwear and street snacks on a walkable street"], ["Nalli and the T. Nagar silk houses", "Kanchipuram silks under one roof"], ["Moore Market", "Second-hand books by Central station"], ["Express Avenue and Phoenix MarketCity", "The big malls"]]
     },
     "coimbatore": {
+      "festivals": [["Maha Shivaratri at Isha Yoga Centre", "Masi · Feb–Mar · An all-night celebration below the Adiyogi statue, with lakhs of people"], ["Masani Amman Kundam, Anaimalai", "Thai · Jan–Feb · Devotees walk across a pit of burning coals"], ["Thai Poosam at Marudhamalai", "Thai · Jan–Feb · Kavadi pilgrims climb the hill to Murugan"], ["Kovai Vizha", "Usually January · The city's own week of food, music and heritage events"]],
       "street": [["Kaalan stalls", "Spicy mushroom kaalan, the city's own evening snack"], ["RS Puram and Gandhipuram food streets", "Bun parotta, egg dosa and sweet corn after dark"]],
       "eat": [["Sree Annapoorna", "Famous for sambar idli and filter coffee"], ["Haribhavanam", "Kongu-style non-vegetarian meals"], ["Junior Kuppanna", "Kongu biryani and mutton"]],
       "stay": [["The Residency Towers", "Central full-service hotel on Avinashi Road"], ["Vivanta Coimbatore", "Business hotel on Race Course Road"]],
@@ -51,6 +56,7 @@
       "shopping": [["Cross Cut Road, Gandhipuram", "Sarees, textiles and electronics"], ["Oppanakara Street and Raja Street", "Jewellers and silk houses"], ["Brookefields and Prozone malls", "The modern side of town"]]
     },
     "cuddalore": {
+      "festivals": [["Natyanjali, Chidambaram", "Maha Shivaratri · Feb–Mar · Five nights of dancers offering Bharatanatyam to Nataraja in the temple"], ["Arudra Darshan, Chidambaram", "Margazhi · Dec–Jan · Nataraja is brought out at dawn; the chariot festival before it"], ["Aani Thirumanjanam, Chidambaram", "Aani · Jun–Jul · The anointing of Nataraja and his dance out of the hall"], ["Thai Poosam Jothi, Vadalur", "Thai · Jan–Feb · Seven veils are drawn back to show the flame at Vallalar's Sathya Gnana Sabai"]],
       "street": [["Panruti jackfruit stalls", "Jackfruit and cashew sold by the roadside in season"]],
       "eat": [["Seafood messes of Cuddalore Old Town", "Fish curry meals near the harbour"]],
       "stay": [["Hotel Saradharam, Chidambaram", "A pilgrims' favourite near the Nataraja temple"]],
@@ -61,6 +67,7 @@
       "shopping": [["Cashew shops of Panruti", "Buy direct from processing units"]]
     },
     "dharmapuri": {
+      "festivals": [["Aadi Perukku at Hogenakkal", "Aadi 18 · early August · Families bathe and give thanks to the Kaveri in flood"]],
       "street": [["Hogenakkal fish fry", "River fish fried on the bank after a coracle ride"]],
       "stay": [["TTDC Hotel Tamil Nadu, Hogenakkal", "By the falls"]],
       "museum": [["Government Museum, Dharmapuri", "Hero stones and sculpture of the region"]],
@@ -69,6 +76,7 @@
       "market": [["Dharmapuri tamarind and mango markets", "In season, lorries of fruit"]]
     },
     "dindigul": {
+      "festivals": [["Thai Poosam, Palani", "Thai · Jan–Feb · Lakhs of pilgrims walk to Palani carrying kavadis"], ["Panguni Uthiram, Palani", "Panguni · Mar–Apr · The other great Palani festival, with the chariot"], ["Kodaikanal Summer Festival", "May · Flower show at Bryant Park, boat races and cultural shows"], ["Kottai Mariamman Masi festival, Dindigul", "Masi · Feb–Mar · The town's goddess festival below the rock fort"]],
       "street": [["Dindigul biryani", "Short-grain seeraga samba biryani, the town's claim to fame"], ["Kodaikanal homemade chocolates", "Sold all along the lake road"]],
       "eat": [["Dindigul Thalappakatti", "The original of the biryani chain"], ["Venu Biryani", "A local favourite for mutton biryani"], ["Pastry Corner, Kodaikanal", "Small bakery near the lake"]],
       "stay": [["The Carlton, Kodaikanal", "Lake-view hotel"], ["TTDC Hotel Tamil Nadu, Kodaikanal", "Government hotel near the lake"]],
@@ -79,6 +87,7 @@
       "shopping": [["Dindigul locks", "Hand-made locks, a GI-tagged craft"], ["Chinnalapatti sarees", "Cotton and silk from the weaving village"]]
     },
     "erode": {
+      "festivals": [["Bannari Amman Kundam", "Panguni · Mar–Apr · A famous fire-walk in the forest temple near Sathyamangalam"], ["Aadi Perukku at Bhavani Kooduthurai", "Aadi 18 · early August · Bathing at the meeting of the Kaveri and the Bhavani"], ["Periya Mariamman festival, Erode", "Panguni · Mar–Apr · The town festival with the kambam pole and processions"]],
       "eat": [["Junior Kuppanna", "The Kongu non-veg hotel that started in Erode"], ["Kongu messes", "Pallipalayam chicken and mutton meals"]],
       "museum": [["Government Museum, Erode", "Finds from Kodumanal and the Kongu region"]],
       "archaeology": [["Kodumanal", "A Sangam-era industrial town of gems and iron, under excavation"], ["Bhavani Sangameswarar Temple", "At the meeting of the Bhavani and the Kaveri"]],
@@ -87,11 +96,13 @@
       "shopping": [["Bhavani jamakkalam", "GI-tagged woven carpets from Bhavani"]]
     },
     "kallakurichi": {
+      "festivals": [["Koovagam Koothandavar festival", "Chithirai · Apr–May · Transgender women from across India gather to marry Aravan and then mourn him"], ["Kalvarayan Hills Summer Festival", "May – June · Government festival in the hills with boating and tribal arts"]],
       "eat": [["Village meals", "Messes around the Kallakurichi bus stand"]],
       "archaeology": [["Kapilar Kundru, Thirukoilur", "The Sangam poet Kapilar's rock in the Pennaiyar"], ["Ulagalantha Perumal Temple, Thirukoilur", "One of the Divya Desams"]],
       "dam": [["Gomukhi dam", "At the foot of the Kalvarayan hills"], ["Manimukthar dam", "On the Manimuktha river"], ["Periyar and Megam falls, Kalvarayan hills", "Hill falls best after the monsoon"]]
     },
     "kancheepuram": {
+      "festivals": [["Varadharaja Perumal Brahmotsavam and Garuda Sevai", "Vaikasi · May–Jun · Varadar on the golden Garuda at dawn, a great sight of Kanchipuram"], ["Panguni Uthiram, Ekambareswarar", "Panguni · Mar–Apr · The divine wedding of Shiva and Kamakshi"], ["Kamakshi Amman Brahmotsavam", "Masi · Feb–Mar · The goddess's chariot round the temple streets"], ["Athi Varadar", "Once in 40 years (last 2019) · The wooden image is raised from the temple tank for 48 days"]],
       "street": [["Kanchipuram kovil idli", "The tall temple idli spiced with pepper and cumin"]],
       "eat": [["Vegetarian meals near the big temples", "Thali houses on Gandhi Road"]],
       "stay": [["GRT Regency Kanchipuram", "Full-service hotel on Gandhi Road"]],
@@ -101,6 +112,7 @@
       "shopping": [["Gandhi Road silk shops", "Kanchipuram silk, GI-tagged; buy from cooperatives for certified silk"]]
     },
     "kanniyakumari": {
+      "festivals": [["Chaitra Pournami", "Chithirai full moon · April · The sun sets and the full moon rises over the sea at the same moment"], ["Suchindram Margazhi festival", "Margazhi · Dec–Jan · Ten days ending with the temple chariots"], ["Mandaikadu Masi Kodai", "Masi · Feb–Mar · Women from Kerala and Tamil Nadu bring pongal to the seaside Bhagavathi"], ["Feast of St Francis Xavier, Kottar", "Late Nov – 3 Dec · Ten days at the cathedral in Nagercoil, with a car procession"]],
       "street": [["Banana and jackfruit chips", "Fried in coconut oil by the shore"], ["Nagercoil seafood thattu kadai", "Fish fry and parotta at night"]],
       "eat": [["Nanjil Nadu meals in Nagercoil", "Coconut-rich home cooking of the south tip"]],
       "stay": [["Sparsa Resort, Kanyakumari", "Near the sunrise point"], ["TTDC Hotel Tamil Nadu, Kanyakumari", "Sea-facing government hotel"]],
@@ -112,6 +124,7 @@
       "shopping": [["Nagercoil temple jewellery", "GI-tagged, made in Vadasery"], ["Shell and souvenir stalls by the shore", "Conch and cowrie crafts"]]
     },
     "karur": {
+      "festivals": [["Karur Mariamman Kambam festival", "Vaikasi · May–Jun · A neem post is planted at the temple and finally carried to the Amaravathi"], ["Aadi Perukku at Mayanur", "Aadi 18 · early August · Thanksgiving to the Kaveri"]],
       "eat": [["Kongu meals and mutton", "Messes around the Karur bus stand"]],
       "museum": [["Government Museum, Karur", "Coins and finds from the old Chera capital"]],
       "archaeology": [["Karur, the Chera capital", "Roman and Chera coins found in the Amaravathi bed"], ["Kalyana Pasupatheeswarar Temple", "One of the town's oldest shrines"]],
@@ -120,6 +133,7 @@
       "shopping": [["Karur home-textile outlets", "Export-surplus bed linen and towels"]]
     },
     "krishnagiri": {
+      "festivals": [["Krishnagiri Mango Exhibition", "June – July · Dozens of mango varieties, stalls and cultural shows"], ["Chandira Choodeswarar chariot festival, Hosur", "Panguni · March · The hill temple's chariot through Hosur"]],
       "street": [["Fresh mango in season", "Roadside stalls from April to June"]],
       "museum": [["Government Museum, Krishnagiri", "Rock art, hero stones and finds"]],
       "archaeology": [["Mallachandram dolmens", "Iron Age megalithic burial sites on the hill"], ["Krishnagiri fort", "Ruins over the town"], ["Rayakottai fort", "Hill fort of the Mysore wars"], ["Mayiladumparai", "Iron objects here are dated to about 2172 BCE, making it the oldest Iron Age site found in India so far. Rock paintings and megalithic burials on the hill too"]],
@@ -127,6 +141,7 @@
       "market": [["Krishnagiri mango market", "The mango capital of Tamil Nadu"], ["Hosur flower market", "Roses grown for export"]]
     },
     "madurai": {
+      "festivals": [["Jallikattu: Avaniyapuram, Palamedu, Alanganallur", "Pongal week · mid-January · The three most famous bull-taming arenas, one on each of the three Pongal days: Avaniyapuram on Thai Pongal, Palamedu on Mattu Pongal, Alanganallur on Kaanum Pongal"], ["Chithirai Thiruvizha", "Chithirai · Apr–May · Meenakshi's wedding and Kallazhagar entering the Vaigai"], ["Teppa Thiruvizha", "Thai · Jan–Feb · The float festival on the Vandiyur Mariamman Teppakulam"], ["Avani Moolam", "Avani · Aug–Sep · The temple tells Shiva's 64 sacred games, including Pittukku Mann Sumantha"]],
       "street": [["Famous Jigarthanda", "Cold milk, almond gum and ice cream"], ["Kari dosai at Konar Kadai", "Dosa topped with minced mutton"], ["Bun parotta", "Soft, layered parotta at night stalls"], ["Gopu Iyengar Kadai", "Morning tiffin by the west tower"], ["Paruthi paal", "Hot cottonseed milk at night"]],
       "eat": [["Murugan Idli Shop", "Idli with four chutneys"], ["Amma Mess", "Mutton chukka and bone-marrow omelette"], ["Jaya Vilas", "Meals on a banana leaf"], ["Sulthan Hotel", "Biryani and parotta"]],
       "stay": [["Heritage Madurai", "Resort in an old club's grounds"], ["The Gateway Hotel Pasumalai", "Hilltop hotel with city views"], ["TTDC Hotel Tamil Nadu, Madurai", "Government hotel in Alagar Kovil Road"]],
@@ -137,6 +152,7 @@
       "shopping": [["Town Hall Road and the Masi Streets", "Textiles, brass and steel"], ["Sungudi sarees", "Tie-dyed cotton, GI-tagged"]]
     },
     "mayiladuthurai": {
+      "festivals": [["Thula Snanam and Kadaimuga Theerthavari", "Aippasi · Oct–Nov · A month of holy bathing in the Kaveri at Mayiladuthurai, peaking on the last day"], ["Indra Vizha, Poompuhar", "Chithirai · Apr–May · The festival of the Silappathikaram, revived at the old port"], ["Vaitheeswaran Koil Brahmotsavam", "Panguni · Mar–Apr · The healer god's festival"]],
       "eat": [["Kaliyakudi Hotel", "Long-running vegetarian hotel, known for tiffin and coffee"]],
       "museum": [["Dansborg Fort Museum, Tharangambadi", "Danish colonial finds"], ["Silappathikaram Art Gallery, Poompuhar", "The epic told in stone"]],
       "archaeology": [["Poompuhar (Kaveripattinam)", "The Sangam-era Chola port"], ["Dansborg Fort, Tharangambadi", "Built by the Danes in 1620"], ["Vaitheeswaran Koil", "The temple of the healer god"]],
@@ -144,6 +160,7 @@
       "shopping": [["Koorainadu sarees", "The district's own cotton saree"]]
     },
     "nagapattinam": {
+      "festivals": [["Velankanni Feast", "29 Aug – 8 Sep · Lakhs of pilgrims, flag-hoisting and the great car procession on 7 September"], ["Nagore Dargah Kandoori", "Lunar calendar, about 14 days · The urs of Hazrat Shahul Hameed, with the sandalwood procession"], ["Bird season at Kodiakkarai", "Nov – Feb · Flamingos and waders at Point Calimere"]],
       "street": [["Velankanni street stalls", "Snacks and candles along the church road"]],
       "eat": [["Seafood at the fishing harbour", "Fish curry meals in the small messes"]],
       "museum": [["Government Museum, Nagapattinam", "Buddhist bronzes found in the town"]],
@@ -153,6 +170,7 @@
       "market": [["Nagapattinam fishing harbour", "Morning fish auctions"]]
     },
     "namakkal": {
+      "festivals": [["Valvil Ori festival, Kolli hills", "Aadi · early August · Government festival for the Sangam chieftain, with archery and folk arts"], ["Hanuman Jayanthi, Namakkal", "Margazhi · Dec–Jan · The 18-foot Anjaneyar is garlanded with a lakh of vadais"]],
       "eat": [["Namakkal egg and chicken dishes", "The poultry capital of India"]],
       "archaeology": [["Namakkal Fort and Anjaneyar Temple", "Hill fort and an 18-foot Hanuman"], ["Arapaleeswarar Temple, Kolli hills", "Ancient hill temple"]],
       "dam": [["Agaya Gangai falls, Kolli hills", "About 1,000 steps down to the fall"], ["Jedarpalayam check dam", "On the Kaveri near Paramathi Velur"]],
@@ -160,6 +178,7 @@
       "shopping": [["Kolli hills pepper and honey", "Bought direct from growers"]]
     },
     "nilgiris": {
+      "festivals": [["Ooty Flower Show", "May · Botanical Garden, the high point of the summer festival"], ["Summer festival shows", "May · Vegetable show at Kotagiri, spice show at Gudalur, rose show in Ooty, fruit show at Coonoor"], ["Hethai Habba", "Margazhi · Dec–Jan · The Badaga people's festival for their ancestral goddess"]],
       "street": [["Ooty varkey and homemade chocolates", "Crisp biscuits from Coonoor and Ooty bakeries"], ["Hot corn and bajji at the lake", "Snacks by the boat house"]],
       "eat": [["Shinkow's, Ooty", "Chinese restaurant since 1954"], ["Nilgiri tea houses", "Estate teas with snacks in Coonoor"]],
       "stay": [["Savoy, Ooty", "Colonial-era hotel with cottages and gardens"], ["Fernhills Palace", "The Maharaja of Mysore's summer palace"], ["TTDC Hotel Tamil Nadu, Ooty", "Government hotel near the lake"]],
@@ -170,11 +189,13 @@
       "shopping": [["Commercial Road and Charing Cross", "Woollens, chocolate, tea"], ["Toda embroidery", "GI-tagged red-and-black needlework"]]
     },
     "perambalur": {
+      "festivals": [["Siruvachur Madhurakaliamman Chithirai festival", "Chithirai · Apr–May · The temple's great festival with the chariot"]],
       "eat": [["Village meals", "Messes along the Trichy–Chennai highway"]],
       "archaeology": [["Sathanur fossil tree", "A petrified tree trunk about 100 million years old"], ["Ranjankudi Fort", "A 17th-century fort on a hill"], ["Siruvachur Madhurakaliamman Temple", "Open only on certain days of the week"]],
       "dam": [["Viswakudi dam", "At the foot of the Pachamalai hills"]]
     },
     "pudukkottai": {
+      "festivals": [["Jallikattu season", "Thai – Panguni · Jan–Apr · Pudukkottai holds more jallikattu events than any district; Thatchankurichi often opens the season"], ["Aani Thirumanjanam, Avudaiyarkoil", "Aani · Jun–Jul · Festival at the temple famous for its stone carving"]],
       "eat": [["Chettinad and Pudukkottai meals", "Mutton and fish gravies in town messes"]],
       "stay": [["Chidambara Vilas, Kadiapatti", "A restored Chettinad mansion hotel"]],
       "museum": [["Government Museum, Pudukkottai", "One of the state's best: sculpture, bronzes and natural history"]],
@@ -183,6 +204,7 @@
       "dam": [["Pudukkottai tanks", "Old irrigation tanks full of birds in winter"]]
     },
     "ramanathapuram": {
+      "festivals": [["Aadi and Thai Amavasai, Rameswaram", "Jul–Aug and Jan–Feb · Lakhs bathe at Agni Theertham and make offerings for their ancestors"], ["Maha Shivaratri, Rameswaram", "Masi · Feb–Mar · All-night worship at Ramanathaswamy"], ["Arudra Darshan, Uthirakosamangai", "Margazhi · Dec–Jan · The emerald Nataraja is shown without its sandal paste, once a year"], ["Ervadi Dargah Santhanakoodu", "Lunar calendar · The urs of the Ervadi dargah, with the sandalwood procession"]],
       "street": [["Rameswaram seafood stalls", "Fresh catch fried near the shore"], ["Kilakarai biryani and sweets", "From the old Muslim port town"]],
       "eat": [["Seafood messes of Rameswaram", "Fish meals near the temple streets"]],
       "stay": [["Daiwik Hotels, Rameswaram", "Pilgrim hotel near the temple"], ["TTDC Hotel Tamil Nadu, Rameswaram", "By the sea"]],
@@ -194,11 +216,13 @@
       "shopping": [["Kilakarai jewellery and gems", "A centre for gems and pearls"]]
     },
     "ranipet": {
+      "festivals": [["Karthigai festival, Sholinghur", "Karthigai · Nov–Dec · Pilgrims climb to Yoga Narasimha, said to open his eyes in this month"]],
       "street": [["Arcot makkan peda", "The milk-and-sugar sweet of the Nawabs' town"]],
       "archaeology": [["Arcot Delhi Gate and old town", "Capital of the Nawabs of the Carnatic"], ["Mahendravadi cave temple", "Pallava rock-cut shrine"], ["Sholinghur hill temple", "About 1,300 steps to Narasimha"]],
       "dam": [["Kaveripakkam lake", "A huge Pallava-era tank"]]
     },
     "salem": {
+      "festivals": [["Yercaud Summer Festival", "May · Flower show, boat races and dog show by the lake"], ["Kottai Mariamman Aadi festival, Salem", "Aadi · Jul–Aug · The city's goddess festival"], ["Aadi Perukku at Mettur", "Aadi 18 · early August · Families bathe below the dam"]],
       "street": [["Salem thattu vadai set", "Crisp rice crackers stacked with chutney and vegetables"], ["Salem mangoes", "Malgova and imam pasand in season"]],
       "eat": [["Salem messes", "Kongu mutton and chicken meals"]],
       "stay": [["TTDC Hotel Tamil Nadu, Yercaud", "Government hotel in the hills"]],
@@ -209,6 +233,7 @@
       "shopping": [["Salem silver anklets (kolusu)", "Silversmiths of Shevapet"], ["Salem venpattu", "GI-tagged silk dhotis"]]
     },
     "sivaganga": {
+      "festivals": [["Manjuvirattu, Siravayal", "Thai · mid-January · A free-run bull festival in the fields after Pongal"], ["Vinayaka Chathurthi, Pillayarpatti", "Avani · Aug–Sep · A giant modakam is made for the rock-cut Ganesha"], ["Pongal in Chettinad", "Thai · mid-January · Pongal pots in the courtyards of the mansions"]],
       "street": [["Chettinad snacks", "Kandarappam, seeyam and paniyaram from Karaikudi sweet shops"]],
       "eat": [["Chettinad meals in Karaikudi", "Pepper chicken, kola urundai and nandu (crab)"], ["The Bangala, Karaikudi", "Chettinad lunch in a heritage bungalow, by booking"]],
       "stay": [["The Bangala, Karaikudi", "Heritage hotel"], ["Visalam, Kanadukathan", "Restored 1930s Chettinad mansion"]],
@@ -219,6 +244,7 @@
       "shopping": [["Athangudi tiles", "Handmade tiles, watch them being made"], ["Kandangi sarees", "GI-tagged Chettinad cotton"], ["Chettinad kottan baskets", "Palm-leaf baskets, GI-tagged"]]
     },
     "tenkasi": {
+      "festivals": [["Courtallam Saaral Vizha", "July – August · Government festival in the monsoon spray season"], ["Aadi Thabasu, Sankarankovil", "Aadi · Jul–Aug · Gomathi Amman's penance festival, with huge crowds"]],
       "street": [["Border Parotta Kadai, near Shencottai", "Famous parotta and chicken fry on the Kerala border"], ["Courtallam spice and fruit stalls", "Rambutan, mangosteen and spices in season"]],
       "stay": [["TTDC Hotel Tamil Nadu, Courtallam", "Near the main falls"]],
       "archaeology": [["Kasi Viswanathar Temple, Tenkasi", "A 15th-century Pandya temple"]],
@@ -226,6 +252,7 @@
       "market": [["Courtallam season market", "Herbal oils and spices"]]
     },
     "thanjavur": {
+      "festivals": [["Thyagaraja Aradhana, Thiruvaiyaru", "January · Musicians sing the Pancharatna kritis together at the composer's samadhi"], ["Sadhaya Vizha, Big Temple", "Aippasi · Oct–Nov · Rajaraja Chola's birth star, with music and dance"], ["Masi Magam, Kumbakonam", "Masi · Feb–Mar · The holy dip in the Mahamaham tank; the great Mahamaham comes every 12 years (next 2028)"], ["Natyanjali, Big Temple", "Maha Shivaratri · Feb–Mar · Dancers perform in the temple courtyard"]],
       "street": [["Kumbakonam degree coffee", "Thick filter coffee with fresh milk"], ["Kadappa and idli", "Kumbakonam's breakfast curry"]],
       "eat": [["Sri Mangalambika Vilas, Kumbakonam", "Coffee and tiffin since 1914"], ["Sathars, Thanjavur", "Biryani and non-veg"], ["Hotel New Thevar's, Thanjavur", "Non-veg meals locals queue for"]],
       "stay": [["Svatma, Thanjavur", "A heritage boutique hotel"], ["Hotel Gnanam, Thanjavur", "Central, near the palace"], ["Mantra Koodam, Kumbakonam", "Village-style resort"]],
@@ -237,12 +264,14 @@
       "shopping": [["Thanjavur dolls and art plates", "GI-tagged crafts at Poompuhar"], ["Veena makers", "Jackwood veenas on South Main Street"], ["Swamimalai bronzes", "Lost-wax casting, GI-tagged"], ["Thirubuvanam silk", "Silk sarees from the weavers' cooperative"]]
     },
     "theni": {
+      "festivals": [["Veerapandi Gowmariamman festival", "Chithirai · Apr–May · Eight days of one of the south's biggest village festivals"], ["Aadi Amavasai at Suruli", "Aadi · Jul–Aug · Bathing at the falls in memory of ancestors"]],
       "street": [["Cumbum grapes", "Bought by the roadside in the valley"]],
       "eat": [["Theni messes", "Parotta and mutton on the Kumily road"]],
       "dam": [["Vaigai Dam", "With a large garden below"], ["Suruli Falls", "A forest fall with a cave temple"], ["Kumbakkarai Falls", "Below Kodaikanal"], ["Meghamalai", "Tea estates, lakes and clouds"], ["Manjalar and Sothuparai dams", "Reservoirs below the hills"]],
       "market": [["Bodinayakanur cardamom auctions", "The cardamom trade of the Ghats"], ["Cumbum grape market", "Grapes almost all year"]]
     },
     "thoothukudi": {
+      "festivals": [["Skanda Sashti, Tiruchendur", "Aippasi · Oct–Nov · Soorasamharam on the shore: Murugan defeats the demon before lakhs"], ["Kulasekarapattinam Dasara", "Purattasi · Sep–Oct · Devotees in costume as gods and demons collect alms for Mutharamman"], ["Feast of Our Lady of Snows", "26 Jul – 5 Aug · The basilica's feast; the golden car comes out in special years"], ["Nava Tirupati Garuda Sevai", "Vaikasi · May–Jun · Nine Vishnus on Garuda meet at Alwarthirunagari"]],
       "street": [["Thoothukudi macaroons", "Cashew meringues from Ganesh Bakery"], ["Kovilpatti kadalai mittai", "GI-tagged peanut candy"], ["Parotta and salna", "Karthik Hotel and the stalls of Polepettai"]],
       "eat": [["Amutha Mess", "Local meals on Sannathi Street"], ["Anjappar Chettinad", "Biryani and seafood"]],
       "museum": [["Bharathiyar Memorial, Ettayapuram", "The poet's birthplace"]],
@@ -253,6 +282,7 @@
       "shopping": [["Udangudi karupatti", "Palm jaggery, GI-tagged"]]
     },
     "tiruchirappalli": {
+      "festivals": [["Vaikunta Ekadasi, Srirangam", "Margazhi · Dec–Jan · The Paramapada Vasal opens at dawn after ten days of festival"], ["Samayapuram Poochoriyal", "Masi · Feb–Mar · Flowers are showered on the goddess; Chithirai brings her chariot"], ["Aadi Perukku, Amma Mandapam", "Aadi 18 · early August · Bathing and offerings on the Kaveri at Srirangam"], ["Vinayaka Chathurthi, Rock Fort", "Avani · Aug–Sep · A giant kozhukattai for Ucchi Pillayar"]],
       "street": [["Big Bazaar Street snacks", "Murukku, sweets and evening bites below the Rock Fort"], ["Michael's Ice Cream", "An old ice-cream parlour"]],
       "eat": [["Banana Leaf, Thillai Nagar", "Chettinad and country chicken"], ["Kannappa", "Pepper chicken and mutton biryani"], ["Parthasarathy Vilas, Thiruvanaikaval", "Tiffin and coffee"]],
       "stay": [["Sangam Hotel", "Full-service hotel in the Cantonment"], ["Hotel Femina", "Large hotel on Williams Road"]],
@@ -263,6 +293,7 @@
       "shopping": [["NSB Road and Chinnakadai Street", "Silks, jewellery and steel"]]
     },
     "tirunelveli": {
+      "festivals": [["Nellaiappar Aani Ther", "Aani · Jun–Jul · One of the largest temple chariots in Tamil Nadu, pulled round the car streets"], ["Aippasi Thirukalyanam", "Aippasi · Oct–Nov · The wedding of Gandhimathi and Nellaiappar"]],
       "street": [["Iruttu Kadai halwa", "The 'dark shop' by Nellaiappar temple, open in the evening only"], ["Tirunelveli halwa shops", "Wheat halwa all along the temple streets"]],
       "eat": [["Nellai meals", "Sodhi (coconut milk curry) and halwa"]],
       "museum": [["Government Museum, Tirunelveli", "Sculpture and bronzes"]],
@@ -273,24 +304,28 @@
       "shopping": [["Swami Nellaiappar High Road", "Halwa, sarees and brass"]]
     },
     "tirupathur": {
+      "festivals": [["Yelagiri Summer Festival", "June · Government festival in the hills with boating and shows"]],
       "street": [["Ambur biryani", "Seeraga samba biryani with brinjal curry"]],
       "eat": [["Star Biryani, Ambur", "The best-known name for Ambur biryani"], ["Vaniyambadi biryani houses", "The rival style, a few km away"]],
       "dam": [["Yelagiri hills: Punganoor lake", "Boating in the hills"], ["Jalagamparai Falls", "Below Yelagiri"]],
       "shopping": [["Ambur and Vaniyambadi leather", "Shoes and bags from India's leather belt"]]
     },
     "tiruppur": {
+      "festivals": [["Avinashi chariot festival", "Chithirai · Apr–May · The Avinashi Lingeswarar temple chariot, one of the largest in the state"]],
       "eat": [["Kongu meals", "Mutton and chicken messes of the knitwear town"]],
       "dam": [["Amaravathi Dam", "With a crocodile farm"], ["Thirumoorthy dam and falls", "Below the Anamalai hills"]],
       "market": [["Khaderpet market", "Export-surplus knitwear at wholesale prices"]],
       "shopping": [["Tiruppur knitwear outlets", "T-shirts and innerwear from India's knitwear capital"]]
     },
     "tiruvallur": {
+      "festivals": [["Aadi Krithigai, Tiruttani", "Aadi · Jul–Aug · Kavadi and the float festival at Murugan's hill"], ["Padi Thiruvizha, Tiruttani", "31 December · Pilgrims sing on each of the 365 steps on New Year's Eve"], ["Aadi Sundays, Periyapalayam", "Aadi · Jul–Aug · Crowds of pilgrims for Bhavani Amman"]],
       "street": [["Pulicat prawns and fish fry", "At the lagoon village"]],
       "archaeology": [["Attirampakkam", "Stone tools 1.5 million years old"], ["Gudiyam caves", "Prehistoric rock shelters"], ["Pulicat Dutch cemetery", "Ornate 17th-century tombs"], ["Tiruttani hill temple", "One of Murugan's six abodes"], ["Pattaraiperumbudur", "Layers from the Stone Age through the Iron Age to early history on the Kosasthalaiyar: stone tools, a terracotta ring well, ivory, glass beads and pottery with Tamil-Brahmi letters and a ship symbol"]],
       "beach": [["Pulicat beach", "Between the lagoon and the sea"]],
       "dam": [["Pulicat Lake", "Flamingos in winter"], ["Poondi reservoir", "Sathyamurthy Sagar"], ["Puzhal Lake", "Red Hills reservoir"]]
     },
     "tiruvannamalai": {
+      "festivals": [["Karthigai Deepam", "Karthigai · Nov–Dec · The Maha Deepam is lit on top of Arunachala; lakhs walk the girivalam"], ["Full-moon girivalam", "Every full moon · The 14 km walk round the hill, biggest at Chithirai Pournami"]],
       "street": [["Girivalam snacks", "Tea, vadai and buttermilk along the 14 km path round the hill"]],
       "eat": [["Pilgrim cafes near Ramana Ashram", "Simple vegetarian food for walkers"]],
       "archaeology": [["Annamalaiyar Temple", "One of the largest temples in India"], ["Ramana Maharshi's Virupaksha cave", "On the hill"], ["Padavedu temples", "Ruins in the Jawadhu foothills"], ["Kilnamandi", "An Iron Age burial ground near Vandavasi: stone sarcophagi in cist graves, iron blades and axes, carnelian beads and offering pots. One sample is dated to about 1692 BCE"]],
@@ -298,12 +333,14 @@
       "shopping": [["Arani silk sarees", "From the silk town of Arani"]]
     },
     "tiruvarur": {
+      "festivals": [["Aazhi Ther", "Panguni – Chithirai · Mar–May · The Thyagaraja temple car, one of the largest in Asia"], ["Vennaithazhi, Mannargudi", "Panguni · Mar–Apr · Butter is thrown at Rajagopalaswamy as the child Krishna"]],
       "eat": [["Delta meals", "Messes round the Thyagaraja temple"]],
       "archaeology": [["Thyagaraja Temple and Kamalalayam tank", "With one of the largest temple chariots in Asia"], ["Rajagopalaswamy Temple, Mannargudi", "A vast Vaishnava temple"]],
       "beach": [["Muthupet lagoon", "Mangroves by boat"]],
       "dam": [["Udayamarthandapuram and Vaduvoor bird sanctuaries", "Winter wetlands"]]
     },
     "vellore": {
+      "festivals": [["Gangai Amman Sirasu festival, Gudiyatham", "Vaikasi · May · The goddess's head is carried in procession before huge crowds"]],
       "street": [["Vellore Fort road snacks", "Evening stalls near the fort moat"]],
       "eat": [["Darling Residency restaurants", "Popular with families visiting CMC"]],
       "stay": [["Darling Residency", "Central hotel on Officers Line"]],
@@ -314,6 +351,7 @@
       "shopping": [["Long Bazaar", "Sarees, steel and leather"]]
     },
     "viluppuram": {
+      "festivals": [["Masi Mayana Kollai, Melmalayanur", "Masi · Feb–Mar · The great festival of Angalamman, with lakhs of devotees"], ["Auroville bonfire", "28 February · Auroville's birthday, with a dawn bonfire at the Amphitheatre"]],
       "eat": [["Auroville cafes", "Bakeries and organic lunches"]],
       "stay": [["Auroville guest houses", "Stay in the international township"]],
       "archaeology": [["Gingee Fort", "Three hill citadels, called the Troy of the East"], ["Mandagapattu cave temple", "The first Pallava rock-cut temple, with Mahendravarman's inscription"], ["Thiruvakkarai fossil wood park", "Petrified trees about 20 million years old"]],
@@ -322,6 +360,7 @@
       "market": [["Marakkanam salt pans", "Salt worked by hand"]]
     },
     "virudhunagar": {
+      "festivals": [["Aadi Pooram, Srivilliputhur", "Aadi · Jul–Aug · Andal's birthday and the huge temple chariot"], ["Irukkangudi Mariamman Aadi festival", "Aadi · Jul–Aug · Fridays of crowds at the river-island temple"], ["Deepavali, Sivakasi", "Aippasi · Oct–Nov · The fireworks town at its busiest; buy direct from licensed shops"]],
       "street": [["Virudhunagar parotta", "Fried 'enna parotta' with salna"], ["Srivilliputhur palkova", "Milk sweet, GI-tagged"]],
       "eat": [["Parotta houses of Virudhunagar", "Fried parotta at dinner"]],
       "archaeology": [["Vembakottai excavation", "Recent Sangam-age finds on the Vaippar"], ["Srivilliputhur Andal Temple", "Its gopuram is the state emblem"]],

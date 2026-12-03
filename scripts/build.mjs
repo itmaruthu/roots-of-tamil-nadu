@@ -434,7 +434,10 @@ function districtsPage() {
       const isRoots = (n) => { const x = norm(n); return rootNames.some((r) => r.length > 4 && (x.includes(r) || r.includes(x) || (two(x).length > 8 && two(x) === two(r)))); };
       const items = [
         ...roots.map((p) => `<li><a href="places/${esc(p.id)}.html">${esc(p.name)}</a><span>${esc(p.area)} · on Roots</span></li>`),
-        ...(g[key] || []).filter(([n]) => !isRoots(n)).map(([n, note]) => `<li><a href="${esc(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n}, ${d.name} district, Tamil Nadu`)}`)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a><span>${esc(note)}</span></li>`)
+        // Festivals link to a web search, for this year's dates; everything else opens on the map.
+        ...(g[key] || []).filter(([n]) => key === 'festivals' || !isRoots(n)).map(([n, note]) => `<li><a href="${esc(key === 'festivals'
+          ? `https://www.google.com/search?q=${encodeURIComponent(`${n} ${d.name} dates`)}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n}, ${d.name} district, Tamil Nadu`)}`)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a><span>${esc(note)}</span></li>`)
       ];
       total += items.length;
       return items.length ? `<div class="dg-cat" data-cat="${key}"><h3>${ico(icon)}${esc(label)}</h3><ul>${items.join('')}</ul></div>` : '';
@@ -452,7 +455,7 @@ function districtsPage() {
   return `<!doctype html>
 <html lang="en-IN" data-sprite="assets/img/icons.svg">
 <head>
-${head({ title: 'District guide: street food, restaurants, hotels, museums, beaches and dams in all 38 districts | Roots of Tamil Nadu', description: 'Every district of Tamil Nadu in one guide: famous street food, restaurants and messes, hotels, museums, archaeological sites, beaches, dams and falls, markets and shopping streets, with map links.', path: '/districts.html', base: '' })}
+${head({ title: 'District guide: street food, restaurants, hotels, museums, beaches and dams in all 38 districts | Roots of Tamil Nadu', description: 'Every district of Tamil Nadu in one guide: festivals and events, famous street food, restaurants and messes, hotels, museums, archaeological sites, beaches, dams and falls, markets and shopping streets, with map links.', path: '/districts.html', base: '' })}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -461,7 +464,7 @@ ${header('')}
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Roots of Tamil Nadu</a> › <span aria-current="page">District guide</span></nav>
   <p class="eyebrow">All 38 districts · <span lang="ta">38 மாவட்டங்கள்</span> · ${total} places</p>
   <h1>District guide</h1>
-  <p class="lead">What each district is famous for: street food, restaurants and messes, places to stay, museums, archaeology, beaches, dams and falls, markets and shopping streets. Places already on Roots open their own page with live hours; the rest open on the map.</p>
+  <p class="lead">What each district is famous for: festivals and events, street food, restaurants and messes, places to stay, museums, archaeology, beaches, dams and falls, markets and shopping streets. Places already on Roots open their own page with live hours; the rest open on the map.</p>
   <form class="dg-filter" id="dg-filter" aria-label="Show only"><p class="dg-l">Show</p><div class="chips">${jump}</div></form>
   <nav class="dg-index chips" aria-label="Districts">${index}</nav>
   ${sections}
