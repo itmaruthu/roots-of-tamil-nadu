@@ -6,11 +6,13 @@ import { TIERS, CURRENCIES, RATES_AS_OF, currencyFor, estimate, split, money } f
 import { drawCard, shareCard, saveCard } from './modules/rootscard.js';
 import { combo } from './modules/combo.js';
 import { COUNTRIES } from './modules/countries.js';
+import { journey } from './modules/journey.js';
 
 const DATA_URL = new URL('../../data/places.json', import.meta.url);
 const DIST_URL = new URL('../../data/districts.json', import.meta.url);
 const VILLAGE_URL = (id) => new URL(`../../data/villages/${id}.json`, import.meta.url);
 const NANBAR_URL = new URL('../../data/nanbars.json', import.meta.url);
+const GUIDE_URL = new URL('../../data/districtguide.json', import.meta.url);
 const PLACE_URL = (id) => new URL(`../../places/${id}.html`, import.meta.url).href;
 const EMAIL = document.querySelector('script[data-email]')?.dataset.email || '';
 
@@ -35,7 +37,7 @@ const km = (a, b) => {
 const road = (a, b) => Math.round(km(a, b) * 1.3 / 5) * 5; // straight line × 1.3 ≈ road distance
 const nearest = (list, p) => list.map((x) => ({ ...x, d: km(p, x) })).sort((a, b) => a.d - b.d)[0];
 
-let places = [], districts = [], airports = [], nanbars = [];
+let places = [], districts = [], airports = [], nanbars = [], guide = null;
 
 // Government first: every plan points to the state's own services before anyone else's.
 const GOV = {
@@ -47,9 +49,10 @@ const GOV = {
 };
 
 async function load() {
-  const [p, d, n] = await Promise.all([fetch(DATA_URL).then((r) => r.json()), fetch(DIST_URL).then((r) => r.json()),
-    fetch(NANBAR_URL).then((r) => r.json()).catch(() => ({ nanbars: [] }))]);
-  places = p.places; districts = d.districts; airports = d.airports; nanbars = n.nanbars;
+  const [p, d, n, g] = await Promise.all([fetch(DATA_URL).then((r) => r.json()), fetch(DIST_URL).then((r) => r.json()),
+    fetch(NANBAR_URL).then((r) => r.json()).catch(() => ({ nanbars: [] })),
+    fetch(GUIDE_URL).then((r) => r.json()).catch(() => null)]);
+  places = p.places; districts = d.districts; airports = d.airports; nanbars = n.nanbars; guide = g;
 }
 
 function placeLink(p, extra = '') {
@@ -216,7 +219,7 @@ function render(f, res) {
       ...e.lines.map((l) => `  ${l.label}: ${money(l.amt)}`)].join('\n');
   };
   const fullText = () => `${lines.join('\n')}\n\n${costText()}`;
-  const mail = el('a', { class: 'btn' }, 'Request my Ooru Nanbar');
+  const mail = el('a', { class: 'btn btn--ghost' }, 'Email the request');
   const setMail = () => mail.setAttribute('href', `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${fullText()}\n\nTaluk: ${f.taluk || '-'}\nKuladeivam: ${f.temple || '-'}\nTravelling from: ${f.from || '-'}\nPeople: ${cost.people}\nTamil-English guide: ${f.tamil ? 'yes' : 'no'}`)}`);
   const copy = el('button', { class: 'btn btn--ghost', type: 'button', on: { click: async (e) => {
     try { await navigator.clipboard.writeText(fullText()); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
@@ -296,8 +299,9 @@ function render(f, res) {
       el('div', {}, el('p', { class: 'eyebrow' }, `${f.taluk ? `${f.taluk} taluk · ` : ''}${res.d.name} · ${res.d.ta}`), el('h2', {}, title),
         el('p', { class: 'lead' }, `A ${res.days}-day homecoming. Nearest airport: ${res.air.name}, about ${road(res.air, res.d)} km from ${res.d.name}.`)),
       el('div', { class: 'roots-actions' },
-        mail, copy,
+        el('a', { class: 'btn', href: '#journey' }, 'Request my Ooru Nanbar'), mail, copy,
         el('p', { class: 'note' }, `Or email ${EMAIL}. A Roots team member replies within two working days.`))),
+    journey({ f, res, nanbars, districts, places, guide, people: cost.people }),
     el('div', { class: 'roots-extras', id: 'roots-extras' }, el('div', { class: 'roots-stack' }, cardPanel, nanbarPanel), costPanel),
     el('ol', { class: 'roots-days' }, ...days),
     el('div', { class: 'health' },
@@ -308,7 +312,7 @@ function render(f, res) {
       el('ul', { class: 'health-nums' }, ...EMERGENCY.map((e) => el('li', {}, el('a', { class: 'health-num', href: `tel:${e.n}` }, icon('phone'), el('b', {}, e.n)), el('span', {}, e.label)))),
       el('p', { class: 'note' }, PHARMACY_TIP)));
   box.hidden = false;
-  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  ($(location.hash === '#journey' ? '#journey' : '#roots-plan') || box).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // Load data once; the button works even if clicked before the data arrives.

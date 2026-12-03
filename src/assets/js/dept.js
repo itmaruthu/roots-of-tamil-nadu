@@ -1,0 +1,124 @@
+// Tourism Department dashboard. Coverage numbers are real (built from Roots data). Demand is an
+// illustrative sample plus any requests sent from this browser on the Find your roots page.
+import { el, svg, $, t } from './modules/dom.js';
+import { estimate, split, money } from './modules/cost.js';
+import { savedRequests } from './modules/journey.js';
+
+const COV_URL = new URL('../../data/coverage.json', import.meta.url);
+
+// Illustrative sample: weights loosely follow where Tamil emigration came from (the deep south,
+// the Kaveri delta and Chettinad), not real request counts.
+const SAMPLE_DISTRICTS = { madurai: 14, thanjavur: 11, tirunelveli: 10, ramanathapuram: 9, sivaganga: 9, pudukkottai: 8, thoothukudi: 7,
+  tiruchirappalli: 7, nagapattinam: 6, tiruvarur: 6, kanniyakumari: 6, virudhunagar: 5, dindigul: 4, chennai: 4, cuddalore: 4, coimbatore: 3,
+  tenkasi: 3, mayiladuthurai: 3, salem: 2, theni: 2, karur: 2, viluppuram: 2, erode: 1, vellore: 1, ariyalur: 1, perambalur: 1, kancheepuram: 1 };
+const SAMPLE_COUNTRIES = [['Singapore', 22], ['Malaysia', 20], ['UAE', 12], ['USA', 11], ['UK', 9], ['Canada', 8], ['Sri Lanka', 6], ['Australia', 5], ['Mauritius', 4], ['South Africa', 3]];
+
+let cov = [];
+const byId = (id) => cov.find((d) => d.id === id);
+
+function requests(withSample) {
+  const mine = savedRequests().map((r) => ({ ...r, mine: true }));
+  if (!withSample) return mine;
+  const sample = [];
+  let c = 0;
+  const countries = SAMPLE_COUNTRIES.flatMap(([n, w]) => Array(w).fill(n));
+  for (const [id, n] of Object.entries(SAMPLE_DISTRICTS)) for (let i = 0; i < n; i++, c++)
+    sample.push({ district: id, from: countries[(c * 7) % countries.length], days: 4 + (c % 9), people: 2 + (c % 4), kids: c % 2 === 0 });
+  return [...sample, ...mine];
+}
+
+function country(from) {
+  const s = (from || '').toLowerCase();
+  const known = [['Singapore', /singapore/], ['Malaysia', /malaysia|kuala|penang/], ['UAE', /uae|emirates|dubai|abu dhabi|sharjah/], ['USA', /\busa?\b|united states|america/],
+    ['UK', /\buk\b|united kingdom|england|london|britain/], ['Canada', /canada|toronto/], ['Sri Lanka', /sri lanka|colombo|jaffna/], ['Australia', /australia|sydney|melbourne/],
+    ['Mauritius', /mauritius/], ['South Africa', /south africa|durban/], ['India', /india|chennai|bengaluru|mumbai|delhi/]];
+  const k = known.find(([, re]) => re.test(s));
+  return k ? k[0] : (from ? from.trim() : 'Not given');
+}
+
+function bars(list, node) {
+  const max = Math.max(1, ...list.map((x) => x.n));
+  node.replaceChildren(...list.map((x) => el('li', { class: x.mine ? 'is-mine' : null },
+    el('span', { class: 'dept-bar-l' }, x.label, x.mine ? el('small', {}, t(` · ${x.mine} from this browser`, ` · இந்த உலாவியிலிருந்து ${x.mine}`)) : ''),
+    el('span', { class: 'dept-bar' }, el('span', { style: { width: `${(x.n / max) * 100}%` } })),
+    el('b', {}, String(x.n)))));
+}
+
+function map(counts, mineCounts) {
+  // Equirectangular box round Tamil Nadu; cos(11°) keeps the shape honest.
+  const W = 360, H = 400, lng0 = 76.1, lng1 = 80.5, lat0 = 8.0, lat1 = 13.6;
+  const sx = W / (lng1 - lng0), sy = H / (lat1 - lat0);
+  const s = Math.min(sx * 0.98, sy);
+  const x = (lng) => 10 + (lng - lng0) * s * 0.98, y = (lat) => 10 + (lat1 - lat) * s;
+  const max = Math.max(1, ...Object.values(counts));
+  const root = svg('svg', { viewBox: `0 0 ${(lng1 - lng0) * s + 20} ${(lat1 - lat0) * s + 20}`, role: 'img',
+    'aria-label': t('Map of homecoming requests by district', 'மாவட்ட வாரியான ஊர்வருகைக் கோரிக்கைகள் வரைபடம்') });
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id]) => id);
+  for (const d of [...cov].sort((a, b) => (counts[a.id] || 0) - (counts[b.id] || 0))) {
+    const n = counts[d.id] || 0;
+    const r = n ? 4 + Math.sqrt(n / max) * 20 : 3;
+    const g = svg('g', { class: `dept-pt${n && !d.nanbars ? ' is-gap' : ''}${mineCounts[d.id] ? ' is-mine' : ''}${n ? '' : ' is-zero'}` },
+      svg('title', {}, `${d.name}: ${n} ${t('requests', 'கோரிக்கைகள்')}${d.nanbars ? '' : t(' · no Ooru Nanbar yet', ' · ஊர் நண்பர் இல்லை')}`),
+      svg('circle', { cx: x(d.lng).toFixed(1), cy: y(d.lat).toFixed(1), r: r.toFixed(1) }));
+    if (top.includes(d.id) || mineCounts[d.id]) g.append(svg('text', { x: (x(d.lng) + r + 3).toFixed(1), y: (y(d.lat) + 4).toFixed(1) }, d.name));
+    root.append(g);
+  }
+  $('#dept-map').replaceChildren(root);
+}
+
+function render() {
+  const reqs = requests($('#dept-sample').checked);
+  const mine = reqs.filter((r) => r.mine);
+  $('#dept-mine').textContent = mine.length
+    ? t(`${mine.length} request${mine.length === 1 ? '' : 's'} from this browser, latest ${mine[0].id || ''} to ${mine[0].village}, ${byId(mine[0].district)?.name || ''}.`,
+      `இந்த உலாவியிலிருந்து ${mine.length} கோரிக்கை(கள்).`)
+    : t('No requests from this browser yet: send one on Find your roots and it appears here.', 'இந்த உலாவியிலிருந்து இன்னும் கோரிக்கை இல்லை.');
+
+  const counts = {}, mineCounts = {}, from = {}, fromMine = {};
+  for (const r of reqs) {
+    counts[r.district] = (counts[r.district] || 0) + 1;
+    const c = country(r.from);
+    from[c] = (from[c] || 0) + 1;
+    if (r.mine) { mineCounts[r.district] = (mineCounts[r.district] || 0) + 1; fromMine[c] = (fromMine[c] || 0) + 1; }
+  }
+  map(counts, mineCounts);
+  bars(Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([id, n]) => ({ label: byId(id)?.name || id, n, mine: mineCounts[id] })), $('#dept-districts'));
+  bars(Object.entries(from).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([label, n]) => ({ label, n, mine: fromMine[label] })), $('#dept-countries'));
+
+  const gaps = Object.entries(counts).filter(([id]) => byId(id) && !byId(id).nanbars).sort((a, b) => b[1] - a[1]);
+  $('#dept-gaps').replaceChildren(...(gaps.length ? gaps.slice(0, 8).map(([id, n]) => {
+    const d = byId(id);
+    return el('li', { class: mineCounts[id] ? 'is-mine' : null },
+      el('b', {}, d.name, ' ', el('span', { lang: 'ta' }, d.ta)),
+      el('span', {}, t(`${n} request${n === 1 ? '' : 's'} waiting · ${d.villages.toLocaleString('en-IN')} villages`, `${n} கோரிக்கைகள் · ${d.villages.toLocaleString('en-IN')} ஊர்கள்`)),
+      el('a', { class: 'btn btn--sm btn--ghost', href: new URL(`../../join.html?type=ooru-nanbar&district=${id}`, import.meta.url).href }, t('Recruitment form', 'சேர்க்கைப் படிவம்')));
+  }) : [el('li', {}, t('Every requested district has an Ooru Nanbar.', 'கோரிக்கை உள்ள எல்லா மாவட்டங்களிலும் ஊர் நண்பர் உள்ளார்.'))]));
+
+  let local = 0, gov = 0, total = 0, nanbarPay = 0;
+  for (const r of reqs) {
+    const e = estimate({ days: r.days, people: r.people, tier: 'comfortable', kids: r.kids });
+    const sp = split(e);
+    total += e.total; local += sp[0].amt; gov += sp[1].amt;
+    nanbarPay += e.lines.find((l) => l.k === 'nanbar').amt;
+  }
+  const crore = (v) => (v >= 1e7 ? `₹${(v / 1e7).toFixed(2)} crore` : v >= 1e5 ? `₹${(v / 1e5).toFixed(1)} lakh` : money(v));
+  const tile = (n, en, ta) => el('li', {}, el('b', {}, n), el('span', {}, t(en, ta)));
+  $('#dept-money').replaceChildren(
+    tile(String(reqs.length), 'homecoming trips', 'ஊர்வருகைப் பயணங்கள்'),
+    tile(crore(total), 'spent in Tamil Nadu', 'தமிழ்நாட்டில் செலவு'),
+    tile(crore(local), `to local people (${total ? Math.round((local / total) * 100) : 0}%)`, 'உள்ளூர் மக்களுக்கு'),
+    tile(crore(nanbarPay), 'earned by Ooru Nanbars', 'ஊர் நண்பர்கள் வருமானம்'),
+    tile(crore(gov), 'to government: GST and tickets', 'அரசுக்கு: ஜிஎஸ்டி, நுழைவுச் சீட்டுகள்'));
+
+  const thin = [...cov].sort((a, b) => (a.places + a.guide) - (b.places + b.guide));
+  $('#dept-cov tbody').replaceChildren(...thin.map((d) => el('tr', { class: d.places + d.guide < 12 ? 'is-thin' : null },
+    el('th', { scope: 'row' }, el('a', { href: new URL(`../../districts.html#${d.id}`, import.meta.url).href }, d.name), ' ', el('span', { lang: 'ta' }, d.ta)),
+    el('td', {}, d.villages.toLocaleString('en-IN')), el('td', {}, String(d.places)), el('td', {}, String(d.guide)),
+    el('td', {}, String(d.festivals)), el('td', {}, d.nanbars ? String(d.nanbars) : '–'))));
+}
+
+fetch(COV_URL).then((r) => r.json()).then((c) => {
+  cov = c.districts;
+  render();
+  $('#dept-sample').addEventListener('change', render);
+}).catch((err) => { console.error(err); $('#dept-mine').textContent = 'The dashboard data could not load. Please refresh.'; });

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-IN" data-langs="en ta" data-sprite="{{base}}assets/img/icons.svg">
+<head>
+{{head}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{header}}
+
+<main id="main" class="dept-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{base}}index.html">Roots of Tamil Nadu</a> › <span aria-current="page" data-ta="சுற்றுலாத் துறைக்கு">For the Tourism Department</span></nav>
+
+    <header class="dept-hero">
+      <p class="eyebrow">For Tamil Nadu Tourism · <span lang="ta">சுற்றுலாத் துறைக்கு</span></p>
+      <h1 data-ta="பயணி வருவதற்கு முன்பே தேவையைப் பாருங்கள்">See the demand before the traveller lands</h1>
+      <p class="lead" data-ta="ஒவ்வொரு ஊர்வருகைக் கோரிக்கையும் ஒரு மாவட்டம், ஓர் ஊர், ஒரு கோயில், ஒரு நாடு, ஒரு பயணக் காலம். அவற்றைச் சேர்த்தால், புலம்பெயர் குடும்பங்கள் எங்கே வர விரும்புகிறார்கள், எந்த மாவட்டங்களுக்கு ஊர் நண்பர்கள் தேவை, எவ்வளவு பணம் ஊர்களுக்குச் செல்கிறது என்பதைத் துறை பார்க்கலாம்.">Every homecoming request carries a district, a village, a temple, a country and a travel window. Added up, they show the department where diaspora families want to come, which districts need Ooru Nanbars next, and how much money reaches villages, months before anyone books a flight.</p>
+    </header>
+
+    <ul class="dept-kpis" aria-label="What Roots covers today">
+      <li><b>{{nDistricts}}</b><span data-ta="மாவட்டங்கள்">districts planned for</span></li>
+      <li><b>{{nVillages}}</b><span data-ta="ஊர்கள், 2011 மக்கள் தொகைக் கணக்கெடுப்பு">villages a family can pick (Census 2011)</span></li>
+      <li><b>{{nPlaces}}</b><span data-ta="நேரடி நேரத்துடன் இடங்கள்">places with their own page and live hours</span></li>
+      <li><b>{{nGuide}}</b><span data-ta="மாவட்ட வழிகாட்டிப் பதிவுகள்">district guide entries</span></li>
+      <li><b>{{nFestivals}}</b><span data-ta="திருவிழாக்களும் நிகழ்வுகளும்">festivals and events, every district</span></li>
+      <li><b>{{nNanbars}}</b><span data-ta="மாதிரி ஊர் நண்பர்கள்">sample Ooru Nanbars (pilot recruits next)</span></li>
+    </ul>
+
+    <section class="dept-sec" aria-labelledby="demand-title">
+      <div class="section-head">
+        <p class="eyebrow" data-ta="ஊர்வருகைத் தேவை">Homecoming demand</p>
+        <h2 id="demand-title" data-ta="குடும்பங்கள் எங்கே வர விரும்புகிறார்கள்">Where families want to come home</h2>
+        <div class="dept-src">
+          <label class="chip chip--sm"><input type="checkbox" id="dept-sample" checked> <span data-ta="மாதிரித் தரவையும் சேர்">Include illustrative sample</span></label>
+          <p class="note" id="dept-mine"></p>
+        </div>
+        <p class="note dept-warn" data-ta="மாதிரி எண்ணிக்கைகள் விளக்கத்துக்காக மட்டும்; உண்மையான கோரிக்கைகள் அல்ல. இந்த உலாவியிலிருந்து அனுப்பிய கோரிக்கைகள் தனியாகக் காட்டப்படுகின்றன.">The sample numbers are illustrative, for the demo; they are not real requests. Requests sent from this browser on the Find your roots page are added and marked separately.</p>
+      </div>
+      <div class="dept-grid">
+        <figure class="panel dept-map"><div id="dept-map"></div><figcaption class="note" data-ta="ஒவ்வொரு வட்டமும் ஒரு மாவட்டம்; அளவு = கோரிக்கைகள். சிவப்பு வளையம் = ஊர் நண்பர் இல்லை.">Each circle is a district, sized by requests. A red ring means no Ooru Nanbar there yet.</figcaption></figure>
+        <div class="panel"><h3 data-ta="அதிகக் கோரிக்கை உள்ள மாவட்டங்கள்">Most requested districts</h3><ol class="dept-bars" id="dept-districts"></ol></div>
+        <div class="panel"><h3 data-ta="குடும்பங்கள் எங்கிருந்து">Where families travel from</h3><ol class="dept-bars" id="dept-countries"></ol></div>
+      </div>
+    </section>
+
+    <section class="dept-sec" aria-labelledby="gap-title">
+      <div class="section-head">
+        <p class="eyebrow" data-ta="அடுத்த நடவடிக்கை">Next action</p>
+        <h2 id="gap-title" data-ta="அடுத்து இங்கே ஊர் நண்பர்களைச் சேர்க்கவும்">Recruit Ooru Nanbars here next</h2>
+        <p class="lead" data-ta="கோரிக்கை உள்ளது, ஊர் நண்பர் இல்லை. மகளிர் சுய உதவிக் குழுக்கள், ஊராட்சிகள், கோயில் குழுக்கள் வழியாக முதலில் சேர்க்க வேண்டிய இடங்கள்.">Districts with requests and no Ooru Nanbar. Where to recruit first, through women's self-help groups, panchayats and temple committees.</p>
+      </div>
+      <ol class="dept-gaps" id="dept-gaps"></ol>
+    </section>
+
+    <section class="dept-sec" aria-labelledby="money-title">
+      <div class="section-head">
+        <p class="eyebrow" data-ta="ஊருக்குச் செல்லும் பணம்">Money that reaches villages</p>
+        <h2 id="money-title" data-ta="இந்தக் கோரிக்கைகள் பயணங்களானால்">If these requests become trips</h2>
+      </div>
+      <ul class="dept-money" id="dept-money"></ul>
+      <p class="note" data-ta="Roots பயணச் செலவுக் கணிப்பின்படி (வசதியான நிலை, விமானம் தவிர).">Worked out with the same trip estimate families see (comfortable tier, flights not included): local people means the Ooru Nanbar, cooks, drivers, hotels and temples; government means GST and monument, museum and darshan tickets.</p>
+    </section>
+
+    <section class="dept-sec" aria-labelledby="cov-title">
+      <div class="section-head">
+        <p class="eyebrow" data-ta="தரவு நிலை">Data coverage</p>
+        <h2 id="cov-title" data-ta="ஒவ்வொரு மாவட்டத்திலும் Roots-க்கு என்ன தெரியும்">What Roots knows about each district</h2>
+        <p class="lead" data-ta="குறைவான தரவு உள்ள மாவட்டங்கள் முதலில்: மாவட்டச் சுற்றுலா அலுவலர்கள் இங்கே சேர்க்கலாம்.">Thinnest first: these are the districts where a District Tourism Officer's list would help most.</p>
+      </div>
+      <div class="dept-table-wrap"><table class="dept-table" id="dept-cov">
+        <thead><tr><th scope="col" data-ta="மாவட்டம்">District</th><th scope="col" data-ta="ஊர்கள்">Villages</th><th scope="col" data-ta="Roots இடங்கள்">Roots places</th><th scope="col" data-ta="வழிகாட்டி">Guide entries</th><th scope="col" data-ta="திருவிழாக்கள்">Festivals</th><th scope="col" data-ta="ஊர் நண்பர்">Nanbars</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <section class="dept-sec" aria-labelledby="real-title">
+      <div class="section-head">
+        <p class="eyebrow" data-ta="நேர்மையான நிலை">Where things stand</p>
+        <h2 id="real-title" data-ta="இன்று வேலை செய்வது, முன்னோட்டம் சேர்ப்பது">What works today, and what the pilot adds</h2>
+      </div>
+      <div class="dept-stand">
+        <div class="panel"><h3><span class="badge badge--ok">Works today</span></h3><ul>
+          <li>Homecoming plan for any of {{nVillages}} villages in all 38 districts, with cost in 17 currencies</li>
+          <li>Five-step request tracker and village report built from Roots data</li>
+          <li>Live open-now hours, 24-hour clock and 3D map for six cities</li>
+          <li>District guide: festivals, food, stays, museums, excavations, beaches, dams</li>
+          <li>Aatruppadai guide with Tamil voice input and read-aloud</li>
+          <li>This dashboard, from the same data</li>
+        </ul></div>
+        <div class="panel"><h3><span class="badge badge--pilot">Pilot, Madurai first</span></h3><ul>
+          <li>A small server so requests reach coordinators instead of staying on the device</li>
+          <li>Recruit and verify the first 20 Ooru Nanbars, in Madurai, Sivaganga and Thanjavur</li>
+          <li>Payments held by Roots and released after the visit</li>
+          <li>Real village reports with photos and an elder's voice note</li>
+        </ul></div>
+        <div class="panel"><h3><span class="badge">With the department</span></h3><ul>
+          <li>Link with the <i>Vergalai Thedi</i> (Reaching Your Roots) scheme and NRT welfare desks</li>
+          <li>TTDC stays and tours, HR&amp;CE pooja and darshan booking inside the plan</li>
+          <li>Monthly demand report per district for District Tourism Officers</li>
+        </ul></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+{{footer}}
+<script type="module" src="{{base}}assets/js/dept.js"></script>
+</body>
+</html>

@@ -120,7 +120,7 @@ ${extra}`;
 const NAV = [
   ['roots.html', 'Find your roots', 'வேர்களைத் தேடி'], ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்'], ['aatruppadai.html', 'Aatruppadai', 'ஆற்றுப்படை'], ['districts.html', 'Districts', 'மாவட்டங்கள்'], ['index.html#clock', '24 hours', '24 மணி நேரம்'], ['index.html#explore', 'Map', 'வரைபடம்'],
   ['index.html#live', 'Live wait', 'காத்திருப்பு'], ['index.html#festivals', 'Festivals', 'திருவிழாக்கள்'], ['index.html#cabs', 'Cabs', 'வாடகை வண்டி'],
-  ['join.html', 'List your place', 'இடத்தைச் சேர்க்க']
+  ['dept.html', 'For the department', 'துறைக்கு'], ['join.html', 'List your place', 'இடத்தைச் சேர்க்க']
 ];
 const header = (base) => `<header class="site-header">
   <div class="wrap">
@@ -862,6 +862,29 @@ ${footer('')}
 </html>
 `);
   await writeFile(join(DIST, 'districts.html'), districtsPage());
+  // Tourism Department dashboard: real coverage per district, written as data for dept.js.
+  const nanbarData = JSON.parse(await readFile(join(SRC, 'data/nanbars.json'), 'utf8'));
+  const coverage = [];
+  for (const d of districtData.districts) {
+    let villages = 0;
+    try { const v = JSON.parse(await readFile(join(SRC, `data/villages/${d.id}.json`), 'utf8')); villages = Object.values(v.taluks).reduce((n, l) => n + l.length, 0); } catch { /* no directory */ }
+    const g = districtGuide.districts[d.id] || {};
+    coverage.push({ id: d.id, name: d.name, ta: d.ta, lat: d.lat, lng: d.lng, villages,
+      places: allPlaces.filter((p) => districtOf(p) === d.id).length,
+      guide: Object.values(g).reduce((n, l) => n + l.length, 0),
+      festivals: (g.festivals || []).length,
+      nanbars: nanbarData.nanbars.filter((n) => n.district === d.id).length });
+  }
+  const sum = (k) => coverage.reduce((n, c) => n + c[k], 0);
+  await writeFile(join(DIST, 'data', 'coverage.json'), JSON.stringify({ districts: coverage }));
+  const deptTpl = await readFile(join(SRC, 'templates/dept.html'), 'utf8');
+  await writeFile(join(DIST, 'dept.html'), fill(deptTpl, {
+    base: '',
+    head: head({ title: 'For the Tourism Department: homecoming demand, Ooru Nanbar gaps and data coverage | Roots of Tamil Nadu', description: 'What Roots shows Tamil Nadu Tourism: where diaspora families want to come home, which districts need Ooru Nanbars next, how much of each trip reaches villages, and data coverage for all 38 districts.', path: '/dept.html', base: '' }),
+    header: header(''), footer: footer(''),
+    nDistricts: String(coverage.length), nVillages: sum('villages').toLocaleString('en-IN'), nPlaces: String(allPlaces.length),
+    nGuide: String(sum('guide')), nFestivals: String(sum('festivals')), nNanbars: String(sum('nanbars'))
+  }));
   const joinTpl = await readFile(join(SRC, 'templates/join.html'), 'utf8');
   await writeFile(join(DIST, 'join.html'), fill(joinTpl, {
     base: '',
@@ -871,7 +894,7 @@ ${footer('')}
   }));
   for (const p of allPlaces) await writeFile(join(DIST, 'places', `${p.id}.html`), await renderPlace(p));
 
-  const urls = [{ loc: `${SITE}/`, pri: '1.0' }, { loc: `${SITE}/roots.html`, pri: '0.9' }, { loc: `${SITE}/aatruppadai.html`, pri: '0.8' }, { loc: `${SITE}/nanbar.html`, pri: '0.9' }, { loc: `${SITE}/health.html`, pri: '0.6' }, { loc: `${SITE}/districts.html`, pri: '0.8' }, { loc: `${SITE}/join.html`, pri: '0.8' }, ...allPlaces.map((p) => ({ loc: placeUrl(p), pri: p.featured ? '0.9' : '0.7', img: p.image && absImage(p) }))];
+  const urls = [{ loc: `${SITE}/`, pri: '1.0' }, { loc: `${SITE}/roots.html`, pri: '0.9' }, { loc: `${SITE}/aatruppadai.html`, pri: '0.8' }, { loc: `${SITE}/nanbar.html`, pri: '0.9' }, { loc: `${SITE}/health.html`, pri: '0.6' }, { loc: `${SITE}/districts.html`, pri: '0.8' }, { loc: `${SITE}/dept.html`, pri: '0.6' }, { loc: `${SITE}/join.html`, pri: '0.8' }, ...allPlaces.map((p) => ({ loc: placeUrl(p), pri: p.featured ? '0.9' : '0.7', img: p.image && absImage(p) }))];
   await writeFile(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${u.pri}</priority>${u.img ? `<image:image><image:loc>${esc(u.img)}</image:loc></image:image>` : ''}</url>`).join('\n')}
@@ -929,7 +952,7 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmo
   const v = hash.digest('hex').slice(0, 10);
   await rename(join(DIST, 'assets/js'), join(DIST, `assets/js-${v}`));
   await rename(join(DIST, 'assets/css'), join(DIST, `assets/css-${v}`));
-  const htmlFiles = ['index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
+  const htmlFiles = ['index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'dept.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
   htmlFiles.push(join(ROOT, '.preview', 'index.html'));
   for (const f of htmlFiles) {
     if (!existsSync(f)) continue;
