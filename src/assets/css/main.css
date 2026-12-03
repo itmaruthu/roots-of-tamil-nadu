@@ -641,8 +641,8 @@ section[id] { scroll-margin-top: 84px; }
 .circuit h3 { margin: 0; font-size: 26px; font-family: var(--font-display); font-weight: 500; }
 .circuit-note { margin: 0; color: var(--muted); font-size: 15px; }
 .circuit ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.circuit a { display: flex; flex-direction: column; text-decoration: none; padding: 9px 12px; border-radius: var(--radius-lg); background: var(--bg); border: 1px solid var(--line); }
-.circuit a:hover { border-color: var(--trips); }
+.circuit li a { display: flex; flex-direction: column; text-decoration: none; padding: 9px 12px; border-radius: var(--radius-lg); background: var(--bg); border: 1px solid var(--line); }
+.circuit li a:hover { border-color: var(--trips); }
 .c-name { font-weight: 700; }
 .c-meta { font-size: 13px; color: var(--muted); }
 
