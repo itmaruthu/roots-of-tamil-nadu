@@ -27,11 +27,12 @@
       "trips": {
         "eyebrow": "Day trips within 100 km",
         "title": "Chennai is the gateway to the Pallava coast",
-        "lead": "Use Chennai as your base. In an hour or two you can be at Mamallapuram's shore temple, in Kanchipuram's silk streets, at a lake full of birds or in a village of old Tamil houses. Choose \"100 km\" on the map to see them all.",
+        "lead": "Use Chennai as your base. In an hour or two you can be at Mamallapuram's shore temple, in Kanchipuram's silk streets, up the 365 steps of Thiruttani, at a lake full of birds or in a village of old Tamil houses. Choose \"100 km\" on the map to see them all.",
         "circuits": [
-          { "name": "East Coast Road", "note": "Pallava stone, old houses and crocodiles along the sea", "ids": ["mahabalipuram-shore-temple", "dakshinachitra", "madras-crocodile-bank"] },
+          { "name": "East Coast Road", "note": "Pallava stone, a hill of kites, old houses and crocodiles along the sea", "ids": ["mahabalipuram-shore-temple", "tiger-cave-saluvankuppam", "thirukalukundram-vedagiriswarar", "dakshinachitra", "madras-crocodile-bank", "muttukadu-boat-house"] },
           { "name": "Kanchipuram", "note": "The city of a thousand temples, and its silk", "ids": ["kailasanathar-temple-kanchipuram", "kanchipuram-silk-street", "mangadu-kamakshi-amman-temple"] },
-          { "name": "Birds and backwaters", "note": "Best from November to March, when the birds arrive", "ids": ["vedanthangal-bird-sanctuary", "pulicat-lake"] }
+          { "name": "Tiruvallur temples", "note": "Murugan's hill, the healer Vishnu and Shiva's hall of gems, on the Arakkonam line", "ids": ["thiruttani-murugan-temple", "veeraraghava-perumal-tiruvallur", "thiruvalangadu-vadaranyeswarar", "periyapalayam-bhavani-amman"] },
+          { "name": "Birds, backwaters and the Dutch", "note": "Best from November to March, when the birds arrive", "ids": ["vedanthangal-bird-sanctuary", "pulicat-lake", "pulicat-dutch-cemetery"] }
         ]
       },
       "fest": {

@@ -19,6 +19,7 @@
           {{hook}}
           <p class="lead">{{story}}</p>
           <p class="live status--closed" id="live" aria-live="polite">{{hoursText}}</p>
+          {{closedPill}}
           <div class="chips">{{diet}}</div>
           <div class="hero-actions">
             <a class="btn" href="{{directions}}" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#route"/></svg>Directions</a>
@@ -61,6 +62,7 @@
           <p class="note">{{fromTemple}}<span id="from-you"></span></p>
           <p class="note">Coordinates: <span class="mono">{{lat}}, {{lng}}</span> · <a href="{{osm}}" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
           <button class="chip" id="near-me" type="button"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#locate"/></svg>How far is it from me?</button>
+          {{rail}}
           <div class="bus{{busClass}}" id="bus">
             <h3><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#bus"/></svg>{{busTitle}}</h3>
             <p>{{busStop}}</p>

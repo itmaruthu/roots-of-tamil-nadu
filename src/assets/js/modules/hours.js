@@ -65,3 +65,17 @@ export function status(place, day, hour) {
   if (!tomorrow.length) return { state: 'closed', text: `Closed for today · shut ${DAYS[(day + 1) % 7]}` };
   return { state: 'closed', text: `Closed for today · opens ${formatHour(tomorrow[0][0])} tomorrow` };
 }
+
+/** The days of the week a place is shut all day, Sunday = 0. */
+export function closedDays(place) {
+  return [1, 2, 3, 4, 5, 6, 0].filter((d) => !hoursFor(place, d).length);
+}
+
+/** "Closed Fridays", "Closed Sat & Sun"; '' when the place opens every day. */
+export function closedLabel(place) {
+  const days = closedDays(place);
+  if (!days.length || days.length === 7) return '';
+  const list = (ds) => ds.map((d) => DAYS_SHORT[d]).join(', ').replace(/, ([^,]+)$/, ' & $1');
+  if (days.length > 3) return `Open ${list([1, 2, 3, 4, 5, 6, 0].filter((d) => !days.includes(d)))} only`;
+  return `Closed ${days.length === 1 ? `${DAYS[days[0]]}s` : list(days)}`;
+}

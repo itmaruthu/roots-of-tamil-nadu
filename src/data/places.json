@@ -3203,7 +3203,8 @@
       "city": "chennai",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "No train close: bus from Koyambedu or Porur, about 10 km"
     },
     {
       "id": "thousand-lights-mosque",
@@ -3909,7 +3910,8 @@
       "city": "chennai",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "Chengalpattu (South line), then a bus to Mamallapuram, about 30 km"
     },
     {
       "id": "dakshinachitra",
@@ -3934,7 +3936,8 @@
       "city": "chennai",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "Thiruvanmiyur (MRTS), then an ECR bus, about 20 km"
     },
     {
       "id": "kailasanathar-temple-kanchipuram",
@@ -4007,7 +4010,8 @@
       "city": "chennai",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "Chengalpattu (South line), then a bus, about 25 km"
     },
     {
       "id": "pulicat-lake",
@@ -4030,7 +4034,8 @@
       "city": "chennai",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "Ponneri (North line), then a bus to Pulicat, about 20 km"
     },
     {
       "id": "madras-crocodile-bank",
@@ -4056,7 +4061,571 @@
       "city": "chennai",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Thiruvanmiyur (MRTS), then an ECR bus, about 30 km"
+    },
+    {
+      "id": "arignar-anna-zoo-vandalur",
+      "name": "Arignar Anna Zoological Park, Vandalur",
+      "short": "Vandalur Zoo",
+      "type": "nature",
+      "trip": true,
+      "lat": 12.879,
+      "lng": 80.0817,
+      "area": "Vandalur, 30 km south-west",
+      "address": "GST Road, Vandalur, Chennai 600048",
+      "h": [
+        [
+          9,
+          17
+        ]
+      ],
+      "days": {
+        "2": []
+      },
+      "hours": "About 9 am–5 pm · closed on Tuesdays",
+      "story": "One of South Asia's largest zoos, opened here in 1985 on 600 hectares of scrub forest: lions on safari, white tigers, a nocturnal house and battery cars along the long walking loop.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
       ]
+    },
+    {
+      "id": "victoria-public-hall",
+      "name": "Victoria Public Hall",
+      "short": "Victoria Hall",
+      "type": "heritage",
+      "lat": 13.0817,
+      "lng": 80.2729,
+      "area": "Park Town",
+      "address": "Poonamallee High Road, Park Town, Chennai 600003",
+      "h": [
+        [
+          10,
+          17
+        ]
+      ],
+      "hours": "Exterior any time · the restored hall keeps about 10 am–5 pm, check before going",
+      "story": "Built in 1888 for Queen Victoria's jubilee, the city's first public hall: Swami Vivekananda spoke here and Madras saw its first film show in 1896. Restored next to Ripon Building.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "senate-house-university-of-madras",
+      "name": "Senate House, University of Madras",
+      "short": "Senate House",
+      "type": "heritage",
+      "lat": 13.0682,
+      "lng": 80.2826,
+      "area": "Chepauk",
+      "address": "Kamarajar Salai, Chepauk, Chennai 600005",
+      "h": [
+        [
+          9,
+          17
+        ]
+      ],
+      "days": {
+        "0": []
+      },
+      "hours": "View from the Marina road any time · campus about 9 am–5 pm, not Sundays",
+      "story": "Robert Chisholm's 1879 Indo-Saracenic masterpiece for the University of Madras, mixing Byzantine domes with Indian detail. Look from Kamarajar Salai across from the Marina.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "chepauk-palace",
+      "name": "Chepauk Palace",
+      "type": "heritage",
+      "lat": 13.0636,
+      "lng": 80.2808,
+      "area": "Chepauk",
+      "address": "Kamarajar Salai, Chepauk, Chennai 600005",
+      "h": [
+        [
+          6,
+          20
+        ]
+      ],
+      "hours": "Seen from outside · daylight is best",
+      "story": "Seat of the Nawab of Arcot from 1768 and the first Indo-Saracenic building in India, by Paul Benfield. Now government offices; admire the Kalas Mahal from the road.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "luz-church-mylapore",
+      "name": "Our Lady of Light Church (Luz Church)",
+      "short": "Luz Church",
+      "type": "heritage",
+      "lat": 13.0338,
+      "lng": 80.2617,
+      "area": "Mylapore",
+      "address": "Luz Church Road, Mylapore, Chennai 600004",
+      "h": [
+        [
+          6,
+          20
+        ]
+      ],
+      "hours": "About 6 am–8 pm",
+      "since": "1516",
+      "story": "Built by Portuguese friars in 1516, one of the oldest churches in Chennai, said to be named for a light that guided sailors ashore. Baroque gilt altar inside a quiet compound.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "madras-war-memorial",
+      "name": "Madras War Memorial (Victory War Memorial)",
+      "short": "War Memorial",
+      "type": "heritage",
+      "lat": 13.0748,
+      "lng": 80.2878,
+      "area": "Marina, north end",
+      "address": "Kamarajar Salai and Flag Staff Road, Chennai 600009",
+      "h": [
+        [
+          6,
+          20
+        ]
+      ],
+      "hours": "Seen from outside any time",
+      "story": "The 1930s cenotaph at the start of the Marina, first raised for the World War dead and later for those of the Second World War. Wreaths are laid here on Remembrance Day.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "chennai-rail-museum",
+      "name": "Regional Rail Museum, Perambur",
+      "short": "Rail Museum",
+      "type": "heritage",
+      "lat": 13.1044,
+      "lng": 80.2208,
+      "area": "Perambur (ICF)",
+      "address": "New Avadi Road, ICF, Villivakkam, Chennai 600038",
+      "h": [
+        [
+          10,
+          17.5
+        ]
+      ],
+      "days": {
+        "1": []
+      },
+      "hours": "About 10 am–5:30 pm · closed on Mondays",
+      "story": "Opened in 2002 beside the Integral Coach Factory: steam engines, a fireless loco, the Fairy Queen-era saloons and a toy train round the lawns. Good for families.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kovalam-beach",
+      "name": "Kovalam (Covelong) Beach",
+      "short": "Kovalam",
+      "type": "nature",
+      "trip": true,
+      "lat": 12.7891,
+      "lng": 80.2536,
+      "area": "East Coast Road, 40 km south",
+      "address": "Kovalam, Chengalpattu district 603112",
+      "h": [
+        [
+          6,
+          19
+        ]
+      ],
+      "hours": "Daylight hours; swimming is risky",
+      "story": "A fishing village on the ECR with a surf school, the old Dutch fort walls in the hotel grounds and a Dargah. Learn to surf here; the open sea has strong currents.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Thiruvanmiyur (MRTS), then an ECR bus, about 26 km"
+    },
+    {
+      "id": "muttukadu-boat-house",
+      "name": "Muttukadu Boat House",
+      "short": "Muttukadu",
+      "type": "nature",
+      "trip": true,
+      "lat": 12.8152,
+      "lng": 80.2433,
+      "area": "East Coast Road, 35 km south",
+      "address": "ECR, Muttukadu, Chengalpattu district 603112",
+      "h": [
+        [
+          9.5,
+          17.5
+        ]
+      ],
+      "hours": "About 9:30 am–5:30 pm",
+      "story": "TTDC boating on the backwater where the Buckingham Canal meets the sea: row, pedal and motor boats, with windsurfing and kayaking. Ten minutes from DakshinaChitra.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Thiruvanmiyur (MRTS), then an ECR bus, about 22 km"
+    },
+    {
+      "id": "thiruttani-murugan-temple",
+      "name": "Thiruttani Subramaniya Swamy Temple",
+      "short": "Thiruttani",
+      "type": "temple",
+      "trip": true,
+      "lat": 13.1747,
+      "lng": 79.6085,
+      "area": "Thiruttani, 85 km west",
+      "address": "Hill temple, Thiruttani, Tiruvallur district 631209",
+      "h": [
+        [
+          5.75,
+          21
+        ]
+      ],
+      "hours": "About 5:45 am–9 pm",
+      "story": "The fifth of Murugan's six abodes: 365 steps, one for each day of the year, up a hill above the town. On New Year's Eve pilgrims climb them singing through the night.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "veeraraghava-perumal-tiruvallur",
+      "name": "Veeraraghava Perumal Temple, Tiruvallur",
+      "short": "Veeraraghava",
+      "type": "temple",
+      "trip": true,
+      "lat": 13.1434,
+      "lng": 79.9094,
+      "area": "Tiruvallur, 45 km west",
+      "address": "Car Street, Tiruvallur 602001",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "hours": "About 6 am–noon and 4–8 pm",
+      "story": "A Divya Desam where Vishnu reclines as the healer, Vaidya Veeraraghava. Families bring the sick on new-moon days and offer salt and jaggery into the temple tank.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "periyapalayam-bhavani-amman",
+      "name": "Periyapalayam Bhavani Amman Temple",
+      "short": "Periyapalayam",
+      "type": "temple",
+      "trip": true,
+      "lat": 13.3327,
+      "lng": 80.0525,
+      "area": "Periyapalayam, 45 km north-west",
+      "address": "Periyapalayam, Tiruvallur district 601102",
+      "h": [
+        [
+          6,
+          13
+        ],
+        [
+          15,
+          20.5
+        ]
+      ],
+      "hours": "About 6 am–1 pm and 3–8:30 pm",
+      "story": "The village goddess on the Araniar river who draws lakhs on the Sundays of Aadi (July–August), when devotees walk dressed in neem leaves to fulfil vows.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Tiruvallur (West line), then a bus, about 25 km; Kavaraipettai (North line) is nearer"
+    },
+    {
+      "id": "thiruvalangadu-vadaranyeswarar",
+      "name": "Thiruvalangadu Vadaranyeswarar Temple",
+      "short": "Thiruvalangadu",
+      "type": "temple",
+      "trip": true,
+      "lat": 13.1271,
+      "lng": 79.7744,
+      "area": "Thiruvalangadu, 60 km west",
+      "address": "Thiruvalangadu, Tiruvallur district 631210",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "hours": "About 6 am–noon and 4–8 pm",
+      "story": "The Ratna Sabha, the hall of gems, one of Nataraja's five dance halls, where Shiva out-danced Kali. Karaikkal Ammaiyar, the saint-poet, is said to have attained grace here.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "thiruporur-kandaswamy-temple",
+      "name": "Thiruporur Kandaswamy Temple",
+      "short": "Thiruporur",
+      "type": "temple",
+      "trip": true,
+      "lat": 12.7255,
+      "lng": 80.1895,
+      "area": "Thiruporur, OMR, 45 km south",
+      "address": "Thiruporur, Chengalpattu district 603110",
+      "h": [
+        [
+          6,
+          12.5
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 6 am–12:30 pm and 4–9 pm",
+      "story": "Murugan as the victor of the battle, rebuilt by Chidambara Swamigal in the 1600s with a tank beside it. A short hop on the way to Mamallapuram along OMR.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Thiruvanmiyur (MRTS), then an OMR bus, about 30 km"
+    },
+    {
+      "id": "thirukalukundram-vedagiriswarar",
+      "name": "Thirukalukundram Vedagiriswarar Temple",
+      "short": "Thirukalukundram",
+      "type": "temple",
+      "trip": true,
+      "lat": 12.6098,
+      "lng": 80.0616,
+      "area": "Thirukalukundram, 15 km from Mamallapuram",
+      "address": "Vedagiri hill, Thirukalukundram, Chengalpattu district 603109",
+      "h": [
+        [
+          8,
+          13
+        ],
+        [
+          16,
+          19
+        ]
+      ],
+      "hours": "Hill shrine about 8 am–1 pm and 4–7 pm",
+      "story": "A Shiva shrine on Vedagiri hill, 500 steps up, famous for the two kites that came to be fed at noon. The town tank sees a conch appear once in about twelve years.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Chengalpattu (South line), then a bus, about 15 km"
+    },
+    {
+      "id": "tiger-cave-saluvankuppam",
+      "name": "Tiger Cave, Saluvankuppam",
+      "short": "Tiger Cave",
+      "type": "heritage",
+      "trip": true,
+      "lat": 12.6524,
+      "lng": 80.2158,
+      "area": "Saluvankuppam, 5 km north of Mamallapuram",
+      "address": "Saluvankuppam, ECR, Chengalpattu district 603104",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "About 6 am–6 pm",
+      "story": "A Pallava rock-cut shrine ringed by eleven carved tiger heads, beside the sea. Excavations here found an older Murugan temple of the Sangam age under the sand.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Chengalpattu (South line), then a Mamallapuram bus and an auto, about 32 km"
+    },
+    {
+      "id": "alamparai-fort",
+      "name": "Alamparai Fort",
+      "short": "Alamparai",
+      "type": "heritage",
+      "trip": true,
+      "lat": 12.2688,
+      "lng": 80.0028,
+      "area": "Kadapakkam, ECR, 100 km south",
+      "address": "Kadapakkam, Chengalpattu district 603304",
+      "h": [
+        [
+          7,
+          18
+        ]
+      ],
+      "hours": "Open grounds · daylight hours",
+      "story": "Ruins of a 17th-century Mughal fort and port on the backwater, gifted to Dupleix in 1750 and wrecked by the British in 1760. Crumbling walls, sand dunes and a quiet sunset.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "No train: an ECR bus towards Puducherry to Kadapakkam, then an auto"
+    },
+    {
+      "id": "pulicat-dutch-cemetery",
+      "name": "Pulicat Dutch Cemetery",
+      "short": "Dutch Cemetery",
+      "type": "heritage",
+      "trip": true,
+      "lat": 13.4182,
+      "lng": 80.3176,
+      "area": "Pulicat, 60 km north",
+      "address": "Pulicat (Pazhaverkadu), Tiruvallur district 601205",
+      "h": [
+        [
+          9,
+          17
+        ]
+      ],
+      "hours": "About 9 am–5 pm, ASI site",
+      "story": "Carved tombs of the Dutch from 1631 to 1655, when Pulicat was the capital of Dutch Coromandel. Skulls and crossbones on the gravestones; the lake and flamingos are nearby.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Ponneri (North line), then a bus to Pulicat, about 20 km"
+    },
+    {
+      "id": "attirampakkam-prehistoric-site",
+      "name": "Attirampakkam Prehistoric Site",
+      "short": "Attirampakkam",
+      "type": "heritage",
+      "trip": true,
+      "lat": 13.2312,
+      "lng": 79.8873,
+      "area": "Kortallaiyar river, 60 km north-west",
+      "address": "Attirampakkam, Tiruvallur district 631402",
+      "h": [
+        [
+          8,
+          17
+        ]
+      ],
+      "hours": "Open field site · daylight",
+      "story": "Stone hand-axes here are dated to about 1.5 million years, among the oldest in India. The trenches are mostly filled in; see the tools at the Egmore museum first.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Tiruvallur (West line), then a bus towards Poondi, about 12 km"
+    },
+    {
+      "id": "kakada-ramprasad-sowcarpet",
+      "name": "Kakada Ramprasad",
+      "type": "sweet",
+      "lat": 13.0927,
+      "lng": 80.2816,
+      "area": "Sowcarpet",
+      "address": "Mint Street, Sowcarpet, Chennai 600079",
+      "h": [
+        [
+          9,
+          23
+        ]
+      ],
+      "hours": "About 9 am–11 pm",
+      "since": "1956",
+      "diet": "veg",
+      "story": "Marwari sweets and chaat in the heart of Sowcarpet: kesar badam milk, kachori, pav bhaji and the famous kulfi. Busiest after dark when Mint Street fills with food stalls.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "nair-mess-chepauk",
+      "name": "Nair Mess",
+      "type": "meal",
+      "lat": 13.0641,
+      "lng": 80.2783,
+      "area": "Chepauk",
+      "address": "Mohammed Abdullah 2nd Street, Chepauk, Chennai 600005",
+      "h": [
+        [
+          12,
+          15.5
+        ]
+      ],
+      "days": {
+        "0": []
+      },
+      "hours": "Lunch about noon–3:30 pm · closed on Sundays",
+      "story": "A no-frills mess near the cricket ground, running since the 1960s and famous for unlimited meals with fish fry, mutton and Kerala-style sides. Expect to share a table and queue.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "diet": "nonveg"
+    },
+    {
+      "id": "atho-burma-bazaar",
+      "name": "Atho stalls, Burma Bazaar",
+      "short": "Burmese atho",
+      "type": "meal",
+      "lat": 13.0907,
+      "lng": 80.2876,
+      "area": "Parry’s, near Beach station",
+      "address": "Second Line Beach Road, George Town, Chennai 600001",
+      "h": [
+        [
+          16,
+          22
+        ]
+      ],
+      "hours": "Evenings about 4–10 pm",
+      "story": "Street stalls run by Burmese-Tamil families who came home from Myanmar in the 1960s: atho noodles tossed with cabbage and onion, mohinga and bejo. A taste of Chennai’s Burma link.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ttdc-mamallapuram-beach-resort",
+      "name": "TTDC Hotel Tamil Nadu Beach Resort, Mamallapuram",
+      "short": "TTDC Mamallapuram",
+      "type": "stay",
+      "trip": true,
+      "lat": 12.6252,
+      "lng": 80.1964,
+      "area": "Mamallapuram, 55 km south",
+      "address": "Shore Temple Road area, Mamallapuram 603104",
+      "h": [
+        [
+          0,
+          24
+        ]
+      ],
+      "hours": "Hotel · 24-hour reception",
+      "story": "The state tourism resort a walk from the Shore Temple, with cottages under casuarinas. Book on ttdconline.com; an easy base for the Mamallapuram and Thirukalukundram trip.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Chengalpattu (South line), then a bus to Mamallapuram, about 30 km"
     }
   ],
   "cities": [

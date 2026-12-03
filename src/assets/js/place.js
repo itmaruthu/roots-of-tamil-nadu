@@ -52,6 +52,8 @@ async function init() {
     live.className = `live status--${st.state}`;
     live.textContent = `Now in ${cityName}: ${st.text}`;
     document.querySelector(`#hours tr[data-day="${day}"]`)?.classList.add('is-today');
+    const pill = document.querySelector('.closed-pill');
+    if (pill) pill.classList.toggle('is-today', pill.dataset.closed.split(' ').includes(String(day)));
   };
   tick();
   setInterval(tick, 60_000);

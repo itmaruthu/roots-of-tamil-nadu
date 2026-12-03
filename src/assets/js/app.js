@@ -1,6 +1,8 @@
 // Home page: 24-hour clock, filters, live list, real-coordinate map, day planner and host demo.
 import { el, icon, $, $$, store, prefersReducedMotion, spriteUrl } from './modules/dom.js';
-import { DAYS_SHORT, nowInMadurai, isOpen, status, hoursFor, is24h, formatHour } from './modules/hours.js';
+import { DAYS, DAYS_SHORT, nowInMadurai, isOpen, status, hoursFor, is24h, formatHour, closedLabel, closedDays } from './modules/hours.js';
+import { railFor } from './modules/rail.js';
+import { TRAIN_DAYS } from './modules/traindays.js';
 import { TYPES, GROUPS, groupOf, imageSrc, directionsUrl, busUrl } from './modules/catalog.js';
 import { distanceKm, formatKm, MEENAKSHI, VIEWS, FOCUS, focusCity } from './modules/geo.js';
 import { setupFor, nearestCity } from './modules/cities.js';
@@ -23,7 +25,7 @@ const state = {
   // The clock opens on the time in Madurai right now and follows it (live) until the visitor moves it.
   day: now.day, hour: Math.round(now.hour * 60) / 60, live: true, filter: 'all', view: 'region',
   tab: 'open', showAll: false, tilt: store.get('roots-3d', true),
-  selected: 'meenakshi-amman-temple', plan: store.get('roots-plan', []), me: null, timer: null
+  selected: 'meenakshi-amman-temple', plan: store.get('roots-plan', []), trainDay: store.get('roots-trainday', null), me: null, timer: null
 };
 
 init().catch((err) => {
@@ -104,6 +106,7 @@ function showCity() {
   $('#city-chips').replaceChildren(...regions.map((r) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(r.id === city.id),
     on: { click: () => { if (r.id !== city.id) goCity(r.id); } } }, r.name, count(r.id) ? el('span', { class: 'n' }, count(r.id)) : '')));
   $('#city-locate').addEventListener('click', () => locate(false));
+  renderTrainDays();
 }
 // If the visitor has already allowed location for this site, look once quietly and move to the city they are in.
 async function autoLocate() {
@@ -178,7 +181,7 @@ function buildControls() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.live) { syncNow(); render(); } });
   $('#play').addEventListener('click', togglePlay);
   $('#near-me').addEventListener('click', () => locate(false));
-  $('#clear-plan').addEventListener('click', () => { state.plan = []; store.set('roots-plan', []); render(); });
+  $('#clear-plan').addEventListener('click', () => { state.plan = []; store.set('roots-plan', []); setTrainDay(null); render(); });
 }
 
 function setFilter(f) { state.filter = f; state.showAll = false; render(); }
@@ -403,6 +406,8 @@ function card(p, isOn) {
     el('h4', { class: 'ptile-name' }, el('a', { href: PLACE_URL(p.id), on: { click: (e) => e.stopPropagation() } }, p.name)),
     el('p', { class: 'ptile-meta' }, icon(p.type), `${TYPES[p.type].label}${dist ? ` · ${dist}` : ''}`,
       p.diet ? el('span', { class: `badge badge--${p.diet}` }, p.diet === 'veg' ? 'Veg' : 'Non-veg') : null),
+    railLine(p, 'ptile-rail'),
+    closedPill(p, 'ptile-closed'),
     el('div', { class: 'ptile-actions' },
       el('a', { class: 'iconbtn', href: directionsUrl(p), target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Directions to ${p.name}`, on: { click: (e) => e.stopPropagation() } }, icon('route'), 'Go'),
       el('a', { class: 'iconbtn', href: PLACE_URL(p.id) + '#bus', 'aria-label': `Buses to ${p.name}`, on: { click: (e) => e.stopPropagation() } }, icon('bus'), 'Bus'),
@@ -421,11 +426,28 @@ function renderSpot() {
     el('b', {}, p.name),
     el('span', { class: `status status--${st.state}` }, st.text),
     el('span', { class: 'note' }, p.area, distanceNote(p, ' · ', setup.fromLong)),
+    closedPill(p, 'closed-pill'),
+    railLine(p, 'note spot-rail', true),
     el('div', { class: 'spot-actions' },
       el('a', { class: 'btn', href: directionsUrl(p), target: '_blank', rel: 'noopener noreferrer' }, icon('route'), 'Directions'),
       el('a', { class: 'btn btn--ghost', href: busUrl(p), target: '_blank', rel: 'noopener noreferrer' }, icon('bus'), 'Bus route'),
       el('a', { class: 'btn btn--ghost', href: PLACE_URL(p.id) }, 'Story & hours', icon('arrow')))
   );
+}
+
+/** "Closed Fridays", filled in when today is the closed day. */
+function closedPill(p, cls) {
+  const label = closedLabel(p);
+  if (!label) return null;
+  const today = closedDays(p).includes(state.day);
+  return el('span', { class: `${cls}${today ? ' is-today' : ''}` }, today ? `${label} · today` : label);
+}
+
+/** Nearest Chennai station (or the place's own train note). */
+function railLine(p, cls, long = false) {
+  const r = railFor(p);
+  if (!r) return null;
+  return el('span', { class: cls, title: r.long }, icon('train'), long ? `By train: ${r.long}` : r.short);
 }
 
 function distanceNote(p, sep, label) {
@@ -437,10 +459,40 @@ function distanceNote(p, sep, label) {
 function togglePlan(id) {
   state.plan = state.plan.includes(id) ? state.plan.filter((x) => x !== id) : [...state.plan, id];
   store.set('roots-plan', state.plan);
+  setTrainDay(null);
   render();
 }
 
+const trainDays = () => TRAIN_DAYS[city.id] || [];
+const stopsOf = (td) => td.steps.filter((x) => x.id).map((x) => x.id);
+function setTrainDay(id) { state.trainDay = id; store.set('roots-trainday', id); }
+/** The ready-made train day the plan still matches, if any. */
+function activeTrainDay() {
+  const td = trainDays().find((x) => x.id === state.trainDay);
+  if (!td) return null;
+  const ids = stopsOf(td);
+  return ids.length === state.plan.length && ids.every((id) => state.plan.includes(id)) ? td : null;
+}
+function renderTrainDays() {
+  const list = trainDays();
+  $('#traindays').hidden = !list.length;
+  const active = activeTrainDay();
+  $('#traindays-list').replaceChildren(...list.map((td) => el('button', {
+    type: 'button', class: 'trainday', 'aria-pressed': String(active === td),
+    on: { click: () => {
+      if (activeTrainDay() === td) { state.plan = []; setTrainDay(null); }
+      else { state.plan = stopsOf(td); setTrainDay(td.id); }
+      store.set('roots-plan', state.plan);
+      render();
+      $('#plan-title').scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    } }
+  }, el('b', {}, td.name), el('small', {}, td.avoid ? `${td.sub} · not on ${td.avoid.map((d) => DAYS_SHORT[d]).join(', ')}` : td.sub))));
+}
+
 function renderPlan() {
+  renderTrainDays();
+  const td = activeTrainDay();
+  if (td) { renderTrainPlan(td); return; }
   const items = state.plan.map((id) => state.places.find((p) => p.id === id)).filter(Boolean);
   const first = (p) => { const h = hoursFor(p, state.day); return is24h(h) ? -1 : h.length ? h[0][0] : 99; };
   items.sort((a, b) => first(a) - first(b));
@@ -451,6 +503,24 @@ function renderPlan() {
   }));
   $('#plan-empty').hidden = items.length > 0;
   $('#clear-plan').hidden = items.length === 0;
+}
+
+/** A train day in order: stops with their times, and the train or walking legs between them. */
+function renderTrainPlan(td) {
+  const rows = [];
+  if (td.avoid?.includes(state.day)) rows.push(el('li', { class: 'plan-warn' }, `Not today: ${td.name.split(' by ')[0]} is shut on ${DAYS[state.day]}s. Move the clock to another day.`));
+  for (const step of td.steps) {
+    if (step.leg) { rows.push(el('li', { class: 'plan-leg' }, icon(/^Walk/.test(step.leg) ? 'route' : 'train'), el('span', {}, step.leg))); continue; }
+    const p = state.places.find((x) => x.id === step.id);
+    if (!p) continue;
+    const shut = !hoursFor(p, state.day).length;
+    rows.push(el('li', { dataset: { group: groupOf(p) } }, el('span', { class: 'pt' }, step.at), icon(p.type),
+      el('span', { class: 'plan-stop' }, el('a', { href: PLACE_URL(p.id) }, p.short || p.name),
+        el('small', {}, shut ? `Closed on ${DAYS[state.day]}s` : step.note))));
+  }
+  $('#plan-list').replaceChildren(...rows);
+  $('#plan-empty').hidden = true;
+  $('#clear-plan').hidden = false;
 }
 
 /** Images that failed before this module loaded (CSP forbids inline onerror). */
