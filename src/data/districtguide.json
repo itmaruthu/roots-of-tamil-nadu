@@ -64,7 +64,7 @@
       "street": [["Hogenakkal fish fry", "River fish fried on the bank after a coracle ride"]],
       "stay": [["TTDC Hotel Tamil Nadu, Hogenakkal", "By the falls"]],
       "museum": [["Government Museum, Dharmapuri", "Hero stones and sculpture of the region"]],
-      "archaeology": [["Hero stones (nadukal) of Dharmapuri", "Memorial stones for warriors, scattered across the district"]],
+      "archaeology": [["Hero stones (nadukal) of Dharmapuri", "Memorial stones for warriors, scattered across the district"], ["Boothinatham", "A recent state excavation in the Thenpennai basin with Iron Age remains"]],
       "dam": [["Hogenakkal Falls", "The Kaveri thundering through rock; ride a coracle"], ["Thoppaiyar dam", "On the road to Salem"]],
       "market": [["Dharmapuri tamarind and mango markets", "In season, lorries of fruit"]]
     },
@@ -122,7 +122,7 @@
     "krishnagiri": {
       "street": [["Fresh mango in season", "Roadside stalls from April to June"]],
       "museum": [["Government Museum, Krishnagiri", "Rock art, hero stones and finds"]],
-      "archaeology": [["Mallachandram dolmens", "Iron Age megalithic burial sites on the hill"], ["Krishnagiri fort", "Ruins over the town"], ["Rayakottai fort", "Hill fort of the Mysore wars"]],
+      "archaeology": [["Mallachandram dolmens", "Iron Age megalithic burial sites on the hill"], ["Krishnagiri fort", "Ruins over the town"], ["Rayakottai fort", "Hill fort of the Mysore wars"], ["Mayiladumparai", "Iron objects here are dated to about 2172 BCE, making it the oldest Iron Age site found in India so far. Rock paintings and megalithic burials on the hill too"]],
       "dam": [["Krishnagiri (KRP) Dam", "Picnic park on the Thenpennai"], ["Kelavarapalli dam, Hosur", "Near the Karnataka border"]],
       "market": [["Krishnagiri mango market", "The mango capital of Tamil Nadu"], ["Hosur flower market", "Roses grown for export"]]
     },
@@ -178,7 +178,7 @@
       "eat": [["Chettinad and Pudukkottai meals", "Mutton and fish gravies in town messes"]],
       "stay": [["Chidambara Vilas, Kadiapatti", "A restored Chettinad mansion hotel"]],
       "museum": [["Government Museum, Pudukkottai", "One of the state's best: sculpture, bronzes and natural history"]],
-      "archaeology": [["Sittanavasal", "Jain cave with painted ceilings"], ["Kudumiyanmalai", "Rock-cut temple with a music inscription"], ["Narthamalai", "Vijayalaya Choleeswaram, an early Chola temple"], ["Kodumbalur Moovar Koil", "9th-century twin vimanas"], ["Thirumayam Fort", "Hill fort with rock-cut shrines"]],
+      "archaeology": [["Sittanavasal", "Jain cave with painted ceilings"], ["Kudumiyanmalai", "Rock-cut temple with a music inscription"], ["Narthamalai", "Vijayalaya Choleeswaram, an early Chola temple"], ["Kodumbalur Moovar Koil", "9th-century twin vimanas"], ["Thirumayam Fort", "Hill fort with rock-cut shrines"], ["Porpanaikottai", "A Sangam-age fortified settlement with a brick fort wall and moat: glass bangles, beads, roof tiles, gold ornament pieces and black-and-red ware"]],
       "beach": [["Muthukuda beach", "Mangroves and a quiet shore near Aranthangi"]],
       "dam": [["Pudukkottai tanks", "Old irrigation tanks full of birds in winter"]]
     },
@@ -213,7 +213,7 @@
       "eat": [["Chettinad meals in Karaikudi", "Pepper chicken, kola urundai and nandu (crab)"], ["The Bangala, Karaikudi", "Chettinad lunch in a heritage bungalow, by booking"]],
       "stay": [["The Bangala, Karaikudi", "Heritage hotel"], ["Visalam, Kanadukathan", "Restored 1930s Chettinad mansion"]],
       "museum": [["Keeladi Museum", "Finds from the Sangam-age town on the Vaigai"]],
-      "archaeology": [["Keeladi excavation", "A Sangam-era urban settlement"], ["Chettinad mansions, Kanadukathan", "Palatial merchant homes"], ["Sivaganga Palace", "Seat of Velu Nachiyar"]],
+      "archaeology": [["Keeladi excavation", "A Sangam-age urban settlement on the Vaigai: brick houses, drains, ring wells, dice, gold ornaments and pottery with Tamil-Brahmi letters dated to about the 6th century BCE. Ten seasons of digging since 2014; the museum stands beside it"], ["Chettinad mansions, Kanadukathan", "Palatial merchant homes"], ["Sivaganga Palace", "Seat of Velu Nachiyar"], ["Kondagai", "The burial ground of the Keeladi cluster, 2 km away: urns with skeletons, offering pots and iron objects tell how the people of the Vaigai town buried their dead"], ["Agaram", "Part of the Keeladi cluster: houses, ring wells, a gold coin and ornaments, beads and Tamil-Brahmi-scratched pottery from the Sangam age"], ["Manalur", "Part of the Keeladi cluster on the Vaigai: brick structures and a furnace that suggest a working, industrial settlement"]],
       "dam": [["Vettangudi Bird Sanctuary", "Winter nesting of storks and herons"]],
       "market": [["Karaikudi antique market", "Old doors, lamps, china and Burma teak"]],
       "shopping": [["Athangudi tiles", "Handmade tiles, watch them being made"], ["Kandangi sarees", "GI-tagged Chettinad cotton"], ["Chettinad kottan baskets", "Palm-leaf baskets, GI-tagged"]]
@@ -266,7 +266,7 @@
       "street": [["Iruttu Kadai halwa", "The 'dark shop' by Nellaiappar temple, open in the evening only"], ["Tirunelveli halwa shops", "Wheat halwa all along the temple streets"]],
       "eat": [["Nellai meals", "Sodhi (coconut milk curry) and halwa"]],
       "museum": [["Government Museum, Tirunelveli", "Sculpture and bronzes"]],
-      "archaeology": [["Nellaiappar Temple", "Musical pillars and twin shrines"], ["Krishnapuram Venkatachalapathy Temple", "Some of the finest Nayak sculpture"]],
+      "archaeology": [["Nellaiappar Temple", "Musical pillars and twin shrines"], ["Krishnapuram Venkatachalapathy Temple", "Some of the finest Nayak sculpture"], ["Thulukkarpatti", "An ancient settlement on the Nambiyar river: over 2,000 pottery pieces with graffiti marks, some with Tamil-Brahmi letters, plus beads and iron objects"]],
       "beach": [["Uvari beach", "A clean beach with a famous church and temple"]],
       "dam": [["Papanasam dam and Agasthiyar Falls", "In the Ghats"], ["Manimuthar dam and falls", "On the way to Manjolai tea estates"], ["Kalakkad Mundanthurai Tiger Reserve", "Forests of the southern Ghats"]],
       "market": [["Tirunelveli Town market", "Bananas, palm products and vegetables"]],
@@ -286,14 +286,14 @@
     },
     "tiruvallur": {
       "street": [["Pulicat prawns and fish fry", "At the lagoon village"]],
-      "archaeology": [["Attirampakkam", "Stone tools 1.5 million years old"], ["Gudiyam caves", "Prehistoric rock shelters"], ["Pulicat Dutch cemetery", "Ornate 17th-century tombs"], ["Tiruttani hill temple", "One of Murugan's six abodes"]],
+      "archaeology": [["Attirampakkam", "Stone tools 1.5 million years old"], ["Gudiyam caves", "Prehistoric rock shelters"], ["Pulicat Dutch cemetery", "Ornate 17th-century tombs"], ["Tiruttani hill temple", "One of Murugan's six abodes"], ["Pattaraiperumbudur", "Layers from the Stone Age through the Iron Age to early history on the Kosasthalaiyar: stone tools, a terracotta ring well, ivory, glass beads and pottery with Tamil-Brahmi letters and a ship symbol"]],
       "beach": [["Pulicat beach", "Between the lagoon and the sea"]],
       "dam": [["Pulicat Lake", "Flamingos in winter"], ["Poondi reservoir", "Sathyamurthy Sagar"], ["Puzhal Lake", "Red Hills reservoir"]]
     },
     "tiruvannamalai": {
       "street": [["Girivalam snacks", "Tea, vadai and buttermilk along the 14 km path round the hill"]],
       "eat": [["Pilgrim cafes near Ramana Ashram", "Simple vegetarian food for walkers"]],
-      "archaeology": [["Annamalaiyar Temple", "One of the largest temples in India"], ["Ramana Maharshi's Virupaksha cave", "On the hill"], ["Padavedu temples", "Ruins in the Jawadhu foothills"]],
+      "archaeology": [["Annamalaiyar Temple", "One of the largest temples in India"], ["Ramana Maharshi's Virupaksha cave", "On the hill"], ["Padavedu temples", "Ruins in the Jawadhu foothills"], ["Kilnamandi", "An Iron Age burial ground near Vandavasi: stone sarcophagi in cist graves, iron blades and axes, carnelian beads and offering pots. One sample is dated to about 1692 BCE"]],
       "dam": [["Sathanur Dam", "Park and crocodile farm"], ["Bheema falls, Jawadhu hills", "Best after the rains"]],
       "shopping": [["Arani silk sarees", "From the silk town of Arani"]]
     },
