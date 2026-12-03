@@ -24,7 +24,7 @@ const state = {
   places: [], moments: [],
   // The clock opens on the time in Madurai right now and follows it (live) until the visitor moves it.
   day: now.day, hour: Math.round(now.hour * 60) / 60, live: true, filter: 'all', view: 'region',
-  tab: 'open', showAll: false, tilt: store.get('roots-3d', true),
+  tab: 'open', showAll: false, tilt: store.get('roots-mapstyle', 'street') === '3d',
   selected: 'meenakshi-amman-temple', plan: store.get('roots-plan', []), trainDay: store.get('roots-trainday', null), me: null, timer: null
 };
 
@@ -99,7 +99,7 @@ function showCity() {
   if (others) { $('#beyond-count').textContent = String(total); $('#beyond-cities').textContent = String(others); }
   $('#map-svg').setAttribute('aria-label', `Map of ${city.name} with places marked at their real locations`);
   const note = $('#map-note');
-  note.textContent = `Every place stands at its real coordinates. In 3D, drag to turn the map, pinch or press + and − to zoom, and move the clock to see the city by day and night. Tower heights and hills are drawn for effect, not to scale. ${setup.note}`;
+  note.textContent = `Every place stands at its real coordinates. The street map is Leaflet on OpenStreetMap (no API key): click it once to zoom with the wheel. In 3D, drag to turn the map, pinch or press + and − to zoom, and move the clock to see the city by day and night. Tower heights and hills are drawn for effect, not to scale. ${setup.note}`;
   const why = new URLSearchParams(location.search).get('why');
   $('#city-why').textContent = why === 'here' ? ` · because you are in ${city.name} now` : '';
   const count = (id) => id === city.id ? state.places.length : null;
@@ -149,7 +149,7 @@ function buildControls() {
   const legend = $('#legend');
   for (const [type, t] of Object.entries(TYPES)) legend.append(el('span', { dataset: { group: t.group } }, icon(type), t.label));
 
-  const set3d = (on) => { state.tilt = on; store.set('roots-3d', on); render(); };
+  const set3d = (on) => { state.tilt = on; store.set('roots-mapstyle', on ? '3d' : 'street'); render(); };
   $('#mode-3d').addEventListener('click', () => set3d(true));
   $('#mode-2d').addEventListener('click', () => set3d(false));
   let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(render, 150); });
@@ -345,30 +345,45 @@ function render() {
   liveWait.update();
 }
 
-// The map: real 3D (WebGL) when 3D is chosen and the browser can draw it; the flat SVG plan otherwise.
-// The 3D code loads only when the map is near the screen, so the rest of the page is not slowed by it.
+// The map: a Leaflet street map on OpenStreetMap tiles by default, or real 3D (WebGL) when 3D is chosen.
+// Each loads only when the map is near the screen. If neither can load, the drawn SVG plan stands in.
 let map3d = null, map3dState = 'idle';
+let street = null, streetState = 'idle';
+function whenNear(fn) {
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '900px' });
+    io.observe($('#map'));
+  } else fn();
+}
 function drawStage(vis) {
   const flat = $('#map-svg');
   const opts = { places: vis, view: state.view, selected: state.selected, isOpen: open, me: state.me, onSelect: (id) => select(id, true) };
   if (state.tilt && map3dState === 'idle') {
     map3dState = 'waiting';
-    const start = () => {
+    whenNear(() => {
       map3dState = 'loading';
       import('./modules/map3d.js').then((m) => { map3d = m.createMap3d($('.map-stage'), flat); map3dState = 'ready'; render(); })
-        .catch((err) => { console.warn('3D map not available, showing the drawn map instead.', err); map3dState = 'failed'; render(); });
-    };
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '900px' });
-      io.observe($('#map'));
-    } else start();
+        .catch((err) => { console.warn('3D map not available, showing the street map instead.', err); map3dState = 'failed'; render(); });
+    });
+  }
+  if (!state.tilt && streetState === 'idle') {
+    streetState = 'waiting';
+    whenNear(() => {
+      streetState = 'loading';
+      import('./modules/streetmap.js').then((m) => m.createStreetMap($('.map-stage'))).then((s) => { street = s; streetState = 'ready'; render(); })
+        .catch((err) => { console.warn('Street map not available, showing the drawn map instead.', err); streetState = 'failed'; render(); });
+    });
   }
   const use3d = state.tilt && map3dState === 'ready';
+  const useStreet = !use3d && streetState === 'ready' && (!state.tilt || map3dState === 'failed');
   map3d?.show(use3d);
-  flat.toggleAttribute('hidden', use3d);
+  street?.show(useStreet);
+  flat.toggleAttribute('hidden', use3d || useStreet);
   $('#map').classList.toggle('is-webgl', use3d);
+  $('#map').classList.toggle('is-street', useStreet);
   if (use3d) map3d.update({ ...opts, hour: state.hour });
-  else drawMap(flat, { ...opts, tilt: state.tilt });
+  else if (useStreet) street.update(opts);
+  else drawMap(flat, { ...opts, tilt: false });
 }
 
 function select(id, fromMap) {
@@ -444,7 +459,7 @@ function renderSpot() {
   if (!p) { spot.replaceChildren(); return; }
   const st = status(p, state.day, state.hour);
   spot.dataset.group = groupOf(p);
-  spot.replaceChildren(
+  spot.replaceChildren(...[
     thumb(p, 'tile', 480),
     el('b', {}, p.name),
     el('span', { class: `status status--${st.state}` }, st.text),
@@ -455,7 +470,7 @@ function renderSpot() {
       el('a', { class: 'btn', href: directionsUrl(p), target: '_blank', rel: 'noopener noreferrer' }, icon('route'), 'Directions'),
       el('a', { class: 'btn btn--ghost', href: busUrl(p), target: '_blank', rel: 'noopener noreferrer' }, icon('bus'), 'Bus route'),
       el('a', { class: 'btn btn--ghost', href: PLACE_URL(p.id) }, 'Story & hours', icon('arrow')))
-  );
+  ].filter(Boolean));
 }
 
 /** "Closed Fridays", filled in when today is the closed day. */

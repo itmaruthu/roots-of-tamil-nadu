@@ -92,6 +92,10 @@ or edit `siteUrl` in `site.config.json`. Also put your team's address in `public
 
 On the Aatruppadai page the guide can be asked aloud and can read its answers aloud. Both use the browser's own speech service (SpeechRecognition and speechSynthesis), in Tamil or English after the page language; nothing is sent by Roots itself. Browsers without speech recognition simply show the typing box.
 
+## Street map
+
+The Explore map opens on a street map: [Leaflet](https://leafletjs.com) 1.9.4 (BSD-2-Clause, self-hosted in `src/assets/js/vendor/leaflet/`) on OpenStreetMap tiles from `tile.openstreetmap.org`. No API key or account is needed; the map credits OpenStreetMap contributors as the tile licence requires. The tiles are the site's only third-party requests, allowed in the CSP `img-src`. For heavy production traffic, move to a tile provider or self-hosted tiles, as the OpenStreetMap tile usage policy asks. If Leaflet cannot load, the drawn SVG map stands in.
+
 ## 3D map
 
 The Explore map is real 3D (WebGL): drag to turn, pinch or use the buttons to zoom, and the sun and moon follow the 24-hour clock. It uses three.js r170 (MIT), self-hosted in `src/assets/js/vendor/` so the site still makes no third-party requests; it loads only when the map nears the screen. Browsers without WebGL get the drawn SVG map. Places stand at their real coordinates; tower heights, hills and the river's width are stylised.
