@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-IN" data-langs="en ta" data-sprite="{{base}}assets/img/icons.svg">
+<head>
+{{head}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{header}}
+
+<main id="main" class="ext-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{base}}index.html">Roots of Tamil Nadu</a> › <span aria-current="page" data-ta="இன்னும் ஒரு நாள்">Stay longer</span></nav>
+
+    <header class="ext-hero">
+      <p class="eyebrow">Stay longer · <span lang="ta">இன்னும் ஒரு நாள்</span></p>
+      <h1 id="ext-title">Stay one more day</h1>
+      <p class="lead" data-ta="பெரும்பாலானோர் ஒரு கோயிலுக்காகவோ ஒரு மலைப் பிரதேசத்துக்காகவோ வந்து இரண்டு மூன்று நாட்களில் கிளம்பிவிடுகிறார்கள். எங்கே செல்கிறீர்கள் என்று சொல்லுங்கள்; ஒரு மணி நேரத் தொலைவில் என்ன இருக்கிறது என்று காட்டுகிறோம்.">Most visitors come to Tamil Nadu for one temple or one hill station and leave in two or three days. Tell us where you are going, and we will show you what is an hour away, and why it is worth one more night.</p>
+    </header>
+
+    <div class="ext-who" role="group" aria-label="Who is travelling">
+      <button type="button" data-who="roots" aria-pressed="false"><b data-ta="வெளிநாட்டுத் தமிழ்க் குடும்பம்">A Tamil family abroad</b><span data-ta="உங்கள் சொந்த ஊரையும் உறவுகளையும் தேடுங்கள்">Find your village and relatives</span></button>
+      <button type="button" data-who="abroad" aria-pressed="false"><b data-ta="வெளிநாட்டிலிருந்து வருகிறேன்">Visiting from abroad</b><span data-ta="யுனெஸ்கோ தளங்கள், கோயில்கள், மலைகள்">UNESCO sites, temples and hills</span></button>
+      <button type="button" data-who="state" aria-pressed="true"><b data-ta="வேறு மாநிலத்திலிருந்து">From another state</b><span data-ta="ஆன்மிகப் பயணத்தை நீட்டியுங்கள்">Make the pilgrimage a holiday</span></button>
+      <button type="button" data-who="tn" aria-pressed="false"><b data-ta="தமிழ்நாட்டில் வசிக்கிறேன்">I live in Tamil Nadu</b><span data-ta="உங்கள் மாவட்டத்திலிருந்து வார இறுதிப் பயணங்கள்">Weekends from your own district</span></button>
+    </div>
+
+    <div class="panel ext-roots" id="ext-roots" hidden>
+      <h2 data-ta="வேர்களைத் தேடி">Find your roots</h2>
+      <p data-ta="தமிழ்நாடு அரசின் வேர்களைத் தேடி திட்டத்துடன் இணைந்து: உங்கள் சொந்த ஊர், குலதெய்வக் கோயில், உறவினர்கள்; ஊரில் ஒரு நண்பர்; பிறகு மாநிலம் முழுக்க நீண்ட பயணம்.">Alongside the state's <i>Vergalai Thedi</i> (Reaching Your Roots) scheme: your native village, kuladeivam temple and relatives, a verified friend in the village, and then a longer trip across the state.</p>
+      <a class="btn" href="{{base}}roots.html" data-ta="என் ஊர்வருகையைத் திட்டமிடு">Plan my homecoming</a>
+    </div>
+
+    <form class="panel ext-form" id="ext-form">
+      <div class="field"><label for="ext-where" id="ext-where-l">Where are you going?</label><select id="ext-where"></select></div>
+      <div class="field" id="ext-days-f"><label for="ext-days" id="ext-days-l">Days you planned</label><select id="ext-days"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
+      <div class="field"><label for="ext-people" id="ext-people-l">People</label><select id="ext-people"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div>
+      <div class="field"><label for="ext-lang">Language · மொழி · भाषा</label><select id="ext-lang"></select></div>
+      <button class="btn" type="submit" id="ext-go">Show me what I would miss</button>
+    </form>
+    <p class="note ext-langnote">Page labels in Tamil, Hindi, Telugu, Kannada and Malayalam; the place notes are in English for now.</p>
+
+    <section class="ext-result" id="ext-result" hidden aria-live="polite"></section>
+  </div>
+</main>
+
+{{footer}}
+<script type="module" src="{{base}}assets/js/extend.js"></script>
+</body>
+</html>

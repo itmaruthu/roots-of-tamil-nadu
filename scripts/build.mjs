@@ -118,7 +118,7 @@ ${extra}`;
 
 // [link, English label, Tamil label]. The Tamil label shows on pages that offer the language switch.
 const NAV = [
-  ['roots.html', 'Find your roots', 'வேர்களைத் தேடி'], ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்'], ['aatruppadai.html', 'Aatruppadai', 'ஆற்றுப்படை'], ['districts.html', 'Districts', 'மாவட்டங்கள்'], ['index.html#clock', '24 hours', '24 மணி நேரம்'], ['index.html#explore', 'Map', 'வரைபடம்'],
+  ['roots.html', 'Find your roots', 'வேர்களைத் தேடி'], ['extend.html', 'Stay longer', 'இன்னும் ஒரு நாள்'], ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்'], ['aatruppadai.html', 'Aatruppadai', 'ஆற்றுப்படை'], ['districts.html', 'Districts', 'மாவட்டங்கள்'], ['index.html#clock', '24 hours', '24 மணி நேரம்'], ['index.html#explore', 'Map', 'வரைபடம்'],
   ['index.html#live', 'Live wait', 'காத்திருப்பு'], ['index.html#festivals', 'Festivals', 'திருவிழாக்கள்'], ['index.html#cabs', 'Cabs', 'வாடகை வண்டி'],
   ['dept.html', 'For the department', 'துறைக்கு'], ['join.html', 'List your place', 'இடத்தைச் சேர்க்க']
 ];
@@ -877,6 +877,17 @@ ${footer('')}
   }
   const sum = (k) => coverage.reduce((n, c) => n + c[k], 0);
   await writeFile(join(DIST, 'data', 'coverage.json'), JSON.stringify({ districts: coverage }));
+  // Stay longer: check every stop that looks like a place id really is one.
+  const extendData = JSON.parse(await readFile(join(SRC, 'data/extend.json'), 'utf8'));
+  const placeIds = new Set(allPlaces.map((p) => p.id));
+  for (const a of extendData.anchors) for (const s of [...a.core, ...a.ext.flatMap((x) => x.stops)])
+    if (/^[a-z0-9-]+$/.test(s) && !placeIds.has(s)) throw new Error(`extend.json: ${a.id} names unknown place ${s}`);
+  const extTpl = await readFile(join(SRC, 'templates/extend.html'), 'utf8');
+  await writeFile(join(DIST, 'extend.html'), fill(extTpl, {
+    base: '',
+    head: head({ title: 'Stay longer in Tamil Nadu: what is an hour from Madurai, Rameswaram, Tiruvannamalai, Velankanni and more | Roots of Tamil Nadu', description: 'Going to one temple or hill station? See what lies an hour away and why it is worth one more night: for visitors from abroad, from other states, and weekends for people in Tamil Nadu.', path: '/extend.html', base: '' }),
+    header: header(''), footer: footer('')
+  }));
   const deptTpl = await readFile(join(SRC, 'templates/dept.html'), 'utf8');
   await writeFile(join(DIST, 'dept.html'), fill(deptTpl, {
     base: '',
@@ -894,7 +905,7 @@ ${footer('')}
   }));
   for (const p of allPlaces) await writeFile(join(DIST, 'places', `${p.id}.html`), await renderPlace(p));
 
-  const urls = [{ loc: `${SITE}/`, pri: '1.0' }, { loc: `${SITE}/roots.html`, pri: '0.9' }, { loc: `${SITE}/aatruppadai.html`, pri: '0.8' }, { loc: `${SITE}/nanbar.html`, pri: '0.9' }, { loc: `${SITE}/health.html`, pri: '0.6' }, { loc: `${SITE}/districts.html`, pri: '0.8' }, { loc: `${SITE}/dept.html`, pri: '0.6' }, { loc: `${SITE}/join.html`, pri: '0.8' }, ...allPlaces.map((p) => ({ loc: placeUrl(p), pri: p.featured ? '0.9' : '0.7', img: p.image && absImage(p) }))];
+  const urls = [{ loc: `${SITE}/`, pri: '1.0' }, { loc: `${SITE}/roots.html`, pri: '0.9' }, { loc: `${SITE}/aatruppadai.html`, pri: '0.8' }, { loc: `${SITE}/nanbar.html`, pri: '0.9' }, { loc: `${SITE}/health.html`, pri: '0.6' }, { loc: `${SITE}/districts.html`, pri: '0.8' }, { loc: `${SITE}/dept.html`, pri: '0.6' }, { loc: `${SITE}/extend.html`, pri: '0.9' }, { loc: `${SITE}/join.html`, pri: '0.8' }, ...allPlaces.map((p) => ({ loc: placeUrl(p), pri: p.featured ? '0.9' : '0.7', img: p.image && absImage(p) }))];
   await writeFile(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${u.pri}</priority>${u.img ? `<image:image><image:loc>${esc(u.img)}</image:loc></image:image>` : ''}</url>`).join('\n')}
@@ -952,7 +963,7 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmo
   const v = hash.digest('hex').slice(0, 10);
   await rename(join(DIST, 'assets/js'), join(DIST, `assets/js-${v}`));
   await rename(join(DIST, 'assets/css'), join(DIST, `assets/css-${v}`));
-  const htmlFiles = ['index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'dept.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
+  const htmlFiles = ['index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'dept.html', 'extend.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
   htmlFiles.push(join(ROOT, '.preview', 'index.html'));
   for (const f of htmlFiles) {
     if (!existsSync(f)) continue;

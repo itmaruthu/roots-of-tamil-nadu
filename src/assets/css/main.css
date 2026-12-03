@@ -1238,3 +1238,46 @@ section[id] { scroll-margin-top: 84px; }
 .badge--ok { color: var(--leaf); border-color: var(--leaf); }
 .badge--pilot { color: var(--gold); border-color: var(--gold); }
 .home-more { margin-top: 14px; font-size: 15px; color: var(--muted); }
+
+/* Stay longer */
+.ext-page { padding-bottom: 72px; }
+.ext-hero { padding: 24px 0 8px; display: flex; flex-direction: column; gap: 12px; }
+.ext-hero h1 { font-size: clamp(34px, 5.5vw, 60px); text-wrap: balance; }
+.ext-who { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 24px 0 16px; }
+.ext-who button { text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+.ext-who button b { font-size: 17px; }
+.ext-who button span { color: var(--muted); font-size: 14px; }
+.ext-who button:hover { border-color: var(--accent); }
+.ext-who button[aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); padding: 15px; }
+.ext-form { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.ext-form .field { flex: 1 1 160px; }
+.ext-form .field:first-child { flex: 3 1 280px; }
+.ext-form .field[hidden] { display: none; }
+.ext-langnote { margin-top: 8px; }
+.ext-roots { align-items: flex-start; max-width: 70ch; }
+.ext-result { padding-top: 32px; scroll-margin-top: 80px; }
+.ext-out { display: flex; flex-direction: column; gap: 20px; }
+.ext-head h2 { font-size: clamp(28px, 4vw, 42px); margin-top: 4px; }
+.ext-usual { margin-top: 8px; color: var(--muted); max-width: 75ch; }
+.ext-usual b { color: var(--ink); }
+.ext-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.ext-card { border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.ext-card h3 { font: 600 22px/1.25 var(--font-display); }
+.ext-plus { font-weight: 700; color: var(--accent); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ext-why { color: var(--ink); }
+.ext-stops { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.ext-money { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; border-left: 4px solid var(--leaf); }
+.ext-money-big { font: 600 clamp(20px, 2.4vw, 26px)/1.3 var(--font-display); flex: 1 1 100%; }
+.ext-money .note { flex: 1 1 320px; }
+.ext-tips { margin: 0; padding-left: 18px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; max-width: 80ch; }
+.ext-sub { font-size: clamp(24px, 3vw, 32px); margin-top: 12px; }
+.ext-hidden { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.ext-hidden li { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; background: var(--surface); }
+.ext-hidden p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.doors-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.doors-list a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .2s var(--ease); }
+.doors-list a:hover { border-color: var(--accent); }
+.doors-list b { font: 600 21px/1.25 var(--font-display); }
+.doors-list span { color: var(--muted); font-size: 15px; }
+.doors-list span[lang] { color: var(--accent); font-size: 14px; }
+.doors-list em { margin-top: auto; padding-top: 6px; font-style: normal; font-weight: 600; color: var(--accent); }
