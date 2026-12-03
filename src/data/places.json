@@ -409,6 +409,7 @@
     },
     {
       "id": "gandhi-memorial-museum",
+      "kind": "museum",
       "name": "Gandhi Memorial Museum",
       "type": "heritage",
       "lat": 9.9299477,
@@ -439,6 +440,7 @@
     },
     {
       "id": "samanar-hills",
+      "kind": "archaeology",
       "name": "Samanar Hills (Jain beds)",
       "type": "heritage",
       "lat": 9.9221943,
@@ -466,6 +468,7 @@
     },
     {
       "id": "keeladi-museum",
+      "kind": "museum",
       "name": "Keeladi Museum (Keezhadi)",
       "type": "heritage",
       "lat": 9.863592,
@@ -904,6 +907,7 @@
     },
     {
       "id": "muthukumar-bun-parotta",
+      "kind": "streetfood",
       "name": "Muthukumar Bun Parotta",
       "type": "meal",
       "diet": "nonveg",
@@ -1613,6 +1617,7 @@
     },
     {
       "id": "vaigai-dam",
+      "kind": "dam",
       "name": "Vaigai Dam",
       "short": "Vaigai Dam",
       "type": "nature",
@@ -1935,6 +1940,7 @@
     },
     {
       "id": "kazhugumalai-vettuvan-koil",
+      "kind": "archaeology",
       "name": "Kazhugumalai Vettuvan Koil",
       "short": "Kazhugumalai",
       "type": "heritage",
@@ -1961,6 +1967,7 @@
     },
     {
       "id": "sittanavasal-cave",
+      "kind": "archaeology",
       "name": "Sittanavasal Cave Paintings",
       "short": "Sittanavasal",
       "type": "heritage",
@@ -2064,6 +2071,7 @@
     },
     {
       "id": "kallanai-grand-anicut",
+      "kind": "dam",
       "name": "Kallanai (Grand Anicut)",
       "type": "heritage",
       "city": "trichy",
@@ -2155,6 +2163,7 @@
     },
     {
       "id": "nsb-road-bazaar-trichy",
+      "kind": "shopstreet",
       "name": "NSB Road and Teppakulam bazaar",
       "type": "dress",
       "city": "trichy",
@@ -2695,6 +2704,7 @@
     },
     {
       "id": "adichanallur-archaeological-site",
+      "kind": "archaeology",
       "name": "Adichanallur archaeological site",
       "type": "heritage",
       "city": "thoothukudi",
@@ -2718,6 +2728,7 @@
     },
     {
       "id": "bharathi-memorial-ettayapuram",
+      "kind": "museum",
       "name": "Bharathiyar's house, Ettayapuram",
       "type": "heritage",
       "city": "thoothukudi",
@@ -2761,6 +2772,7 @@
     },
     {
       "id": "roche-park-beach-thoothukudi",
+      "kind": "beach",
       "name": "Roche Park and the beach road",
       "type": "nature",
       "city": "thoothukudi",
@@ -2834,6 +2846,7 @@
     },
     {
       "id": "fort-st-george-museum",
+      "kind": "museum",
       "name": "Fort St George and the Fort Museum",
       "type": "heritage",
       "city": "chennai",
@@ -2859,6 +2872,7 @@
     },
     {
       "id": "government-museum-egmore",
+      "kind": "museum",
       "name": "Government Museum, Egmore",
       "type": "heritage",
       "city": "chennai",
@@ -2906,6 +2920,7 @@
     },
     {
       "id": "marina-beach",
+      "kind": "beach",
       "name": "Marina Beach",
       "type": "nature",
       "city": "chennai",
@@ -3375,6 +3390,7 @@
     },
     {
       "id": "vivekananda-house",
+      "kind": "museum",
       "name": "Vivekananda House (Ice House)",
       "type": "heritage",
       "lat": 13.0496,
@@ -3505,6 +3521,7 @@
     },
     {
       "id": "elliots-beach",
+      "kind": "beach",
       "name": "Elliot's Beach (Bessie)",
       "short": "Elliot's Beach",
       "type": "nature",
@@ -3642,6 +3659,7 @@
     },
     {
       "id": "jannal-kadai-mylapore",
+      "kind": "streetfood",
       "name": "Jannal Kadai",
       "type": "sweet",
       "diet": "veg",
@@ -3709,6 +3727,7 @@
     },
     {
       "id": "sowcarpet-mint-street",
+      "kind": "streetfood",
       "name": "Sowcarpet street food, Mint Street",
       "short": "Sowcarpet",
       "type": "sweet",
@@ -3732,6 +3751,7 @@
     },
     {
       "id": "ranganathan-street-t-nagar",
+      "kind": "shopstreet",
       "name": "Ranganathan Street, T. Nagar",
       "short": "Ranganathan Street",
       "type": "dress",
@@ -3796,6 +3816,7 @@
     },
     {
       "id": "mylapore-bazaar",
+      "kind": "shopstreet",
       "name": "Mylapore bazaar by the temple tank",
       "short": "Mylapore bazaar",
       "type": "market",
@@ -3931,6 +3952,7 @@
     },
     {
       "id": "dakshinachitra",
+      "kind": "museum",
       "name": "DakshinaChitra",
       "type": "heritage",
       "trip": true,
@@ -4031,6 +4053,7 @@
     },
     {
       "id": "pulicat-lake",
+      "kind": "dam",
       "name": "Pulicat Lake and the Dutch cemetery",
       "short": "Pulicat",
       "type": "nature",
@@ -4221,6 +4244,7 @@
     },
     {
       "id": "chennai-rail-museum",
+      "kind": "museum",
       "name": "Regional Rail Museum, Perambur",
       "short": "Rail Museum",
       "type": "heritage",
@@ -4246,6 +4270,7 @@
     },
     {
       "id": "kovalam-beach",
+      "kind": "beach",
       "name": "Kovalam (Covelong) Beach",
       "short": "Kovalam",
       "type": "nature",
@@ -4270,6 +4295,7 @@
     },
     {
       "id": "muttukadu-boat-house",
+      "kind": "dam",
       "name": "Muttukadu Boat House",
       "short": "Muttukadu",
       "type": "nature",
@@ -4455,6 +4481,7 @@
     },
     {
       "id": "tiger-cave-saluvankuppam",
+      "kind": "archaeology",
       "name": "Tiger Cave, Saluvankuppam",
       "short": "Tiger Cave",
       "type": "heritage",
@@ -4527,6 +4554,7 @@
     },
     {
       "id": "attirampakkam-prehistoric-site",
+      "kind": "archaeology",
       "name": "Attirampakkam Prehistoric Site",
       "short": "Attirampakkam",
       "type": "heritage",
@@ -4599,6 +4627,7 @@
     },
     {
       "id": "atho-burma-bazaar",
+      "kind": "streetfood",
       "name": "Atho stalls, Burma Bazaar",
       "short": "Burmese atho",
       "type": "meal",
@@ -4829,6 +4858,7 @@
     },
     {
       "id": "government-museum-trichy",
+      "kind": "museum",
       "name": "Government Museum, Rani Mangammal Mahal",
       "short": "Trichy Museum",
       "type": "heritage",
@@ -4854,6 +4884,7 @@
     },
     {
       "id": "trichy-rail-museum",
+      "kind": "museum",
       "name": "Rail Museum, Tiruchirappalli",
       "short": "Rail Museum",
       "type": "heritage",
@@ -4879,6 +4910,7 @@
     },
     {
       "id": "mukkombu-upper-anicut",
+      "kind": "dam",
       "name": "Mukkombu (Upper Anicut)",
       "short": "Mukkombu",
       "type": "nature",
@@ -4979,6 +5011,7 @@
     },
     {
       "id": "rajarajan-manimandapam",
+      "kind": "museum",
       "name": "Rajarajan Manimandapam",
       "short": "Manimandapam",
       "type": "heritage",
@@ -5355,6 +5388,7 @@
     },
     {
       "id": "korkai-pandya-port",
+      "kind": "archaeology",
       "name": "Korkai",
       "type": "heritage",
       "trip": true,
@@ -5444,6 +5478,596 @@
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
       ],
       "rail": "Tiruchendur, then a bus, about 13 km"
+    },
+    {
+      "id": "gopu-iyengar-kadai",
+      "name": "Gopu Iyengar Kadai",
+      "type": "meal",
+      "kind": "streetfood",
+      "diet": "veg",
+      "lat": 9.9196,
+      "lng": 78.1166,
+      "area": "Near the West Tower",
+      "address": "West Avani Moola Street, near West Tower, Madurai 625001",
+      "h": [
+        [
+          6.5,
+          11
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "Morning and evening tiffin, about 6:30–11 am and 4–9 pm",
+      "story": "A tiny old tiffin shop by the temple's west tower, known across Madurai for vada, pongal, appam and the evening rush for hot snacks. Eat standing, as the regulars do.",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "town-hall-road-madurai",
+      "name": "Town Hall Road and the Masi Streets",
+      "short": "Town Hall Road",
+      "type": "dress",
+      "kind": "shopstreet",
+      "lat": 9.9172,
+      "lng": 78.1158,
+      "area": "Between the temple and the station",
+      "address": "Town Hall Road, Madurai 625001",
+      "h": [
+        [
+          9.5,
+          21.5
+        ]
+      ],
+      "hours": "Shops about 9:30 am–9:30 pm",
+      "story": "The old shopping spine of Madurai: Sungudi cotton sarees, textiles, steel and brass, bangles and sweet shops in the streets that ring the Meenakshi temple. Evenings are the busiest and the best.",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "banana-leaf-trichy",
+      "name": "Banana Leaf",
+      "type": "meal",
+      "diet": "nonveg",
+      "lat": 10.8255,
+      "lng": 78.683,
+      "area": "Thillai Nagar",
+      "address": "Karur Bypass Road, Thillai Nagar, Tiruchirappalli 620018",
+      "h": [
+        [
+          11.5,
+          15.5
+        ],
+        [
+          18.5,
+          22.5
+        ]
+      ],
+      "hours": "Lunch and dinner, about 11:30 am–3:30 pm and 6:30–10:30 pm",
+      "story": "A big family restaurant serving Chettinad and country-chicken (naattu kozhi) dishes, crab soup and dosas on banana leaves. One of the names Trichy families give first.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kannappa-trichy",
+      "name": "Kannappa",
+      "type": "meal",
+      "diet": "nonveg",
+      "lat": 10.824,
+      "lng": 78.686,
+      "area": "Thillai Nagar",
+      "address": "Thillai Nagar, Tiruchirappalli 620018",
+      "h": [
+        [
+          11.5,
+          16
+        ],
+        [
+          18.5,
+          23
+        ]
+      ],
+      "hours": "Lunch and dinner, about 11:30 am–4 pm and 6:30–11 pm",
+      "story": "A Chettinad restaurant known for pepper chicken, mutton biryani and idiyappam with paya. Lively at dinner.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "gandhi-market-trichy",
+      "name": "Gandhi Market",
+      "type": "vegetable",
+      "lat": 10.818,
+      "lng": 78.6965,
+      "area": "East of the Rock Fort",
+      "address": "Gandhi Market, Tiruchirappalli 620008",
+      "h": [
+        [
+          4,
+          21
+        ]
+      ],
+      "hours": "From about 4 am; busiest at dawn",
+      "story": "Trichy's great wholesale market for vegetables, bananas, flowers and spices, under an old arched gateway. Come at first light to see the lorries unload.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "chinnakadai-street-trichy",
+      "name": "Chinnakadai and Big Bazaar Streets",
+      "short": "Chinnakadai Street",
+      "type": "jewel",
+      "kind": "shopstreet",
+      "lat": 10.8262,
+      "lng": 78.6945,
+      "area": "Below the Rock Fort",
+      "address": "Chinnakadai Street, Tiruchirappalli 620002",
+      "h": [
+        [
+          10,
+          21
+        ]
+      ],
+      "hours": "Shops about 10 am–9 pm",
+      "story": "The old bazaar under the Rock Fort: jewellers, silk and saree houses, steel vessels and street snacks, running into NSB Road and the Teppakulam tank.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "femina-hotel-trichy",
+      "name": "Hotel Femina",
+      "type": "stay",
+      "lat": 10.8,
+      "lng": 78.686,
+      "area": "Cantonment",
+      "address": "Williams Road, Cantonment, Tiruchirappalli 620001",
+      "h": [
+        [
+          0,
+          24
+        ]
+      ],
+      "hours": "Reception 24 hours",
+      "story": "A large, popular hotel on Williams Road, a short ride from the Central bus stand and the junction, with restaurants that locals use too.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "rockfort-lower-cave-temple",
+      "name": "Lower Cave Temple, Rock Fort",
+      "short": "Lower cave temple",
+      "type": "heritage",
+      "kind": "archaeology",
+      "lat": 10.8282,
+      "lng": 78.697,
+      "area": "Rock Fort",
+      "address": "Rock Fort, Tiruchirappalli 620002",
+      "h": [
+        [
+          9,
+          17
+        ]
+      ],
+      "hours": "Daytime; often locked, ask at the Rock Fort entrance",
+      "story": "A Pallava-Pandya rock-cut shrine at the foot of the Rock Fort, with carved panels of Vishnu, Shiva, Ganesha, Brahma and Durga. Most visitors walk past it on the way up.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kodumbalur-moovar-koil",
+      "name": "Moovar Koil, Kodumbalur",
+      "short": "Kodumbalur",
+      "type": "heritage",
+      "kind": "archaeology",
+      "trip": true,
+      "lat": 10.597,
+      "lng": 78.532,
+      "area": "Kodumbalur, 45 km south",
+      "address": "Kodumbalur, Pudukkottai district 621316",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "Daylight hours; protected monument",
+      "story": "Two surviving stone vimanas of the 9th-century Irukkuvel chiefs, early Chola-style temples in a quiet field near Viralimalai, with an ASI site and fine sculpture.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "sathars-thanjavur",
+      "name": "Sathars",
+      "type": "meal",
+      "diet": "nonveg",
+      "lat": 10.7838,
+      "lng": 79.1355,
+      "area": "Gandhiji Road",
+      "address": "Gandhiji Road, Thanjavur 613001",
+      "h": [
+        [
+          11.5,
+          23
+        ]
+      ],
+      "hours": "About 11:30 am–11 pm",
+      "story": "A popular non-vegetarian restaurant for biryani, parotta and chicken dishes in the town centre.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "new-thevars-thanjavur",
+      "name": "Hotel New Thevar's",
+      "type": "meal",
+      "diet": "nonveg",
+      "lat": 10.7815,
+      "lng": 79.134,
+      "area": "Town centre",
+      "address": "Thanjavur 613001",
+      "h": [
+        [
+          12,
+          16
+        ],
+        [
+          19,
+          23
+        ]
+      ],
+      "hours": "Lunch and dinner, about noon–4 pm and 7–11 pm",
+      "story": "A non-veg meals house that locals queue for: mutton chukka, fish fry and Pattukkottai-style gravies on a banana leaf.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "gandhiji-road-thanjavur",
+      "name": "Gandhiji Road",
+      "type": "dress",
+      "kind": "shopstreet",
+      "lat": 10.783,
+      "lng": 79.1345,
+      "area": "Town centre",
+      "address": "Gandhiji Road, Thanjavur 613001",
+      "h": [
+        [
+          9.5,
+          21.5
+        ]
+      ],
+      "hours": "Shops about 9:30 am–9:30 pm",
+      "story": "Thanjavur's main shopping street, with saree and silk houses, jewellers, sweet shops and the bus stand at one end. Thanjavur dolls and art plates are sold nearby.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "thanjavur-art-gallery",
+      "name": "Thanjavur Art Gallery (Royal Palace)",
+      "short": "Art Gallery",
+      "type": "heritage",
+      "kind": "museum",
+      "lat": 10.7912,
+      "lng": 79.138,
+      "area": "Inside the palace",
+      "address": "Thanjavur Palace, Thanjavur 613009",
+      "h": [
+        [
+          9,
+          13
+        ],
+        [
+          15,
+          18
+        ]
+      ],
+      "hours": "About 9 am–1 pm and 3–6 pm",
+      "story": "One of the finest collections of Chola bronzes in the world, Nataraja and Somaskanda among them, with stone sculpture from temples across the delta, in the Nayak palace's halls.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "hotel-gnanam-thanjavur",
+      "name": "Hotel Gnanam",
+      "type": "stay",
+      "lat": 10.7865,
+      "lng": 79.1345,
+      "area": "Town centre",
+      "address": "Anna Salai, Market Road, Thanjavur 613001",
+      "h": [
+        [
+          0,
+          24
+        ]
+      ],
+      "hours": "Reception 24 hours",
+      "story": "A central, long-running hotel within walking distance of the palace and a short ride from the Big Temple, with a busy vegetarian restaurant.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kamatchi-mess-kumbakonam",
+      "name": "Pattukkottai Kamatchi Mess",
+      "short": "Kamatchi Mess",
+      "type": "meal",
+      "diet": "nonveg",
+      "lat": 10.9605,
+      "lng": 79.3795,
+      "area": "Town centre",
+      "address": "Kumbakonam 612001",
+      "h": [
+        [
+          12,
+          16
+        ],
+        [
+          19,
+          22.5
+        ]
+      ],
+      "hours": "Lunch and dinner, about noon–4 pm and 7–10:30 pm",
+      "story": "The non-vegetarian meals house of the temple town, known for fish curry and crab.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "venkkatramana-kumbakonam",
+      "name": "Hotel Sri Venkkatramana",
+      "short": "Venkkatramana",
+      "type": "meal",
+      "diet": "veg",
+      "lat": 10.9588,
+      "lng": 79.379,
+      "area": "Gandhi Adigal Salai",
+      "address": "Gandhi Adigal Salai, Kumbakonam 612001",
+      "h": [
+        [
+          6.5,
+          22
+        ]
+      ],
+      "hours": "About 6:30 am–10 pm",
+      "story": "A vegetarian hotel and restaurant that pilgrims rely on: meals at lunch, tiffin morning and evening, with kadappa and degree coffee.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "rayas-kumbakonam",
+      "name": "Hotel Raya's",
+      "type": "stay",
+      "lat": 10.9598,
+      "lng": 79.3788,
+      "area": "Town centre",
+      "address": "Head Post Office Road, Kumbakonam 612001",
+      "h": [
+        [
+          0,
+          24
+        ]
+      ],
+      "hours": "Reception 24 hours",
+      "story": "A central hotel near the Mahamaham tank and the temples, used by families doing the Navagraha circuit.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "poompuhar",
+      "name": "Poompuhar (Kaveripattinam)",
+      "short": "Poompuhar",
+      "type": "heritage",
+      "kind": "archaeology",
+      "trip": true,
+      "lat": 11.145,
+      "lng": 79.856,
+      "area": "Where the Kaveri meets the sea, 75 km east",
+      "address": "Poompuhar, Mayiladuthurai district 609105",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "Daylight hours; the art gallery keeps its own hours",
+      "story": "The great Chola port of the Sangam poems, where the Silappathikaram begins. Excavations found a wharf and a Buddhist vihara; today there is a beach, the Silappathikaram art gallery and a museum of finds from the sea.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "anaikarai-lower-anicut",
+      "name": "Lower Anicut, Anaikarai",
+      "short": "Lower Anicut",
+      "type": "nature",
+      "kind": "dam",
+      "trip": true,
+      "lat": 11.072,
+      "lng": 79.442,
+      "area": "Anaikarai, 18 km north",
+      "address": "Anaikarai, Thanjavur district 612301",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "Daylight hours",
+      "story": "Arthur Cotton's 1830s barrage across the Kollidam, the twin of the Upper Anicut at Mukkombu, sharing the river's water with the delta. Wide views of the river; keep off the shutters.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "karthik-hotel-polepettai",
+      "name": "Karthik Hotel",
+      "type": "meal",
+      "kind": "streetfood",
+      "diet": "nonveg",
+      "lat": 8.8075,
+      "lng": 78.1385,
+      "area": "Polepettai",
+      "address": "Polepettai, Thoothukudi 628002",
+      "h": [
+        [
+          11,
+          23
+        ]
+      ],
+      "hours": "About 11 am–11 pm",
+      "story": "Parotta country: flaky parotta with salna, kothu parotta with egg or chicken, the dinner of the port town.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "amutha-mess-thoothukudi",
+      "name": "Amutha Mess",
+      "type": "meal",
+      "lat": 8.799,
+      "lng": 78.152,
+      "area": "Sannathi Street",
+      "address": "Sannathi Street, Thoothukudi 628001",
+      "h": [
+        [
+          12,
+          15.5
+        ],
+        [
+          19,
+          22.5
+        ]
+      ],
+      "hours": "Lunch and dinner, about noon–3:30 pm and 7–10:30 pm",
+      "story": "A local meals house near the Sivan temple, quick and busy, with fish curry and karuvaadu (dry fish) kuzhambu on the coast's menu.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "anjappar-thoothukudi",
+      "name": "Anjappar Chettinad",
+      "type": "meal",
+      "diet": "nonveg",
+      "lat": 8.7985,
+      "lng": 78.14,
+      "area": "Toovipuram",
+      "address": "Toovipuram, Thoothukudi 628003",
+      "h": [
+        [
+          11.5,
+          23.5
+        ]
+      ],
+      "hours": "About 11:30 am–11:30 pm",
+      "story": "A dependable Chettinad restaurant for families: biryani, pepper chicken and seafood.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "thoothukudi-salt-pans",
+      "name": "Salt pans of Thoothukudi",
+      "short": "Salt pans",
+      "type": "heritage",
+      "lat": 8.75,
+      "lng": 78.145,
+      "area": "South of the town, along the coast",
+      "address": "Mullakkadu, Thoothukudi 628005",
+      "h": [
+        [
+          6,
+          10
+        ],
+        [
+          16,
+          18.5
+        ]
+      ],
+      "hours": "Best at dawn or late afternoon",
+      "story": "Tamil Nadu's salt bowl: miles of shallow pans where workers rake brine into white heaps. The light is beautiful early and late; ask before you photograph people at work.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "srivaikuntam-anicut",
+      "name": "Srivaikuntam Anicut",
+      "short": "Srivaikuntam",
+      "type": "nature",
+      "kind": "dam",
+      "trip": true,
+      "lat": 8.632,
+      "lng": 77.911,
+      "area": "Srivaikuntam, 30 km south-west",
+      "address": "Srivaikuntam, Thoothukudi district 628601",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "Daylight hours",
+      "story": "An 1860s weir across the Thamirabarani, which feeds the paddy and plantain fields of the coast. Pair it with the Nava Tirupati temples and Adichanallur nearby.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "taj-coromandel",
+      "name": "Taj Coromandel",
+      "type": "stay",
+      "lat": 13.0592,
+      "lng": 80.249,
+      "area": "Nungambakkam",
+      "address": "37 Mahatma Gandhi Road, Nungambakkam, Chennai 600034",
+      "h": [
+        [
+          0,
+          24
+        ]
+      ],
+      "hours": "Reception 24 hours",
+      "story": "A classic luxury hotel in central Chennai, a short ride from Mylapore, Egmore and the Marina.",
+      "city": "chennai",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
     }
   ],
   "cities": [

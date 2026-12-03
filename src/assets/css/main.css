@@ -180,7 +180,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; heigh
 .row-between { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 
 /* ---------- Explore ---------- */
-.filters { margin-bottom: 18px; }
+.filters { margin-bottom: 10px; }
+.subfilters { margin-bottom: 18px; gap: 6px; }
+.subfilters[hidden] { display: none; }
 .explore-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
 .explore-tiles { grid-column: 1; grid-row: 1; min-width: 0; }
 .explore-plan { grid-column: 2; grid-row: 1; position: sticky; top: 84px; }
@@ -1129,3 +1131,28 @@ section[id] { scroll-margin-top: 84px; }
 .plan .plan-stop { display: flex; flex-direction: column; }
 .plan .plan-stop small { color: var(--muted); font-size: 13px; }
 .plan .plan-warn { display: block; padding: 6px 10px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14px; }
+
+/* District guide */
+.dg-page { padding-block: 8px 64px; display: flex; flex-direction: column; gap: 14px; }
+.dg-page h1 { font-size: clamp(36px, 5vw, 56px); margin: 0; }
+.dg-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.dg-l { margin: 0; font-weight: 600; }
+.dg-filter label { cursor: pointer; }
+.dg-filter input { accent-color: var(--accent); margin: 0; }
+.dg-index { gap: 6px; padding-block: 6px; border-block: 1px solid var(--line); }
+.dg { padding-block: 18px 8px; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+.dg[hidden] { display: none; }
+.dg h2 { margin: 0 0 4px; font-size: clamp(24px, 3vw, 32px); }
+.dg h2 span { color: var(--muted); font-size: .7em; font-weight: 500; }
+.dg-known { margin: 0 0 10px; color: var(--muted); }
+.dg-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.dg-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 22px; }
+.dg-cat[hidden] { display: none; }
+.dg-cat h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 15px; }
+.dg-cat h3 .i { color: var(--accent); font-size: 18px; }
+.dg-cat ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dg-cat li { display: flex; flex-direction: column; }
+.dg-cat li a { font-weight: 600; }
+.dg-cat li span { font-size: 13px; color: var(--muted); }
+.beyond-guide { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 22px 0 0; }
+.beyond-guide span { color: var(--muted); }

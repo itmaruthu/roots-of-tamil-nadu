@@ -1,0 +1,332 @@
+{
+  "note": "Compiled from public guides, district tourism pages and food listings. Names are the ones travellers and locals give most; hours, prices and whether a place is still running change, so check on the map before you go.",
+  "categories": [
+    ["street", "Street food", "streetfood"],
+    ["eat", "Restaurants and messes", "meal"],
+    ["stay", "Hotels and stays", "stay"],
+    ["museum", "Museums", "museum"],
+    ["archaeology", "Archaeology and monuments", "archaeology"],
+    ["beach", "Beaches", "beach"],
+    ["dam", "Dams, lakes and falls", "dam"],
+    ["market", "Markets", "market"],
+    ["shopping", "Shopping streets and crafts", "bag"]
+  ],
+  "districts": {
+    "ariyalur": {
+      "eat": [["Village meals on a banana leaf", "Small messes around the Ariyalur and Jayankondam bus stands"]],
+      "museum": [["Government Fossil Museum, Varanavasi", "Ammonites and sea fossils from the Cretaceous seabed that Ariyalur once was"]],
+      "archaeology": [["Gangaikonda Cholapuram", "Rajendra Chola's capital temple, a UNESCO World Heritage site"], ["Fossil beds of Ariyalur", "Kallankurichi and Varanavasi, among India's richest Cretaceous fossil sites"], ["Maaligaimedu", "Excavated remains of the Chola palace near Gangaikonda Cholapuram"]],
+      "dam": [["Ponneri (Cholagangam) lake", "The great tank Rajendra Chola dug to celebrate his Ganga campaign"]]
+    },
+    "chengalpattu": {
+      "street": [["Fish fry stalls on Mamallapuram beach", "Pick the catch, they fry it in masala while you wait"]],
+      "eat": [["Moonrakers, Mamallapuram", "The seafood restaurant on Othavadai Street that backpackers have loved for decades"], ["Seafood shacks of Othavadai Street", "Prawns, crab and calamari by the shore"]],
+      "stay": [["Taj Fisherman's Cove, Kovalam", "Beach resort on the site of the old Dutch fort"], ["Radisson Blu Resort Temple Bay", "Beach resort beside the Mamallapuram monuments"], ["TTDC Hotel Tamil Nadu Beach Resort", "Government-run cottages on the Mamallapuram shore"]],
+      "museum": [["DakshinaChitra, Muttukadu", "A living museum of South Indian homes, crafts and performances"], ["ASI Site Museum, Mamallapuram", "Pallava sculpture found around the monuments"]],
+      "archaeology": [["Mamallapuram monuments", "Shore Temple, Arjuna's Penance and the five rathas: UNESCO World Heritage"], ["Tiger Cave, Saluvankuppam", "Pallava rock-cut shrine and the excavated Murugan temple"], ["Vedagiriswarar hill, Thirukalukundram", "Pallava cave temples and the hill of kites"], ["Sadras Dutch fort", "Ruins of a 17th-century Dutch trading fort and cemetery"]],
+      "beach": [["Mamallapuram beach", "Below the Shore Temple; surf lessons nearby"], ["Kovalam (Covelong) beach", "Surf school and a fishing village"], ["Muttukadu backwaters", "Boating and windsurfing on the estuary"]],
+      "dam": [["Vedanthangal Bird Sanctuary", "India's oldest bird sanctuary, best November to February"], ["Karikili Bird Sanctuary", "A quieter village tank near Vedanthangal"]],
+      "market": [["Chengalpattu market", "Vegetables and fish by the station"]],
+      "shopping": [["Stone carvers of Mamallapuram", "Workshops along the main road carving granite and soapstone"]]
+    },
+    "chennai": {
+      "street": [["Sowcarpet and Mint Street", "Chaat, kachori, jalebi and Marwari sweets"], ["Marina Beach stalls", "Sundal, bajji, raw mango and corn by the sea"], ["Atho stalls, Burma Bazaar", "Burmese noodle salad and mohinga from Parrys"], ["Besant Nagar beach food street", "Late-evening snacks by Elliot's Beach"], ["Jannal Kadai, Mylapore", "Bajji and bonda through a window"]],
+      "eat": [["Ratna Cafe, Triplicane", "Idli drowned in sambar since 1948"], ["Murugan Idli Shop", "Soft idli with four chutneys"], ["Buhari Hotel, Anna Salai", "Said to be the birthplace of chicken 65"], ["Nair Mess, Chepauk", "Unlimited meals with fish fry"], ["Rayar's Mess, Mylapore", "A tiny morning tiffin house"], ["Saravana Bhavan", "The vegetarian chain that began in K. K. Nagar"]],
+      "stay": [["Taj Connemara", "A heritage hotel on Binny Road since the 1850s"], ["ITC Grand Chola, Guindy", "Luxury in Chola temple style"], ["Taj Coromandel, Nungambakkam", "Central classic luxury"], ["The Leela Palace, MRC Nagar", "Sea-facing luxury"]],
+      "museum": [["Government Museum, Egmore", "Chola bronzes, Amaravati marbles and a 1851 museum campus"], ["Fort St George Museum", "Inside the first English fortress in India"], ["Regional Rail Museum, Perambur", "Steam engines and a toy train"], ["Vivekananda House (Ice House)", "Where Swami Vivekananda stayed in 1897"]],
+      "archaeology": [["Fort St George", "Built from 1644; St Mary's Church is the oldest Anglican church east of Suez"], ["San Thome Basilica", "Over the tomb of St Thomas the Apostle"], ["Pallavaram and Attirampakkam", "Stone tools of early humans, among the oldest in India"]],
+      "beach": [["Marina Beach", "One of the longest urban beaches in the world"], ["Elliot's Beach, Besant Nagar", "Calmer, with cafes and the Karl Schmidt memorial"], ["Thiruvanmiyur and Neelankarai", "Quieter sand on the way to ECR"]],
+      "dam": [["Chembarambakkam Lake", "The city's great reservoir, lovely at sunset"], ["Tholkappia Poonga (Adyar Eco Park)", "Restored creek and wetland"]],
+      "market": [["Koyambedu Market", "Vegetables, fruit and the dawn flower market"], ["Kasimedu fishing harbour", "Fish auctions from before sunrise"], ["Mylapore market", "Flowers, vegetables and pooja items round the temple"], ["Parrys and George Town", "Wholesale spices, paper, brass and fireworks"]],
+      "shopping": [["Ranganathan Street, T. Nagar", "The busiest shopping street in Chennai"], ["Pondy Bazaar", "Clothes, footwear and street snacks on a walkable street"], ["Nalli and the T. Nagar silk houses", "Kanchipuram silks under one roof"], ["Moore Market", "Second-hand books by Central station"], ["Express Avenue and Phoenix MarketCity", "The big malls"]]
+    },
+    "coimbatore": {
+      "street": [["Kaalan stalls", "Spicy mushroom kaalan, the city's own evening snack"], ["RS Puram and Gandhipuram food streets", "Bun parotta, egg dosa and sweet corn after dark"]],
+      "eat": [["Sree Annapoorna", "Famous for sambar idli and filter coffee"], ["Haribhavanam", "Kongu-style non-vegetarian meals"], ["Junior Kuppanna", "Kongu biryani and mutton"]],
+      "stay": [["The Residency Towers", "Central full-service hotel on Avinashi Road"], ["Vivanta Coimbatore", "Business hotel on Race Course Road"]],
+      "museum": [["Gedee Car Museum", "Vintage cars and G. D. Naidu's inventions"], ["Gass Forest Museum", "A 1902 forest museum at the Forest College"], ["Kasturi Srinivasan Art Gallery", "Textiles and paintings on Avinashi Road"]],
+      "archaeology": [["Perur Pateeswarar Temple", "Kanaka Sabha with fine Nayak sculpture"]],
+      "dam": [["Siruvani dam and falls", "Said to give some of the sweetest water in the world"], ["Aliyar dam, Pollachi", "At the foot of the Valparai ghat"], ["Sholayar dam, Valparai", "Tea estates and lion-tailed macaque country"], ["Kovai Kutralam falls", "In the Siruvani foothills"]],
+      "market": [["Town Hall and Big Bazaar Street", "The old trading heart"], ["Ukkadam and TK Market", "Vegetables, fish and wholesale"]],
+      "shopping": [["Cross Cut Road, Gandhipuram", "Sarees, textiles and electronics"], ["Oppanakara Street and Raja Street", "Jewellers and silk houses"], ["Brookefields and Prozone malls", "The modern side of town"]]
+    },
+    "cuddalore": {
+      "street": [["Panruti jackfruit stalls", "Jackfruit and cashew sold by the roadside in season"]],
+      "eat": [["Seafood messes of Cuddalore Old Town", "Fish curry meals near the harbour"]],
+      "stay": [["Hotel Saradharam, Chidambaram", "A pilgrims' favourite near the Nataraja temple"]],
+      "archaeology": [["Fort St David", "Ruins of the British fort that Clive once held"], ["Chidambaram Nataraja Temple", "The golden hall of the cosmic dancer"]],
+      "beach": [["Silver Beach, Cuddalore", "One of the longest beaches on the Coromandel coast"], ["Devanampattinam", "A fishing village beach near Silver Beach"]],
+      "dam": [["Pichavaram mangroves", "Row through one of the world's largest mangrove forests"], ["Veeranam Lake", "The great Chola-era tank that waters Chennai"]],
+      "market": [["Panruti market", "Jackfruit, cashew and dry fruit"]],
+      "shopping": [["Cashew shops of Panruti", "Buy direct from processing units"]]
+    },
+    "dharmapuri": {
+      "street": [["Hogenakkal fish fry", "River fish fried on the bank after a coracle ride"]],
+      "stay": [["TTDC Hotel Tamil Nadu, Hogenakkal", "By the falls"]],
+      "museum": [["Government Museum, Dharmapuri", "Hero stones and sculpture of the region"]],
+      "archaeology": [["Hero stones (nadukal) of Dharmapuri", "Memorial stones for warriors, scattered across the district"]],
+      "dam": [["Hogenakkal Falls", "The Kaveri thundering through rock; ride a coracle"], ["Thoppaiyar dam", "On the road to Salem"]],
+      "market": [["Dharmapuri tamarind and mango markets", "In season, lorries of fruit"]]
+    },
+    "dindigul": {
+      "street": [["Dindigul biryani", "Short-grain seeraga samba biryani, the town's claim to fame"], ["Kodaikanal homemade chocolates", "Sold all along the lake road"]],
+      "eat": [["Dindigul Thalappakatti", "The original of the biryani chain"], ["Venu Biryani", "A local favourite for mutton biryani"], ["Pastry Corner, Kodaikanal", "Small bakery near the lake"]],
+      "stay": [["The Carlton, Kodaikanal", "Lake-view hotel"], ["TTDC Hotel Tamil Nadu, Kodaikanal", "Government hotel near the lake"]],
+      "museum": [["Shenbaganur Museum, Kodaikanal", "Natural history collection at Sacred Heart College"]],
+      "archaeology": [["Dindigul Rock Fort", "A 17th-century hill fort over the town"], ["Palani hill temple", "Murugan's third abode, with the winch and rope car"]],
+      "dam": [["Kodaikanal Lake", "Boating in the star-shaped lake"], ["Berijam Lake", "Forest lake; entry by forest permit"], ["Silver Cascade and Bear Shola falls", "On the ghat road and in town"]],
+      "market": [["Kodaikanal bazaar", "Plums, pears, spices and eucalyptus oil"], ["Palani panchamirtham shops", "The temple's sweet offering"]],
+      "shopping": [["Dindigul locks", "Hand-made locks, a GI-tagged craft"], ["Chinnalapatti sarees", "Cotton and silk from the weaving village"]]
+    },
+    "erode": {
+      "eat": [["Junior Kuppanna", "The Kongu non-veg hotel that started in Erode"], ["Kongu messes", "Pallipalayam chicken and mutton meals"]],
+      "museum": [["Government Museum, Erode", "Finds from Kodumanal and the Kongu region"]],
+      "archaeology": [["Kodumanal", "A Sangam-era industrial town of gems and iron, under excavation"], ["Bhavani Sangameswarar Temple", "At the meeting of the Bhavani and the Kaveri"]],
+      "dam": [["Bhavanisagar Dam", "One of the largest earthen dams in India"], ["Kodiveri dam", "Picnic spot with a stepped weir"]],
+      "market": [["Erode turmeric market", "One of the largest turmeric markets in Asia"], ["Erode textile market (Gani market)", "Wholesale cloth, busiest on market days"]],
+      "shopping": [["Bhavani jamakkalam", "GI-tagged woven carpets from Bhavani"]]
+    },
+    "kallakurichi": {
+      "eat": [["Village meals", "Messes around the Kallakurichi bus stand"]],
+      "archaeology": [["Kapilar Kundru, Thirukoilur", "The Sangam poet Kapilar's rock in the Pennaiyar"], ["Ulagalantha Perumal Temple, Thirukoilur", "One of the Divya Desams"]],
+      "dam": [["Gomukhi dam", "At the foot of the Kalvarayan hills"], ["Manimukthar dam", "On the Manimuktha river"], ["Periyar and Megam falls, Kalvarayan hills", "Hill falls best after the monsoon"]]
+    },
+    "kancheepuram": {
+      "street": [["Kanchipuram kovil idli", "The tall temple idli spiced with pepper and cumin"]],
+      "eat": [["Vegetarian meals near the big temples", "Thali houses on Gandhi Road"]],
+      "stay": [["GRT Regency Kanchipuram", "Full-service hotel on Gandhi Road"]],
+      "museum": [["Kanchi Kudil", "A traditional house kept as a museum of family life"]],
+      "archaeology": [["Kailasanathar Temple", "Pallava sandstone temple of the 8th century"], ["Vaikunta Perumal Temple", "Pallava history carved round its cloisters"], ["Ekambareswarar and Varadharaja Perumal temples", "Giant gopurams of the temple city"]],
+      "market": [["Weavers' streets of Pillaiyarpalayam", "Watch silk saree looms at work"]],
+      "shopping": [["Gandhi Road silk shops", "Kanchipuram silk, GI-tagged; buy from cooperatives for certified silk"]]
+    },
+    "kanniyakumari": {
+      "street": [["Banana and jackfruit chips", "Fried in coconut oil by the shore"], ["Nagercoil seafood thattu kadai", "Fish fry and parotta at night"]],
+      "eat": [["Nanjil Nadu meals in Nagercoil", "Coconut-rich home cooking of the south tip"]],
+      "stay": [["Sparsa Resort, Kanyakumari", "Near the sunrise point"], ["TTDC Hotel Tamil Nadu, Kanyakumari", "Sea-facing government hotel"]],
+      "museum": [["Padmanabhapuram Palace", "Teak palace of the Travancore kings, now a museum"], ["Government Museum, Kanyakumari", "Sculpture and folk arts"], ["Wandering Monk exhibition", "Swami Vivekananda's journey"]],
+      "archaeology": [["Vivekananda Rock Memorial and Thiruvalluvar statue", "Reached by ferry"], ["Vattakottai Fort", "A sea-facing fort of granite"], ["Suchindram Temple", "Musical pillars and a giant Hanuman"]],
+      "beach": [["Kanyakumari sunrise and sunset point", "Where three seas meet"], ["Sothavilai Beach", "Long, quiet and clean"], ["Sanguthurai and Muttom beaches", "Rocky coves and a lighthouse"]],
+      "dam": [["Thirparappu Falls", "A temple and a wide fall on the Kodayar"], ["Mathur Aqueduct", "One of the tallest aqueducts in Asia"], ["Pechiparai and Perunchani dams", "Forest reservoirs in the Western Ghats"]],
+      "market": [["Vadasery market, Nagercoil", "Fish, bananas and spices"]],
+      "shopping": [["Nagercoil temple jewellery", "GI-tagged, made in Vadasery"], ["Shell and souvenir stalls by the shore", "Conch and cowrie crafts"]]
+    },
+    "karur": {
+      "eat": [["Kongu meals and mutton", "Messes around the Karur bus stand"]],
+      "museum": [["Government Museum, Karur", "Coins and finds from the old Chera capital"]],
+      "archaeology": [["Karur, the Chera capital", "Roman and Chera coins found in the Amaravathi bed"], ["Kalyana Pasupatheeswarar Temple", "One of the town's oldest shrines"]],
+      "dam": [["Mayanur barrage", "Across the Kaveri, popular with birds and families"]],
+      "market": [["Karur textile market", "Home linen, curtains and towels, sold wholesale"]],
+      "shopping": [["Karur home-textile outlets", "Export-surplus bed linen and towels"]]
+    },
+    "krishnagiri": {
+      "street": [["Fresh mango in season", "Roadside stalls from April to June"]],
+      "museum": [["Government Museum, Krishnagiri", "Rock art, hero stones and finds"]],
+      "archaeology": [["Mallachandram dolmens", "Iron Age megalithic burial sites on the hill"], ["Krishnagiri fort", "Ruins over the town"], ["Rayakottai fort", "Hill fort of the Mysore wars"]],
+      "dam": [["Krishnagiri (KRP) Dam", "Picnic park on the Thenpennai"], ["Kelavarapalli dam, Hosur", "Near the Karnataka border"]],
+      "market": [["Krishnagiri mango market", "The mango capital of Tamil Nadu"], ["Hosur flower market", "Roses grown for export"]]
+    },
+    "madurai": {
+      "street": [["Famous Jigarthanda", "Cold milk, almond gum and ice cream"], ["Kari dosai at Konar Kadai", "Dosa topped with minced mutton"], ["Bun parotta", "Soft, layered parotta at night stalls"], ["Gopu Iyengar Kadai", "Morning tiffin by the west tower"], ["Paruthi paal", "Hot cottonseed milk at night"]],
+      "eat": [["Murugan Idli Shop", "Idli with four chutneys"], ["Amma Mess", "Mutton chukka and bone-marrow omelette"], ["Jaya Vilas", "Meals on a banana leaf"], ["Sulthan Hotel", "Biryani and parotta"]],
+      "stay": [["Heritage Madurai", "Resort in an old club's grounds"], ["The Gateway Hotel Pasumalai", "Hilltop hotel with city views"], ["TTDC Hotel Tamil Nadu, Madurai", "Government hotel in Alagar Kovil Road"]],
+      "museum": [["Gandhi Memorial Museum", "With the cloth he wore on 30 January 1948"], ["Government Museum, Tamukkam", "Sculpture and bronzes beside the Gandhi Museum"], ["Thirumalai Nayakkar Mahal", "Palace with a sound-and-light show"]],
+      "archaeology": [["Samanar Hills, Keelakuyilkudi", "Jain beds and Tamil-Brahmi inscriptions"], ["Arittapatti", "Tamil Nadu's first biodiversity heritage site, with Jain caves"], ["Mangulam inscriptions", "Some of the oldest Tamil writing"], ["Thiruparankundram caves", "Rock-cut shrines on the hill"]],
+      "dam": [["Vandiyur Mariamman Teppakulam", "Huge temple tank, the float festival in January"], ["Vaigai river front", "Where Kallazhagar enters the river"]],
+      "market": [["Mattuthavani flower market", "Madurai malli (jasmine) by the tonne"], ["Pudhu Mandapam", "Tailors and brass in a 17th-century hall"]],
+      "shopping": [["Town Hall Road and the Masi Streets", "Textiles, brass and steel"], ["Sungudi sarees", "Tie-dyed cotton, GI-tagged"]]
+    },
+    "mayiladuthurai": {
+      "eat": [["Kaliyakudi Hotel", "Long-running vegetarian hotel, known for tiffin and coffee"]],
+      "museum": [["Dansborg Fort Museum, Tharangambadi", "Danish colonial finds"], ["Silappathikaram Art Gallery, Poompuhar", "The epic told in stone"]],
+      "archaeology": [["Poompuhar (Kaveripattinam)", "The Sangam-era Chola port"], ["Dansborg Fort, Tharangambadi", "Built by the Danes in 1620"], ["Vaitheeswaran Koil", "The temple of the healer god"]],
+      "beach": [["Tharangambadi beach", "By the Danish fort"], ["Poompuhar beach", "Where the Kaveri meets the sea"]],
+      "shopping": [["Koorainadu sarees", "The district's own cotton saree"]]
+    },
+    "nagapattinam": {
+      "street": [["Velankanni street stalls", "Snacks and candles along the church road"]],
+      "eat": [["Seafood at the fishing harbour", "Fish curry meals in the small messes"]],
+      "museum": [["Government Museum, Nagapattinam", "Buddhist bronzes found in the town"]],
+      "archaeology": [["Nagapattinam Buddhist site", "Hundreds of Chola-era Buddhist bronzes were found here"], ["Velankanni Basilica", "Our Lady of Good Health"]],
+      "beach": [["Velankanni beach", "Busy with pilgrims"], ["Nagapattinam beach", "With the old lighthouse"]],
+      "dam": [["Point Calimere (Kodiakkarai) sanctuary", "Flamingos, blackbuck and wild horses"]],
+      "market": [["Nagapattinam fishing harbour", "Morning fish auctions"]]
+    },
+    "namakkal": {
+      "eat": [["Namakkal egg and chicken dishes", "The poultry capital of India"]],
+      "archaeology": [["Namakkal Fort and Anjaneyar Temple", "Hill fort and an 18-foot Hanuman"], ["Arapaleeswarar Temple, Kolli hills", "Ancient hill temple"]],
+      "dam": [["Agaya Gangai falls, Kolli hills", "About 1,000 steps down to the fall"], ["Jedarpalayam check dam", "On the Kaveri near Paramathi Velur"]],
+      "market": [["Kolli hills weekly shandy (Semmedu)", "Pepper, honey, jackfruit and millet"]],
+      "shopping": [["Kolli hills pepper and honey", "Bought direct from growers"]]
+    },
+    "nilgiris": {
+      "street": [["Ooty varkey and homemade chocolates", "Crisp biscuits from Coonoor and Ooty bakeries"], ["Hot corn and bajji at the lake", "Snacks by the boat house"]],
+      "eat": [["Shinkow's, Ooty", "Chinese restaurant since 1954"], ["Nilgiri tea houses", "Estate teas with snacks in Coonoor"]],
+      "stay": [["Savoy, Ooty", "Colonial-era hotel with cottages and gardens"], ["Fernhills Palace", "The Maharaja of Mysore's summer palace"], ["TTDC Hotel Tamil Nadu, Ooty", "Government hotel near the lake"]],
+      "museum": [["Tea Museum and factory, Doddabetta", "See the tea made and taste it"], ["Tribal Research Centre Museum, Muthorai Palada", "Toda, Kota and Badaga life"]],
+      "archaeology": [["Nilgiri Mountain Railway", "A UNESCO World Heritage rack railway from Mettupalayam"], ["Toda munds", "Barrel-roofed homes of the Toda people"]],
+      "dam": [["Ooty Lake", "Boating since the 1820s"], ["Pykara lake and falls", "Boat house and forest"], ["Avalanche and Emerald lakes", "Upper hills, quiet and green"]],
+      "market": [["Ooty municipal market", "Carrots, cabbages, spices and oils"]],
+      "shopping": [["Commercial Road and Charing Cross", "Woollens, chocolate, tea"], ["Toda embroidery", "GI-tagged red-and-black needlework"]]
+    },
+    "perambalur": {
+      "eat": [["Village meals", "Messes along the Trichy–Chennai highway"]],
+      "archaeology": [["Sathanur fossil tree", "A petrified tree trunk about 100 million years old"], ["Ranjankudi Fort", "A 17th-century fort on a hill"], ["Siruvachur Madhurakaliamman Temple", "Open only on certain days of the week"]],
+      "dam": [["Viswakudi dam", "At the foot of the Pachamalai hills"]]
+    },
+    "pudukkottai": {
+      "eat": [["Chettinad and Pudukkottai meals", "Mutton and fish gravies in town messes"]],
+      "stay": [["Chidambara Vilas, Kadiapatti", "A restored Chettinad mansion hotel"]],
+      "museum": [["Government Museum, Pudukkottai", "One of the state's best: sculpture, bronzes and natural history"]],
+      "archaeology": [["Sittanavasal", "Jain cave with painted ceilings"], ["Kudumiyanmalai", "Rock-cut temple with a music inscription"], ["Narthamalai", "Vijayalaya Choleeswaram, an early Chola temple"], ["Kodumbalur Moovar Koil", "9th-century twin vimanas"], ["Thirumayam Fort", "Hill fort with rock-cut shrines"]],
+      "beach": [["Muthukuda beach", "Mangroves and a quiet shore near Aranthangi"]],
+      "dam": [["Pudukkottai tanks", "Old irrigation tanks full of birds in winter"]]
+    },
+    "ramanathapuram": {
+      "street": [["Rameswaram seafood stalls", "Fresh catch fried near the shore"], ["Kilakarai biryani and sweets", "From the old Muslim port town"]],
+      "eat": [["Seafood messes of Rameswaram", "Fish meals near the temple streets"]],
+      "stay": [["Daiwik Hotels, Rameswaram", "Pilgrim hotel near the temple"], ["TTDC Hotel Tamil Nadu, Rameswaram", "By the sea"]],
+      "museum": [["House of Kalam, Rameswaram", "Dr A. P. J. Abdul Kalam's home and museum"], ["Dr A. P. J. Abdul Kalam National Memorial, Pei Karumbu", "His memorial"], ["Ramalinga Vilasam, Ramanathapuram", "Sethupathi palace with murals"]],
+      "archaeology": [["Dhanushkodi", "Ghost town wrecked by the 1964 cyclone"], ["Pamban Bridge", "The sea bridge to Rameswaram"], ["Old mosques of Kilakarai", "Among the oldest in India"], ["Alagankulam", "An ancient port with Roman finds"]],
+      "beach": [["Dhanushkodi beach", "The end of the land"], ["Ariyaman beach", "Calm water and casuarina groves"], ["Agni Theertham, Rameswaram", "The holy bathing shore"], ["Devipattinam (Navabashanam)", "Nine stones in the sea"]],
+      "dam": [["Chitrangudi and Kanjirankulam bird sanctuaries", "Village tanks with nesting birds"]],
+      "market": [["Rameswaram shell market", "Conch, cowrie and pooja items"]],
+      "shopping": [["Kilakarai jewellery and gems", "A centre for gems and pearls"]]
+    },
+    "ranipet": {
+      "street": [["Arcot makkan peda", "The milk-and-sugar sweet of the Nawabs' town"]],
+      "archaeology": [["Arcot Delhi Gate and old town", "Capital of the Nawabs of the Carnatic"], ["Mahendravadi cave temple", "Pallava rock-cut shrine"], ["Sholinghur hill temple", "About 1,300 steps to Narasimha"]],
+      "dam": [["Kaveripakkam lake", "A huge Pallava-era tank"]]
+    },
+    "salem": {
+      "street": [["Salem thattu vadai set", "Crisp rice crackers stacked with chutney and vegetables"], ["Salem mangoes", "Malgova and imam pasand in season"]],
+      "eat": [["Salem messes", "Kongu mutton and chicken meals"]],
+      "stay": [["TTDC Hotel Tamil Nadu, Yercaud", "Government hotel in the hills"]],
+      "museum": [["Government Museum, Salem", "Sculpture and hero stones"]],
+      "archaeology": [["Sugavaneswarar Temple", "The old temple in the town centre"]],
+      "dam": [["Mettur Dam (Stanley Reservoir)", "The great Kaveri dam, with a park"], ["Yercaud Lake", "Boating in the Shevaroy hills"], ["Kiliyur Falls, Yercaud", "A steep walk down"]],
+      "market": [["Salem mango market", "April to June"], ["Sago (javvarisi) market", "Salem makes most of India's sago"]],
+      "shopping": [["Salem silver anklets (kolusu)", "Silversmiths of Shevapet"], ["Salem venpattu", "GI-tagged silk dhotis"]]
+    },
+    "sivaganga": {
+      "street": [["Chettinad snacks", "Kandarappam, seeyam and paniyaram from Karaikudi sweet shops"]],
+      "eat": [["Chettinad meals in Karaikudi", "Pepper chicken, kola urundai and nandu (crab)"], ["The Bangala, Karaikudi", "Chettinad lunch in a heritage bungalow, by booking"]],
+      "stay": [["The Bangala, Karaikudi", "Heritage hotel"], ["Visalam, Kanadukathan", "Restored 1930s Chettinad mansion"]],
+      "museum": [["Keeladi Museum", "Finds from the Sangam-age town on the Vaigai"]],
+      "archaeology": [["Keeladi excavation", "A Sangam-era urban settlement"], ["Chettinad mansions, Kanadukathan", "Palatial merchant homes"], ["Sivaganga Palace", "Seat of Velu Nachiyar"]],
+      "dam": [["Vettangudi Bird Sanctuary", "Winter nesting of storks and herons"]],
+      "market": [["Karaikudi antique market", "Old doors, lamps, china and Burma teak"]],
+      "shopping": [["Athangudi tiles", "Handmade tiles, watch them being made"], ["Kandangi sarees", "GI-tagged Chettinad cotton"], ["Chettinad kottan baskets", "Palm-leaf baskets, GI-tagged"]]
+    },
+    "tenkasi": {
+      "street": [["Border Parotta Kadai, near Shencottai", "Famous parotta and chicken fry on the Kerala border"], ["Courtallam spice and fruit stalls", "Rambutan, mangosteen and spices in season"]],
+      "stay": [["TTDC Hotel Tamil Nadu, Courtallam", "Near the main falls"]],
+      "archaeology": [["Kasi Viswanathar Temple, Tenkasi", "A 15th-century Pandya temple"]],
+      "dam": [["Courtallam (Kuttralam) falls", "Main falls, Five Falls and Old Courtallam: best June to September"], ["Gundar and Adavinainar dams", "Forest reservoirs below the Ghats"]],
+      "market": [["Courtallam season market", "Herbal oils and spices"]]
+    },
+    "thanjavur": {
+      "street": [["Kumbakonam degree coffee", "Thick filter coffee with fresh milk"], ["Kadappa and idli", "Kumbakonam's breakfast curry"]],
+      "eat": [["Sri Mangalambika Vilas, Kumbakonam", "Coffee and tiffin since 1914"], ["Sathars, Thanjavur", "Biryani and non-veg"], ["Hotel New Thevar's, Thanjavur", "Non-veg meals locals queue for"]],
+      "stay": [["Svatma, Thanjavur", "A heritage boutique hotel"], ["Hotel Gnanam, Thanjavur", "Central, near the palace"], ["Mantra Koodam, Kumbakonam", "Village-style resort"]],
+      "museum": [["Thanjavur Art Gallery", "Chola bronzes in the Nayak palace"], ["Saraswathi Mahal Library", "Palm-leaf manuscripts and maps"], ["Rajarajan Manimandapam", "Memorial park and small museum"]],
+      "archaeology": [["Brihadeeswarar Temple", "The Big Temple, UNESCO World Heritage"], ["Airavatesvara Temple, Darasuram", "UNESCO World Heritage"], ["Manora Fort", "A coastal tower of 1814"]],
+      "beach": [["Manora beach", "By the fort, calm and quiet"]],
+      "dam": [["Kallanai (Grand Anicut)", "Karikala Chola's ancient dam on the Kaveri"], ["Lower Anicut, Anaikarai", "Arthur Cotton's barrage"]],
+      "market": [["Thanjavur Kamaraj market", "Vegetables, flowers and bananas"]],
+      "shopping": [["Thanjavur dolls and art plates", "GI-tagged crafts at Poompuhar"], ["Veena makers", "Jackwood veenas on South Main Street"], ["Swamimalai bronzes", "Lost-wax casting, GI-tagged"], ["Thirubuvanam silk", "Silk sarees from the weavers' cooperative"]]
+    },
+    "theni": {
+      "street": [["Cumbum grapes", "Bought by the roadside in the valley"]],
+      "eat": [["Theni messes", "Parotta and mutton on the Kumily road"]],
+      "dam": [["Vaigai Dam", "With a large garden below"], ["Suruli Falls", "A forest fall with a cave temple"], ["Kumbakkarai Falls", "Below Kodaikanal"], ["Meghamalai", "Tea estates, lakes and clouds"], ["Manjalar and Sothuparai dams", "Reservoirs below the hills"]],
+      "market": [["Bodinayakanur cardamom auctions", "The cardamom trade of the Ghats"], ["Cumbum grape market", "Grapes almost all year"]]
+    },
+    "thoothukudi": {
+      "street": [["Thoothukudi macaroons", "Cashew meringues from Ganesh Bakery"], ["Kovilpatti kadalai mittai", "GI-tagged peanut candy"], ["Parotta and salna", "Karthik Hotel and the stalls of Polepettai"]],
+      "eat": [["Amutha Mess", "Local meals on Sannathi Street"], ["Anjappar Chettinad", "Biryani and seafood"]],
+      "museum": [["Bharathiyar Memorial, Ettayapuram", "The poet's birthplace"]],
+      "archaeology": [["Adichanallur", "An Iron Age urn burial site, with a site museum"], ["Korkai", "The ancient Pandya pearl port"], ["Panchalankurichi Fort", "Kattabomman's fort"], ["Sivagalai", "Recent excavation of urn burials"]],
+      "beach": [["Roche Park beach", "Thoothukudi town's beach"], ["Tiruchendur beach", "By the Murugan temple"], ["Manapad", "The church on the cliff"]],
+      "dam": [["Srivaikuntam Anicut", "On the Thamirabarani"], ["Vallanadu Blackbuck Sanctuary", "Scrub forest with blackbuck"]],
+      "market": [["Thoothukudi salt pans", "Tamil Nadu's salt bowl"]],
+      "shopping": [["Udangudi karupatti", "Palm jaggery, GI-tagged"]]
+    },
+    "tiruchirappalli": {
+      "street": [["Big Bazaar Street snacks", "Murukku, sweets and evening bites below the Rock Fort"], ["Michael's Ice Cream", "An old ice-cream parlour"]],
+      "eat": [["Banana Leaf, Thillai Nagar", "Chettinad and country chicken"], ["Kannappa", "Pepper chicken and mutton biryani"], ["Parthasarathy Vilas, Thiruvanaikaval", "Tiffin and coffee"]],
+      "stay": [["Sangam Hotel", "Full-service hotel in the Cantonment"], ["Hotel Femina", "Large hotel on Williams Road"]],
+      "museum": [["Government Museum, Rani Mangammal Mahal", "In the Nayak durbar hall"], ["Rail Museum, Trichy", "Near the junction"]],
+      "archaeology": [["Rock Fort lower cave temple", "Pallava-Pandya rock-cut shrine"], ["Srirangam Ranganathaswamy Temple", "Seven walls and 21 gopurams"], ["Kodumbalur Moovar Koil", "Early Chola-style vimanas"]],
+      "dam": [["Mukkombu (Upper Anicut)", "Where the Kaveri divides"], ["Kallanai (Grand Anicut)", "Karikala Chola's ancient dam"], ["Puliyancholai", "Stream at the foot of the Kolli hills"]],
+      "market": [["Gandhi Market", "The big wholesale market at dawn"]],
+      "shopping": [["NSB Road and Chinnakadai Street", "Silks, jewellery and steel"]]
+    },
+    "tirunelveli": {
+      "street": [["Iruttu Kadai halwa", "The 'dark shop' by Nellaiappar temple, open in the evening only"], ["Tirunelveli halwa shops", "Wheat halwa all along the temple streets"]],
+      "eat": [["Nellai meals", "Sodhi (coconut milk curry) and halwa"]],
+      "museum": [["Government Museum, Tirunelveli", "Sculpture and bronzes"]],
+      "archaeology": [["Nellaiappar Temple", "Musical pillars and twin shrines"], ["Krishnapuram Venkatachalapathy Temple", "Some of the finest Nayak sculpture"]],
+      "beach": [["Uvari beach", "A clean beach with a famous church and temple"]],
+      "dam": [["Papanasam dam and Agasthiyar Falls", "In the Ghats"], ["Manimuthar dam and falls", "On the way to Manjolai tea estates"], ["Kalakkad Mundanthurai Tiger Reserve", "Forests of the southern Ghats"]],
+      "market": [["Tirunelveli Town market", "Bananas, palm products and vegetables"]],
+      "shopping": [["Swami Nellaiappar High Road", "Halwa, sarees and brass"]]
+    },
+    "tirupathur": {
+      "street": [["Ambur biryani", "Seeraga samba biryani with brinjal curry"]],
+      "eat": [["Star Biryani, Ambur", "The best-known name for Ambur biryani"], ["Vaniyambadi biryani houses", "The rival style, a few km away"]],
+      "dam": [["Yelagiri hills: Punganoor lake", "Boating in the hills"], ["Jalagamparai Falls", "Below Yelagiri"]],
+      "shopping": [["Ambur and Vaniyambadi leather", "Shoes and bags from India's leather belt"]]
+    },
+    "tiruppur": {
+      "eat": [["Kongu meals", "Mutton and chicken messes of the knitwear town"]],
+      "dam": [["Amaravathi Dam", "With a crocodile farm"], ["Thirumoorthy dam and falls", "Below the Anamalai hills"]],
+      "market": [["Khaderpet market", "Export-surplus knitwear at wholesale prices"]],
+      "shopping": [["Tiruppur knitwear outlets", "T-shirts and innerwear from India's knitwear capital"]]
+    },
+    "tiruvallur": {
+      "street": [["Pulicat prawns and fish fry", "At the lagoon village"]],
+      "archaeology": [["Attirampakkam", "Stone tools 1.5 million years old"], ["Gudiyam caves", "Prehistoric rock shelters"], ["Pulicat Dutch cemetery", "Ornate 17th-century tombs"], ["Tiruttani hill temple", "One of Murugan's six abodes"]],
+      "beach": [["Pulicat beach", "Between the lagoon and the sea"]],
+      "dam": [["Pulicat Lake", "Flamingos in winter"], ["Poondi reservoir", "Sathyamurthy Sagar"], ["Puzhal Lake", "Red Hills reservoir"]]
+    },
+    "tiruvannamalai": {
+      "street": [["Girivalam snacks", "Tea, vadai and buttermilk along the 14 km path round the hill"]],
+      "eat": [["Pilgrim cafes near Ramana Ashram", "Simple vegetarian food for walkers"]],
+      "archaeology": [["Annamalaiyar Temple", "One of the largest temples in India"], ["Ramana Maharshi's Virupaksha cave", "On the hill"], ["Padavedu temples", "Ruins in the Jawadhu foothills"]],
+      "dam": [["Sathanur Dam", "Park and crocodile farm"], ["Bheema falls, Jawadhu hills", "Best after the rains"]],
+      "shopping": [["Arani silk sarees", "From the silk town of Arani"]]
+    },
+    "tiruvarur": {
+      "eat": [["Delta meals", "Messes round the Thyagaraja temple"]],
+      "archaeology": [["Thyagaraja Temple and Kamalalayam tank", "With one of the largest temple chariots in Asia"], ["Rajagopalaswamy Temple, Mannargudi", "A vast Vaishnava temple"]],
+      "beach": [["Muthupet lagoon", "Mangroves by boat"]],
+      "dam": [["Udayamarthandapuram and Vaduvoor bird sanctuaries", "Winter wetlands"]]
+    },
+    "vellore": {
+      "street": [["Vellore Fort road snacks", "Evening stalls near the fort moat"]],
+      "eat": [["Darling Residency restaurants", "Popular with families visiting CMC"]],
+      "stay": [["Darling Residency", "Central hotel on Officers Line"]],
+      "museum": [["Government Museum, Vellore Fort", "Inside the fort"]],
+      "archaeology": [["Vellore Fort", "A moated granite fort of the 16th century"], ["Jalakandeswarar Temple", "Inside the fort, with fine carving"], ["Sripuram Golden Temple", "A modern gold-covered temple"]],
+      "dam": [["Amirthi forest and falls", "Small zoo and a stream"], ["Mordhana dam", "Near Gudiyatham"]],
+      "market": [["Nethaji market", "The town's old market"]],
+      "shopping": [["Long Bazaar", "Sarees, steel and leather"]]
+    },
+    "viluppuram": {
+      "eat": [["Auroville cafes", "Bakeries and organic lunches"]],
+      "stay": [["Auroville guest houses", "Stay in the international township"]],
+      "archaeology": [["Gingee Fort", "Three hill citadels, called the Troy of the East"], ["Mandagapattu cave temple", "The first Pallava rock-cut temple, with Mahendravarman's inscription"], ["Thiruvakkarai fossil wood park", "Petrified trees about 20 million years old"]],
+      "beach": [["Auroville beach", "Rocky shore near Kottakuppam"], ["Marakkanam", "Salt pans and quiet coast"]],
+      "dam": [["Vidur dam", "On the Varahanadi"]],
+      "market": [["Marakkanam salt pans", "Salt worked by hand"]]
+    },
+    "virudhunagar": {
+      "street": [["Virudhunagar parotta", "Fried 'enna parotta' with salna"], ["Srivilliputhur palkova", "Milk sweet, GI-tagged"]],
+      "eat": [["Parotta houses of Virudhunagar", "Fried parotta at dinner"]],
+      "archaeology": [["Vembakottai excavation", "Recent Sangam-age finds on the Vaippar"], ["Srivilliputhur Andal Temple", "Its gopuram is the state emblem"]],
+      "dam": [["Ayyanar Falls, Rajapalayam", "Forest fall and temple"], ["Pilavakkal dam", "Below the Ghats"], ["Grizzled Squirrel Sanctuary", "Forests of Srivilliputhur"]],
+      "shopping": [["Sivakasi fireworks and printing", "Buy before Deepavali"], ["Srivilliputhur palkova shops", "Near the Andal temple"]]
+    }
+  }
+}

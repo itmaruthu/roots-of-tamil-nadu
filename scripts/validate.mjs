@@ -2,7 +2,7 @@
 // Validates src/data/places.json. Used by the build and in CI: `npm run validate`.
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { TYPES } from '../src/assets/js/modules/catalog.js';
+import { TYPES, KINDS } from '../src/assets/js/modules/catalog.js';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const REQUIRED = ['id', 'name', 'type', 'lat', 'lng', 'area', 'address', 'h', 'hours', 'story'];
@@ -22,6 +22,7 @@ export function validate(data) {
     if (ids.has(p.id)) errors.push(`${at}: duplicate id`);
     ids.add(p.id);
     if (!TYPES[p.type]) errors.push(`${at}: unknown type "${p.type}"`);
+    if (p.kind && !KINDS[p.kind]) errors.push(`${at}: unknown kind "${p.kind}"`);
     if (p.diet && !['veg', 'nonveg'].includes(p.diet)) errors.push(`${at}: diet must be veg or nonveg`);
     const box = p.city ? STATE : BOUNDS;
     if (!(p.lat >= box.lat[0] && p.lat <= box.lat[1] && p.lng >= box.lng[0] && p.lng <= box.lng[1])) errors.push(`${at}: coordinates outside ${p.city ? 'Tamil Nadu' : 'the Madurai region'}`);

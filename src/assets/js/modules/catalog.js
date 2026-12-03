@@ -26,6 +26,26 @@ export const GROUPS = {
   trips:    { label: 'Day trips (100 km)', icon: 'route' }
 };
 
+/**
+ * Optional finer kinds on top of a place's type, so travellers can find museums, beaches or street food directly.
+ * A kind keeps its place's type (a museum is still heritage, a beach still nature) and only changes the label and the sub-filter.
+ */
+export const KINDS = {
+  museum:     { label: 'Museums',          one: 'Museum',          group: 'heritage', icon: 'museum' },
+  archaeology:{ label: 'Archaeology',      one: 'Archaeological site', group: 'heritage', icon: 'archaeology' },
+  beach:      { label: 'Beaches',          one: 'Beach',           group: 'trips',    icon: 'beach' },
+  dam:        { label: 'Dams & lakes',     one: 'Dam & lake',      group: 'trips',    icon: 'dam' },
+  streetfood: { label: 'Street food',      one: 'Street food',     group: 'eat',      icon: 'streetfood' },
+  shopstreet: { label: 'Shopping streets', one: 'Shopping street', group: 'market',   icon: 'bag' }
+};
+/** The sub-filter key of a place: its kind when it has one, else its type. */
+export const keyOf = (place) => place.kind || place.type;
+/** A one-place label such as "Museum" or "Sweets & snacks". */
+export const labelOf = (place) => (place.kind ? KINDS[place.kind].one : TYPES[place.type].label);
+/** A plural sub-filter label for a key. */
+export const keyLabel = (key) => (KINDS[key] ? KINDS[key].label : TYPES[key].label);
+export const keyIcon = (key) => (KINDS[key] ? KINDS[key].icon : key);
+
 export const groupOf = (place) => (place.trip ? 'trips' : TYPES[place.type].group);
 
 /** Hot-linkable Wikimedia Commons thumbnail (redirects to upload.wikimedia.org). */

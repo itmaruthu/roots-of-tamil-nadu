@@ -3,7 +3,7 @@ import { el, icon, $, $$, store, prefersReducedMotion, spriteUrl } from './modul
 import { DAYS, DAYS_SHORT, nowInMadurai, isOpen, status, hoursFor, is24h, formatHour, closedLabel, closedDays } from './modules/hours.js';
 import { railFor } from './modules/rail.js';
 import { TRAIN_DAYS } from './modules/traindays.js';
-import { TYPES, GROUPS, groupOf, imageSrc, directionsUrl, busUrl } from './modules/catalog.js';
+import { TYPES, GROUPS, KINDS, groupOf, keyOf, labelOf, keyLabel, keyIcon, imageSrc, directionsUrl, busUrl } from './modules/catalog.js';
 import { distanceKm, formatKm, MEENAKSHI, VIEWS, FOCUS, focusCity } from './modules/geo.js';
 import { setupFor, nearestCity } from './modules/cities.js';
 import { CITY_LABEL } from './modules/map.js';
@@ -184,7 +184,29 @@ function buildControls() {
   $('#clear-plan').addEventListener('click', () => { state.plan = []; store.set('roots-plan', []); setTrainDay(null); render(); });
 }
 
-function setFilter(f) { state.filter = f; state.showAll = false; render(); }
+function setFilter(f, sub = null) { state.filter = f; state.sub = sub; state.showAll = false; render(); }
+
+// The finer row under the filters: with "All", shortcuts to museums, beaches, street food and the rest;
+// inside a group, one chip per kind (Museums, Archaeology, Heritage…) so a traveller can narrow it down.
+function renderSubFilters() {
+  let row = $('#subfilters');
+  if (!row) { row = el('div', { class: 'chips subfilters', id: 'subfilters', role: 'group', 'aria-label': 'Narrow down' }); $('#filters').after(row); }
+  const count = (list) => list.reduce((m, p) => m.set(keyOf(p), (m.get(keyOf(p)) || 0) + 1), new Map());
+  let keys;
+  if (state.filter === 'all') {
+    keys = [...count(state.places.filter((p) => p.kind))].sort((x, y) => Object.keys(KINDS).indexOf(x[0]) - Object.keys(KINDS).indexOf(y[0]));
+  } else {
+    keys = [...count(state.places.filter((p) => groupOf(p) === state.filter))].sort((x, y) => y[1] - x[1]);
+    if (keys.length < 2) keys = [];
+  }
+  row.replaceChildren(...keys.map(([k, n]) => el('button', {
+    type: 'button', class: 'chip chip--sm', 'aria-pressed': String(state.sub === k), dataset: { group: KINDS[k] ? KINDS[k].group : TYPES[k].group },
+    on: { click: () => (state.sub === k ? setFilter(state.filter) : setFilter(state.filter === 'all' ? groupOfKey(k) : state.filter, k)) }
+  }, icon(keyIcon(k)), `${keyLabel(k)} `, el('span', { class: 'n' }, n))));
+  row.hidden = !keys.length;
+}
+// The group a sub-filter key belongs to among this city's places (a beach on a day trip sits under day trips).
+const groupOfKey = (k) => { const p = state.places.find((x) => keyOf(x) === k); return p ? groupOf(p) : 'all'; };
 
 // Festivals: mark the current season and show live status on the featured temples.
 function markSeason() {
@@ -263,7 +285,7 @@ function locate(quiet) {
 
 /* ---------- Render ---------- */
 const open = (p) => isOpen(p, state.day, state.hour);
-const visible = (p) => state.filter === 'all' || groupOf(p) === state.filter;
+const visible = (p) => (state.filter === 'all' || groupOf(p) === state.filter) && (!state.sub || keyOf(p) === state.sub);
 const origin = () => state.me || FOCUS;
 
 function render() {
@@ -297,6 +319,7 @@ function render() {
   $$('#days button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.day) === state.day)));
   $$('#moments button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.hour) === state.hour)));
   $$('#filters button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === state.filter)));
+  renderSubFilters();
   $$('#views button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
 
   const lists = { open: on, later, closed: off };
@@ -404,7 +427,7 @@ function card(p, isOn) {
     }, icon('star'))),
   el('div', { class: 'ptile-body' },
     el('h4', { class: 'ptile-name' }, el('a', { href: PLACE_URL(p.id), on: { click: (e) => e.stopPropagation() } }, p.name)),
-    el('p', { class: 'ptile-meta' }, icon(p.type), `${TYPES[p.type].label}${dist ? ` · ${dist}` : ''}`,
+    el('p', { class: 'ptile-meta' }, icon(keyIcon(keyOf(p))), `${labelOf(p)}${dist ? ` · ${dist}` : ''}`,
       p.diet ? el('span', { class: `badge badge--${p.diet}` }, p.diet === 'veg' ? 'Veg' : 'Non-veg') : null),
     railLine(p, 'ptile-rail'),
     closedPill(p, 'ptile-closed'),
