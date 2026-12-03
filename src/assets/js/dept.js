@@ -1,10 +1,21 @@
 // Tourism Department dashboard. Coverage numbers are real (built from Roots data). Demand is an
 // illustrative sample plus any requests sent from this browser on the Find your roots page.
-import { el, svg, $, t } from './modules/dom.js';
+import { el, svg, $, t, store } from './modules/dom.js';
 import { estimate, split, money } from './modules/cost.js';
 import { savedRequests } from './modules/journey.js';
 
 const COV_URL = new URL('../../data/coverage.json', import.meta.url);
+const EXT_URL = new URL('../../data/extend.json', import.meta.url);
+const EXT_KEY = 'roots-extensions';
+// Illustrative sample of Stay longer choices: [anchor, language, extra days, people], weighted toward
+// the big pilgrim towns and the states their visitors come from. Not real data.
+const SAMPLE_EXT = [['tirupati', 'te', 34], ['madurai', 'hi', 22], ['rameswaram', 'hi', 26], ['rameswaram', 'te', 14], ['madurai', 'kn', 12],
+  ['tiruvannamalai', 'te', 16], ['tiruvannamalai', 'kn', 10], ['velankanni', 'ml', 14], ['palani', 'ml', 12], ['palani', 'kn', 8],
+  ['kanyakumari', 'hi', 18], ['kanyakumari', 'ml', 9], ['kanchipuram', 'te', 9], ['srirangam', 'kn', 6], ['sabarimala', 'te', 11],
+  ['sabarimala', 'kn', 9], ['ooty', 'kn', 15], ['kodaikanal', 'ml', 8], ['chennai', 'en', 12], ['madurai', 'en', 7], ['kumbakonam', 'en', 6],
+  ['coimbatore', 'en', 4], ['tiruchendur', 'ta', 7], ['madurai', 'ta', 6]];
+const ORIGIN = { hi: 'North India (Hindi)', te: 'Andhra Pradesh and Telangana (Telugu)', kn: 'Karnataka (Kannada)', ml: 'Kerala (Malayalam)', ta: 'Tamil Nadu (Tamil)', en: 'Abroad or English-speaking' };
+let extNames = {};
 
 // Illustrative sample: weights loosely follow where Tamil emigration came from (the deep south,
 // the Kaveri delta and Chettinad), not real request counts.
@@ -103,6 +114,7 @@ function render() {
   }
   const crore = (v) => (v >= 1e7 ? `₹${(v / 1e7).toFixed(2)} crore` : v >= 1e5 ? `₹${(v / 1e5).toFixed(1)} lakh` : money(v));
   const tile = (n, en, ta) => el('li', {}, el('b', {}, n), el('span', {}, t(en, ta)));
+  renderExt($('#dept-sample').checked, crore, tile);
   $('#dept-money').replaceChildren(
     tile(String(reqs.length), 'homecoming trips', 'ஊர்வருகைப் பயணங்கள்'),
     tile(crore(total), 'spent in Tamil Nadu', 'தமிழ்நாட்டில் செலவு'),
@@ -117,7 +129,32 @@ function render() {
     el('td', {}, String(d.festivals)), el('td', {}, d.nanbars ? String(d.nanbars) : '–'))));
 }
 
-fetch(COV_URL).then((r) => r.json()).then((c) => {
+function renderExt(withSample, crore, tile) {
+  const mine = (store.get(EXT_KEY, []) || []).map((x) => ({ anchor: x.anchor, lang: x.lang, added: x.added, spend: x.spend, mine: true }));
+  // Sample rows: each count is that many visitor groups adding one or two days, about ₹14,000 a day locally.
+  const sample = withSample ? SAMPLE_EXT.flatMap(([anchor, lang, n]) => Array.from({ length: n }, (_, i) => ({ anchor, lang, added: 1 + (i % 3 === 0), spend: 14000 * (1 + (i % 3 === 0)) }))) : [];
+  const rows = [...sample, ...mine];
+  const nights = rows.reduce((s, r) => s + r.added, 0);
+  const spend = rows.reduce((s, r) => s + r.spend, 0);
+  $('#dept-ext-mine').textContent = mine.length
+    ? t(`${mine.length} plan${mine.length === 1 ? '' : 's'} saved on this browser: ${mine.reduce((s, r) => s + r.added, 0)} extra day(s).`, `இந்த உலாவியில் ${mine.length} திட்டம்(கள்).`)
+    : t('No Stay longer plans saved on this browser yet: tick extra days on Stay longer and press Save.', 'இந்த உலாவியில் இன்னும் திட்டம் இல்லை.');
+  $('#dept-ext-tiles').replaceChildren(
+    tile(String(rows.length), 'visitor groups chose to stay longer', 'கூடுதலாகத் தங்கத் தேர்ந்த குழுக்கள்'),
+    tile(String(nights), 'extra days in Tamil Nadu', 'கூடுதல் நாட்கள்'),
+    tile(rows.length ? (nights / rows.length).toFixed(1) : '0', 'extra days per group', 'குழுவுக்குக் கூடுதல் நாட்கள்'),
+    tile(crore(spend), 'extra local spend', 'கூடுதல் உள்ளூர்ச் செலவு'));
+  const count = (key, label) => {
+    const n = {}, m = {};
+    for (const r of rows) { const k = r[key]; n[k] = (n[k] || 0) + r.added; if (r.mine) m[k] = (m[k] || 0) + r.added; }
+    return Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => ({ label: label(k), n: v, mine: m[k] }));
+  };
+  bars(count('anchor', (k) => extNames[k] || k), $('#dept-ext-anchors'));
+  bars(count('lang', (k) => ORIGIN[k] || k), $('#dept-ext-origin'));
+}
+
+Promise.all([fetch(COV_URL).then((r) => r.json()), fetch(EXT_URL).then((r) => r.json()).catch(() => ({ anchors: [] }))]).then(([c, e]) => {
+  for (const a of e.anchors) extNames[a.id] = a.name.split(' · ')[0];
   cov = c.districts;
   render();
   $('#dept-sample').addEventListener('change', render);

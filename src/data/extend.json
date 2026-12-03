@@ -1,165 +1,1135 @@
 {
-  "note": "Where visitors usually come for one or two days, and what would make them stay longer. Stops that have a Roots page link to it; the rest open on the map. Distances are approximate road km from the main destination.",
-  "anchors": [
+ "note": "Where visitors usually come for one or two days, and what would make them stay longer. Stops that have a Roots page link to it; the rest open on the map. Distances are approximate road km from the main destination.",
+ "anchors": [
+  {
+   "id": "madurai",
+   "name": "Madurai · Meenakshi Temple",
+   "ta": "மதுரை",
+   "district": "madurai",
+   "lat": 9.9195,
+   "lng": 78.1193,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "Darshan at Meenakshi, a jigarthanda, and the night train out.",
+   "core": [
+    "meenakshi-amman-temple",
+    "famous-jigarthanda"
+   ],
+   "ext": [
     {
-      "id": "madurai", "name": "Madurai · Meenakshi Temple", "ta": "மதுரை", "district": "madurai", "lat": 9.9195, "lng": 78.1193,
-      "who": ["state", "abroad", "tn"], "usual": "Darshan at Meenakshi, a jigarthanda, and the night train out.",
-      "core": ["meenakshi-amman-temple", "famous-jigarthanda"],
-      "ext": [
-        { "title": "Two of Murugan's six abodes and the Nayak palace", "km": 25, "stops": ["thiruparankundram-murugan-temple", "kallazhagar-temple-alagar-kovil", "pazhamudircholai-murugan-temple", "thirumalai-nayakkar-mahal"], "why": "Two Arupadai Veedu abodes and Alagar Kovil are all within 25 km. End at the palace for the evening sound-and-light show." },
-        { "title": "Keeladi and the Chettinad mansions", "km": 90, "stops": ["keeladi-museum", "pillayarpatti-karpaga-vinayagar-temple", "kanadukathan-chettinad-palace", "athangudi-tiles"], "why": "A 2,600-year-old Tamil city at Keeladi, then the Burma-teak mansions and handmade tiles of Chettinad, and a real Chettinad lunch." },
-        { "title": "On to Rameswaram and Dhanushkodi", "km": 170, "stops": ["Pamban Bridge", "Ramanathaswamy Temple, Rameswaram", "Dhanushkodi", "APJ Abdul Kalam National Memorial"], "why": "Cross the sea on the Pamban bridge, walk the longest temple corridor in India, and stand at Arichal Munai where the road ends in the sea." }
-      ]
+     "title": "Two of Murugan's six abodes and the Nayak palace",
+     "km": 25,
+     "stops": [
+      "thiruparankundram-murugan-temple",
+      "kallazhagar-temple-alagar-kovil",
+      "pazhamudircholai-murugan-temple",
+      "thirumalai-nayakkar-mahal"
+     ],
+     "why": "Two Arupadai Veedu abodes and Alagar Kovil are all within 25 km. End at the palace for the evening sound-and-light show.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Madurai",
+      "ttdc": true
+     }
     },
     {
-      "id": "rameswaram", "name": "Rameswaram · Ramanathaswamy Temple", "ta": "இராமேஸ்வரம்", "district": "ramanathapuram", "lat": 9.2881, "lng": 79.3174,
-      "who": ["state", "abroad", "tn"], "usual": "A bath in the 22 theerthams, darshan, and back to Madurai the same day.",
-      "core": ["Ramanathaswamy Temple, Rameswaram", "Agni Theertham"],
-      "ext": [
-        { "title": "Dhanushkodi and the Kalam memorial", "km": 20, "stops": ["Dhanushkodi", "Arichal Munai", "APJ Abdul Kalam National Memorial", "Pamban Bridge"], "why": "A ghost town left by the 1964 cyclone, a road that ends between two seas, and the memorial to the President from Rameswaram." },
-        { "title": "Emerald Nataraja and the Navabashanam", "km": 70, "stops": ["Uthirakosamangai Mangalanathar Temple", "Thiruppullani Adi Jagannatha Perumal", "Devipattinam Navabashanam", "Kilakarai old mosques"], "why": "One of the oldest Shiva temples in the south with its emerald Nataraja, the nine stones in the sea at Devipattinam, and the Arab-era port of Kilakarai." },
-        { "title": "Chettinad on the way back", "km": 120, "stops": ["kanadukathan-chettinad-palace", "athangudi-tiles", "pillayarpatti-karpaga-vinayagar-temple", "keeladi-museum"], "why": "Break the drive to Madurai with a night in a Chettinad mansion and a stop at Keeladi." }
-      ]
+     "title": "Keeladi and the Chettinad mansions",
+     "km": 90,
+     "stops": [
+      "keeladi-museum",
+      "pillayarpatti-karpaga-vinayagar-temple",
+      "kanadukathan-chettinad-palace",
+      "athangudi-tiles"
+     ],
+     "why": "A 2,600-year-old Tamil city at Keeladi, then the Burma-teak mansions and handmade tiles of Chettinad, and a real Chettinad lunch.",
+     "stay": {
+      "name": "A Chettinad mansion hotel in Karaikudi or Kanadukathan",
+      "ttdc": false
+     }
     },
     {
-      "id": "tiruchendur", "name": "Tiruchendur · Murugan by the sea", "ta": "திருச்செந்தூர்", "district": "thoothukudi", "lat": 8.4964, "lng": 78.125,
-      "who": ["state", "tn"], "usual": "A sea bath, darshan at the shore temple, and home.",
-      "core": ["tiruchendur-murugan-temple"],
-      "ext": [
-        { "title": "Nava Tirupati along the Thamirabarani", "km": 30, "stops": ["alwarthirunagari-adinathar", "srivaikuntam-anicut", "Nava Tirupati temples", "panchalankurichi-fort"], "why": "Nine Vishnu temples on one river, Nammalvar's birthplace, and Veerapandiya Kattabomman's fort." },
-        { "title": "Pearl coast and the Iron Age", "km": 40, "stops": ["our-lady-of-snows-basilica", "korkai-pandya-port", "adichanallur-archaeological-site", "kulasekarapattinam-mutharamman-temple"], "why": "The old Pandya pearl port of Korkai, 3,000-year-old burial urns at Adichanallur, and the 1713 basilica of the pearl fishers." },
-        { "title": "On to Kanyakumari", "km": 90, "stops": ["Vivekananda Rock Memorial", "Thiruvalluvar Statue", "Suchindram Thanumalayan Temple"], "why": "Sunrise and sunset over three seas at the southern tip of India." }
-      ]
-    },
-    {
-      "id": "palani", "name": "Palani · Dhandayuthapani hill temple", "ta": "பழனி", "district": "dindigul", "lat": 10.449, "lng": 77.52,
-      "who": ["state", "tn"], "usual": "The climb or the rope car, panchamirtham, and home.",
-      "core": ["palani-murugan-temple"],
-      "ext": [
-        { "title": "Up to Kodaikanal", "km": 65, "stops": ["kodaikanal", "Kodaikanal Lake", "Coaker's Walk", "Pine Forest"], "why": "Two hours up the ghat road from Palani, cool all year." },
-        { "title": "Dindigul fort, biryani and Sirumalai", "km": 60, "stops": ["dindigul-rock-fort", "sirumalai-hills", "Dindigul locks and biryani"], "why": "A rock fort with a view over the plains, the town's famous biryani, and the small Sirumalai hill bananas." },
-        { "title": "Two more abodes in Madurai", "km": 120, "stops": ["thiruparankundram-murugan-temple", "pazhamudircholai-murugan-temple", "meenakshi-amman-temple"], "why": "Continue the Arupadai Veedu: Thiruparankundram and Pazhamudircholai, with Meenakshi in between." }
-      ]
-    },
-    {
-      "id": "srirangam", "name": "Trichy · Srirangam", "ta": "ஸ்ரீரங்கம்", "district": "tiruchirappalli", "lat": 10.8625, "lng": 78.6896,
-      "who": ["state", "abroad", "tn"], "usual": "Srirangam darshan and the Rockfort, then a train out.",
-      "core": ["srirangam-ranganathaswamy-temple", "rockfort-ucchi-pillayar-temple"],
-      "ext": [
-        { "title": "The Kaveri: Thiruvanaikaval and the Grand Anicut", "km": 20, "stops": ["jambukeswarar-temple-thiruvanaikaval", "kallanai-grand-anicut", "mukkombu-upper-anicut"], "why": "The water lingam temple, and Karikala Chola's dam, still in use after 1,800 years." },
-        { "title": "Thanjavur's Big Temple", "km": 55, "stops": ["brihadeeswarar-temple-thanjavur", "thanjavur-palace-saraswathi-mahal", "thanjavur-art-gallery"], "why": "Raja Raja Chola's thousand-year-old granite temple (UNESCO), the palace library and the Chola bronzes." },
-        { "title": "Cave art and forts of Pudukkottai", "km": 60, "stops": ["sittanavasal-cave", "kodumbalur-moovar-koil", "thirumayam-fort"], "why": "Jain cave paintings, early Chola temples and a hill fort, without the crowds." }
-      ]
-    },
-    {
-      "id": "kumbakonam", "name": "Kumbakonam · Navagraha temples", "ta": "கும்பகோணம்", "district": "thanjavur", "lat": 10.9617, "lng": 79.3881,
-      "who": ["state", "tn"], "usual": "The nine Navagraha temples in two rushed days.",
-      "core": ["Navagraha temples", "adi-kumbeswarar-temple"],
-      "ext": [
-        { "title": "Darasuram, Swamimalai and the bronze casters", "km": 10, "stops": ["airavatesvara-temple-darasuram", "swamimalai-murugan-temple", "nachiarkoil-brass-lamps"], "why": "A UNESCO Chola temple with musical steps, a Murugan abode, and families who still cast bronzes the lost-wax way." },
-        { "title": "Thanjavur: temple, palace and veena makers", "km": 40, "stops": ["brihadeeswarar-temple-thanjavur", "thanjavur-palace-saraswathi-mahal", "veena-makers-south-main-street"], "why": "The Big Temple, one of Asia's oldest libraries, and the workshops where Thanjavur veenas are carved." },
-        { "title": "To the sea: Poompuhar, Tharangambadi, Velankanni", "km": 70, "stops": ["poompuhar", "tharangambadi-danish-fort", "velankanni-basilica"], "why": "The Chola port of the Silappathikaram, a 1620 Danish fort, and the basilica on the shore." }
-      ]
-    },
-    {
-      "id": "kanchipuram", "name": "Kanchipuram · city of a thousand temples", "ta": "காஞ்சிபுரம்", "district": "kancheepuram", "lat": 12.8342, "lng": 79.7036,
-      "who": ["state", "abroad", "tn"], "usual": "A few temples and a silk saree, as a day trip from Chennai or Tirupati.",
-      "core": ["kailasanathar-temple-kanchipuram", "kanchipuram-silk-street"],
-      "ext": [
-        { "title": "Weavers' homes and Vedanthangal", "km": 50, "stops": ["kanchipuram-silk-street", "Varadharaja Perumal Temple", "vedanthangal-bird-sanctuary"], "why": "Watch a saree on a handloom, then India's oldest bird sanctuary (best November to March)." },
-        { "title": "Mamallapuram's rock carvings", "km": 65, "stops": ["mahabalipuram-shore-temple", "Arjuna's Penance", "tiger-cave-saluvankuppam", "dakshinachitra"], "why": "Pallava carvings on the shore (UNESCO), and a village-life museum on the way." },
-        { "title": "Vellore fort and the golden temple", "km": 70, "stops": ["Vellore Fort", "Sripuram Golden Temple", "Jalakandeswarar Temple"], "why": "A moated 16th-century fort with a temple inside, and the gold-covered Sripuram temple lit at night." }
-      ]
-    },
-    {
-      "id": "tiruvannamalai", "name": "Tiruvannamalai · Girivalam", "ta": "திருவண்ணாமலை", "district": "tiruvannamalai", "lat": 12.2319, "lng": 79.0677,
-      "who": ["state", "abroad", "tn"], "usual": "The full-moon walk round the hill at night, and the morning bus home.",
-      "core": ["Arunachaleswarar Temple", "Girivalam path"],
-      "ext": [
-        { "title": "The hill by day: Ramana Ashram and the caves", "km": 5, "stops": ["Ramana Maharshi Ashram", "Virupaksha Cave", "Skandashram", "Arunachaleswarar Temple"], "why": "A quiet morning climb to the caves where Ramana lived, and the great temple without the full-moon crowd." },
-        { "title": "Gingee Fort", "km": 40, "stops": ["Gingee Fort (Rajagiri and Krishnagiri)", "Sathanur Dam"], "why": "The 'Troy of the East': three hill citadels joined by walls, on the UNESCO World Heritage list since 2025. Climb Rajagiri early." },
-        { "title": "Vellore and Yelagiri hills", "km": 110, "stops": ["Vellore Fort", "Sripuram Golden Temple", "Yelagiri Hills"], "why": "Fort and golden temple, then a cool night in the small Yelagiri hills." }
-      ]
-    },
-    {
-      "id": "velankanni", "name": "Velankanni · Basilica of Our Lady", "ta": "வேளாங்கண்ணி", "district": "nagapattinam", "lat": 10.6806, "lng": 79.8486,
-      "who": ["state", "abroad", "tn"], "usual": "Mass at the basilica, the shrine by the sea, and home.",
-      "core": ["velankanni-basilica"],
-      "ext": [
-        { "title": "Nagore and Sikkal", "km": 15, "stops": ["Nagore Dargah", "Sikkal Singaravelar Temple", "Nagapattinam beach"], "why": "The dargah of Hazrat Shahul Hameed, a Murugan temple and a fishing harbour: three faiths in one afternoon." },
-        { "title": "Tharangambadi and Poompuhar", "km": 55, "stops": ["tharangambadi-danish-fort", "poompuhar"], "why": "A Danish fort and colonial town on the sea, and the ancient Chola port." },
-        { "title": "Point Calimere and Vedaranyam", "km": 55, "stops": ["Kodiakkarai (Point Calimere) Wildlife Sanctuary", "Vedaranyam Salt Satyagraha Memorial"], "why": "Flamingos and blackbuck (November to February), and the place of Rajaji's 1930 salt march." }
-      ]
-    },
-    {
-      "id": "kanyakumari", "name": "Kanyakumari · the southern tip", "ta": "கன்னியாகுமரி", "district": "kanniyakumari", "lat": 8.0883, "lng": 77.5385,
-      "who": ["state", "abroad", "tn"], "usual": "Sunset, the ferry to the rock, sunrise, and out.",
-      "core": ["Vivekananda Rock Memorial", "Thiruvalluvar Statue"],
-      "ext": [
-        { "title": "Padmanabhapuram Palace and Suchindram", "km": 35, "stops": ["Padmanabhapuram Palace", "Suchindram Thanumalayan Temple", "Udayagiri Fort"], "why": "Said to be the largest wooden palace in Asia, and a temple with musical pillars and an 18-foot Hanuman." },
-        { "title": "Falls and the hanging trough", "km": 45, "stops": ["Thirparappu Falls", "Mathur Hanging Trough", "Pechiparai Dam"], "why": "A temple by a waterfall and one of Asia's tallest aqueduct bridges, deep in rubber and coconut country." },
-        { "title": "Tirunelveli and Courtallam", "km": 90, "stops": ["Nellaiappar Temple", "Iruttukadai Halwa", "Courtallam Falls"], "why": "A huge Nayak temple, the city's famous halwa, and the 'spa of the south' (falls run June to September)." }
-      ]
-    },
-    {
-      "id": "chennai", "name": "Chennai · gateway city", "ta": "சென்னை", "district": "chennai", "lat": 13.0827, "lng": 80.2707,
-      "who": ["state", "abroad", "tn"], "usual": "Work or a flight connection, a beach walk, and away.",
-      "core": ["marina-beach", "kapaleeshwarar-temple-mylapore"],
-      "ext": [
-        { "title": "Mylapore, the Marina and the museum", "km": 10, "stops": ["kapaleeshwarar-temple-mylapore", "san-thome-basilica", "government-museum-egmore", "marina-beach"], "why": "A temple street, the tomb of St Thomas, the best Chola bronzes in the world, and an evening on the Marina." },
-        { "title": "East Coast Road to Mamallapuram", "km": 55, "stops": ["dakshinachitra", "madras-crocodile-bank", "mahabalipuram-shore-temple", "tiger-cave-saluvankuppam"], "why": "Village architecture, crocodiles and Pallava carvings by the sea (UNESCO), with a seafood lunch." },
-        { "title": "Kanchipuram silk and temples", "km": 75, "stops": ["kanchipuram-silk-street", "kailasanathar-temple-kanchipuram", "vedanthangal-bird-sanctuary"], "why": "Buy silk where it is woven, and see the oldest structural temple in the city." }
-      ]
-    },
-    {
-      "id": "ooty", "name": "Ooty · the Nilgiris", "ta": "உதகமண்டலம்", "district": "nilgiris", "lat": 11.4102, "lng": 76.695,
-      "who": ["state", "abroad", "tn"], "usual": "The lake, the garden and the boathouse in one weekend.",
-      "core": ["Ooty Lake", "Government Botanical Garden"],
-      "ext": [
-        { "title": "The toy train to Coonoor", "km": 20, "stops": ["Nilgiri Mountain Railway (UNESCO)", "Sim's Park, Coonoor", "Dolphin's Nose", "A working tea factory"], "why": "The rack railway through tunnels and tea, and Coonoor's quieter viewpoints." },
-        { "title": "Mudumalai and Pykara", "km": 35, "stops": ["Mudumalai Tiger Reserve safari", "Pykara Falls and Lake", "Shooting Medu"], "why": "Elephants, gaur and perhaps a tiger on the Mudumalai safari, and a boat on Pykara." },
-        { "title": "Kotagiri and the sholas", "km": 30, "stops": ["Kotagiri", "Catherine Falls", "Longwood Shola", "Kodanad View Point"], "why": "The oldest hill town in the Nilgiris, shola forest walks and the view down to the plains." }
-      ]
-    },
-    {
-      "id": "kodaikanal", "name": "Kodaikanal · princess of hill stations", "ta": "கொடைக்கானல்", "district": "dindigul", "lat": 10.2381, "lng": 77.4892,
-      "who": ["state", "abroad", "tn"], "usual": "The lake, Coaker's Walk and the pine forest, then down.",
-      "core": ["kodaikanal"],
-      "ext": [
-        { "title": "Poombarai and Mannavanur", "km": 35, "stops": ["Poombarai village", "Mannavanur Lake and grasslands", "Kuzhanthai Velappar Temple"], "why": "Terraced garlic fields, an old village temple and open grassland far above the crowds." },
-        { "title": "Palani hill temple", "km": 65, "stops": ["palani-murugan-temple"], "why": "Down the ghat road to one of Murugan's six abodes." },
-        { "title": "Theni's falls and dams", "km": 80, "stops": ["kumbakkarai-falls", "vaigai-dam", "suruli-falls"], "why": "Cool falls at the foot of the hills, and the Vaigai dam gardens." }
-      ]
-    },
-    {
-      "id": "coimbatore", "name": "Coimbatore · Adiyogi", "ta": "கோயம்புத்தூர்", "district": "coimbatore", "lat": 10.9725, "lng": 76.7408,
-      "who": ["state", "abroad", "tn"], "usual": "The Adiyogi statue at dusk, and on to Ooty or home.",
-      "core": ["Adiyogi Shiva statue, Isha"],
-      "ext": [
-        { "title": "Marudhamalai, Perur and Kovai Kutralam", "km": 30, "stops": ["Marudhamalai Murugan Temple", "Perur Pateeswarar Temple", "Kovai Kutralam Falls (Siruvani)"], "why": "A hill temple, a Nayak-era temple with fine pillars, and a forest waterfall." },
-        { "title": "Valparai and Topslip", "km": 100, "stops": ["Valparai tea estates", "Aliyar Dam", "Topslip, Anamalai Tiger Reserve"], "why": "Forty hairpin bends into tea country; lion-tailed macaques by the road." },
-        { "title": "Up to the Nilgiris by toy train", "km": 50, "stops": ["Mettupalayam", "Nilgiri Mountain Railway (UNESCO)", "Coonoor"], "why": "Board the UNESCO rack railway at Mettupalayam instead of driving up." }
-      ]
-    },
-    {
-      "id": "tirupati", "name": "After Tirupati · cross into Tamil Nadu", "ta": "திருப்பதிக்குப் பின்", "district": "tiruvallur", "lat": 13.176, "lng": 79.611,
-      "who": ["state", "tn"], "usual": "Pilgrims finish Tirumala darshan and go straight home.",
-      "core": ["Tirumala (Andhra Pradesh)"],
-      "ext": [
-        { "title": "Tiruttani and two old temples", "km": 70, "stops": ["thiruttani-murugan-temple", "thiruvalangadu-vadaranyeswarar", "periyapalayam-bhavani-amman"], "why": "Tiruttani, one of Murugan's six abodes, is about an hour from Tirupati, and two great temples lie on the road to Chennai." },
-        { "title": "Kanchipuram", "km": 110, "stops": ["kailasanathar-temple-kanchipuram", "Varadharaja Perumal Temple", "kanchipuram-silk-street"], "why": "Temples of three traditions and a silk saree from the weavers themselves." },
-        { "title": "Vellore's fort and golden temple", "km": 110, "stops": ["Vellore Fort", "Sripuram Golden Temple"], "why": "On the road home to Karnataka: a moated fort and the gold temple lit up at night." }
-      ]
-    },
-    {
-      "id": "sabarimala", "name": "Sabarimala season · via Theni", "ta": "சபரிமலை வழி", "district": "theni", "lat": 10.0104, "lng": 77.4768,
-      "who": ["state", "tn"], "usual": "Ayyappa devotees drive through Theni to Kumily and back without stopping.",
-      "core": ["Kumily border"],
-      "ext": [
-        { "title": "Suruli and Kumbakkarai falls", "km": 40, "stops": ["suruli-falls", "kumbakkarai-falls", "vaigai-dam"], "why": "Devotees traditionally bathe at Suruli before the climb; Kumbakkarai and the Vaigai dam are on the way." },
-        { "title": "Meghamalai tea hills", "km": 70, "stops": ["meghamalai"], "why": "A misty estate road with elephants and a lake at the top, still unspoilt." },
-        { "title": "Meenakshi on the way home", "km": 75, "stops": ["meenakshi-amman-temple", "thiruparankundram-murugan-temple"], "why": "Madurai is on the road back for most devotees from the north." }
-      ]
+     "title": "On to Rameswaram and Dhanushkodi",
+     "km": 170,
+     "stops": [
+      "Pamban Bridge",
+      "Ramanathaswamy Temple, Rameswaram",
+      "Dhanushkodi",
+      "APJ Abdul Kalam National Memorial"
+     ],
+     "why": "Cross the sea on the Pamban bridge, walk the longest temple corridor in India, and stand at Arichal Munai where the road ends in the sea.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Rameswaram",
+      "ttdc": true
+     }
     }
-  ]
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "rameswaram",
+   "name": "Rameswaram · Ramanathaswamy Temple",
+   "ta": "இராமேஸ்வரம்",
+   "district": "ramanathapuram",
+   "lat": 9.2881,
+   "lng": 79.3174,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "A bath in the 22 theerthams, darshan, and back to Madurai the same day.",
+   "core": [
+    "Ramanathaswamy Temple, Rameswaram",
+    "Agni Theertham"
+   ],
+   "ext": [
+    {
+     "title": "Dhanushkodi and the Kalam memorial",
+     "km": 20,
+     "stops": [
+      "Dhanushkodi",
+      "Arichal Munai",
+      "APJ Abdul Kalam National Memorial",
+      "Pamban Bridge"
+     ],
+     "why": "A ghost town left by the 1964 cyclone, a road that ends between two seas, and the memorial to the President from Rameswaram.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Rameswaram",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Emerald Nataraja and the Navabashanam",
+     "km": 70,
+     "stops": [
+      "Uthirakosamangai Mangalanathar Temple",
+      "Thiruppullani Adi Jagannatha Perumal",
+      "Devipattinam Navabashanam",
+      "Kilakarai old mosques"
+     ],
+     "why": "One of the oldest Shiva temples in the south with its emerald Nataraja, the nine stones in the sea at Devipattinam, and the Arab-era port of Kilakarai.",
+     "stay": {
+      "name": "Rameswaram or Ramanathapuram town hotels",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Chettinad on the way back",
+     "km": 120,
+     "stops": [
+      "kanadukathan-chettinad-palace",
+      "athangudi-tiles",
+      "pillayarpatti-karpaga-vinayagar-temple",
+      "keeladi-museum"
+     ],
+     "why": "Break the drive to Madurai with a night in a Chettinad mansion and a stop at Keeladi.",
+     "stay": {
+      "name": "A Chettinad mansion hotel in Karaikudi",
+      "ttdc": false
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "tiruchendur",
+   "name": "Tiruchendur · Murugan by the sea",
+   "ta": "திருச்செந்தூர்",
+   "district": "thoothukudi",
+   "lat": 8.4964,
+   "lng": 78.125,
+   "who": [
+    "state",
+    "tn"
+   ],
+   "usual": "A sea bath, darshan at the shore temple, and home.",
+   "core": [
+    "tiruchendur-murugan-temple"
+   ],
+   "ext": [
+    {
+     "title": "Nava Tirupati along the Thamirabarani",
+     "km": 30,
+     "stops": [
+      "alwarthirunagari-adinathar",
+      "srivaikuntam-anicut",
+      "Nava Tirupati temples",
+      "panchalankurichi-fort"
+     ],
+     "why": "Nine Vishnu temples on one river, Nammalvar's birthplace, and Veerapandiya Kattabomman's fort.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Tiruchendur",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Pearl coast and the Iron Age",
+     "km": 40,
+     "stops": [
+      "our-lady-of-snows-basilica",
+      "korkai-pandya-port",
+      "adichanallur-archaeological-site",
+      "kulasekarapattinam-mutharamman-temple"
+     ],
+     "why": "The old Pandya pearl port of Korkai, 3,000-year-old burial urns at Adichanallur, and the 1713 basilica of the pearl fishers.",
+     "stay": {
+      "name": "Thoothukudi town hotels",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "On to Kanyakumari",
+     "km": 90,
+     "stops": [
+      "Vivekananda Rock Memorial",
+      "Thiruvalluvar Statue",
+      "Suchindram Thanumalayan Temple"
+     ],
+     "why": "Sunrise and sunset over three seas at the southern tip of India.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Kanyakumari",
+      "ttdc": true
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "palani",
+   "name": "Palani · Dhandayuthapani hill temple",
+   "ta": "பழனி",
+   "district": "dindigul",
+   "lat": 10.449,
+   "lng": 77.52,
+   "who": [
+    "state",
+    "tn"
+   ],
+   "usual": "The climb or the rope car, panchamirtham, and home.",
+   "core": [
+    "palani-murugan-temple"
+   ],
+   "ext": [
+    {
+     "title": "Up to Kodaikanal",
+     "km": 65,
+     "stops": [
+      "kodaikanal",
+      "Kodaikanal Lake",
+      "Coaker's Walk",
+      "Pine Forest"
+     ],
+     "why": "Two hours up the ghat road from Palani, cool all year.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Kodaikanal",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Dindigul fort, biryani and Sirumalai",
+     "km": 60,
+     "stops": [
+      "dindigul-rock-fort",
+      "sirumalai-hills",
+      "Dindigul locks and biryani"
+     ],
+     "why": "A rock fort with a view over the plains, the town's famous biryani, and the small Sirumalai hill bananas.",
+     "stay": {
+      "name": "Dindigul town hotels",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Two more abodes in Madurai",
+     "km": 120,
+     "stops": [
+      "thiruparankundram-murugan-temple",
+      "pazhamudircholai-murugan-temple",
+      "meenakshi-amman-temple"
+     ],
+     "why": "Continue the Arupadai Veedu: Thiruparankundram and Pazhamudircholai, with Meenakshi in between.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Madurai",
+      "ttdc": true
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "srirangam",
+   "name": "Trichy · Srirangam",
+   "ta": "ஸ்ரீரங்கம்",
+   "district": "tiruchirappalli",
+   "lat": 10.8625,
+   "lng": 78.6896,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "Srirangam darshan and the Rockfort, then a train out.",
+   "core": [
+    "srirangam-ranganathaswamy-temple",
+    "rockfort-ucchi-pillayar-temple"
+   ],
+   "ext": [
+    {
+     "title": "The Kaveri: Thiruvanaikaval and the Grand Anicut",
+     "km": 20,
+     "stops": [
+      "jambukeswarar-temple-thiruvanaikaval",
+      "kallanai-grand-anicut",
+      "mukkombu-upper-anicut"
+     ],
+     "why": "The water lingam temple, and Karikala Chola's dam, still in use after 1,800 years.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Tiruchirappalli",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Thanjavur's Big Temple",
+     "km": 55,
+     "stops": [
+      "brihadeeswarar-temple-thanjavur",
+      "thanjavur-palace-saraswathi-mahal",
+      "thanjavur-art-gallery"
+     ],
+     "why": "Raja Raja Chola's thousand-year-old granite temple (UNESCO), the palace library and the Chola bronzes.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Thanjavur",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Cave art and forts of Pudukkottai",
+     "km": 60,
+     "stops": [
+      "sittanavasal-cave",
+      "kodumbalur-moovar-koil",
+      "thirumayam-fort"
+     ],
+     "why": "Jain cave paintings, early Chola temples and a hill fort, without the crowds.",
+     "stay": {
+      "name": "Pudukkottai town hotels",
+      "ttdc": false
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "kumbakonam",
+   "name": "Kumbakonam · Navagraha temples",
+   "ta": "கும்பகோணம்",
+   "district": "thanjavur",
+   "lat": 10.9617,
+   "lng": 79.3881,
+   "who": [
+    "state",
+    "tn"
+   ],
+   "usual": "The nine Navagraha temples in two rushed days.",
+   "core": [
+    "Navagraha temples",
+    "adi-kumbeswarar-temple"
+   ],
+   "ext": [
+    {
+     "title": "Darasuram, Swamimalai and the bronze casters",
+     "km": 10,
+     "stops": [
+      "airavatesvara-temple-darasuram",
+      "swamimalai-murugan-temple",
+      "nachiarkoil-brass-lamps"
+     ],
+     "why": "A UNESCO Chola temple with musical steps, a Murugan abode, and families who still cast bronzes the lost-wax way.",
+     "stay": {
+      "name": "Kumbakonam town hotels and heritage homestays",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Thanjavur: temple, palace and veena makers",
+     "km": 40,
+     "stops": [
+      "brihadeeswarar-temple-thanjavur",
+      "thanjavur-palace-saraswathi-mahal",
+      "veena-makers-south-main-street"
+     ],
+     "why": "The Big Temple, one of Asia's oldest libraries, and the workshops where Thanjavur veenas are carved.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Thanjavur",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "To the sea: Poompuhar, Tharangambadi, Velankanni",
+     "km": 70,
+     "stops": [
+      "poompuhar",
+      "tharangambadi-danish-fort",
+      "velankanni-basilica"
+     ],
+     "why": "The Chola port of the Silappathikaram, a 1620 Danish fort, and the basilica on the shore.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Velankanni",
+      "ttdc": true
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "kanchipuram",
+   "name": "Kanchipuram · city of a thousand temples",
+   "ta": "காஞ்சிபுரம்",
+   "district": "kancheepuram",
+   "lat": 12.8342,
+   "lng": 79.7036,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "A few temples and a silk saree, as a day trip from Chennai or Tirupati.",
+   "core": [
+    "kailasanathar-temple-kanchipuram",
+    "kanchipuram-silk-street"
+   ],
+   "ext": [
+    {
+     "title": "Weavers' homes and Vedanthangal",
+     "km": 50,
+     "stops": [
+      "kanchipuram-silk-street",
+      "Varadharaja Perumal Temple",
+      "vedanthangal-bird-sanctuary"
+     ],
+     "why": "Watch a saree on a handloom, then India's oldest bird sanctuary (best November to March).",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Kanchipuram",
+      "ttdc": true
+     },
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "title": "Mamallapuram's rock carvings",
+     "km": 65,
+     "stops": [
+      "mahabalipuram-shore-temple",
+      "Arjuna's Penance",
+      "tiger-cave-saluvankuppam",
+      "dakshinachitra"
+     ],
+     "why": "Pallava carvings on the shore (UNESCO), and a village-life museum on the way.",
+     "stay": {
+      "name": "TTDC Beach Resort, Mamallapuram",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Vellore fort and the golden temple",
+     "km": 70,
+     "stops": [
+      "Vellore Fort",
+      "Sripuram Golden Temple",
+      "Jalakandeswarar Temple"
+     ],
+     "why": "A moated 16th-century fort with a temple inside, and the gold-covered Sripuram temple lit at night.",
+     "stay": {
+      "name": "Vellore town hotels",
+      "ttdc": false
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "tiruvannamalai",
+   "name": "Tiruvannamalai · Girivalam",
+   "ta": "திருவண்ணாமலை",
+   "district": "tiruvannamalai",
+   "lat": 12.2319,
+   "lng": 79.0677,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "The full-moon walk round the hill at night, and the morning bus home.",
+   "core": [
+    "Arunachaleswarar Temple",
+    "Girivalam path"
+   ],
+   "ext": [
+    {
+     "title": "The hill by day: Ramana Ashram and the caves",
+     "km": 5,
+     "stops": [
+      "Ramana Maharshi Ashram",
+      "Virupaksha Cave",
+      "Skandashram",
+      "Arunachaleswarar Temple"
+     ],
+     "why": "A quiet morning climb to the caves where Ramana lived, and the great temple without the full-moon crowd.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Tiruvannamalai",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Gingee Fort",
+     "km": 40,
+     "stops": [
+      "Gingee Fort (Rajagiri and Krishnagiri)",
+      "Sathanur Dam"
+     ],
+     "why": "The 'Troy of the East': three hill citadels joined by walls, on the UNESCO World Heritage list since 2025. Climb Rajagiri early.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Tiruvannamalai",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Vellore and Yelagiri hills",
+     "km": 110,
+     "stops": [
+      "Vellore Fort",
+      "Sripuram Golden Temple",
+      "Yelagiri Hills"
+     ],
+     "why": "Fort and golden temple, then a cool night in the small Yelagiri hills.",
+     "stay": {
+      "name": "Yelagiri hill resorts",
+      "ttdc": false
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "velankanni",
+   "name": "Velankanni · Basilica of Our Lady",
+   "ta": "வேளாங்கண்ணி",
+   "district": "nagapattinam",
+   "lat": 10.6806,
+   "lng": 79.8486,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "Mass at the basilica, the shrine by the sea, and home.",
+   "core": [
+    "velankanni-basilica"
+   ],
+   "ext": [
+    {
+     "title": "Nagore and Sikkal",
+     "km": 15,
+     "stops": [
+      "Nagore Dargah",
+      "Sikkal Singaravelar Temple",
+      "Nagapattinam beach"
+     ],
+     "why": "The dargah of Hazrat Shahul Hameed, a Murugan temple and a fishing harbour: three faiths in one afternoon.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Velankanni",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Tharangambadi and Poompuhar",
+     "km": 55,
+     "stops": [
+      "tharangambadi-danish-fort",
+      "poompuhar"
+     ],
+     "why": "A Danish fort and colonial town on the sea, and the ancient Chola port.",
+     "stay": {
+      "name": "Tharangambadi heritage hotels",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Point Calimere and Vedaranyam",
+     "km": 55,
+     "stops": [
+      "Kodiakkarai (Point Calimere) Wildlife Sanctuary",
+      "Vedaranyam Salt Satyagraha Memorial"
+     ],
+     "why": "Flamingos and blackbuck (November to February), and the place of Rajaji's 1930 salt march.",
+     "stay": {
+      "name": "Forest rest house or Vedaranyam lodges",
+      "ttdc": false
+     },
+     "months": [
+      11,
+      12,
+      1,
+      2
+     ]
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "kanyakumari",
+   "name": "Kanyakumari · the southern tip",
+   "ta": "கன்னியாகுமரி",
+   "district": "kanniyakumari",
+   "lat": 8.0883,
+   "lng": 77.5385,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "Sunset, the ferry to the rock, sunrise, and out.",
+   "core": [
+    "Vivekananda Rock Memorial",
+    "Thiruvalluvar Statue"
+   ],
+   "ext": [
+    {
+     "title": "Padmanabhapuram Palace and Suchindram",
+     "km": 35,
+     "stops": [
+      "Padmanabhapuram Palace",
+      "Suchindram Thanumalayan Temple",
+      "Udayagiri Fort"
+     ],
+     "why": "Said to be the largest wooden palace in Asia, and a temple with musical pillars and an 18-foot Hanuman.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Kanyakumari",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Falls and the hanging trough",
+     "km": 45,
+     "stops": [
+      "Thirparappu Falls",
+      "Mathur Hanging Trough",
+      "Pechiparai Dam"
+     ],
+     "why": "A temple by a waterfall and one of Asia's tallest aqueduct bridges, deep in rubber and coconut country.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Kanyakumari",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Tirunelveli and Courtallam",
+     "km": 90,
+     "stops": [
+      "Nellaiappar Temple",
+      "Iruttukadai Halwa",
+      "Courtallam Falls"
+     ],
+     "why": "A huge Nayak temple, the city's famous halwa, and the 'spa of the south' (falls run June to September).",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Courtallam",
+      "ttdc": true
+     },
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "chennai",
+   "name": "Chennai · gateway city",
+   "ta": "சென்னை",
+   "district": "chennai",
+   "lat": 13.0827,
+   "lng": 80.2707,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "Work or a flight connection, a beach walk, and away.",
+   "core": [
+    "marina-beach",
+    "kapaleeshwarar-temple-mylapore"
+   ],
+   "ext": [
+    {
+     "title": "Mylapore, the Marina and the museum",
+     "km": 10,
+     "stops": [
+      "kapaleeshwarar-temple-mylapore",
+      "san-thome-basilica",
+      "government-museum-egmore",
+      "marina-beach"
+     ],
+     "why": "A temple street, the tomb of St Thomas, the best Chola bronzes in the world, and an evening on the Marina.",
+     "stay": {
+      "name": "Chennai city hotels",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "East Coast Road to Mamallapuram",
+     "km": 55,
+     "stops": [
+      "dakshinachitra",
+      "madras-crocodile-bank",
+      "mahabalipuram-shore-temple",
+      "tiger-cave-saluvankuppam"
+     ],
+     "why": "Village architecture, crocodiles and Pallava carvings by the sea (UNESCO), with a seafood lunch.",
+     "stay": {
+      "name": "TTDC Beach Resort, Mamallapuram",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Kanchipuram silk and temples",
+     "km": 75,
+     "stops": [
+      "kanchipuram-silk-street",
+      "kailasanathar-temple-kanchipuram",
+      "vedanthangal-bird-sanctuary"
+     ],
+     "why": "Buy silk where it is woven, and see the oldest structural temple in the city.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Kanchipuram",
+      "ttdc": true
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "ooty",
+   "name": "Ooty · the Nilgiris",
+   "ta": "உதகமண்டலம்",
+   "district": "nilgiris",
+   "lat": 11.4102,
+   "lng": 76.695,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "The lake, the garden and the boathouse in one weekend.",
+   "core": [
+    "Ooty Lake",
+    "Government Botanical Garden"
+   ],
+   "ext": [
+    {
+     "title": "The toy train to Coonoor",
+     "km": 20,
+     "stops": [
+      "Nilgiri Mountain Railway (UNESCO)",
+      "Sim's Park, Coonoor",
+      "Dolphin's Nose",
+      "A working tea factory"
+     ],
+     "why": "The rack railway through tunnels and tea, and Coonoor's quieter viewpoints.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Ooty",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Mudumalai and Pykara",
+     "km": 35,
+     "stops": [
+      "Mudumalai Tiger Reserve safari",
+      "Pykara Falls and Lake",
+      "Shooting Medu"
+     ],
+     "why": "Elephants, gaur and perhaps a tiger on the Mudumalai safari, and a boat on Pykara.",
+     "stay": {
+      "name": "Masinagudi forest lodges",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Kotagiri and the sholas",
+     "km": 30,
+     "stops": [
+      "Kotagiri",
+      "Catherine Falls",
+      "Longwood Shola",
+      "Kodanad View Point"
+     ],
+     "why": "The oldest hill town in the Nilgiris, shola forest walks and the view down to the plains.",
+     "stay": {
+      "name": "Kotagiri cottages and homestays",
+      "ttdc": false
+     }
+    }
+   ],
+   "best": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "kodaikanal",
+   "name": "Kodaikanal · princess of hill stations",
+   "ta": "கொடைக்கானல்",
+   "district": "dindigul",
+   "lat": 10.2381,
+   "lng": 77.4892,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "The lake, Coaker's Walk and the pine forest, then down.",
+   "core": [
+    "kodaikanal"
+   ],
+   "ext": [
+    {
+     "title": "Poombarai and Mannavanur",
+     "km": 35,
+     "stops": [
+      "Poombarai village",
+      "Mannavanur Lake and grasslands",
+      "Kuzhanthai Velappar Temple"
+     ],
+     "why": "Terraced garlic fields, an old village temple and open grassland far above the crowds.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Kodaikanal",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Palani hill temple",
+     "km": 65,
+     "stops": [
+      "palani-murugan-temple"
+     ],
+     "why": "Down the ghat road to one of Murugan's six abodes.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Palani",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Theni's falls and dams",
+     "km": 80,
+     "stops": [
+      "kumbakkarai-falls",
+      "vaigai-dam",
+      "suruli-falls"
+     ],
+     "why": "Cool falls at the foot of the hills, and the Vaigai dam gardens.",
+     "stay": {
+      "name": "Theni and Cumbum town hotels",
+      "ttdc": false
+     }
+    }
+   ],
+   "best": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "coimbatore",
+   "name": "Coimbatore · Adiyogi",
+   "ta": "கோயம்புத்தூர்",
+   "district": "coimbatore",
+   "lat": 10.9725,
+   "lng": 76.7408,
+   "who": [
+    "state",
+    "abroad",
+    "tn"
+   ],
+   "usual": "The Adiyogi statue at dusk, and on to Ooty or home.",
+   "core": [
+    "Adiyogi Shiva statue, Isha"
+   ],
+   "ext": [
+    {
+     "title": "Marudhamalai, Perur and Kovai Kutralam",
+     "km": 30,
+     "stops": [
+      "Marudhamalai Murugan Temple",
+      "Perur Pateeswarar Temple",
+      "Kovai Kutralam Falls (Siruvani)"
+     ],
+     "why": "A hill temple, a Nayak-era temple with fine pillars, and a forest waterfall.",
+     "stay": {
+      "name": "Coimbatore city hotels",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Valparai and Topslip",
+     "km": 100,
+     "stops": [
+      "Valparai tea estates",
+      "Aliyar Dam",
+      "Topslip, Anamalai Tiger Reserve"
+     ],
+     "why": "Forty hairpin bends into tea country; lion-tailed macaques by the road.",
+     "stay": {
+      "name": "Valparai estate bungalows",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Up to the Nilgiris by toy train",
+     "km": 50,
+     "stops": [
+      "Mettupalayam",
+      "Nilgiri Mountain Railway (UNESCO)",
+      "Coonoor"
+     ],
+     "why": "Board the UNESCO rack railway at Mettupalayam instead of driving up.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Ooty",
+      "ttdc": true
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "tirupati",
+   "name": "After Tirupati · cross into Tamil Nadu",
+   "ta": "திருப்பதிக்குப் பின்",
+   "district": "tiruvallur",
+   "lat": 13.176,
+   "lng": 79.611,
+   "who": [
+    "state",
+    "tn"
+   ],
+   "usual": "Pilgrims finish Tirumala darshan and go straight home.",
+   "core": [
+    "Tirumala (Andhra Pradesh)"
+   ],
+   "ext": [
+    {
+     "title": "Tiruttani and two old temples",
+     "km": 70,
+     "stops": [
+      "thiruttani-murugan-temple",
+      "thiruvalangadu-vadaranyeswarar",
+      "periyapalayam-bhavani-amman"
+     ],
+     "why": "Tiruttani, one of Murugan's six abodes, is about an hour from Tirupati, and two great temples lie on the road to Chennai.",
+     "stay": {
+      "name": "Tiruttani town lodges",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Kanchipuram",
+     "km": 110,
+     "stops": [
+      "kailasanathar-temple-kanchipuram",
+      "Varadharaja Perumal Temple",
+      "kanchipuram-silk-street"
+     ],
+     "why": "Temples of three traditions and a silk saree from the weavers themselves.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Kanchipuram",
+      "ttdc": true
+     }
+    },
+    {
+     "title": "Vellore's fort and golden temple",
+     "km": 110,
+     "stops": [
+      "Vellore Fort",
+      "Sripuram Golden Temple"
+     ],
+     "why": "On the road home to Karnataka: a moated fort and the gold temple lit up at night.",
+     "stay": {
+      "name": "Vellore town hotels",
+      "ttdc": false
+     }
+    }
+   ],
+   "best": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sabarimala",
+   "name": "Sabarimala season · via Theni",
+   "ta": "சபரிமலை வழி",
+   "district": "theni",
+   "lat": 10.0104,
+   "lng": 77.4768,
+   "who": [
+    "state",
+    "tn"
+   ],
+   "usual": "Ayyappa devotees drive through Theni to Kumily and back without stopping.",
+   "core": [
+    "Kumily border"
+   ],
+   "ext": [
+    {
+     "title": "Suruli and Kumbakkarai falls",
+     "km": 40,
+     "stops": [
+      "suruli-falls",
+      "kumbakkarai-falls",
+      "vaigai-dam"
+     ],
+     "why": "Devotees traditionally bathe at Suruli before the climb; Kumbakkarai and the Vaigai dam are on the way.",
+     "stay": {
+      "name": "Theni and Cumbum town hotels",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Meghamalai tea hills",
+     "km": 70,
+     "stops": [
+      "meghamalai"
+     ],
+     "why": "A misty estate road with elephants and a lake at the top, still unspoilt.",
+     "stay": {
+      "name": "Meghamalai estate homestays",
+      "ttdc": false
+     }
+    },
+    {
+     "title": "Meenakshi on the way home",
+     "km": 75,
+     "stops": [
+      "meenakshi-amman-temple",
+      "thiruparankundram-murugan-temple"
+     ],
+     "why": "Madurai is on the road back for most devotees from the north.",
+     "stay": {
+      "name": "Hotel Tamil Nadu, Madurai",
+      "ttdc": true
+     }
+    }
+   ],
+   "best": [
+    11,
+    12,
+    1
+   ]
+  }
+ ]
 }

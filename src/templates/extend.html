@@ -34,12 +34,62 @@
       <div class="field"><label for="ext-where" id="ext-where-l">Where are you going?</label><select id="ext-where"></select></div>
       <div class="field" id="ext-days-f"><label for="ext-days" id="ext-days-l">Days you planned</label><select id="ext-days"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
       <div class="field"><label for="ext-people" id="ext-people-l">People</label><select id="ext-people"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div>
+      <div class="field field--month"><label for="ext-month" id="ext-month-l">Month of travel</label><select id="ext-month"></select></div>
       <div class="field"><label for="ext-lang">Language · மொழி · भाषा</label><select id="ext-lang"></select></div>
       <button class="btn" type="submit" id="ext-go">Show me what I would miss</button>
     </form>
-    <p class="note ext-langnote">Page labels in Tamil, Hindi, Telugu, Kannada and Malayalam; the place notes are in English for now.</p>
+    <p class="note ext-langnote">Page labels in Tamil, Hindi, Telugu, Kannada and Malayalam. Trip titles and reasons in Hindi, Telugu and Kannada too (draft translations, to be checked by native speakers); place names stay in English.</p>
 
     <section class="ext-result" id="ext-result" hidden aria-live="polite"></section>
+
+    <section class="ext-contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <p class="eyebrow" data-ta="பயணியைச் சந்திக்கும் இடம்">Concept · where the visitor meets this</p>
+        <h2 id="contact-title" data-ta="பயணி ஏற்கெனவே பார்க்கும் சீட்டில் ஒரு நாள் கூடுதல்">One more day, printed where the visitor already looks</h2>
+        <p class="lead" data-ta="பக்தர்கள் இந்த இணையதளத்தைத் தேடி வர மாட்டார்கள். ஆனால் தரிசனச் சீட்டு, ரயில் சீட்டு, அறை உறுதிச் செய்தி எல்லோரும் பார்க்கிறார்கள். அங்கே ஒரு வரியும் ஒரு QR குறியீடும் போதும்.">Pilgrims will not search for this site. But every one of them opens a darshan booking, a train ticket or a room confirmation. One line and a QR code there is enough. These are mock-ups, not real tickets.</p>
+      </div>
+      <ul class="ext-tickets">
+        <li class="ext-ticket">
+          <span class="badge ext-concept">Concept mock-up</span>
+          <div class="ext-ticket-top">
+            <small>Darshan booking · confirmed</small>
+            <b>Ramanathaswamy Temple, Rameswaram</b>
+            <dl><dt>Date</dt><dd>Sat, 14 Feb · 6:00 am</dd><dt>Devotees</dt><dd>4</dd><dt>From</dt><dd>Hyderabad</dd></dl>
+          </div>
+          <div class="ext-ticket-offer">
+            <p>Staying on? Dhanushkodi, the Kalam memorial and Pamban bridge are under an hour away.</p>
+            <a class="btn btn--sm" href="{{base}}extend.html?who=state&amp;to=rameswaram&amp;days=1&amp;lang=te&amp;month=2#ext-result">Stay one more day →</a>
+            <p class="note">On the real ticket: a QR code that opens this link, in the booking's language.</p>
+          </div>
+        </li>
+        <li class="ext-ticket">
+          <span class="badge ext-concept">Concept mock-up</span>
+          <div class="ext-ticket-top">
+            <small>Train ticket · e-ticket</small>
+            <b>Bengaluru → Madurai Jn</b>
+            <dl><dt>Journey</dt><dd>Fri overnight · Sleeper</dd><dt>Passengers</dt><dd>2 adults, 2 children</dd><dt>Return</dt><dd>Sun night</dd></dl>
+          </div>
+          <div class="ext-ticket-offer">
+            <p>Meenakshi on Saturday? Two of Murugan's six abodes are within 25 km, and 2,600-year-old Keeladi under two hours. Make it Monday.</p>
+            <a class="btn btn--sm" href="{{base}}extend.html?who=state&amp;to=madurai&amp;days=2&amp;lang=kn#ext-result">Stay one more day →</a>
+            <p class="note">On the real ticket: a QR code that opens this link in Kannada.</p>
+          </div>
+        </li>
+        <li class="ext-ticket">
+          <span class="badge ext-concept">Concept mock-up</span>
+          <div class="ext-ticket-top">
+            <small>SMS after a room check-in</small>
+            <p class="ext-sms">आपका कमरा कन्याकुमारी में कन्फ़र्म है। एक दिन और रुकें? पद्मनाभपुरम महल, सुचिंद्रम मंदिर और तिरपरप्पु झरना, सब एक घंटे के भीतर।</p>
+          </div>
+          <div class="ext-ticket-offer">
+            <p>The same offer, by SMS or WhatsApp, in the guest's own language.</p>
+            <a class="btn btn--sm" href="{{base}}extend.html?who=state&amp;to=kanyakumari&amp;days=1&amp;lang=hi#ext-result">Open the Hindi page →</a>
+            <p class="note">Sent by the stay, with the guest's consent.</p>
+          </div>
+        </li>
+      </ul>
+      <p class="note">Mock-ups only. No real booking system or brand is shown; with the department these lines would go on HR&amp;CE darshan bookings, TTDC confirmations and partner rail and bus tickets.</p>
+    </section>
   </div>
 </main>
 
