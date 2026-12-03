@@ -446,7 +446,7 @@ function closedPill(p, cls) {
 /** Nearest Chennai station (or the place's own train note). */
 function railLine(p, cls, long = false) {
   const r = railFor(p);
-  if (!r) return null;
+  if (!r || (!long && /^No /.test(r.note || ''))) return null; // tiles name a station; "No station close" belongs in the panel
   return el('span', { class: cls, title: r.long }, icon('train'), long ? `By train: ${r.long}` : r.short);
 }
 
@@ -505,12 +505,15 @@ function renderPlan() {
   $('#clear-plan').hidden = items.length === 0;
 }
 
+/** Train for rail legs, bus for bus legs, the route mark for walking and autos. */
+const legIcon = (t) => /^(Walk|Auto|Temple van)/.test(t) ? 'route' : /train|MRTS|Metro|line /i.test(t) ? 'train' : /bus/i.test(t) ? 'bus' : 'route';
+
 /** A train day in order: stops with their times, and the train or walking legs between them. */
 function renderTrainPlan(td) {
   const rows = [];
-  if (td.avoid?.includes(state.day)) rows.push(el('li', { class: 'plan-warn' }, `Not today: ${td.name.split(' by ')[0]} is shut on ${DAYS[state.day]}s. Move the clock to another day.`));
+  if (td.avoid?.includes(state.day)) rows.push(el('li', { class: 'plan-warn' }, `Not today: ${td.avoidNote || `${td.name} is not possible on ${DAYS[state.day]}s`}. Move the clock to another day.`));
   for (const step of td.steps) {
-    if (step.leg) { rows.push(el('li', { class: 'plan-leg' }, icon(/^Walk/.test(step.leg) ? 'route' : 'train'), el('span', {}, step.leg))); continue; }
+    if (step.leg) { rows.push(el('li', { class: 'plan-leg' }, icon(legIcon(step.leg)), el('span', {}, step.leg))); continue; }
     const p = state.places.find((x) => x.id === step.id);
     if (!p) continue;
     const shut = !hoursFor(p, state.day).length;

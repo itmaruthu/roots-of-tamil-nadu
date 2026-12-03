@@ -352,7 +352,8 @@
         "alt": "The Rajagopuram of the Kallazhagar Temple at Alagar Kovil",
         "local": "assets/img/places/kallazhagar-temple-alagar-kovil.webp",
         "thumb": "assets/img/places/kallazhagar-temple-alagar-kovil-480.webp"
-      }
+      },
+      "rail": "No station close: a town bus from Periyar or Mattuthavani to Alagar Kovil, about 21 km"
     },
     {
       "id": "pazhamudircholai-murugan-temple",
@@ -375,7 +376,8 @@
         "alt": "The gopuram of Pazhamudircholai Murugan Temple",
         "local": "assets/img/places/pazhamudircholai-murugan-temple.webp",
         "thumb": "assets/img/places/pazhamudircholai-murugan-temple-480.webp"
-      }
+      },
+      "rail": "No station close: a town bus to Alagar Kovil, then the hill van, about 25 km"
     },
     {
       "id": "thirumalai-nayakkar-mahal",
@@ -501,7 +503,8 @@
         "alt": "The Keeladi museum buildings in Chettinad style",
         "local": "assets/img/places/keeladi-museum.webp",
         "thumb": "assets/img/places/keeladi-museum-480.webp"
-      }
+      },
+      "rail": "Madurai Junction, then a bus towards Sivaganga, about 13 km"
     },
     {
       "id": "pathu-thoon-ten-pillars",
@@ -1490,7 +1493,8 @@
         "alt": "The gopuram of Pillayarpatti Karpaga Vinayagar temple",
         "local": "assets/img/places/pillayarpatti-karpaga-vinayagar-temple.webp",
         "thumb": "assets/img/places/pillayarpatti-karpaga-vinayagar-temple-480.webp"
-      }
+      },
+      "rail": "Karaikudi Junction, then a bus, about 14 km"
     },
     {
       "id": "kundrakudi-murugan-temple",
@@ -1519,7 +1523,8 @@
         "alt": "The temple car at Kundrakudi Murugan temple",
         "local": "assets/img/places/kundrakudi-murugan-temple.webp",
         "thumb": "assets/img/places/kundrakudi-murugan-temple-480.webp"
-      }
+      },
+      "rail": "Karaikudi Junction, then a bus, about 10 km"
     },
     {
       "id": "kanadukathan-chettinad-palace",
@@ -1544,7 +1549,8 @@
         "alt": "The Raja palace mansion at Kanadukathan, Chettinad",
         "local": "assets/img/places/kanadukathan-chettinad-palace.webp",
         "thumb": "assets/img/places/kanadukathan-chettinad-palace-480.webp"
-      }
+      },
+      "rail": "Karaikudi Junction, then a bus or auto, about 11 km"
     },
     {
       "id": "athangudi-tiles",
@@ -1577,7 +1583,8 @@
         "alt": "Hand-made Athangudi tiles in Chettinad patterns",
         "local": "assets/img/places/athangudi-tiles.webp",
         "thumb": "assets/img/places/athangudi-tiles-480.webp"
-      }
+      },
+      "rail": "Karaikudi Junction, then an auto, about 10 km"
     },
     {
       "id": "thirumayam-fort",
@@ -1641,7 +1648,8 @@
         "alt": "Vaigai Dam and its gardens",
         "local": "assets/img/places/vaigai-dam.webp",
         "thumb": "assets/img/places/vaigai-dam-480.webp"
-      }
+      },
+      "rail": "Theni, then a bus, about 15 km"
     },
     {
       "id": "kumbakkarai-falls",
@@ -1872,7 +1880,8 @@
         "alt": "Kodaikanal lake among pine forest",
         "local": "assets/img/places/kodaikanal.webp",
         "thumb": "assets/img/places/kodaikanal-480.webp"
-      }
+      },
+      "rail": "Kodaikanal Road, then a ghat bus up the hill, about 80 km"
     },
     {
       "id": "palani-murugan-temple",
@@ -1947,7 +1956,8 @@
         "alt": "The monolithic Vettuvan Koil carved into the hilltop at Kazhugumalai",
         "local": "assets/img/places/kazhugumalai-vettuvan-koil.webp",
         "thumb": "assets/img/places/kazhugumalai-vettuvan-koil-480.webp"
-      }
+      },
+      "rail": "Kovilpatti, then a bus, about 20 km"
     },
     {
       "id": "sittanavasal-cave",
@@ -2072,7 +2082,8 @@
       "short": "Kallanai",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "Tiruchchirappalli Junction, then a bus to Kallanai, about 18 km"
     },
     {
       "id": "our-lady-of-lourdes-church-trichy",
@@ -2234,6 +2245,7 @@
       "story": "The palace of the Nayak and Maratha kings: a gallery of Chola bronzes, a bell tower, and one of Asia's oldest libraries with thousands of palm-leaf manuscripts.",
       "short": "Thanjavur Palace",
       "tips": [
+        "The Saraswathi Mahal library museum is widely listed as shut on Wednesdays; the palace halls and art gallery stay open. Check before you go.",
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
       ]
     },
@@ -2282,7 +2294,8 @@
       "short": "Thiruvaiyaru",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "Thanjavur Junction, then a bus, about 13 km"
     },
     {
       "id": "bombay-sweets-thanjavur",
@@ -2650,7 +2663,8 @@
       "short": "Manapad",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "Tiruchendur, then a bus, about 18 km"
     },
     {
       "id": "kulasekarapattinam-mutharamman-temple",
@@ -2676,7 +2690,8 @@
       "short": "Kulasekarapattinam",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "Tiruchendur, then a bus, about 13 km"
     },
     {
       "id": "adichanallur-archaeological-site",
@@ -2698,7 +2713,8 @@
       "short": "Adichanallur",
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
-      ]
+      ],
+      "rail": "Srivaikuntam, then an auto, about 4 km"
     },
     {
       "id": "bharathi-memorial-ettayapuram",
@@ -4626,6 +4642,808 @@
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
       ],
       "rail": "Chengalpattu (South line), then a bus to Mamallapuram, about 30 km"
+    },
+    {
+      "id": "kazimar-big-mosque",
+      "name": "Kazimar Big Mosque",
+      "short": "Kazimar Mosque",
+      "type": "heritage",
+      "lat": 9.9137,
+      "lng": 78.1146,
+      "area": "Kazimar Street, near Periyar",
+      "address": "Kazimar Street, Madurai 625001",
+      "h": [
+        [
+          5,
+          21
+        ]
+      ],
+      "hours": "About 5 am–9 pm, outside prayer times for visitors",
+      "story": "Madurai's oldest mosque, founded in the 13th century by Kazi Syed Tajuddin, whose descendants still look after it. Dress modestly and ask before going in.",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "goripalayam-dargah",
+      "name": "Goripalayam Dargah",
+      "type": "heritage",
+      "lat": 9.929,
+      "lng": 78.124,
+      "area": "Goripalayam, north bank of the Vaigai",
+      "address": "Goripalayam, Madurai 625002",
+      "h": [
+        [
+          5,
+          22
+        ]
+      ],
+      "hours": "About 5 am–10 pm",
+      "story": "The 14th-century tombs of the Sultans Alauddin and Shamsuddin under a great dome on the north bank of the Vaigai. The urs festival fills the lanes with lights.",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "st-marys-cathedral-madurai",
+      "name": "St Mary's Cathedral",
+      "short": "St Mary's",
+      "type": "heritage",
+      "lat": 9.9146,
+      "lng": 78.1266,
+      "area": "East Veli Street",
+      "address": "East Veli Street, Madurai 625001",
+      "h": [
+        [
+          6,
+          20
+        ]
+      ],
+      "hours": "About 6 am–8 pm",
+      "story": "The twin-towered cathedral of the Madurai archdiocese, on the site of an early Jesuit church. A short walk from the Meenakshi temple and the Teppakulam road.",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "amma-mess-tallakulam",
+      "name": "Amma Mess",
+      "type": "meal",
+      "diet": "nonveg",
+      "lat": 9.942,
+      "lng": 78.138,
+      "area": "Tallakulam",
+      "address": "Alagar Kovil Road, Tallakulam, Madurai 625002",
+      "h": [
+        [
+          12,
+          16
+        ],
+        [
+          19,
+          23
+        ]
+      ],
+      "hours": "Lunch about noon–4 pm, dinner 7–11 pm",
+      "story": "A Madurai name for mutton: kola urundai, brain fry, kari dosai and rabbit and quail when they have it. Expect a wait at lunch.",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "samayapuram-mariamman-temple",
+      "name": "Samayapuram Mariamman Temple",
+      "short": "Samayapuram",
+      "type": "temple",
+      "trip": true,
+      "lat": 10.922,
+      "lng": 78.74,
+      "area": "Samayapuram, 20 km north",
+      "address": "Samayapuram, Tiruchirappalli district 621112",
+      "h": [
+        [
+          5.5,
+          21
+        ]
+      ],
+      "hours": "About 5:30 am–9 pm",
+      "story": "One of Tamil Nadu's most visited goddess temples. At Poochoriyal in March the goddess is covered in flowers, and pilgrims walk from Trichy through the night.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "No station close: a bus from Chathram bus stand, about 20 km"
+    },
+    {
+      "id": "vayalur-murugan-temple",
+      "name": "Vayalur Murugan Temple",
+      "short": "Vayalur",
+      "type": "temple",
+      "lat": 10.834,
+      "lng": 78.611,
+      "area": "Vayalur, 10 km west",
+      "address": "Kumaravayalur, Tiruchirappalli 620102",
+      "h": [
+        [
+          6,
+          12.5
+        ],
+        [
+          16,
+          20.5
+        ]
+      ],
+      "hours": "About 6 am–12:30 pm and 4–8:30 pm",
+      "story": "A quiet Murugan temple among fields west of the city, where the saint-poet Arunagirinathar is said to have sung. A favourite for weddings and an evening drive.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "uraiyur-vekkali-amman-temple",
+      "name": "Uraiyur Vekkali Amman Temple",
+      "short": "Vekkali Amman",
+      "type": "temple",
+      "lat": 10.828,
+      "lng": 78.68,
+      "area": "Uraiyur",
+      "address": "Uraiyur, Tiruchirappalli 620003",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 6 am–noon and 4–9 pm",
+      "story": "In Uraiyur, the early Chola capital of the Sangam poems, the goddess sits under the open sky: legend says she refused a roof until her devotees had one.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "natharvali-dargah",
+      "name": "Nathar Vali Dargah",
+      "type": "heritage",
+      "lat": 10.824,
+      "lng": 78.694,
+      "area": "Big Bazaar Street, near Teppakulam",
+      "address": "Big Bazaar Street, Tiruchirappalli 620008",
+      "h": [
+        [
+          5,
+          22
+        ]
+      ],
+      "hours": "About 5 am–10 pm",
+      "story": "The shrine of Hazrat Nathar Vali, a Sufi saint of the 10th or 11th century, honoured by people of every faith in the old town below the Rock Fort.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "government-museum-trichy",
+      "name": "Government Museum, Rani Mangammal Mahal",
+      "short": "Trichy Museum",
+      "type": "heritage",
+      "lat": 10.827,
+      "lng": 78.696,
+      "area": "Below the Rock Fort",
+      "address": "Rani Mangammal Durbar Hall, Tiruchirappalli 620002",
+      "h": [
+        [
+          9.5,
+          17
+        ]
+      ],
+      "days": {
+        "5": []
+      },
+      "hours": "About 9:30 am–5 pm · closed on Fridays",
+      "story": "Bronzes, coins and sculpture in the 17th-century durbar hall of the Nayak queen Rani Mangammal, a few steps from the Rock Fort entrance.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "trichy-rail-museum",
+      "name": "Rail Museum, Tiruchirappalli",
+      "short": "Rail Museum",
+      "type": "heritage",
+      "lat": 10.7935,
+      "lng": 78.689,
+      "area": "Near Trichy Junction",
+      "address": "Near Tiruchirappalli Junction, Tiruchirappalli 620001",
+      "h": [
+        [
+          9.5,
+          17.5
+        ]
+      ],
+      "days": {
+        "1": []
+      },
+      "hours": "About 9:30 am–5:30 pm · closed on Mondays",
+      "story": "Old engines, a toy train and the records of the South Indian Railway, which ran from Trichy. Good with children while waiting for a train.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "mukkombu-upper-anicut",
+      "name": "Mukkombu (Upper Anicut)",
+      "short": "Mukkombu",
+      "type": "nature",
+      "trip": true,
+      "lat": 10.86,
+      "lng": 78.563,
+      "area": "Mukkombu, 18 km west",
+      "address": "Mukkombu, Tiruchirappalli district 639103",
+      "h": [
+        [
+          9,
+          18
+        ]
+      ],
+      "hours": "About 9 am–6 pm",
+      "story": "Where the Kaveri splits round Srirangam island into the Kaveri and the Kollidam: an 1830s barrage with a park, picnic lawns and river views.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Tiruchchirappalli Junction, then a bus to Mukkombu, about 18 km"
+    },
+    {
+      "id": "thiruvellarai-pundarikakshan",
+      "name": "Thiruvellarai Pundarikakshan Temple",
+      "short": "Thiruvellarai",
+      "type": "temple",
+      "trip": true,
+      "lat": 10.965,
+      "lng": 78.667,
+      "area": "Thiruvellarai, 20 km north",
+      "address": "Thiruvellarai, Tiruchirappalli district 621009",
+      "h": [
+        [
+          7,
+          12
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "hours": "About 7 am–noon and 4–8 pm",
+      "story": "A Divya Desam on a white rock, older than Srirangam in local belief, with an 8th-century swastika-shaped well whose four arms each lead to water.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Srirangam, then a bus towards Thuraiyur, about 15 km"
+    },
+    {
+      "id": "puliyancholai-falls",
+      "name": "Puliyancholai",
+      "type": "nature",
+      "trip": true,
+      "lat": 11.3,
+      "lng": 78.36,
+      "area": "Kolli hills foothills, 70 km north-west",
+      "address": "Puliyancholai, Tiruchirappalli district 621208",
+      "h": [
+        [
+          8,
+          17
+        ]
+      ],
+      "hours": "Daylight hours",
+      "story": "Streams and pools at the foot of the Kolli hills, with the Agaya Gangai falls up the hill. Water depends on the rains; avoid the pools after heavy rain.",
+      "city": "trichy",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "punnainallur-mariamman-temple",
+      "name": "Punnainallur Mariamman Temple",
+      "short": "Punnainallur",
+      "type": "temple",
+      "lat": 10.772,
+      "lng": 79.17,
+      "area": "Punnainallur, 5 km east",
+      "address": "Punnainallur, Thanjavur 613501",
+      "h": [
+        [
+          5.5,
+          12.5
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 5:30 am–12:30 pm and 4–9 pm",
+      "story": "The goddess of a Maratha king's dream, her image made of anthill earth. Families come to pray for health; Sundays and the Aavani festival are crowded.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "rajarajan-manimandapam",
+      "name": "Rajarajan Manimandapam",
+      "short": "Manimandapam",
+      "type": "heritage",
+      "lat": 10.7745,
+      "lng": 79.125,
+      "area": "Near Gandhiji Road",
+      "address": "Gandhiji Road, Thanjavur 613001",
+      "h": [
+        [
+          9,
+          19
+        ]
+      ],
+      "hours": "About 9 am–7 pm",
+      "story": "A memorial tower to Rajaraja Chola, builder of the Big Temple, set in a park with a small museum. Climb it for a view over the city towards the vimana.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "sivaganga-poonga-thanjavur",
+      "name": "Sivaganga Poonga",
+      "type": "nature",
+      "lat": 10.784,
+      "lng": 79.131,
+      "area": "Beside the Big Temple",
+      "address": "Sivaganga Poonga, Thanjavur 613001",
+      "h": [
+        [
+          9,
+          19
+        ]
+      ],
+      "hours": "About 9 am–7 pm",
+      "story": "A park round the old Sivaganga tank that fed the Big Temple and the fort, with a small zoo and boating. A shady stop after the temple at midday.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "manora-fort",
+      "name": "Manora Fort",
+      "short": "Manora",
+      "type": "heritage",
+      "trip": true,
+      "lat": 10.261,
+      "lng": 79.317,
+      "area": "Sarabendrarajanpattinam, 65 km south-east",
+      "address": "Manora, Thanjavur district 614723",
+      "h": [
+        [
+          9,
+          17
+        ]
+      ],
+      "hours": "About 9 am–5 pm",
+      "story": "An eight-storey hexagonal tower raised by Serfoji II in 1814 to mark Britain's victory over Napoleon, on a lonely beach by the Palk Bay.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Thanjavur Junction, then a bus via Pattukkottai, about 65 km"
+    },
+    {
+      "id": "velankanni-basilica",
+      "name": "Basilica of Our Lady of Good Health, Velankanni",
+      "short": "Velankanni",
+      "type": "heritage",
+      "trip": true,
+      "lat": 10.681,
+      "lng": 79.85,
+      "area": "Velankanni, 90 km east",
+      "address": "Velankanni, Nagapattinam district 611111",
+      "h": [
+        [
+          5,
+          21
+        ]
+      ],
+      "hours": "About 5 am–9 pm",
+      "story": "The \"Lourdes of the East\": a white Gothic basilica by the sea, visited by people of every faith. The festival from 29 August to 8 September draws millions.",
+      "city": "thanjavur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "nageswaran-temple-kumbakonam",
+      "name": "Nageswaran Temple",
+      "short": "Nageswaran",
+      "type": "temple",
+      "lat": 10.9615,
+      "lng": 79.379,
+      "area": "Town centre",
+      "address": "Nageswaran North Street, Kumbakonam 612001",
+      "h": [
+        [
+          6,
+          12.5
+        ],
+        [
+          16.5,
+          21
+        ]
+      ],
+      "hours": "About 6 am–12:30 pm and 4:30–9 pm",
+      "story": "An early Chola temple of about 886 CE with some of the finest Chola sculpture anywhere. In Chithirai the morning sun falls straight on the lingam.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ramaswamy-temple-kumbakonam",
+      "name": "Ramaswamy Temple",
+      "short": "Ramaswamy",
+      "type": "temple",
+      "lat": 10.959,
+      "lng": 79.376,
+      "area": "Town centre",
+      "address": "Ramaswamy Koil Street, Kumbakonam 612001",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          16.5,
+          21
+        ]
+      ],
+      "hours": "About 6 am–noon and 4:30–9 pm",
+      "story": "A Nayak-era temple of the 16th century whose corridor walls are painted with the whole Ramayana, panel by panel, and whose pillars are richly carved.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "uppiliappan-temple",
+      "name": "Uppiliappan Temple, Thirunageswaram",
+      "short": "Uppiliappan",
+      "type": "temple",
+      "lat": 10.955,
+      "lng": 79.433,
+      "area": "Thirunageswaram, 7 km east",
+      "address": "Thirunageswaram, Thanjavur district 612204",
+      "h": [
+        [
+          6,
+          13
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 6 am–1 pm and 4–9 pm",
+      "story": "A Divya Desam where Vishnu is offered food cooked without salt, from a legend about his bride. Visitors buy the salt-free prasadam on the way out.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Kumbakonam, then a town bus or auto, about 7 km"
+    },
+    {
+      "id": "thirunageswaram-naganathaswamy",
+      "name": "Naganathaswamy Temple (Rahu shrine)",
+      "short": "Thirunageswaram",
+      "type": "temple",
+      "lat": 10.963,
+      "lng": 79.43,
+      "area": "Thirunageswaram, 7 km east",
+      "address": "Thirunageswaram, Thanjavur district 612204",
+      "h": [
+        [
+          6,
+          13
+        ],
+        [
+          16,
+          20.5
+        ]
+      ],
+      "hours": "About 6 am–1 pm and 4–8:30 pm",
+      "story": "The Navagraha temple of Rahu: milk poured on the image is said to turn blue at the Rahu hour. Crowded around 4:30 pm on Sundays and Tuesdays.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Kumbakonam, then a town bus or auto, about 7 km"
+    },
+    {
+      "id": "suryanar-kovil",
+      "name": "Suryanar Kovil",
+      "type": "temple",
+      "trip": true,
+      "lat": 11.027,
+      "lng": 79.456,
+      "area": "Suryanar Kovil, 15 km north-east",
+      "address": "Suryanar Kovil, Thanjavur district 612102",
+      "h": [
+        [
+          6,
+          12.5
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "hours": "About 6 am–12:30 pm and 4–8 pm",
+      "story": "The 11th-century temple of the Sun, the only Navagraha shrine where all nine planets have their own sanctum. Pilgrims start the nine-temple circuit here.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "patteeswaram-durga-temple",
+      "name": "Patteeswaram Durga Temple",
+      "short": "Patteeswaram",
+      "type": "temple",
+      "lat": 10.923,
+      "lng": 79.352,
+      "area": "Patteeswaram, 8 km south-west",
+      "address": "Patteeswaram, Thanjavur district 612703",
+      "h": [
+        [
+          6,
+          12.5
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 6 am–12:30 pm and 4–9 pm",
+      "story": "A Shiva temple loved for its serene Durga in the outer wall, where Tuesday and Friday evenings are crowded with lamps. Pazhaiyarai, the Chola palace town, is next door.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "gangaikonda-cholapuram",
+      "name": "Gangaikonda Cholapuram",
+      "type": "heritage",
+      "trip": true,
+      "lat": 11.206,
+      "lng": 79.449,
+      "area": "Jayankondam, 35 km north",
+      "address": "Gangaikonda Cholapuram, Ariyalur district 612901",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "hours": "About 6 am–noon and 4–8 pm; the grounds stay open through the day",
+      "story": "Rajendra Chola built this capital and temple in about 1035 to mark his march to the Ganges. A World Heritage Site, quieter than Thanjavur and as grand.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Kumbakonam, then a bus via Jayankondam, about 35 km"
+    },
+    {
+      "id": "tharangambadi-danish-fort",
+      "name": "Dansborg Fort, Tharangambadi",
+      "short": "Tranquebar",
+      "type": "heritage",
+      "trip": true,
+      "lat": 11.027,
+      "lng": 79.855,
+      "area": "Tharangambadi, 70 km east",
+      "address": "King Street, Tharangambadi, Mayiladuthurai district 609313",
+      "h": [
+        [
+          10,
+          17.5
+        ]
+      ],
+      "days": {
+        "5": []
+      },
+      "hours": "About 10 am–5:30 pm · closed on Fridays",
+      "story": "The Danish fort of 1620 on the shore of Tranquebar, with a small museum inside, the old Town Gate and Ziegenbalg's church, where the first Tamil Bible was printed.",
+      "city": "kumbakonam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Mayiladuthurai Junction, then a bus, about 30 km"
+    },
+    {
+      "id": "panchalankurichi-fort",
+      "name": "Panchalankurichi Kattabomman Fort",
+      "short": "Panchalankurichi",
+      "type": "heritage",
+      "trip": true,
+      "lat": 8.92,
+      "lng": 78.025,
+      "area": "Panchalankurichi, 20 km north-west",
+      "address": "Panchalankurichi, Thoothukudi district 628401",
+      "h": [
+        [
+          8,
+          17.5
+        ]
+      ],
+      "hours": "About 8 am–5:30 pm",
+      "story": "The rebuilt fort and memorial of Veerapandiya Kattabomman, the poligar who defied the East India Company and was hanged in 1799. A Tamil Nadu hero.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Thoothukudi, then a bus via Ottapidaram, about 20 km"
+    },
+    {
+      "id": "alwarthirunagari-adinathar",
+      "name": "Alwarthirunagari Adinathar Temple",
+      "short": "Alwarthirunagari",
+      "type": "temple",
+      "trip": true,
+      "lat": 8.61,
+      "lng": 77.939,
+      "area": "Alwarthirunagari, 35 km south-west",
+      "address": "Alwarthirunagari, Thoothukudi district 628612",
+      "h": [
+        [
+          7,
+          12
+        ],
+        [
+          16.5,
+          20
+        ]
+      ],
+      "hours": "About 7 am–noon and 4:30–8 pm",
+      "story": "Birthplace of the saint-poet Nammalvar and the chief of the Nava Tirupati, nine Vishnu temples along the Thamirabarani visited in a day.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "vallanadu-blackbuck-sanctuary",
+      "name": "Vallanadu Blackbuck Sanctuary",
+      "short": "Vallanadu",
+      "type": "nature",
+      "trip": true,
+      "lat": 8.731,
+      "lng": 77.933,
+      "area": "Vallanadu, 25 km west",
+      "address": "Vallanadu, Thoothukudi district 628252",
+      "h": [
+        [
+          7,
+          18
+        ]
+      ],
+      "hours": "Early morning is best",
+      "story": "Scrub hills where blackbuck, the spiral-horned antelope, graze in small herds. Come at dawn with binoculars and keep to the road.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "korkai-pandya-port",
+      "name": "Korkai",
+      "type": "heritage",
+      "trip": true,
+      "lat": 8.637,
+      "lng": 78.073,
+      "area": "Korkai, 30 km south",
+      "address": "Korkai, Thoothukudi district 628618",
+      "h": [
+        [
+          8,
+          17
+        ]
+      ],
+      "hours": "Open village site · daylight",
+      "story": "The first port of the Pandya kings, famous for pearls in the Sangam poems and in Greek and Roman accounts. The sea has moved 6 km away since.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Arumuganeri, then an auto, about 7 km"
+    },
+    {
+      "id": "kayalpattinam",
+      "name": "Kayalpattinam",
+      "type": "heritage",
+      "trip": true,
+      "lat": 8.565,
+      "lng": 78.122,
+      "area": "Kayalpattinam, 35 km south",
+      "address": "Kayalpattinam, Thoothukudi district 628204",
+      "h": [
+        [
+          6,
+          20
+        ]
+      ],
+      "hours": "Daylight; mosques outside prayer times",
+      "story": "An old Arab trading town of white-washed lanes and some of the oldest mosques in Tamil Nadu. Known for its own cooking: try the sweet-sour kalari.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kovilpatti-kadalai-mittai",
+      "name": "Kovilpatti Kadalai Mittai",
+      "type": "sweet",
+      "diet": "veg",
+      "trip": true,
+      "lat": 9.173,
+      "lng": 77.868,
+      "area": "Kovilpatti, 60 km north-west",
+      "address": "Main Road, Kovilpatti, Thoothukudi district 628501",
+      "h": [
+        [
+          8,
+          21
+        ]
+      ],
+      "hours": "Shops about 8 am–9 pm",
+      "story": "The GI-tagged peanut candy of Kovilpatti, made with Thamirabarani water and palm jaggery. Dozens of small makers sell fresh slabs along the main road.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "udangudi-karupatti",
+      "name": "Udangudi Karupatti",
+      "type": "sweet",
+      "diet": "veg",
+      "trip": true,
+      "lat": 8.425,
+      "lng": 78.027,
+      "area": "Udangudi, 50 km south",
+      "address": "Udangudi, Thoothukudi district 628203",
+      "h": [
+        [
+          8,
+          19
+        ]
+      ],
+      "hours": "About 8 am–7 pm",
+      "story": "Palm jaggery from the palmyra groves of the red-sand teri country, GI-tagged. Buy blocks and karupatti coffee on the way to Tiruchendur.",
+      "city": "thoothukudi",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ],
+      "rail": "Tiruchendur, then a bus, about 13 km"
     }
   ],
   "cities": [

@@ -1,5 +1,5 @@
 /**
- * Chennai suburban rail, MRTS and Metro stations, for "nearest station" notes on Chennai places.
+ * Railway stations for "nearest station" notes: Chennai suburban rail, MRTS and Metro, and mainline stations elsewhere.
  * Coordinates are approximate (platform midpoints from public maps); good to a couple of hundred metres.
  * Lines: South (Beach–Tambaram–Chengalpattu), MRTS (Beach–Velachery), West (Central–Tiruvallur–Arakkonam–Tiruttani),
  * North (Central–Gummidipoondi), Metro Blue (Wimco Nagar–Airport), Metro Green (Central–St Thomas Mount).
@@ -57,13 +57,37 @@ export const STATIONS = [
   S('Ashok Nagar', 'Metro Green', 13.0350, 80.2120), S('Ekkattuthangal', 'Metro Green', 13.0190, 80.2060)
 ];
 
+/** Mainline railway stations around the other Roots cities (Southern Railway). Approximate pins. */
+const R = (name, lat, lng) => ({ name, line: 'railway station', lat, lng });
+export const MAINLINE = [
+  // Madurai and its day trips
+  R('Madurai Junction', 9.9195, 78.1103), R('Koodal Nagar', 9.9580, 78.0900), R('Tirupparankundram', 9.8830, 78.0720),
+  R('Thirumangalam', 9.8240, 77.9860), R('Sholavandan', 10.0170, 77.9640), R('Kodaikanal Road', 10.2410, 77.8890),
+  R('Dindigul Junction', 10.3600, 77.9790), R('Palani', 10.4510, 77.5230), R('Virudhunagar Junction', 9.5870, 77.9580),
+  R('Srivilliputhur', 9.5100, 77.6340), R('Karaikudi Junction', 10.0720, 78.7830), R('Sivaganga', 9.8470, 78.4830),
+  R('Manamadurai Junction', 9.6970, 78.4520), R('Pudukkottai', 10.3830, 78.8210), R('Theni', 10.0140, 77.4760), R('Bodinayakkanur', 10.0100, 77.3500),
+  // Trichy
+  R('Tiruchchirappalli Junction', 10.7950, 78.6850), R('Tiruchchirappalli Fort', 10.8280, 78.6900), R('Palakkarai', 10.8100, 78.6920),
+  R('Srirangam', 10.8580, 78.6900), R('Pichandarkovil', 10.8730, 78.7140), R('Lalgudi', 10.8720, 78.8170), R('Golden Rock', 10.7870, 78.7130),
+  // Thanjavur and Kumbakonam
+  R('Thanjavur Junction', 10.7790, 79.1400), R('Budalur', 10.7810, 78.9900), R('Papanasam', 10.9230, 79.2690),
+  R('Swamimalai', 10.9580, 79.3260), R('Darasuram', 10.9500, 79.3580), R('Kumbakonam', 10.9500, 79.3870),
+  R('Thiruvidaimarudur', 10.9960, 79.4510), R('Aduthurai', 11.0170, 79.4800), R('Mayiladuthurai Junction', 11.1020, 79.6520),
+  R('Ariyalur', 11.1400, 79.0780), R('Nagapattinam', 10.7700, 79.8380), R('Velankanni', 10.6830, 79.8410),
+  // Thoothukudi
+  R('Thoothukudi', 8.8040, 78.1490), R('Tuticorin Melur', 8.8170, 78.1350), R('Maniyachi Junction', 8.8660, 77.9150),
+  R('Kovilpatti', 9.1720, 77.8720), R('Tirunelveli Junction', 8.7280, 77.7120), R('Srivaikuntam', 8.6300, 77.9130),
+  R('Alwarthirunagari', 8.6100, 77.9460), R('Nazareth', 8.5550, 77.9700), R('Arumuganeri', 8.5800, 78.0950),
+  R('Kayalpattinam', 8.5690, 78.1200), R('Tiruchendur', 8.4970, 78.1180)
+];
+
 /** Within this distance a station is worth naming; beyond it the place relies on its own `rail` note. */
 export const NEAR_KM = 3;
 
-/** The nearest station to a point: { name, line, km }. */
-export function nearestStation(pt) {
+/** The nearest station to a point from a list: { name, line, km }. */
+export function nearestStation(pt, list = STATIONS) {
   let best = null;
-  for (const s of STATIONS) {
+  for (const s of list) {
     const km = distanceKm(pt, s);
     if (!best || km < best.km) best = { name: s.name, line: s.line, km };
   }
@@ -71,14 +95,16 @@ export function nearestStation(pt) {
 }
 
 /**
- * How to reach a Chennai-area place by train, or null when the place is not in the Chennai rail area.
- * Returns { name, line, km, how, short, long } for a station in reach, or { note, short, long } from the place's `rail` field.
+ * How to reach a place by train: in Chennai the suburban, MRTS and Metro stations; elsewhere the mainline stations.
+ * Returns { name, line, km, how, short, long, suburban } for a station in reach, { note, short, long } from the place's
+ * own `rail` field, or null.
  */
 export function railFor(p) {
-  if (p.city !== 'chennai') return null;
-  if (p.rail) return { note: p.rail, short: p.rail.split(',')[0], long: p.rail };
-  const s = nearestStation(p);
+  const suburban = p.city === 'chennai';
+  if (p.rail) return { note: p.rail, short: `${p.rail.split(',')[0]} + ${/bus/.test(p.rail) ? 'bus' : 'auto'}`, long: p.rail, suburban };
+  const s = nearestStation(p, suburban ? STATIONS : MAINLINE);
   if (!s || s.km > NEAR_KM) return null;
   const how = s.km <= 1.2 ? 'walk' : 'auto';
-  return { ...s, how, short: `${s.name} · ${formatKm(s.km)}`, long: `${s.name} (${s.line}), ${formatKm(s.km)}, ${how === 'walk' ? 'a short walk' : 'an auto ride'}` };
+  const where = suburban ? `${s.name} (${s.line})` : `${s.name} ${s.line}`;
+  return { ...s, how, suburban, short: `${s.name} · ${formatKm(s.km)}`, long: `${where}, ${formatKm(s.km)}, ${how === 'walk' ? 'a short walk' : 'an auto ride'}` };
 }

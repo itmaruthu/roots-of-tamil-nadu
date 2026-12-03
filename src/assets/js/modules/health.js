@@ -4,6 +4,8 @@
 // We deliberately do not copy third-party listings: "open 24 hours" claims for shops go stale,
 // so visitors get a live map search from their own location instead.
 
+import { distanceKm } from './geo.js';
+
 export const EMERGENCY = [
   { n: '108', label: 'Ambulance (Tamil Nadu, free)' },
   { n: '112', label: 'Any emergency: police, fire, ambulance' },
@@ -12,10 +14,47 @@ export const EMERGENCY = [
   { n: '1091', label: 'Women in distress' }
 ];
 
+const GOV = 'Government, 24-hour casualty, free';
+const FIRST = (on) => `Government hospital for first aid; serious cases go on to ${on}`;
+
 export const MADURAI_HOSPITALS = [
-  { name: 'Government Rajaji Hospital (casualty)', area: 'Panagal Road', note: 'Government hospital, 24-hour casualty, free treatment' },
-  { name: 'Apollo Specialty Hospitals', area: 'Lake View Road, KK Nagar', note: 'Private, 24-hour emergency' },
-  { name: 'Vadamalayan Hospitals', area: 'Chinna Chokkikulam', note: 'Private, 24-hour emergency' }
+  { name: 'Government Rajaji Hospital (casualty)', area: 'Panagal Road', note: 'Government hospital, 24-hour casualty, free treatment', lat: 9.9280, lng: 78.1350 },
+  { name: 'Apollo Specialty Hospitals', area: 'Lake View Road, KK Nagar', note: 'Private, 24-hour emergency', lat: 9.9330, lng: 78.1480 },
+  { name: 'Vadamalayan Hospitals', area: 'Chinna Chokkikulam', note: 'Private, 24-hour emergency', lat: 9.9340, lng: 78.1290 },
+  // Around Madurai's day trips
+  { name: 'Government Hospital, Dindigul', area: 'Dindigul', note: GOV, lat: 10.3640, lng: 77.9760 },
+  { name: 'Government Hospital, Palani', area: 'Palani', note: FIRST('Dindigul'), lat: 10.4500, lng: 77.5200 },
+  { name: 'Government Hospital, Kodaikanal', area: 'Kodaikanal', note: FIRST('Dindigul or Theni'), lat: 10.2380, lng: 77.4890 },
+  { name: 'Government Theni Medical College Hospital', area: 'Theni', note: GOV, lat: 9.9950, lng: 77.5100 },
+  { name: 'Government Sivaganga Medical College Hospital', area: 'Sivaganga', note: GOV, lat: 9.8540, lng: 78.4870 },
+  { name: 'Government Hospital, Karaikudi', area: 'Karaikudi', note: FIRST('Sivaganga'), lat: 10.0710, lng: 78.7800 },
+  { name: 'Government Pudukkottai Medical College Hospital', area: 'Pudukkottai', note: GOV, lat: 10.3800, lng: 78.8200 },
+  { name: 'Government Virudhunagar Medical College Hospital', area: 'Virudhunagar', note: GOV, lat: 9.5900, lng: 77.9620 }
+];
+
+export const TRICHY_HOSPITALS = [
+  { name: 'Mahatma Gandhi Memorial Government Hospital', area: 'Puthur, Trichy', note: GOV, lat: 10.8050, lng: 78.6890 },
+  { name: 'Kauvery Hospital (emergency)', area: 'Cantonment, Trichy', note: 'Private, 24-hour emergency', lat: 10.7990, lng: 78.6870 }
+];
+
+export const THANJAVUR_HOSPITALS = [
+  { name: 'Thanjavur Medical College Hospital', area: 'Medical College Road, Thanjavur', note: GOV, lat: 10.7570, lng: 79.1060 },
+  { name: 'Raja Mirasudar Government Hospital', area: 'Thanjavur town', note: GOV, lat: 10.7860, lng: 79.1370 },
+  { name: 'Government Hospital, Pattukkottai', area: 'Pattukkottai', note: FIRST('Thanjavur'), lat: 10.4260, lng: 79.3140 },
+  { name: 'Government Nagapattinam Medical College Hospital', area: 'Nagapattinam, near Velankanni', note: GOV, lat: 10.7650, lng: 79.8420 }
+];
+
+export const KUMBAKONAM_HOSPITALS = [
+  { name: 'Government Hospital, Kumbakonam', area: 'Kumbakonam', note: GOV, lat: 10.9590, lng: 79.3770 },
+  { name: 'Government Hospital, Mayiladuthurai', area: 'Mayiladuthurai', note: GOV, lat: 11.1030, lng: 79.6540 },
+  { name: 'Government Hospital, Jayankondam', area: 'Jayankondam, near Gangaikonda Cholapuram', note: FIRST('Kumbakonam or Ariyalur'), lat: 11.2120, lng: 79.3640 }
+];
+
+export const THOOTHUKUDI_HOSPITALS = [
+  { name: 'Thoothukudi Medical College Hospital', area: 'Thoothukudi', note: GOV, lat: 8.7980, lng: 78.1340 },
+  { name: 'Government Hospital, Tiruchendur', area: 'Tiruchendur', note: FIRST('Thoothukudi'), lat: 8.4950, lng: 78.1210 },
+  { name: 'Government Hospital, Kovilpatti', area: 'Kovilpatti', note: FIRST('Thoothukudi or Tirunelveli'), lat: 9.1720, lng: 77.8700 },
+  { name: 'Tirunelveli Medical College Hospital', area: 'Palayamkottai, Tirunelveli', note: GOV, lat: 8.7110, lng: 77.7540 }
 ];
 
 export const SEARCHES = [
@@ -65,6 +104,20 @@ export const CHENNAI_NUMBERS = [
 
 /** Hospitals for a city, keyed by city id, with where the list applies. */
 export const HOSPITALS = {
-  madurai: { name: 'Madurai', centre: { lat: 9.9195, lng: 78.1193 }, km: 25, list: MADURAI_HOSPITALS, numbers: [] },
-  chennai: { name: 'Chennai', centre: { lat: 13.0827, lng: 80.2707 }, km: 90, list: CHENNAI_HOSPITALS, numbers: CHENNAI_NUMBERS }
+  madurai: { name: 'Madurai', centre: { lat: 9.9195, lng: 78.1193 }, km: 130, list: MADURAI_HOSPITALS, numbers: [] },
+  chennai: { name: 'Chennai', centre: { lat: 13.0827, lng: 80.2707 }, km: 90, list: CHENNAI_HOSPITALS, numbers: CHENNAI_NUMBERS },
+  trichy: { name: 'Trichy', centre: { lat: 10.828, lng: 78.697 }, km: 80, list: TRICHY_HOSPITALS, numbers: [] },
+  thanjavur: { name: 'Thanjavur', centre: { lat: 10.787, lng: 79.138 }, km: 100, list: THANJAVUR_HOSPITALS, numbers: [] },
+  kumbakonam: { name: 'Kumbakonam', centre: { lat: 10.959, lng: 79.377 }, km: 80, list: KUMBAKONAM_HOSPITALS, numbers: [] },
+  thoothukudi: { name: 'Thoothukudi', centre: { lat: 8.8, lng: 78.15 }, km: 80, list: THOOTHUKUDI_HOSPITALS, numbers: [] }
 };
+
+/** The three hospitals nearest a point, from every city's list within reach (null when none is listed nearby). */
+export function nearestHospitals(pt, n = 3) {
+  const seen = new Set();
+  return Object.values(HOSPITALS).filter((a) => distanceKm(a.centre, pt) < a.km)
+    .flatMap((a) => a.list.map((h) => ({ h, km: distanceKm(pt, h) })))
+    .filter(({ h }) => !seen.has(h.name) && seen.add(h.name))
+    .sort((x, y) => x.km - y.km).slice(0, n)
+    .filter((x, i) => i < 2 || x.km <= 30); // a far third hospital is noise; the first two always show
+}

@@ -105,7 +105,8 @@
         "circuits": [
           { "name": "Thanjavur", "note": "The Chola capital, about an hour east", "ids": ["brihadeeswarar-temple-thanjavur", "thanjavur-palace-saraswathi-mahal", "thyagaraja-samadhi-thiruvaiyaru"] },
           { "name": "Kumbakonam", "note": "Temple town of the delta, about two hours east", "ids": ["airavatesvara-temple-darasuram", "adi-kumbeswarar-temple", "swamimalai-murugan-temple"] },
-          { "name": "Along the Kaveri", "note": "The old dam, close to the city", "ids": ["kallanai-grand-anicut"] }
+          { "name": "Along the Kaveri", "note": "The old dam, close to the city", "ids": ["kallanai-grand-anicut", "mukkombu-upper-anicut", "vayalur-murugan-temple"] },
+          { "name": "North to the Kolli hills", "note": "The goddess of Samayapuram, a temple on a white rock and forest pools", "ids": ["samayapuram-mariamman-temple", "thiruvellarai-pundarikakshan", "puliyancholai-falls"] }
         ]
       },
       "fest": {
@@ -175,7 +176,8 @@
         "circuits": [
           { "name": "Kumbakonam and Darasuram", "note": "Temple town of the delta, about 45 minutes away", "ids": ["airavatesvara-temple-darasuram", "adi-kumbeswarar-temple", "mahamaham-tank", "swamimalai-murugan-temple"] },
           { "name": "On the Kaveri", "note": "Music and the river", "ids": ["thyagaraja-samadhi-thiruvaiyaru", "kallanai-grand-anicut"] },
-          { "name": "Trichy", "note": "The island temple and the Rockfort, about an hour west", "ids": ["srirangam-ranganathaswamy-temple", "rockfort-ucchi-pillayar-temple"] }
+          { "name": "Trichy", "note": "The island temple and the Rockfort, about an hour west", "ids": ["srirangam-ranganathaswamy-temple", "rockfort-ucchi-pillayar-temple"] },
+          { "name": "To the coast", "note": "Serfoji's tower on the Palk Bay and the shrine at Velankanni", "ids": ["manora-fort", "velankanni-basilica"] }
         ]
       },
       "fest": {
@@ -244,7 +246,9 @@
         "circuits": [
           { "name": "Around Kumbakonam", "note": "Silk, brass and bronze within half an hour", "ids": ["thirubuvanam-silk", "nachiarkoil-brass-lamps", "swamimalai-murugan-temple", "airavatesvara-temple-darasuram"] },
           { "name": "Thanjavur", "note": "The Chola capital, about 45 minutes away", "ids": ["brihadeeswarar-temple-thanjavur", "thanjavur-palace-saraswathi-mahal", "thyagaraja-samadhi-thiruvaiyaru"] },
-          { "name": "Trichy", "note": "The island temple, about two hours west", "ids": ["srirangam-ranganathaswamy-temple", "kallanai-grand-anicut"] }
+          { "name": "Trichy", "note": "The island temple, about two hours west", "ids": ["srirangam-ranganathaswamy-temple", "kallanai-grand-anicut"] },
+          { "name": "Navagraha and Chola temples", "note": "The Sun, Rahu, Durga and Rajendra Chola's capital", "ids": ["suryanar-kovil", "thirunageswaram-naganathaswamy", "uppiliappan-temple", "patteeswaram-durga-temple", "gangaikonda-cholapuram"] },
+          { "name": "The Danish coast", "note": "Tranquebar's fort of 1620 by the sea", "ids": ["tharangambadi-danish-fort"] }
         ]
       },
       "fest": {
@@ -310,8 +314,9 @@
         "title": "Thoothukudi is the gateway to the pearl coast",
         "lead": "Use Thoothukudi as your base. Down the coast are Tiruchendur, Kulasekarapattinam and Manapad; inland are Adichanallur and Bharathi's Ettayapuram. Choose \"100 km\" on the map to see them all.",
         "circuits": [
-          { "name": "The coast road south", "note": "Murugan's shore temple, the Dasara goddess and a church on the cliff", "ids": ["tiruchendur-murugan-temple", "kulasekarapattinam-mutharamman-temple", "manapad-holy-cross-church"] },
-          { "name": "Inland", "note": "Iron Age urns and the poet's birthplace", "ids": ["adichanallur-archaeological-site", "bharathi-memorial-ettayapuram"] }
+          { "name": "The coast road south", "note": "Murugan's shore temple, the Dasara goddess and a church on the cliff", "ids": ["tiruchendur-murugan-temple", "kulasekarapattinam-mutharamman-temple", "manapad-holy-cross-church", "kayalpattinam", "korkai-pandya-port", "udangudi-karupatti"] },
+          { "name": "Inland", "note": "Iron Age urns, the poet's birthplace, Kattabomman's fort and Kovilpatti peanut candy", "ids": ["adichanallur-archaeological-site", "bharathi-memorial-ettayapuram", "panchalankurichi-fort", "kovilpatti-kadalai-mittai"] },
+          { "name": "Nava Tirupati and blackbuck", "note": "Vishnu temples on the Thamirabarani and antelope in the scrub", "ids": ["alwarthirunagari-adinathar", "vallanadu-blackbuck-sanctuary"] }
         ]
       },
       "fest": {

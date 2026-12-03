@@ -15,7 +15,7 @@ import { validate } from './validate.mjs';
 import { TYPES, GROUPS, commonsImage, commonsPage, directionsUrl, busUrl, osmUrl, imageSrc } from '../src/assets/js/modules/catalog.js';
 import { DAYS, hoursFor, is24h, formatHour, closedLabel, closedDays } from '../src/assets/js/modules/hours.js';
 import { planFor, niceStop, MAIN_STANDS } from '../src/assets/js/modules/bus.js';
-import { EMERGENCY, HOSPITALS, SEARCHES, PHARMACY_TIP, mapSearch, hospitalSearch } from '../src/assets/js/modules/health.js';
+import { EMERGENCY, HOSPITALS, nearestHospitals, SEARCHES, PHARMACY_TIP, mapSearch, hospitalSearch } from '../src/assets/js/modules/health.js';
 import { railFor } from '../src/assets/js/modules/rail.js';
 import { MEENAKSHI, distanceKm, formatKm, nearest, nearestStand, projector, RINGS, VAIGAI } from '../src/assets/js/modules/geo.js';
 
@@ -162,17 +162,17 @@ function healthHtml(base, { lat, lng, label, showHospitals = true, heading = 'h3
   const ico = (id) => `<svg class="i" aria-hidden="true"><use href="${base}assets/img/icons.svg#${id}"/></svg>`;
   const here = lat != null ? { lat, lng } : null;
   // A place shows its own city's hospitals, nearest first; the health page shows every city.
+  // A place lists the three hospitals nearest it, from every city in reach; the health page lists each city.
   const areas = Object.values(HOSPITALS).filter((a) => !here || distanceKm(a.centre, here) < a.km);
   const btns = SEARCHES.map((s) => `<a class="btn btn--sm btn--ghost" href="${esc(mapSearch(s.q, lat, lng))}" target="_blank" rel="noopener noreferrer">${ico(s.icon)}${esc(s.label)}</a>`).join('');
   const me = here ? `<a class="btn btn--sm" href="${esc(mapSearch('24 hour hospital'))}" target="_blank" rel="noopener noreferrer">${ico('locate')}Hospitals near my location</a>` : '';
-  const numList = [...EMERGENCY, ...areas.flatMap((a) => a.numbers)];
+  const numList = [...EMERGENCY, ...areas.flatMap((a) => a.numbers)].filter((x, i, all) => all.findIndex((y) => y.n === x.n) === i);
   const nums = numList.map((e) => `<li><a class="health-num" href="tel:${e.n}">${ico('phone')}<b>${e.n}</b></a><span>${esc(e.label)}</span></li>`).join('');
-  const hosp = !showHospitals ? '' : areas.map((a) => {
-    let list = a.list.map((h) => ({ h, km: here && h.lat != null ? distanceKm(here, h) : null }));
-    if (here && list.every((x) => x.km != null)) list = list.sort((x, y) => x.km - y.km).slice(0, 3);
-    const title = here && list[0]?.km != null ? `Nearest hospitals to ${esc(label || 'here')}` : `24-hour emergency in ${esc(a.name)}`;
-    return `<div class="health-hosp"><p class="health-l">${title}</p><ul>${list.map(({ h, km }) => `<li><a href="${esc(hospitalSearch(h, a.name === 'Chennai' ? 'Tamil Nadu' : a.name))}" target="_blank" rel="noopener noreferrer">${esc(h.name)}</a><span>${esc(h.area)}${km != null ? ` · ${esc(formatKm(km))} away` : ''} · ${esc(h.note)}</span></li>`).join('')}</ul></div>`;
-  }).join('');
+  const row = ({ h, km }) => `<li><a href="${esc(hospitalSearch(h, 'Tamil Nadu'))}" target="_blank" rel="noopener noreferrer">${esc(h.name)}</a><span>${esc(h.area)}${km != null ? ` · ${esc(formatKm(km))} away` : ''} · ${esc(h.note)}</span></li>`;
+  const near = here ? nearestHospitals(here) : [];
+  const hosp = !showHospitals ? ''
+    : here ? (near.length ? `<div class="health-hosp"><p class="health-l">Nearest hospitals to ${esc(label || 'here')}</p><ul>${near.map(row).join('')}</ul></div>` : '')
+      : areas.map((a) => `<div class="health-hosp"><p class="health-l">24-hour emergency in and around ${esc(a.name)}</p><ul>${a.list.map((h) => row({ h, km: null })).join('')}</ul></div>`).join('');
   return `<div class="health" id="health">
             <${heading}>${ico('health')}Health &amp; safety${label ? ` near ${esc(label)}` : ''}</${heading}>
             <div class="chips">${me}${btns}</div>
@@ -690,8 +690,13 @@ function railHtml(p, base) {
   if (!r) return '';
   const body = r.note
     ? `<p>${esc(r.note)}.</p>`
-    : `<p>Nearest station: <b>${esc(r.name)}</b> (${esc(r.line)}), ${esc(formatKm(r.km))}, ${r.how === 'walk' ? 'a short walk' : 'an auto ride'}.</p>`;
-  return `<div class="rail" id="rail"><h3><svg class="i" aria-hidden="true"><use href="${base}assets/img/icons.svg#train"/></svg>By train</h3>${body}<p class="note">Suburban trains run about 4 am to midnight: tickets on the UTS app or at the counter. Metro: the Chennai Metro app or a QR ticket. Station pins are approximate.</p></div>`;
+    : r.suburban
+      ? `<p>Nearest station: <b>${esc(r.name)}</b> (${esc(r.line)}), ${esc(formatKm(r.km))}, ${r.how === 'walk' ? 'a short walk' : 'an auto ride'}.</p>`
+      : `<p>Nearest railway station: <b>${esc(r.name)}</b>, ${esc(formatKm(r.km))}, ${r.how === 'walk' ? 'a short walk' : 'an auto ride'}.</p>`;
+  const note = r.suburban
+    ? 'Suburban trains run about 4 am to midnight: tickets on the UTS app or at the counter. Metro: the Chennai Metro app or a QR ticket. Station pins are approximate.'
+    : 'Book long-distance trains on IRCTC; unreserved and passenger-train tickets on the UTS app or at the counter. Station pins are approximate.';
+  return `<div class="rail" id="rail"><h3><svg class="i" aria-hidden="true"><use href="${base}assets/img/icons.svg#train"/></svg>By train</h3>${body}<p class="note">${note}</p></div>`;
 }
 
 /* ---------- build ---------- */
@@ -764,7 +769,7 @@ ${footer('')}
   await writeFile(join(DIST, 'health.html'), `<!doctype html>
 <html lang="en-IN" data-sprite="assets/img/icons.svg">
 <head>
-${head({ title: 'Health & safety: 24-hour hospitals, clinics and pharmacies | Roots of Tamil Nadu', description: 'Emergency numbers for Tamil Nadu, 24-hour hospital emergency departments in Madurai and Chennai, and live map searches for hospitals, clinics and pharmacies open near you.', path: '/health.html', base: '' })}
+${head({ title: 'Health & safety: 24-hour hospitals, clinics and pharmacies | Roots of Tamil Nadu', description: 'Emergency numbers for Tamil Nadu, 24-hour hospital emergency departments in Madurai, Chennai, Trichy, Thanjavur, Kumbakonam and Thoothukudi, and live map searches for hospitals, clinics and pharmacies open near you.', path: '/health.html', base: '' })}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
