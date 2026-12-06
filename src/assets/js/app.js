@@ -256,9 +256,17 @@ function stop() {
 }
 
 /** Find the visitor. If they are in another Roots city, move the page there; otherwise sort by distance from them. */
+// A short message right under the map buttons, where people are looking.
+function mapStatus(text) {
+  const n = $('#map-status');
+  if (!n) return;
+  n.textContent = text;
+  n.hidden = !text;
+}
+
 function locate(quiet) {
   const notes = [$('#map-note'), $('#city-note')];
-  const say = (t) => { for (const n of notes) n.textContent = t; };
+  const say = (t) => { for (const n of notes) n.textContent = t; if (!quiet) mapStatus(t); };
   if (!('geolocation' in navigator)) { if (!quiet) say('Location is not available in this browser.'); return; }
   if (!quiet) say('Finding you…');
   navigator.geolocation.getCurrentPosition(
@@ -278,7 +286,15 @@ function locate(quiet) {
           : `Sorted by distance from you in ${city.name}. Your position stays on this device.`);
       render();
     },
-    () => { if (!quiet) say(`Location permission was not given, so distances are ${setup.fromLong}.`); },
+    (err) => {
+      if (quiet) return;
+      const framed = window.self !== window.top;
+      say(err && err.code === 1
+        ? (framed ? 'This preview window does not allow location. Open the site in its own tab, or pick your city above.'
+          : `Location is turned off for this site, so distances are ${setup.fromLong}. Allow location in the browser's address bar and press Near me again.`)
+        : err && err.code === 3 ? 'Finding your location took too long. Press Near me to try again, or pick your city above.'
+          : 'Your location could not be found. Press Near me to try again, or pick your city above.');
+    },
     { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
   );
 }
@@ -370,12 +386,16 @@ function drawStage(vis) {
     streetState = 'waiting';
     whenNear(() => {
       streetState = 'loading';
-      import('./modules/streetmap.js').then((m) => m.createStreetMap($('.map-stage'))).then((s) => { street = s; streetState = 'ready'; render(); })
+      import('./modules/streetmap.js').then((m) => m.createStreetMap($('.map-stage'), () => {
+        streetState = 'blocked';
+        mapStatus('The street map could not load here: this window blocks map images from OpenStreetMap, or you are offline. Showing the drawn map instead; on the live site the street map loads.');
+        render();
+      })).then((s) => { street = s; if (streetState !== 'blocked') streetState = 'ready'; render(); })
         .catch((err) => { console.warn('Street map not available, showing the drawn map instead.', err); streetState = 'failed'; render(); });
     });
   }
   const use3d = state.tilt && map3dState === 'ready';
-  const useStreet = !use3d && streetState === 'ready' && (!state.tilt || map3dState === 'failed');
+  const useStreet = !use3d && streetState === 'ready' && street && (!state.tilt || map3dState === 'failed');
   map3d?.show(use3d);
   street?.show(useStreet);
   flat.toggleAttribute('hidden', use3d || useStreet);

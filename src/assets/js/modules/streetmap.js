@@ -13,16 +13,20 @@ function loadCss() {
 }
 
 /** Create the street map inside `stage`. Returns { show(on), update(opts) }. */
-export async function createStreetMap(stage) {
+export async function createStreetMap(stage, onBlocked = () => {}) {
   loadCss();
   const L = await import('../vendor/leaflet/leaflet-src.esm.js');
   const box = el('div', { class: 'map-leaflet', role: 'region', 'aria-label': 'Street map of the places, OpenStreetMap' });
   stage.insertBefore(box, stage.querySelector('#map-svg'));
   const map = L.map(box, { zoomControl: true, scrollWheelZoom: false, attributionControl: true });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
   }).addTo(map);
+  // If no street tile loads (offline, or a host page that blocks outside images), say so once.
+  let loaded = 0, failed = 0, told = false;
+  tiles.on('tileload', () => { loaded++; });
+  tiles.on('tileerror', () => { failed++; if (!told && !loaded && failed >= 4) { told = true; onBlocked(); } });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>');
   // Wheel zoom only after the map is clicked, so the page still scrolls past it.
   map.on('click', () => map.scrollWheelZoom.enable());
