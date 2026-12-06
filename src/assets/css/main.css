@@ -1347,3 +1347,6 @@ section[id] { scroll-margin-top: 84px; }
 .leaflet-container a { color: var(--accent); }
 .map-status { font-size: 14px; padding: 10px 14px; border-radius: var(--radius); background: color-mix(in srgb, var(--marigold, #E8A317) 16%, var(--surface)); border-left: 4px solid var(--marigold, #E8A317); }
 .map-status[hidden] { display: none; }
+.mail-help { flex-basis: 100%; padding: 12px 14px; border-radius: var(--radius); background: color-mix(in srgb, var(--marigold, #E8A317) 14%, var(--surface)); border-left: 4px solid var(--marigold, #E8A317); display: flex; flex-direction: column; gap: 8px; }
+.mail-help[hidden] { display: none; }
+.mail-help-acts { display: flex; flex-wrap: wrap; gap: 8px; }

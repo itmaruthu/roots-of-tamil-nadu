@@ -219,8 +219,34 @@ function render(f, res) {
       ...e.lines.map((l) => `  ${l.label}: ${money(l.amt)}`)].join('\n');
   };
   const fullText = () => `${lines.join('\n')}\n\n${costText()}`;
-  const mail = el('a', { class: 'btn btn--ghost' }, 'Email the request');
-  const setMail = () => mail.setAttribute('href', `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${fullText()}\n\nTaluk: ${f.taluk || '-'}\nKuladeivam: ${f.temple || '-'}\nTravelling from: ${f.from || '-'}\nPeople: ${cost.people}\nTamil-English guide: ${f.tamil ? 'yes' : 'no'}`)}`);
+  // The email carries the request, not the whole plan: long mailto links are ignored by many mail apps
+  // (and by browsers with none set up). The plan itself is one link away.
+  const planLink = () => { const u = new URL(location.href); u.hash = 'journey'; return u.href; };
+  const requestText = () => {
+    const e = estimate({ days: res.days, people: cost.people, tier: cost.tier, kids: f.kids });
+    return [`Family: ${f.family || '-'}`, `Village: ${f.village || '-'}`, `Taluk: ${f.taluk || '-'}`, `District: ${res.d.name}`,
+      `Kuladeivam temple: ${f.temple || '-'}`, `Travelling from: ${f.from || '-'}`, `Days: ${res.days}`, `People: ${cost.people}${f.kids ? ' (with children)' : ''}`,
+      `Tamil-English guide: ${f.tamil ? 'yes' : 'no'}`, `Estimate (${TIERS[cost.tier].label}, flights not included): ${both(e.total)}`,
+      '', `The full plan: ${planLink()}`].join('\n');
+  };
+  const mailHref = () => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(requestText())}`;
+  const gmailHref = () => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(requestText())}`;
+  const mailHelp = el('div', { class: 'mail-help', hidden: true, role: 'status' });
+  const showMailHelp = () => {
+    const copyReq = el('button', { class: 'btn btn--sm btn--ghost', type: 'button', on: { click: async (e) => {
+      try { await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${subject}\n\n${requestText()}`); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
+    } } }, 'Copy the request');
+    mailHelp.replaceChildren(
+      el('p', {}, 'If no email opened, send it another way:'),
+      el('div', { class: 'mail-help-acts' },
+        el('a', { class: 'btn btn--sm', href: gmailHref(), target: '_blank', rel: 'noopener noreferrer' }, 'Write it in Gmail'),
+        copyReq),
+      el('p', { class: 'note' }, 'Or paste the copied request into any email to ', el('b', {}, EMAIL), '.'));
+    mailHelp.hidden = false;
+  };
+  // Browsers cannot tell a page whether a mail app opened, so the other ways appear after every click.
+  const mail = el('a', { class: 'btn btn--ghost', on: { click: () => setTimeout(showMailHelp, 400) } }, 'Email the request');
+  const setMail = () => mail.setAttribute('href', mailHref());
   const copy = el('button', { class: 'btn btn--ghost', type: 'button', on: { click: async (e) => {
     try { await navigator.clipboard.writeText(fullText()); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
   } } }, 'Copy this plan');
@@ -300,6 +326,7 @@ function render(f, res) {
         el('p', { class: 'lead' }, `A ${res.days}-day homecoming. Nearest airport: ${res.air.name}, about ${road(res.air, res.d)} km from ${res.d.name}.`)),
       el('div', { class: 'roots-actions' },
         el('a', { class: 'btn', href: '#journey' }, 'Request my Ooru Nanbar'), mail, copy,
+        mailHelp,
         el('p', { class: 'note' }, `Or email ${EMAIL}. A Roots team member replies within two working days.`))),
     journey({ f, res, nanbars, districts, places, guide, people: cost.people }),
     el('div', { class: 'roots-extras', id: 'roots-extras' }, el('div', { class: 'roots-stack' }, cardPanel, nanbarPanel), costPanel),
