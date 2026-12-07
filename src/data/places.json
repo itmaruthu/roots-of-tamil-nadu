@@ -6068,6 +6068,1116 @@
       "tips": [
         "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
       ]
+    },
+    {
+      "id": "marudhamalai-murugan-temple",
+      "name": "Marudhamalai Murugan Temple",
+      "type": "temple",
+      "city": "coimbatore",
+      "lat": 11.0469,
+      "lng": 76.8536,
+      "area": "Marudhamalai, 12 km west",
+      "address": "Marudhamalai, Coimbatore 641046",
+      "h": [
+        [
+          6,
+          13
+        ],
+        [
+          14,
+          20.5
+        ]
+      ],
+      "hours": "About 6 am–1 pm, 2–8:30 pm",
+      "story": "A hill temple of Murugan on a spur of the Western Ghats, reached by about 800 steps or a ghat road. Devotees of Kongu Nadu call it the seventh abode of Murugan.",
+      "short": "Marudhamalai",
+      "tips": [
+        "Temple buses run up the ghat road from the foot of the hill",
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "perur-patteeswarar-temple",
+      "name": "Perur Patteeswarar Temple",
+      "type": "temple",
+      "city": "coimbatore",
+      "lat": 10.9757,
+      "lng": 76.9137,
+      "area": "Perur, 7 km west",
+      "address": "Perur, Coimbatore 641010",
+      "h": [
+        [
+          6,
+          13
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 6 am–1 pm, 4–9 pm",
+      "story": "An old Shiva temple on the Noyyal river. Its Kanaka Sabha hall, added in the Nayak period, is full of life-size stone carvings of Shiva and the goddess.",
+      "short": "Perur",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "koniamman-temple",
+      "name": "Koniamman Temple",
+      "type": "temple",
+      "city": "coimbatore",
+      "lat": 10.9935,
+      "lng": 76.962,
+      "area": "Town Hall",
+      "address": "Raja Street, Town Hall, Coimbatore 641001",
+      "h": [
+        [
+          6,
+          13
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "hours": "About 6 am–1 pm, 4–9 pm",
+      "story": "The guardian goddess of Coimbatore, in the middle of the old town. Her chariot festival in Masi is the biggest day in the city’s year.",
+      "short": "Koniamman",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "eachanari-vinayagar-temple",
+      "name": "Eachanari Vinayagar Temple",
+      "type": "temple",
+      "city": "coimbatore",
+      "lat": 10.9282,
+      "lng": 76.9845,
+      "area": "Eachanari, 12 km south",
+      "address": "Pollachi Main Road, Eachanari, Coimbatore 641021",
+      "h": [
+        [
+          5,
+          22
+        ]
+      ],
+      "hours": "About 5 am–10 pm",
+      "story": "A large Vinayagar on the Pollachi road, where drivers stop to pray before a journey. The idol was meant for Madurai, the story goes, but the cart broke down here.",
+      "short": "Eachanari",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "adiyogi-isha",
+      "name": "Adiyogi, Isha Yoga Center",
+      "type": "heritage",
+      "city": "coimbatore",
+      "lat": 10.9724,
+      "lng": 76.74,
+      "area": "Velliangiri foothills, 30 km west",
+      "address": "Isha Yoga Center, Ishana Vihar, Coimbatore 641114",
+      "h": [
+        [
+          6,
+          20
+        ]
+      ],
+      "hours": "About 6 am–8 pm",
+      "story": "A 34-metre steel face of Shiva as the first yogi, under the Velliangiri hills. The evening light show and the Mahashivaratri night draw very large crowds.",
+      "short": "Adiyogi",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "velliangiri-hills",
+      "name": "Velliangiri Hills",
+      "type": "nature",
+      "city": "coimbatore",
+      "lat": 10.9886,
+      "lng": 76.6966,
+      "area": "Poondi, 40 km west",
+      "address": "Poondi Velliangiri Andavar Temple, Coimbatore 641114",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "Foothill temple from early morning; the climb is open roughly February to May",
+      "story": "The \"Kailash of the south\": seven hills climbed on foot to a Shiva shrine at the top. It is a steep pilgrimage of a full day and night, open only in the dry months.",
+      "short": "Velliangiri",
+      "trip": true,
+      "tips": [
+        "Women are traditionally not allowed on the summit climb; ask the forest office before you go",
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kovai-kutralam-falls",
+      "name": "Kovai Kutralam Falls",
+      "type": "nature",
+      "city": "coimbatore",
+      "lat": 10.9389,
+      "lng": 76.688,
+      "area": "Siruvani foothills, 35 km west",
+      "address": "Siruvani Road, Coimbatore",
+      "h": [
+        [
+          9,
+          16
+        ]
+      ],
+      "hours": "About 9 am–4 pm; often closed after heavy rain",
+      "story": "A forest waterfall below Siruvani, reached by a forest department vehicle and a short walk through the trees.",
+      "short": "Kovai Kutralam",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "topslip-anamalai",
+      "name": "Topslip, Anamalai Tiger Reserve",
+      "type": "nature",
+      "city": "coimbatore",
+      "lat": 10.4466,
+      "lng": 76.838,
+      "area": "Anamalai hills, 80 km south via Pollachi",
+      "address": "Topslip, Pollachi taluk, Coimbatore district",
+      "h": [
+        [
+          6.5,
+          18
+        ]
+      ],
+      "hours": "Forest safaris in the morning and afternoon; stays bookable with the forest department",
+      "story": "Teak and evergreen forest in the Anamalai hills, with elephant camps, gaur, Nilgiri tahr higher up and the chance of a tiger.",
+      "short": "Topslip",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "gedee-car-museum",
+      "name": "Gedee Car Museum",
+      "type": "heritage",
+      "city": "coimbatore",
+      "lat": 11.024,
+      "lng": 77.0062,
+      "area": "Avinashi Road",
+      "address": "Avinashi Road, Gopalapuram, Coimbatore 641018",
+      "h": [
+        [
+          9,
+          18
+        ]
+      ],
+      "hours": "About 9 am–6 pm",
+      "story": "Vintage cars from around the world, beside the museum of G.D. Naidu, the inventor whose workshops made Coimbatore an engineering city.",
+      "short": "Gedee museum",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "oppanakara-street",
+      "name": "Oppanakara Street and Big Bazaar Street",
+      "type": "dress",
+      "city": "coimbatore",
+      "lat": 10.996,
+      "lng": 76.962,
+      "area": "Town Hall",
+      "address": "Oppanakara Street, Town Hall, Coimbatore 641001",
+      "h": [
+        [
+          10,
+          21
+        ]
+      ],
+      "hours": "About 10 am–9 pm",
+      "story": "The old shopping streets of the textile city: cotton, handloom saris, wet grinders and everything in between.",
+      "short": "Oppanakara Street",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "annapoorna-rs-puram",
+      "name": "Sree Annapoorna",
+      "type": "meal",
+      "city": "coimbatore",
+      "lat": 11.0089,
+      "lng": 76.95,
+      "area": "R.S. Puram",
+      "address": "East Periasamy Road, R.S. Puram, Coimbatore 641002",
+      "h": [
+        [
+          6.5,
+          22.5
+        ]
+      ],
+      "hours": "About 6:30 am–10:30 pm",
+      "story": "Coimbatore’s best-known vegetarian restaurant, loved for its idli with sambar and its sweets. Branches across the city.",
+      "short": "Annapoorna",
+      "diet": "veg",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "haribhavanam-coimbatore",
+      "name": "Haribhavanam",
+      "type": "meal",
+      "city": "coimbatore",
+      "lat": 11.0155,
+      "lng": 76.983,
+      "area": "Pappanaickenpalayam",
+      "address": "Pappanaickenpalayam, Coimbatore 641037",
+      "h": [
+        [
+          11.5,
+          23
+        ]
+      ],
+      "hours": "About 11:30 am–11 pm",
+      "story": "Kongu-style non-vegetarian meals: pepper chicken, mutton chukka and the region’s own biryani.",
+      "short": "Haribhavanam",
+      "diet": "nonveg",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ooty-botanical-garden",
+      "name": "Government Botanical Garden, Ooty",
+      "type": "nature",
+      "city": "ooty",
+      "lat": 11.418,
+      "lng": 76.711,
+      "area": "Garden Road",
+      "address": "Garden Road, Ooty 643001",
+      "h": [
+        [
+          7,
+          18.5
+        ]
+      ],
+      "hours": "About 7 am–6:30 pm",
+      "story": "Terraced lawns laid out in 1848, with a fossil tree trunk millions of years old and a Toda hut at the top. Every May it hosts the Nilgiris flower show.",
+      "short": "Botanical Garden",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ooty-lake",
+      "name": "Ooty Lake",
+      "type": "nature",
+      "city": "ooty",
+      "lat": 11.4057,
+      "lng": 76.688,
+      "area": "West of the town",
+      "address": "Ooty Lake Boat House, Ooty 643001",
+      "h": [
+        [
+          9,
+          18
+        ]
+      ],
+      "hours": "Boat house about 9 am–6 pm",
+      "story": "An artificial lake made in 1824 by John Sullivan, the Collector who founded Ooty. Rowing, pedal and motor boats under eucalyptus trees.",
+      "short": "Ooty Lake",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "doddabetta-peak",
+      "name": "Doddabetta Peak",
+      "type": "nature",
+      "city": "ooty",
+      "lat": 11.402,
+      "lng": 76.736,
+      "area": "10 km east",
+      "address": "Doddabetta, Ooty 643002",
+      "h": [
+        [
+          7,
+          18
+        ]
+      ],
+      "hours": "About 7 am–6 pm",
+      "story": "At 2,637 metres the highest point of the Nilgiris. On a clear morning you see the plains of Coimbatore and the hills of Karnataka.",
+      "short": "Doddabetta",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "nilgiri-mountain-railway",
+      "name": "Nilgiri Mountain Railway",
+      "type": "heritage",
+      "city": "ooty",
+      "lat": 11.4047,
+      "lng": 76.6973,
+      "area": "Ooty station",
+      "address": "Udhagamandalam Railway Station, Ooty 643001",
+      "h": [
+        [
+          7,
+          19
+        ]
+      ],
+      "hours": "Up from Mettupalayam about 7:10 am; down from Ooty about 2 pm. Book weeks ahead",
+      "story": "A UNESCO World Heritage railway, opened to Ooty in 1908. Between Mettupalayam and Coonoor it climbs on a rack, through tunnels and over bridges, in about five hours.",
+      "short": "Toy train",
+      "tips": [
+        "Ooty–Coonoor shuttles are easier to get than the full ride from Mettupalayam",
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ooty-rose-garden",
+      "name": "Government Rose Garden",
+      "type": "nature",
+      "city": "ooty",
+      "lat": 11.4027,
+      "lng": 76.71,
+      "area": "Vijayanagaram",
+      "address": "Vijayanagaram, Ooty 643001",
+      "h": [
+        [
+          7.5,
+          18.5
+        ]
+      ],
+      "hours": "About 7:30 am–6:30 pm",
+      "story": "Terraces of thousands of rose varieties on a hillside facing the town. The rose show is held here in May.",
+      "short": "Rose Garden",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "st-stephens-church-ooty",
+      "name": "St Stephen’s Church",
+      "type": "heritage",
+      "city": "ooty",
+      "lat": 11.413,
+      "lng": 76.702,
+      "area": "Club Road",
+      "address": "Club Road, Ooty 643001",
+      "h": [
+        [
+          10,
+          17
+        ]
+      ],
+      "hours": "About 10 am–5 pm · Sunday services",
+      "story": "The oldest church in the Nilgiris, finished in 1830. Its timber beams are said to come from Tipu Sultan’s palace at Srirangapatna.",
+      "short": "St Stephen’s",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ooty-tea-factory",
+      "name": "Tea Factory and Tea Museum",
+      "type": "heritage",
+      "city": "ooty",
+      "lat": 11.399,
+      "lng": 76.724,
+      "area": "Doddabetta Road, 4 km",
+      "address": "Doddabetta Road, Ooty 643002",
+      "h": [
+        [
+          9,
+          18
+        ]
+      ],
+      "hours": "About 9 am–6 pm",
+      "story": "Watch Nilgiri tea leaves become tea, from withering to rolling and drying, and taste it at the end.",
+      "short": "Tea factory",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "pykara-falls",
+      "name": "Pykara Falls and Lake",
+      "type": "nature",
+      "city": "ooty",
+      "lat": 11.49,
+      "lng": 76.598,
+      "area": "Pykara, 20 km west",
+      "address": "Pykara, The Nilgiris 643206",
+      "h": [
+        [
+          8.5,
+          17
+        ]
+      ],
+      "hours": "About 8:30 am–5 pm",
+      "story": "A river that falls in steps through shola forest, and a quiet dam lake with boats above it.",
+      "short": "Pykara",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "avalanche-lake",
+      "name": "Avalanche Lake",
+      "type": "nature",
+      "city": "ooty",
+      "lat": 11.295,
+      "lng": 76.585,
+      "area": "Avalanche, 28 km south-west",
+      "address": "Avalanche, The Nilgiris",
+      "h": [
+        [
+          9,
+          15
+        ]
+      ],
+      "hours": "Forest department vehicle, about 9 am–3 pm",
+      "story": "Grassland, shola and rhododendron around a lake in a protected forest, seen on the forest department’s own eco-tour vehicle.",
+      "short": "Avalanche",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "sims-park-coonoor",
+      "name": "Sim’s Park, Coonoor",
+      "type": "nature",
+      "city": "ooty",
+      "lat": 11.3535,
+      "lng": 76.81,
+      "area": "Coonoor, 19 km south",
+      "address": "Sim’s Park, Coonoor 643101",
+      "h": [
+        [
+          8,
+          18.5
+        ]
+      ],
+      "hours": "About 8 am–6:30 pm",
+      "story": "A botanical park in a ravine at Coonoor, planted from 1874, where the fruit show is held each May. Coonoor is also a stop on the toy train.",
+      "short": "Coonoor",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "mudumalai-theppakadu",
+      "name": "Mudumalai Tiger Reserve, Theppakadu",
+      "type": "nature",
+      "city": "ooty",
+      "lat": 11.578,
+      "lng": 76.583,
+      "area": "Theppakadu, 36 km north",
+      "address": "Theppakadu, Mudumalai, The Nilgiris 643211",
+      "h": [
+        [
+          6.5,
+          9
+        ],
+        [
+          15,
+          18
+        ]
+      ],
+      "hours": "Safaris about 6:30–9 am and 3–6 pm",
+      "story": "Forest where three states meet. The elephant camp at Theppakadu, the home of the film The Elephant Whisperers, feeds its elephants in the morning and evening.",
+      "short": "Mudumalai",
+      "trip": true,
+      "tips": [
+        "The Kalhatti ghat has 36 hairpin bends; take a local driver",
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "shinkows-ooty",
+      "name": "Shinkow’s Chinese Restaurant",
+      "type": "meal",
+      "city": "ooty",
+      "lat": 11.412,
+      "lng": 76.704,
+      "area": "Commissioner’s Road",
+      "address": "Commissioner’s Road, Ooty 643001",
+      "h": [
+        [
+          12,
+          15.5
+        ],
+        [
+          18.5,
+          21.5
+        ]
+      ],
+      "hours": "About noon–3:30 pm, 6:30–9:30 pm",
+      "story": "A family-run Chinese restaurant from the 1950s, a fixture of old Ooty for chilli chicken and hot soup on a cold night.",
+      "short": "Shinkow’s",
+      "diet": "nonveg",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ooty-homemade-chocolate",
+      "name": "Commercial Road chocolate shops",
+      "type": "sweet",
+      "city": "ooty",
+      "lat": 11.41,
+      "lng": 76.701,
+      "area": "Commercial Road",
+      "address": "Commercial Road, Ooty 643001",
+      "h": [
+        [
+          9.5,
+          21
+        ]
+      ],
+      "hours": "About 9:30 am–9 pm",
+      "story": "Ooty’s homemade chocolate, sold by weight from dozens of small shops, with Nilgiri tea and eucalyptus oil to take home.",
+      "short": "Ooty chocolate",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kumari-amman-temple",
+      "name": "Kumari Amman Temple",
+      "type": "temple",
+      "city": "kanyakumari",
+      "lat": 8.078,
+      "lng": 77.556,
+      "area": "The shore",
+      "address": "Sannathi Street, Kanyakumari 629702",
+      "h": [
+        [
+          4.5,
+          12.5
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "hours": "About 4:30 am–12:30 pm, 4–8 pm",
+      "story": "The temple of the virgin goddess Kanyakumari, standing at the very tip of India. Her diamond nose ring, the story goes, once shone so bright that ships mistook it for a lighthouse.",
+      "short": "Kumari Amman",
+      "tips": [
+        "Men remove their shirts to enter",
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "vivekananda-rock-memorial",
+      "name": "Vivekananda Rock Memorial",
+      "type": "heritage",
+      "city": "kanyakumari",
+      "lat": 8.0779,
+      "lng": 77.5554,
+      "area": "On a rock in the sea, by ferry",
+      "address": "Vivekananda Rock, Kanyakumari 629702",
+      "h": [
+        [
+          8,
+          16
+        ]
+      ],
+      "hours": "Ferry about 8 am–4 pm",
+      "story": "The rock where Swami Vivekananda meditated in 1892 before sailing for America. The memorial was built in 1970; the ferry runs from the jetty by the temple.",
+      "short": "Vivekananda Rock",
+      "tips": [
+        "Queues for the ferry are long at weekends; go early",
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "thiruvalluvar-statue",
+      "name": "Thiruvalluvar Statue",
+      "type": "heritage",
+      "city": "kanyakumari",
+      "lat": 8.0778,
+      "lng": 77.5541,
+      "area": "On a rock in the sea, by ferry",
+      "address": "Thiruvalluvar Rock, Kanyakumari 629702",
+      "h": [
+        [
+          8,
+          16
+        ]
+      ],
+      "hours": "Ferry about 8 am–4 pm",
+      "story": "A 133-foot statue of the poet of the Thirukkural, one foot for each of its 133 chapters, unveiled in 2000. A glass bridge now joins it to Vivekananda Rock.",
+      "short": "Thiruvalluvar",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kanyakumari-sunrise-point",
+      "name": "Sunrise point and Triveni Sangam",
+      "type": "nature",
+      "city": "kanyakumari",
+      "lat": 8.079,
+      "lng": 77.55,
+      "area": "The shore",
+      "address": "Beach Road, Kanyakumari 629702",
+      "h": [
+        [
+          5,
+          19
+        ]
+      ],
+      "hours": "Sunrise about 6–6:30 am, sunset about 6 pm",
+      "story": "Where the Bay of Bengal, the Arabian Sea and the Indian Ocean meet. Crowds gather on the steps to watch the sun rise out of the sea and set into it.",
+      "short": "Sunrise point",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "gandhi-mandapam-kanyakumari",
+      "name": "Gandhi Memorial Mandapam",
+      "type": "heritage",
+      "city": "kanyakumari",
+      "lat": 8.0805,
+      "lng": 77.552,
+      "area": "The shore",
+      "address": "Beach Road, Kanyakumari 629702",
+      "h": [
+        [
+          7,
+          19
+        ]
+      ],
+      "hours": "About 7 am–7 pm",
+      "story": "Where an urn of Gandhi’s ashes was kept in 1948 before immersion. It is built so that on his birthday, 2 October, the noon sun falls on that spot.",
+      "short": "Gandhi Mandapam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "our-lady-of-ransom-church",
+      "name": "Our Lady of Ransom Church",
+      "type": "heritage",
+      "city": "kanyakumari",
+      "lat": 8.08,
+      "lng": 77.547,
+      "area": "Fishermen’s quarter",
+      "address": "Kanyakumari 629702",
+      "h": [
+        [
+          6,
+          20
+        ]
+      ],
+      "hours": "About 6 am–8 pm",
+      "story": "A tall white Gothic church above the fishing village, its spires seen from the sea.",
+      "short": "Ransom Church",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "suchindram-thanumalayan-temple",
+      "name": "Suchindram Thanumalayan Temple",
+      "type": "temple",
+      "city": "kanyakumari",
+      "lat": 8.155,
+      "lng": 77.466,
+      "area": "Suchindram, 12 km north-west",
+      "address": "Suchindram, Kanniyakumari district 629704",
+      "h": [
+        [
+          4.5,
+          11.5
+        ],
+        [
+          17,
+          20.5
+        ]
+      ],
+      "hours": "About 4:30–11:30 am, 5–8:30 pm",
+      "story": "One deity for Shiva, Vishnu and Brahma together, with musical stone pillars that ring when tapped and an 18-foot Hanuman.",
+      "short": "Suchindram",
+      "tips": [
+        "Men remove their shirts to enter",
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "padmanabhapuram-palace",
+      "name": "Padmanabhapuram Palace",
+      "type": "heritage",
+      "city": "kanyakumari",
+      "lat": 8.25,
+      "lng": 77.326,
+      "area": "Thuckalay, 35 km north-west",
+      "address": "Padmanabhapuram, Thuckalay 629175",
+      "h": [
+        [
+          9,
+          13
+        ],
+        [
+          14,
+          16.5
+        ]
+      ],
+      "hours": "About 9 am–1 pm, 2–4:30 pm · closed Mondays",
+      "story": "The old palace of the Travancore kings, the finest wooden palace in South India: carved ceilings, mica windows and the king’s own murals.",
+      "short": "Padmanabhapuram",
+      "trip": true,
+      "days": {
+        "1": []
+      },
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "vattakottai-fort",
+      "name": "Vattakottai Fort",
+      "type": "heritage",
+      "city": "kanyakumari",
+      "lat": 8.125,
+      "lng": 77.564,
+      "area": "6 km north-east",
+      "address": "Vattakottai, Kanniyakumari district",
+      "h": [
+        [
+          8,
+          17.5
+        ]
+      ],
+      "hours": "About 8 am–5:30 pm",
+      "story": "A circular granite fort on the shore, built by the Travancore kings in the 18th century, with the sea on one side and the hills on the other.",
+      "short": "Vattakottai",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "thirparappu-falls",
+      "name": "Thirparappu Falls",
+      "type": "nature",
+      "city": "kanyakumari",
+      "lat": 8.391,
+      "lng": 77.262,
+      "area": "Thirparappu, 55 km north",
+      "address": "Thirparappu, Kanniyakumari district 629161",
+      "h": [
+        [
+          8,
+          18
+        ]
+      ],
+      "hours": "About 8 am–6 pm",
+      "story": "A broad waterfall on the Kodayar river beside an old Shiva temple, safe for bathing in the pool below.",
+      "short": "Thirparappu",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "mathur-aqueduct",
+      "name": "Mathur Hanging Trough",
+      "type": "heritage",
+      "city": "kanyakumari",
+      "lat": 8.357,
+      "lng": 77.272,
+      "area": "Mathur, 60 km north",
+      "address": "Mathur, Kanniyakumari district",
+      "h": [
+        [
+          8,
+          18
+        ]
+      ],
+      "hours": "About 8 am–6 pm",
+      "story": "A canal carried 115 feet above a river valley on concrete pillars, built in 1966 and among the tallest aqueducts in Asia. You can walk along it.",
+      "short": "Mathur",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ramanathaswamy-temple",
+      "name": "Ramanathaswamy Temple",
+      "type": "temple",
+      "city": "rameswaram",
+      "lat": 9.2881,
+      "lng": 79.3174,
+      "area": "Town centre",
+      "address": "Sannathi Street, Rameswaram 623526",
+      "h": [
+        [
+          5,
+          13
+        ],
+        [
+          15,
+          21
+        ]
+      ],
+      "hours": "About 5 am–1 pm, 3–9 pm",
+      "story": "One of the twelve Jyotirlingas, where Rama is said to have worshipped Shiva. Its corridors, lined with carved pillars, are the longest of any temple in India, and pilgrims bathe at its 22 wells.",
+      "short": "Ramanathaswamy",
+      "tips": [
+        "The spatika lingam is shown early in the morning, around 5 am",
+        "Bring a change of clothes for the 22 wells",
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "agni-theertham",
+      "name": "Agni Theertham",
+      "type": "nature",
+      "city": "rameswaram",
+      "lat": 9.288,
+      "lng": 79.32,
+      "area": "East of the temple",
+      "address": "Agni Theertham, Rameswaram 623526",
+      "h": [
+        [
+          4,
+          21
+        ]
+      ],
+      "hours": "From before dawn",
+      "story": "The calm sea in front of the temple, where pilgrims bathe before darshan and families perform rites for their ancestors, above all on the new-moon days.",
+      "short": "Agni Theertham",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "dhanushkodi",
+      "name": "Dhanushkodi and Arichal Munai",
+      "type": "heritage",
+      "city": "rameswaram",
+      "lat": 9.179,
+      "lng": 79.418,
+      "area": "Dhanushkodi, 20 km south-east",
+      "address": "Dhanushkodi, Ramanathapuram district",
+      "h": [
+        [
+          6,
+          17.5
+        ]
+      ],
+      "hours": "Road open about 6 am–5:30 pm",
+      "story": "A port town wiped out by the cyclone of December 1964. Its ruined church and station stand in the sand; the road ends at Arichal Munai, where the sea runs on towards Sri Lanka.",
+      "short": "Dhanushkodi",
+      "trip": true,
+      "tips": [
+        "There is no shade or water at Arichal Munai; carry both",
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "pamban-bridge",
+      "name": "Pamban Bridge",
+      "type": "heritage",
+      "city": "rameswaram",
+      "lat": 9.281,
+      "lng": 79.202,
+      "area": "Pamban, 12 km west",
+      "address": "Pamban, Rameswaram 623521",
+      "h": [
+        [
+          0,
+          24
+        ]
+      ],
+      "hours": "Seen any time from the road bridge",
+      "story": "The sea bridge that joins Rameswaram to the mainland. The first rail bridge opened in 1914; a new vertical-lift rail bridge replaced it in 2025, beside the 1988 road bridge.",
+      "short": "Pamban",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "apj-abdul-kalam-memorial",
+      "name": "Dr A.P.J. Abdul Kalam Memorial",
+      "type": "heritage",
+      "city": "rameswaram",
+      "lat": 9.274,
+      "lng": 79.277,
+      "area": "Peikarumbu, 8 km west",
+      "address": "Peikarumbu, Rameswaram 623526",
+      "h": [
+        [
+          9,
+          18
+        ]
+      ],
+      "hours": "About 9 am–6 pm",
+      "story": "The resting place of the former President, born in Rameswaram, with a hall telling his life from boyhood here to the missile programme.",
+      "short": "Kalam Memorial",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "house-of-kalam",
+      "name": "House of Kalam",
+      "type": "heritage",
+      "city": "rameswaram",
+      "lat": 9.288,
+      "lng": 79.313,
+      "area": "Mosque Street",
+      "address": "Mosque Street, Rameswaram 623526",
+      "h": [
+        [
+          8.5,
+          19
+        ]
+      ],
+      "hours": "About 8:30 am–7 pm",
+      "story": "Dr Kalam’s family home, kept by his family as a museum of his life, his letters and his awards.",
+      "short": "House of Kalam",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "gandhamadhana-parvatham",
+      "name": "Gandhamadhana Parvatham",
+      "type": "temple",
+      "city": "rameswaram",
+      "lat": 9.304,
+      "lng": 79.305,
+      "area": "3 km north",
+      "address": "Gandhamadhana Parvatham, Rameswaram 623526",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          15,
+          18.5
+        ]
+      ],
+      "hours": "About 6 am–noon, 3–6:30 pm",
+      "story": "The highest point of the island, a small shrine with Rama’s footprints and a view over the whole of Rameswaram.",
+      "short": "Gandhamadhana",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "kothandaramar-temple",
+      "name": "Kothandaramar Temple",
+      "type": "temple",
+      "city": "rameswaram",
+      "lat": 9.221,
+      "lng": 79.365,
+      "area": "On the Dhanushkodi road, 12 km",
+      "address": "Kothandaramar Kovil, Rameswaram 623526",
+      "h": [
+        [
+          6,
+          18
+        ]
+      ],
+      "hours": "About 6 am–6 pm",
+      "story": "Where Vibhishana is said to have come to Rama. It stood through the 1964 cyclone that destroyed Dhanushkodi.",
+      "short": "Kothandaramar",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "panchamukhi-hanuman-temple",
+      "name": "Panchamukhi Hanuman Temple",
+      "type": "temple",
+      "city": "rameswaram",
+      "lat": 9.293,
+      "lng": 79.307,
+      "area": "2 km north-west",
+      "address": "Rameswaram 623526",
+      "h": [
+        [
+          6,
+          19
+        ]
+      ],
+      "hours": "About 6 am–7 pm",
+      "story": "A five-faced Hanuman, with floating stones kept in a tank, said to be like those used to build Rama’s bridge.",
+      "short": "Panchamukhi Hanuman",
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "uthirakosamangai-temple",
+      "name": "Uthirakosamangai Temple",
+      "type": "temple",
+      "city": "rameswaram",
+      "lat": 9.316,
+      "lng": 78.735,
+      "area": "Uthirakosamangai, 70 km west",
+      "address": "Uthirakosamangai, Ramanathapuram district 623533",
+      "h": [
+        [
+          6,
+          12
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "hours": "About 6 am–noon, 4–8 pm",
+      "story": "An old Shiva temple with an emerald Nataraja, kept under sandalwood paste all year and shown uncovered only on Arudra Darshanam in Margazhi.",
+      "short": "Uthirakosamangai",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
+    },
+    {
+      "id": "ramalinga-vilasam",
+      "name": "Ramalinga Vilasam Palace",
+      "type": "heritage",
+      "city": "rameswaram",
+      "lat": 9.37,
+      "lng": 78.835,
+      "area": "Ramanathapuram, 55 km west",
+      "address": "Ramanathapuram 623501",
+      "h": [
+        [
+          9,
+          17
+        ]
+      ],
+      "hours": "About 9 am–5 pm",
+      "story": "The palace of the Sethupathi kings, guardians of the road to Rameswaram, with 17th-century murals of battles, court life and the epics.",
+      "short": "Sethupathi palace",
+      "trip": true,
+      "tips": [
+        "Hours and the map pin come from public listings and guides, which differ. Please confirm before you go."
+      ]
     }
   ],
   "cities": [
@@ -6155,6 +7265,210 @@
           "s": 21,
           "e": 24,
           "t": "Biryani and parotta on Anna Salai; Sowcarpet still serving."
+        }
+      ]
+    },
+    {
+      "id": "coimbatore",
+      "name": "Coimbatore",
+      "ta": "கோயம்புத்தூர்",
+      "district": "coimbatore",
+      "lat": 11.0168,
+      "lng": 76.9558,
+      "line": "Kongu country at the foot of the Western Ghats: Murugan on Marudhamalai, Adiyogi and the gateway to the Nilgiris",
+      "moments": [
+        {
+          "s": 0,
+          "e": 4,
+          "t": "The mill city sleeps; lorries roll in on the Avinashi and Pollachi roads."
+        },
+        {
+          "s": 4,
+          "e": 6,
+          "t": "Temple bells at Koniamman; walkers start up the Marudhamalai steps in the cool."
+        },
+        {
+          "s": 6,
+          "e": 9,
+          "t": "Idli and sambar at Annapoorna; buses fill at Gandhipuram for the hills."
+        },
+        {
+          "s": 9,
+          "e": 12,
+          "t": "Town Hall’s streets open for cotton, saris and wet grinders."
+        },
+        {
+          "s": 12,
+          "e": 15,
+          "t": "Kongu meals: pepper chicken and rice on a banana leaf. Temples rest after 1."
+        },
+        {
+          "s": 15,
+          "e": 18,
+          "t": "Temples reopen; the hills turn blue behind Adiyogi."
+        },
+        {
+          "s": 18,
+          "e": 21,
+          "t": "The evening show at Adiyogi; shoppers crowd Oppanakara Street."
+        },
+        {
+          "s": 21,
+          "e": 24,
+          "t": "Late parotta and a breeze off the Ghats through the Palghat gap."
+        }
+      ]
+    },
+    {
+      "id": "ooty",
+      "name": "Ooty",
+      "ta": "உதகமண்டலம்",
+      "district": "nilgiris",
+      "lat": 11.4102,
+      "lng": 76.695,
+      "line": "Queen of the hill stations: the toy train, tea gardens, the Botanical Garden and the May flower show",
+      "moments": [
+        {
+          "s": 0,
+          "e": 5,
+          "t": "Cold and silent; mist sits on the lake."
+        },
+        {
+          "s": 5,
+          "e": 7,
+          "t": "Frost on the grass in winter; the first tea pluckers walk to the estates."
+        },
+        {
+          "s": 7,
+          "e": 9,
+          "t": "The Botanical Garden opens; the toy train starts its climb from Mettupalayam."
+        },
+        {
+          "s": 9,
+          "e": 12,
+          "t": "Clear views from Doddabetta before the clouds roll in."
+        },
+        {
+          "s": 12,
+          "e": 15,
+          "t": "The toy train reaches Ooty around noon; homemade chocolate on Commercial Road."
+        },
+        {
+          "s": 15,
+          "e": 18,
+          "t": "Boats on the lake; the 2 pm train winds down to the plains."
+        },
+        {
+          "s": 18,
+          "e": 21,
+          "t": "Shawls on, hot soup and tea by the fire."
+        },
+        {
+          "s": 21,
+          "e": 24,
+          "t": "Shops shutter early; the hills are cold and very dark."
+        }
+      ]
+    },
+    {
+      "id": "kanyakumari",
+      "name": "Kanyakumari",
+      "ta": "கன்னியாகுமரி",
+      "district": "kanniyakumari",
+      "lat": 8.0883,
+      "lng": 77.5385,
+      "line": "Land’s end, where three seas meet: the Virgin Goddess, Vivekananda Rock and Thiruvalluvar in the sea",
+      "moments": [
+        {
+          "s": 0,
+          "e": 4,
+          "t": "The fishing boats are out; lights on the sea."
+        },
+        {
+          "s": 4,
+          "e": 6,
+          "t": "Kumari Amman opens at 4:30; crowds walk to the shore in the dark."
+        },
+        {
+          "s": 6,
+          "e": 8,
+          "t": "Sunrise out of the sea from the steps by the Triveni Sangam."
+        },
+        {
+          "s": 8,
+          "e": 12,
+          "t": "The ferries run to Vivekananda Rock and Thiruvalluvar."
+        },
+        {
+          "s": 12,
+          "e": 15,
+          "t": "Hot and bright; the noon sun at Gandhi Mandapam. Meals with fish curry."
+        },
+        {
+          "s": 15,
+          "e": 18,
+          "t": "Shells and souvenirs on the beach road; the last ferry back at 4."
+        },
+        {
+          "s": 18,
+          "e": 20,
+          "t": "Sunset over the Arabian Sea; the temple lamps are lit."
+        },
+        {
+          "s": 20,
+          "e": 24,
+          "t": "The shore empties; the lighthouse sweeps the three seas."
+        }
+      ]
+    },
+    {
+      "id": "rameswaram",
+      "name": "Rameswaram",
+      "ta": "இராமேஸ்வரம்",
+      "district": "ramanathapuram",
+      "lat": 9.2881,
+      "lng": 79.3174,
+      "line": "The island of Rama: the longest temple corridors in India, Dhanushkodi and Dr Kalam’s home town",
+      "moments": [
+        {
+          "s": 0,
+          "e": 4,
+          "t": "Pilgrims sleep in the choultries; the temple is shut."
+        },
+        {
+          "s": 4,
+          "e": 6,
+          "t": "Sea bath at Agni Theertham before dawn; the temple opens at 5."
+        },
+        {
+          "s": 6,
+          "e": 9,
+          "t": "Wet pilgrims queue at the 22 wells; jeeps leave for Dhanushkodi."
+        },
+        {
+          "s": 9,
+          "e": 13,
+          "t": "The great corridors fill; Arichal Munai shimmers in the heat."
+        },
+        {
+          "s": 13,
+          "e": 15,
+          "t": "The temple rests; fish curry meals and a nap in the heat."
+        },
+        {
+          "s": 15,
+          "e": 18,
+          "t": "The temple reopens; trains rumble over the Pamban bridge."
+        },
+        {
+          "s": 18,
+          "e": 21,
+          "t": "Sunset from Gandhamadhana; evening pujas in the temple."
+        },
+        {
+          "s": 21,
+          "e": 24,
+          "t": "The temple closes at 9; the island goes quiet."
         }
       ]
     }

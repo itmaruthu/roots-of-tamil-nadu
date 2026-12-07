@@ -41,10 +41,10 @@ const ALIAS = { trichy: 'tiruchirappalli', tiruchi: 'tiruchirappalli', tiruchy: 
   tuticorin: 'thoothukudi', tiruchendur: 'thoothukudi', madras: 'chennai', mylapore: 'chennai', kanyakumari: 'kanniyakumari', nellai: 'tirunelveli', kovai: 'coimbatore',
   ooty: 'nilgiris', kanchipuram: 'kancheepuram', villupuram: 'viluppuram', tirupattur: 'tirupathur', sivagangai: 'sivaganga', chettinad: 'sivaganga', karaikudi: 'sivaganga',
   kodaikanal: 'dindigul', rameswaram: 'ramanathapuram', rameshwaram: 'ramanathapuram', mahabalipuram: 'chengalpattu', mamallapuram: 'chengalpattu', pudukottai: 'pudukkottai',
-  tiruvarur: 'tiruvarur', thiruvarur: 'tiruvarur', thiruvallur: 'tiruvallur', tirunelveli: 'tirunelveli', nagercoil: 'kanniyakumari' };
+  tiruvarur: 'tiruvarur', thiruvarur: 'tiruvarur', thiruvallur: 'tiruvallur', tirunelveli: 'tirunelveli', nagercoil: 'kanniyakumari', coonoor: 'nilgiris', udhagamandalam: 'nilgiris', dhanushkodi: 'ramanathapuram' };
 
 const GENERIC = new Set(['hotel', 'temple', 'shop', 'mess', 'kadai', 'stall', 'stalls', 'madurai', 'market', 'original', 'famous', 'board', 'butter', 'the', 'sri', 'tea',
-  'street', 'road', 'cafe', 'church', 'museum', 'palace', 'house', 'park', 'beach', 'trichy', 'thanjavur', 'chennai', 'kumbakonam', 'thoothukudi', 'nagar', 'bazaar', 'makers', 'sweets', 'coffee', 'silk', 'silks', 'murugan', 'vilas', 'lady',
+  'street', 'road', 'cafe', 'church', 'museum', 'palace', 'house', 'park', 'beach', 'trichy', 'thanjavur', 'chennai', 'kumbakonam', 'thoothukudi', 'coimbatore', 'ooty', 'kanyakumari', 'rameswaram', 'nagar', 'bazaar', 'makers', 'sweets', 'coffee', 'silk', 'silks', 'murugan', 'vilas', 'lady',
   'heritage', 'government', 'grand', 'vegetable', 'flower', 'central', 'textiles', 'jewellery', 'groceries', 'spices', 'sarees', 'bangles', 'vessels', 'nature', 'hills', 'falls',
   'biodiversity', 'site', 'sanctuary', 'bird', 'archaeological', 'basilica', 'snows', 'showroom', 'handicrafts', 'weavers', 'society', 'brass', 'lamp', 'cream', 'bakery',
   'memorial', 'tank', 'fort', 'rock', 'gateway', 'arena', 'pillars', 'falls', 'handloom', 'amman', 'south', 'east', 'west', 'north', 'main', 'city', 'town', 'village', 'with', 'from']);

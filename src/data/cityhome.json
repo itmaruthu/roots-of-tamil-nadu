@@ -371,6 +371,772 @@
         "airportQuery": "Tuticorin+Airport",
         "bus": "TNSTC buses from the old and new bus stands run often to Tiruchendur and along the coast. Every place on Roots has a <b>Bus route from my location</b> button."
       }
+    },
+    "coimbatore": {
+      "temples": {
+        "eyebrow": "Temples to plan around",
+        "title": "Kongu temples at the foot of the Ghats",
+        "lead": "Coimbatore’s temples sit between the city and the hills: Murugan on a ridge, Shiva by the Noyyal, and the goddess who guards the old town.",
+        "items": [
+          {
+            "id": "marudhamalai-murugan-temple",
+            "tag": "Murugan on the hill",
+            "why": "Climb the steps at dawn for the view over the city, or take the temple bus up the ghat road."
+          },
+          {
+            "id": "perur-patteeswarar-temple",
+            "tag": "The carved hall",
+            "why": "The Kanaka Sabha is one of the great carved halls of the Kongu country; give it an unhurried hour."
+          },
+          {
+            "id": "koniamman-temple",
+            "tag": "The city’s goddess",
+            "why": "Every Coimbatore family knows her. Her Masi chariot festival fills the streets round Town Hall."
+          },
+          {
+            "id": "eachanari-vinayagar-temple",
+            "tag": "Before a journey",
+            "why": "Stop on the way south to Pollachi and the Anamalais, as local drivers do."
+          }
+        ]
+      },
+      "only": {
+        "eyebrow": "Only in Coimbatore",
+        "title": "Between the mills and the mountains",
+        "lead": "Three things that belong to Kovai.",
+        "items": [
+          {
+            "id": "adiyogi-isha",
+            "stat": "34",
+            "unit": "metres of steel",
+            "tag": "Adiyogi · Velliangiri foothills",
+            "title": "The face of the first yogi",
+            "text": "A giant steel face of Shiva under the hills, lit up each evening."
+          },
+          {
+            "id": "velliangiri-hills",
+            "stat": "7",
+            "unit": "hills to the top",
+            "tag": "Velliangiri · the Kailash of the south",
+            "title": "A pilgrimage over seven hills",
+            "text": "A climb through the night to a hilltop Shiva shrine, open only in the dry months."
+          },
+          {
+            "id": "annapoorna-rs-puram",
+            "stat": "Sambar",
+            "unit": "and idli",
+            "tag": "Kovai breakfast",
+            "title": "The city’s own breakfast",
+            "text": "Coimbatore families argue about many things, but rarely about where to eat idli and sambar."
+          }
+        ]
+      },
+      "trips": {
+        "eyebrow": "Day trips",
+        "title": "Coimbatore is the gateway to the Western Ghats",
+        "lead": "Go west to the Velliangiri hills, south to the Anamalai forests, or up the toy-train line to Ooty. Choose \"100 km\" on the map to see them all.",
+        "circuits": [
+          {
+            "name": "West to the hills",
+            "note": "Adiyogi, the Velliangiri pilgrimage and a forest waterfall",
+            "ids": [
+              "adiyogi-isha",
+              "velliangiri-hills",
+              "kovai-kutralam-falls",
+              "perur-patteeswarar-temple"
+            ]
+          },
+          {
+            "name": "South to the forests",
+            "note": "Vinayagar on the highway, then teak forest and elephants at Topslip",
+            "ids": [
+              "eachanari-vinayagar-temple",
+              "topslip-anamalai"
+            ]
+          }
+        ]
+      },
+      "fest": {
+        "eyebrow": "Mahashivaratri · மகா சிவராத்திரி · February–March",
+        "title": "A night awake under the Velliangiri hills",
+        "lead": "On Mahashivaratri, Shiva’s great night, the temples of Coimbatore stay open till dawn, crowds gather at Adiyogi, and the pilgrim season on the Velliangiri hills is at its height.",
+        "days": [
+          [
+            "Evening",
+            "Temples open late",
+            "மாலை பூஜை",
+            "Perur and the city’s Shiva temples hold special pujas into the night."
+          ],
+          [
+            "Night",
+            "Jagaran",
+            "இரவு முழுவதும் விழிப்பு",
+            "Devotees stay awake all night, with music at Adiyogi and in the temples."
+          ],
+          [
+            "Dawn",
+            "The climb",
+            "வெள்ளியங்கிரி மலையேற்றம்",
+            "Many begin or end the Velliangiri climb around the festival."
+          ]
+        ],
+        "cta": "<b>Come home for Shivaratri.</b> Roots plans it for families: a stay in the city, a safe ride to the foothills and back after midnight, and an Ooru Nanbar who knows the crowds. The date follows the Tamil calendar.",
+        "plan": "coimbatore",
+        "links": [
+          [
+            "perur-patteeswarar-temple",
+            "Perur temple"
+          ],
+          [
+            "adiyogi-isha",
+            "Adiyogi"
+          ]
+        ]
+      },
+      "festivals": {
+        "lead": "Kongu festivals follow the farm year: Murugan in Thai, the goddess in Masi and Shiva’s night before the summer.",
+        "weather": {
+          "summer": "Warm but milder than the plains further east; the hill breeze helps.",
+          "monsoon": "The south-west monsoon spills over the Palghat gap: cool, breezy and green.",
+          "rains": "Showers from the north-east monsoon; waterfalls are at their fullest.",
+          "winter": "Pleasant days and cool nights; the best time to visit."
+        },
+        "list": [
+          {
+            "season": "summer",
+            "name": "Panguni Uthiram",
+            "month": "Panguni · Mar–Apr",
+            "place": "perur-patteeswarar-temple",
+            "where": "Perur",
+            "text": "The temple’s wedding festival, with processions by the river."
+          },
+          {
+            "season": "rains",
+            "name": "Kanda Sashti",
+            "month": "Aippasi · Oct–Nov",
+            "place": "marudhamalai-murugan-temple",
+            "where": "Marudhamalai",
+            "text": "Six days of Murugan’s victory on the hill."
+          },
+          {
+            "season": "winter",
+            "name": "Thaipusam",
+            "month": "Thai · Jan–Feb",
+            "place": "marudhamalai-murugan-temple",
+            "where": "Marudhamalai",
+            "text": "Pilgrims walk to the hill with kavadi and milk pots.",
+            "big": true
+          },
+          {
+            "season": "winter",
+            "name": "Koniamman chariot festival",
+            "month": "Masi · Feb–Mar",
+            "place": "koniamman-temple",
+            "where": "Town Hall",
+            "text": "The goddess’s chariot is pulled through the old town.",
+            "big": true
+          },
+          {
+            "season": "winter",
+            "name": "Mahashivaratri",
+            "month": "Masi · Feb–Mar",
+            "place": "adiyogi-isha",
+            "where": "Velliangiri foothills",
+            "text": "An all-night festival at Adiyogi and in the Shiva temples.",
+            "big": true
+          }
+        ]
+      },
+      "postcards": {
+        "title": "Kovai and its hills",
+        "ids": [
+          "marudhamalai-murugan-temple",
+          "adiyogi-isha",
+          "perur-patteeswarar-temple",
+          "velliangiri-hills",
+          "topslip-anamalai",
+          "annapoorna-rs-puram"
+        ]
+      },
+      "transport": {
+        "airport": "Coimbatore International Airport is at Peelamedu, about 12 km from Town Hall. Use the prepaid taxis or app cabs at arrivals.",
+        "airportQuery": "Coimbatore+International+Airport",
+        "bus": "Town buses run from Gandhipuram, Ukkadam and Singanallur bus stands; buses for Marudhamalai leave from Gandhipuram. Every place on Roots has a <b>Bus route from my location</b> button."
+      }
+    },
+    "ooty": {
+      "temples": {
+        "eyebrow": "Places to plan around",
+        "title": "Gardens, a church and a railway",
+        "lead": "Ooty was built as a summer capital. Its landmarks are gardens, a hill church and a mountain railway that is a World Heritage site.",
+        "items": [
+          {
+            "id": "nilgiri-mountain-railway",
+            "tag": "UNESCO World Heritage",
+            "why": "Ride at least the Ooty–Coonoor stretch; the full climb from Mettupalayam is one of the great train journeys of India."
+          },
+          {
+            "id": "ooty-botanical-garden",
+            "tag": "Since 1848",
+            "why": "Come early before the crowds, and walk up to the Toda hut at the top of the garden."
+          },
+          {
+            "id": "st-stephens-church-ooty",
+            "tag": "The oldest church in the hills",
+            "why": "A quiet half hour among old timber and memorials of the hill station’s first settlers."
+          },
+          {
+            "id": "doddabetta-peak",
+            "tag": "The highest point",
+            "why": "Go on a clear morning; by afternoon the cloud often rolls in."
+          }
+        ]
+      },
+      "only": {
+        "eyebrow": "Only in the Nilgiris",
+        "title": "Blue mountains, black tea, a little train",
+        "lead": "Three things to take home from Ooty.",
+        "items": [
+          {
+            "id": "nilgiri-mountain-railway",
+            "stat": "1908",
+            "unit": "the line reaches Ooty",
+            "tag": "Toy train",
+            "title": "A rack railway up a mountain",
+            "text": "Steam and diesel engines push the train up gradients no ordinary train could climb."
+          },
+          {
+            "id": "ooty-tea-factory",
+            "stat": "Tea",
+            "unit": "from leaf to cup",
+            "tag": "Nilgiri tea",
+            "title": "How the hills make tea",
+            "text": "See the leaf withered, rolled and dried, then taste it."
+          },
+          {
+            "id": "ooty-homemade-chocolate",
+            "stat": "Homemade",
+            "unit": "chocolate by weight",
+            "tag": "Commercial Road",
+            "title": "Ooty’s own chocolate",
+            "text": "Every visitor goes home with a box."
+          }
+        ]
+      },
+      "trips": {
+        "eyebrow": "Day trips",
+        "title": "Ooty is the base for the whole Nilgiris",
+        "lead": "South to Coonoor’s tea estates, west to lakes and shola forest, north down the ghat to the elephants of Mudumalai. Choose \"100 km\" on the map.",
+        "circuits": [
+          {
+            "name": "Coonoor by toy train",
+            "note": "Ride down to Coonoor, walk Sim’s Park and come back by road",
+            "ids": [
+              "nilgiri-mountain-railway",
+              "sims-park-coonoor",
+              "ooty-tea-factory"
+            ]
+          },
+          {
+            "name": "Lakes and shola forest",
+            "note": "Pykara’s falls and Avalanche’s protected grassland",
+            "ids": [
+              "pykara-falls",
+              "avalanche-lake"
+            ]
+          },
+          {
+            "name": "Down to Mudumalai",
+            "note": "The Kalhatti ghat to the elephant camp and an evening safari",
+            "ids": [
+              "mudumalai-theppakadu"
+            ]
+          }
+        ]
+      },
+      "fest": {
+        "eyebrow": "The Summer Festival · கோடை விழா · May",
+        "title": "A month of flowers in the hills",
+        "lead": "Every May, when the plains are at their hottest, the Nilgiris hold their Summer Festival: shows of flowers, roses, fruit, vegetables and spices across the district.",
+        "days": [
+          [
+            "Early May",
+            "Vegetable and spice shows",
+            "காய்கறி கண்காட்சி",
+            "Kotagiri’s vegetable show and Gudalur’s spice show open the season."
+          ],
+          [
+            "May",
+            "Rose show",
+            "ரோஜா கண்காட்சி",
+            "The Rose Garden shows its best blooms."
+          ],
+          [
+            "Mid-May",
+            "Flower show",
+            "மலர் கண்காட்சி",
+            "The Botanical Garden’s flower show, held since the 1890s, with displays built from lakhs of flowers."
+          ],
+          [
+            "Late May",
+            "Fruit show",
+            "பழக் கண்காட்சி",
+            "Coonoor’s Sim’s Park closes the season with fruit sculptures."
+          ]
+        ],
+        "cta": "<b>Bring the family up for the summer.</b> Roots plans it: a stay booked well ahead, toy-train seats, and a local driver for the ghat roads. Dates are announced by the district each year.",
+        "plan": "nilgiris",
+        "links": [
+          [
+            "ooty-botanical-garden",
+            "Botanical Garden"
+          ],
+          [
+            "sims-park-coonoor",
+            "Sim’s Park"
+          ]
+        ]
+      },
+      "festivals": {
+        "lead": "The hills celebrate their seasons: flowers in May, and the festivals of the Badaga villages and the plains’ temples through the year.",
+        "weather": {
+          "summer": "The best escape from the plains: 15–25 °C. Book stays early.",
+          "monsoon": "Heavy south-west monsoon rain, mist and landslips on the ghats.",
+          "rains": "Clearing skies and green hills; cold nights.",
+          "winter": "Clear, cold and sunny; frost on the grass at dawn."
+        },
+        "list": [
+          {
+            "season": "summer",
+            "name": "Summer Festival flower show",
+            "month": "May",
+            "place": "ooty-botanical-garden",
+            "where": "Botanical Garden",
+            "text": "The biggest show of the year.",
+            "big": true
+          },
+          {
+            "season": "summer",
+            "name": "Rose show",
+            "month": "May",
+            "place": "ooty-rose-garden",
+            "where": "Rose Garden",
+            "text": "The rose terraces in full bloom."
+          },
+          {
+            "season": "summer",
+            "name": "Fruit show",
+            "month": "May",
+            "place": "sims-park-coonoor",
+            "where": "Coonoor",
+            "text": "Fruit sculptures and produce of the hills."
+          },
+          {
+            "season": "winter",
+            "name": "Christmas in the hills",
+            "month": "December",
+            "place": "st-stephens-church-ooty",
+            "where": "St Stephen’s",
+            "text": "Carols and midnight services in the old church."
+          }
+        ]
+      },
+      "postcards": {
+        "title": "The blue mountains",
+        "ids": [
+          "nilgiri-mountain-railway",
+          "ooty-botanical-garden",
+          "doddabetta-peak",
+          "ooty-lake",
+          "pykara-falls",
+          "mudumalai-theppakadu"
+        ]
+      },
+      "transport": {
+        "airport": "The nearest airport is Coimbatore, about 100 km and three hours away by the Mettupalayam ghat road. Agree a taxi fare before you leave.",
+        "airportQuery": "Coimbatore+International+Airport",
+        "bus": "TNSTC buses run from Ooty’s central bus stand to Coonoor, Mettupalayam, Mudumalai and Mysuru. Every place on Roots has a <b>Bus route from my location</b> button."
+      }
+    },
+    "kanyakumari": {
+      "temples": {
+        "eyebrow": "Temples and memorials to plan around",
+        "title": "At the tip of India",
+        "lead": "Kanyakumari’s great sights stand within a few hundred metres of each other on the shore, and two of them out in the sea.",
+        "items": [
+          {
+            "id": "kumari-amman-temple",
+            "tag": "The Virgin Goddess",
+            "why": "Darshan before sunrise, then walk out to the shore for the sun."
+          },
+          {
+            "id": "vivekananda-rock-memorial",
+            "tag": "Out in the sea",
+            "why": "Take the first ferry to beat the queue, and walk the glass bridge to Thiruvalluvar."
+          },
+          {
+            "id": "thiruvalluvar-statue",
+            "tag": "133 feet for 133 chapters",
+            "why": "The poet of the Thirukkural looks back at the mainland from his rock."
+          },
+          {
+            "id": "suchindram-thanumalayan-temple",
+            "tag": "Musical pillars",
+            "why": "Twenty minutes away; go in the morning and ask to hear the pillars."
+          }
+        ]
+      },
+      "only": {
+        "eyebrow": "Only in Kanyakumari",
+        "title": "Where India ends and three seas meet",
+        "lead": "Three things you can only see here.",
+        "items": [
+          {
+            "id": "kanyakumari-sunrise-point",
+            "stat": "3",
+            "unit": "seas",
+            "tag": "Triveni Sangam",
+            "title": "Sunrise and sunset over the sea",
+            "text": "One of the few places in India where you can watch the sun both rise and set over the sea."
+          },
+          {
+            "id": "gandhi-mandapam-kanyakumari",
+            "stat": "2 Oct",
+            "unit": "noon",
+            "tag": "Gandhi Mandapam",
+            "title": "Built for one moment of sunlight",
+            "text": "On Gandhi’s birthday the noon sun falls through the roof onto the spot where his ashes rested."
+          },
+          {
+            "id": "padmanabhapuram-palace",
+            "stat": "Wood",
+            "unit": "and mica windows",
+            "tag": "Padmanabhapuram",
+            "title": "The palace of Travancore",
+            "text": "A palace of carved teak and rosewood, with the coolest floors in the south."
+          }
+        ]
+      },
+      "trips": {
+        "eyebrow": "Day trips",
+        "title": "The green end of Tamil Nadu",
+        "lead": "Inland, Kanniyakumari district is coconut groves, paddy and waterfalls, with the old Travancore kingdom’s palace and forts. Choose \"100 km\" on the map.",
+        "circuits": [
+          {
+            "name": "The Travancore road",
+            "note": "Suchindram’s pillars, then the wooden palace",
+            "ids": [
+              "suchindram-thanumalayan-temple",
+              "padmanabhapuram-palace",
+              "vattakottai-fort"
+            ]
+          },
+          {
+            "name": "Waterfalls and a canal in the sky",
+            "note": "A bath at Thirparappu and a walk along the Mathur trough",
+            "ids": [
+              "thirparappu-falls",
+              "mathur-aqueduct"
+            ]
+          }
+        ]
+      },
+      "fest": {
+        "eyebrow": "Chitra Pournami · சித்ரா பௌர்ணமி · April–May",
+        "title": "The evening the sun sets as the moon rises",
+        "lead": "On the full moon of Chithirai, the sun sets into the Arabian Sea while the full moon rises out of the Bay of Bengal, and crowds fill the shore to see both at once.",
+        "days": [
+          [
+            "Afternoon",
+            "Find a place on the shore",
+            "கடற்கரை",
+            "The steps by the sunrise point fill up early."
+          ],
+          [
+            "About 6 pm",
+            "Sunset and moonrise",
+            "சூரியன் மறைவு, சந்திரன் உதயம்",
+            "Look west for the sun and east for the moon."
+          ],
+          [
+            "Evening",
+            "Darshan",
+            "குமரி அம்மன்",
+            "The Kumari Amman temple is crowded late into the night."
+          ]
+        ],
+        "cta": "<b>Come home for Chitra Pournami.</b> Roots plans it for families: a stay with a sea view booked ahead, the first ferry the next morning, and an Ooru Nanbar who knows the shore. The date follows the Tamil calendar.",
+        "plan": "kanniyakumari",
+        "links": [
+          [
+            "kanyakumari-sunrise-point",
+            "Sunrise point"
+          ],
+          [
+            "kumari-amman-temple",
+            "Kumari Amman"
+          ]
+        ]
+      },
+      "festivals": {
+        "lead": "The goddess’s festivals, the church feasts of the fishing villages, and the full moon on the shore.",
+        "weather": {
+          "summer": "Hot and humid, with a sea breeze; go out early and late.",
+          "monsoon": "The south-west monsoon brings rain and rough seas; ferries may stop.",
+          "rains": "More rain from the north-east monsoon; the district is at its greenest.",
+          "winter": "The best season: clear skies for sunrise and calm seas."
+        },
+        "list": [
+          {
+            "season": "summer",
+            "name": "Chitra Pournami",
+            "month": "Chithirai · Apr–May",
+            "place": "kanyakumari-sunrise-point",
+            "where": "The shore",
+            "text": "Sunset and moonrise together.",
+            "big": true
+          },
+          {
+            "season": "summer",
+            "name": "Vaikasi Visakam festival",
+            "month": "Vaikasi · May–Jun",
+            "place": "kumari-amman-temple",
+            "where": "Kumari Amman",
+            "text": "The goddess’s ten-day festival."
+          },
+          {
+            "season": "rains",
+            "name": "Navaratri",
+            "month": "Purattasi · Sep–Oct",
+            "place": "kumari-amman-temple",
+            "where": "Kumari Amman",
+            "text": "Nine nights of the goddess.",
+            "big": true
+          },
+          {
+            "season": "rains",
+            "name": "Suchindram Margazhi festival",
+            "month": "Margazhi · Dec–Jan",
+            "place": "suchindram-thanumalayan-temple",
+            "where": "Suchindram",
+            "text": "The temple’s chariot festival."
+          },
+          {
+            "season": "rains",
+            "name": "Gandhi Jayanti",
+            "month": "2 October",
+            "place": "gandhi-mandapam-kanyakumari",
+            "where": "Gandhi Mandapam",
+            "text": "The noon sun falls on the memorial stone."
+          }
+        ]
+      },
+      "postcards": {
+        "title": "Land’s end",
+        "ids": [
+          "vivekananda-rock-memorial",
+          "kumari-amman-temple",
+          "thiruvalluvar-statue",
+          "kanyakumari-sunrise-point",
+          "padmanabhapuram-palace",
+          "mathur-aqueduct"
+        ]
+      },
+      "transport": {
+        "airport": "The nearest airport is Thiruvananthapuram, about 90 km away; Tuticorin and Madurai are further. Kanyakumari has its own railway station.",
+        "airportQuery": "Thiruvananthapuram+International+Airport",
+        "bus": "Buses run often from Kanyakumari to Nagercoil, Suchindram and Thuckalay. Every place on Roots has a <b>Bus route from my location</b> button."
+      }
+    },
+    "rameswaram": {
+      "temples": {
+        "eyebrow": "Temples to plan around",
+        "title": "The island of Rama",
+        "lead": "Pilgrims come to Rameswaram to bathe in the sea, bathe again at the temple’s 22 wells, and pray for their ancestors.",
+        "items": [
+          {
+            "id": "ramanathaswamy-temple",
+            "tag": "One of the twelve Jyotirlingas",
+            "why": "Bathe at Agni Theertham and the 22 wells, then walk the great corridors."
+          },
+          {
+            "id": "gandhamadhana-parvatham",
+            "tag": "Rama’s footprints",
+            "why": "The highest point of the island; go at sunset."
+          },
+          {
+            "id": "panchamukhi-hanuman-temple",
+            "tag": "The floating stones",
+            "why": "See the stones that float, kept in a tank by the shrine."
+          },
+          {
+            "id": "kothandaramar-temple",
+            "tag": "On the road to Dhanushkodi",
+            "why": "A stop on the way to land’s end, which survived the 1964 cyclone."
+          }
+        ]
+      },
+      "only": {
+        "eyebrow": "Only in Rameswaram",
+        "title": "A pilgrim island and a scientist’s home",
+        "lead": "Three things no other place can show you.",
+        "items": [
+          {
+            "id": "dhanushkodi",
+            "stat": "1964",
+            "unit": "the cyclone",
+            "tag": "Dhanushkodi",
+            "title": "A ghost town in the sand",
+            "text": "A town lost in one night, and the road that runs on to the tip of the island."
+          },
+          {
+            "id": "pamban-bridge",
+            "stat": "1914",
+            "unit": "the first sea bridge",
+            "tag": "Pamban",
+            "title": "A railway across the sea",
+            "text": "The first bridge to the island, now replaced by India’s first vertical-lift sea bridge."
+          },
+          {
+            "id": "house-of-kalam",
+            "stat": "Kalam",
+            "unit": "born here, 1931",
+            "tag": "Mosque Street",
+            "title": "The boy who sold newspapers",
+            "text": "Dr Kalam’s family home and the memorial where he rests."
+          }
+        ]
+      },
+      "trips": {
+        "eyebrow": "Day trips",
+        "title": "Rameswaram and the Sethupathi country",
+        "lead": "Down the island to Dhanushkodi, or back across the bridge to the palace and temples of Ramanathapuram. Choose \"100 km\" on the map.",
+        "circuits": [
+          {
+            "name": "To the end of the island",
+            "note": "Kothandaramar, the ruins of Dhanushkodi and Arichal Munai",
+            "ids": [
+              "kothandaramar-temple",
+              "dhanushkodi"
+            ]
+          },
+          {
+            "name": "Across the bridge",
+            "note": "Pamban, Dr Kalam’s memorial, the Sethupathi palace and the emerald Nataraja",
+            "ids": [
+              "pamban-bridge",
+              "apj-abdul-kalam-memorial",
+              "ramalinga-vilasam",
+              "uthirakosamangai-temple"
+            ]
+          }
+        ]
+      },
+      "fest": {
+        "eyebrow": "Thai and Aadi Amavasai · தை, ஆடி அமாவாசை",
+        "title": "The day families come to remember their ancestors",
+        "lead": "On the new-moon days of Thai and Aadi, and on Mahalaya Amavasai, lakhs of families come to Rameswaram to perform tarpanam, rites for their ancestors, in the sea at Agni Theertham.",
+        "days": [
+          [
+            "Before dawn",
+            "Sea bath",
+            "அக்னி தீர்த்தம்",
+            "Families bathe in the sea at Agni Theertham."
+          ],
+          [
+            "Morning",
+            "Tarpanam",
+            "தர்ப்பணம்",
+            "A priest helps the family make offerings for their ancestors on the shore."
+          ],
+          [
+            "Late morning",
+            "The 22 wells",
+            "22 தீர்த்தங்கள்",
+            "Water from each of the temple’s wells is poured over the pilgrims."
+          ],
+          [
+            "Afternoon",
+            "Darshan",
+            "ராமநாதசுவாமி",
+            "Darshan of Ramanathaswamy, with long queues on these days."
+          ]
+        ],
+        "cta": "<b>Come home to remember your ancestors.</b> Roots plans it for families abroad: a priest who speaks your language, a stay near the temple, and an Ooru Nanbar to guide you through the crowds. Dates follow the Tamil calendar.",
+        "plan": "ramanathapuram",
+        "links": [
+          [
+            "agni-theertham",
+            "Agni Theertham"
+          ],
+          [
+            "ramanathaswamy-temple",
+            "Ramanathaswamy"
+          ]
+        ]
+      },
+      "festivals": {
+        "lead": "The island’s year follows the temple: Shivaratri, the new moons for ancestors and Rama’s own festivals.",
+        "weather": {
+          "summer": "Hot and humid; the sea breeze helps.",
+          "monsoon": "Dry and very windy; Dhanushkodi can close in high winds.",
+          "rains": "The north-east monsoon brings the year’s rain and the occasional cyclone warning.",
+          "winter": "The best season: warm days, calm seas."
+        },
+        "list": [
+          {
+            "season": "winter",
+            "name": "Masi Shivaratri festival",
+            "month": "Masi · Feb–Mar",
+            "place": "ramanathaswamy-temple",
+            "where": "Ramanathaswamy",
+            "text": "The temple’s great festival around Shiva’s night.",
+            "big": true
+          },
+          {
+            "season": "winter",
+            "name": "Thai Amavasai",
+            "month": "Thai · Jan–Feb",
+            "place": "agni-theertham",
+            "where": "Agni Theertham",
+            "text": "Rites for the ancestors on the shore.",
+            "big": true
+          },
+          {
+            "season": "monsoon",
+            "name": "Aadi Amavasai",
+            "month": "Aadi · Jul–Aug",
+            "place": "agni-theertham",
+            "where": "Agni Theertham",
+            "text": "The biggest new-moon gathering of the year.",
+            "big": true
+          },
+          {
+            "season": "rains",
+            "name": "Arudra Darshanam",
+            "month": "Margazhi · Dec–Jan",
+            "place": "uthirakosamangai-temple",
+            "where": "Uthirakosamangai",
+            "text": "The one day the emerald Nataraja is seen uncovered."
+          }
+        ]
+      },
+      "postcards": {
+        "title": "The island of Rama",
+        "ids": [
+          "ramanathaswamy-temple",
+          "dhanushkodi",
+          "pamban-bridge",
+          "agni-theertham",
+          "house-of-kalam",
+          "gandhamadhana-parvatham"
+        ]
+      },
+      "transport": {
+        "airport": "The nearest airport is Madurai, about 175 km and four hours by road. Rameswaram has its own railway station, with trains from Chennai and Madurai.",
+        "airportQuery": "Madurai+Airport",
+        "bus": "Town buses and share autos run from the Rameswaram bus stand to the temple, Pamban and the Dhanushkodi road. Every place on Roots has a <b>Bus route from my location</b> button."
+      }
     }
   }
 }

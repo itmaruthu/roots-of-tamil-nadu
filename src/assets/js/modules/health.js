@@ -57,6 +57,30 @@ export const THOOTHUKUDI_HOSPITALS = [
   { name: 'Tirunelveli Medical College Hospital', area: 'Palayamkottai, Tirunelveli', note: GOV, lat: 8.7110, lng: 77.7540 }
 ];
 
+export const COIMBATORE_HOSPITALS = [
+  { name: 'Coimbatore Medical College Hospital', area: 'Trichy Road, Coimbatore', note: GOV, lat: 10.9960, lng: 76.9690 },
+  { name: 'PSG Hospitals', area: 'Peelamedu, Coimbatore', note: 'Private, 24-hour emergency', lat: 11.0240, lng: 77.0040 },
+  { name: 'Kovai Medical Center and Hospital (KMCH)', area: 'Avinashi Road, Coimbatore', note: 'Private, 24-hour emergency', lat: 11.0420, lng: 77.0420 },
+  { name: 'Government Hospital, Pollachi', area: 'Pollachi', note: FIRST('Coimbatore'), lat: 10.6580, lng: 77.0080 }
+];
+
+export const OOTY_HOSPITALS = [
+  { name: 'Government Headquarters Hospital, Ooty', area: 'Ooty', note: GOV, lat: 11.4090, lng: 76.6990 },
+  { name: 'Government Hospital, Coonoor', area: 'Coonoor', note: FIRST('Ooty or Coimbatore'), lat: 11.3530, lng: 76.7960 },
+  { name: 'Coimbatore Medical College Hospital', area: 'Coimbatore, 3 hours down the ghat', note: GOV, lat: 10.9960, lng: 76.9690 }
+];
+
+export const KANYAKUMARI_HOSPITALS = [
+  { name: 'Kanyakumari Government Medical College Hospital', area: 'Asaripallam, Nagercoil', note: GOV, lat: 8.1660, lng: 77.3990 },
+  { name: 'Government Hospital, Kanyakumari', area: 'Kanyakumari', note: FIRST('Nagercoil'), lat: 8.0850, lng: 77.5460 },
+  { name: 'Dr Jeyasekharan Hospital', area: 'Nagercoil', note: 'Private, 24-hour emergency', lat: 8.1830, lng: 77.4180 }
+];
+
+export const RAMESWARAM_HOSPITALS = [
+  { name: 'Government Hospital, Rameswaram', area: 'Rameswaram', note: FIRST('Ramanathapuram or Madurai'), lat: 9.2870, lng: 79.3110 },
+  { name: 'Government Medical College Hospital, Ramanathapuram', area: 'Ramanathapuram', note: GOV, lat: 9.3710, lng: 78.8300 }
+];
+
 export const SEARCHES = [
   { q: '24 hour hospital', label: '24-hour hospitals', icon: 'health' },
   { q: 'clinic open now', label: 'Clinics open now', icon: 'health' },
@@ -109,7 +133,11 @@ export const HOSPITALS = {
   trichy: { name: 'Trichy', centre: { lat: 10.828, lng: 78.697 }, km: 80, list: TRICHY_HOSPITALS, numbers: [] },
   thanjavur: { name: 'Thanjavur', centre: { lat: 10.787, lng: 79.138 }, km: 100, list: THANJAVUR_HOSPITALS, numbers: [] },
   kumbakonam: { name: 'Kumbakonam', centre: { lat: 10.959, lng: 79.377 }, km: 80, list: KUMBAKONAM_HOSPITALS, numbers: [] },
-  thoothukudi: { name: 'Thoothukudi', centre: { lat: 8.8, lng: 78.15 }, km: 80, list: THOOTHUKUDI_HOSPITALS, numbers: [] }
+  thoothukudi: { name: 'Thoothukudi', centre: { lat: 8.8, lng: 78.15 }, km: 80, list: THOOTHUKUDI_HOSPITALS, numbers: [] },
+  coimbatore: { name: 'Coimbatore', centre: { lat: 11.0168, lng: 76.9558 }, km: 90, list: COIMBATORE_HOSPITALS, numbers: [] },
+  ooty: { name: 'Ooty', centre: { lat: 11.4102, lng: 76.695 }, km: 50, list: OOTY_HOSPITALS, numbers: [] },
+  kanyakumari: { name: 'Kanyakumari', centre: { lat: 8.0883, lng: 77.5385 }, km: 70, list: KANYAKUMARI_HOSPITALS, numbers: [] },
+  rameswaram: { name: 'Rameswaram', centre: { lat: 9.2881, lng: 79.3174 }, km: 80, list: RAMESWARAM_HOSPITALS, numbers: [] }
 };
 
 /** The three hospitals nearest a point, from every city's list within reach (null when none is listed nearby). */
