@@ -135,6 +135,7 @@ const header = (base) => `<header class="site-header">
       <nav class="nav-drop" aria-label="Menu">
         ${NAV.map(([href, label, ta]) => `<a href="${base}${href}" data-ta="${ta}">${label}</a>`).join('\n        ')}
         <a href="${base}health.html" data-ta="உடல்நலம் &amp; பாதுகாப்பு">Health &amp; safety</a>
+        <a href="${base}index.html#how" data-ta="இது எப்படி வேலை செய்கிறது">How it works</a>
         <a class="nav-cta" href="${base}index.html#explore" data-ta="இப்போது திறந்தவை">What's open now</a>
       </nav>
     </details>
