@@ -146,6 +146,10 @@ button { font: inherit; color: inherit; }
 .hero-art { display: none; }
 .hero .wrap { min-height: min(92vh, 820px); display: flex; flex-direction: column; justify-content: center; gap: 26px; padding-block: 96px 88px; }
 .hero-ta { font: 600 clamp(26px, 3.6vw, 40px)/1.2 var(--font-tamil); color: var(--zari); }
+.hero-eyebrow { display: flex; flex-direction: column; gap: 8px; }
+.hero-eyebrow p { margin: 0; }
+.hero-eyebrow span { white-space: nowrap; }
+.hero-en { font: 600 clamp(12px, 1.1vw, 14px)/1.4 var(--font-text); letter-spacing: 0.16em; text-transform: uppercase; color: #DDD3C5; }
 .hero h1 { color: var(--on-night); max-width: 11ch; font-weight: 500; }
 .hero .lead { color: #DDD3C5; max-width: 52ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
