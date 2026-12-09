@@ -1293,6 +1293,7 @@ section[id] { scroll-margin-top: 84px; }
 .hero-doors a:hover, .hero-doors a:focus-visible { border-color: var(--zari); background: rgb(20 16 14 / 80%); }
 .hero-doors b { font: 600 19px/1.25 var(--font-display); }
 .hero-doors span { color: #DDD3C5; font-size: 14px; }
+.hero-doors .door-ta { margin-top: 6px; padding-top: 10px; border-top: 1px solid rgb(232 163 23 / 25%); font: 600 16px/1.4 var(--font-tamil); color: var(--zari); }
 .hero-doors em { margin-top: auto; padding-top: 4px; font-style: normal; font-weight: 600; color: var(--zari); }
 @media (max-width: 980px) { .hero-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .hero-doors { grid-template-columns: 1fr; } }
