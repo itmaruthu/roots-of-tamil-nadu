@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-IN" data-sprite="{{base}}assets/img/icons.svg" data-site="{{site}}">
+<html lang="en-IN" data-langs="en ta" data-sprite="{{base}}assets/img/icons.svg" data-site="{{site}}">
 <head>
 {{head}}
 </head>
@@ -9,23 +9,70 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <figure class="hero-media">
-      <img id="hero-img" src="{{heroSrc}}" srcset="{{heroSrcset}}" sizes="100vw" alt="{{heroAlt}}" width="1600" height="1067" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-    </figure>
+    <div class="vista">
+      <img id="hero-img" src="{{heroSrc}}" srcset="{{heroSrcset}}" sizes="(max-width: 720px) 100vw, 74vw" alt="{{heroAlt}}" width="1200" height="800" fetchpriority="high">
+    </div>
     {{heroKolam}}
     <div class="wrap">
-      <div class="hero-eyebrow">
-        <p class="hero-ta" lang="ta"><span>யாதும் ஊரே</span> · <span>யாவரும் கேளிர்</span></p>
-        <p class="hero-en"><span>Every town is home</span> · <span>Every visitor, kin</span></p>
+      <div class="hero-copy">
+        <p class="heritage-label" lang="ta">யாதும் ஊரே · யாவரும் கேளிர்</p>
+        <h1 id="hero-title"><span data-ta="தமிழ்நாட்டில்">Tamil Nadu,</span> <em data-ta="உங்கள் வேர்களைத் தேடி">a journey home.</em></h1>
+        <p class="lead" data-ta="உங்கள் குடும்பத்தின் ஊரைத் தேடுங்கள். தமிழ்நாட்டின் கோயில்கள், கைவினை, உணவு மரபுகளை அறியுங்கள்.">Trace your family’s village, walk through temple towns and discover the kitchens and crafts of Tamil Nadu.</p>
+        <div class="hero-actions">
+          <a class="btn" href="{{base}}roots.html"><span data-ta="வேர்களைத் தேடி">Find my roots</span> <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#explore"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#pin"/></svg><span data-ta="வரைபடம்">Explore the map</span></a>
+        </div>
       </div>
-      <h1 id="hero-title">Come for one temple. Stay for Tamil Nadu.</h1>
-      <p class="lead">Most visitors come for one darshan or one hill station and leave in two or three days. Roots gives each kind of traveller a reason, and a plan, to stay longer.</p>
-      <ul class="hero-doors" aria-label="Four ways in">
-        <li><a href="{{base}}roots.html"><b>A Tamil family abroad</b><span>Trace your ancestral village, Kuladeivam temple, and living relatives with <i>Vergalai Thedi</i>.</span><b class="door-ta" lang="ta">புலம்பெயர் தமிழ்க் குடும்பம்</b><span lang="ta">வேர்களைத் தேடி திட்டத்தின் வழியே உங்கள் பூர்வீக ஊர், குலதெய்வம் மற்றும் உறவுகளைக் கண்டறியுங்கள்.</span><em>Find your roots →</em></a></li>
-        <li><a href="{{base}}extend.html?who=abroad"><b>Visiting from abroad</b><span>Four UNESCO sites, living Chola crafts, and Chettinad kitchens—turn a 2-day stop into an unhurried week.</span><b class="door-ta" lang="ta">வெளிநாட்டுப் பயணி</b><span lang="ta">நான்கு யுனெஸ்கோ தளங்கள், சோழர் கலைகள், செட்டிநாட்டு உணவு—இரு நாள் பயணத்தை இனிய வாரமாக்குங்கள்.</span><em>Stay longer →</em></a></li>
-        <li><a href="{{base}}extend.html?who=state"><b>From another state</b><span>After Tirupati, Rameswaram, or Velankanni—discover what’s just an hour away. <span lang="hi">हिन्दी</span> · <span lang="te">తెలుగు</span> · <span lang="kn">ಕನ್ನಡ</span></span><b class="door-ta" lang="ta">பிற மாநிலப் பயணி</b><span lang="ta">திருப்பதி, ராமேஸ்வரம், வேளாங்கண்ணி தரிசனத்திற்குப் பிறகு—ஒரு மணி நேரத் தொலைவில் உள்ள அற்புதங்கள்.</span><em>One more day →</em></a></li>
-        <li><a href="{{base}}extend.html?who=tn"><b>I live in Tamil Nadu</b><span>Skip the usual hill stations. Unlock hidden waterfalls, forts, and craft towns across all 38 districts.</span><b class="door-ta" lang="ta">நான் தமிழ்நாட்டில் வசிக்கிறேன்</b><span lang="ta">வழக்கமான ஊர்களைத் தாண்டி, 38 மாவட்டங்களின் மறைந்திருக்கும் அழகை வார இறுதியில் கண்டுணருங்கள்.</span><em>Weekends near you →</em></a></li>
-      </ul>
+      <div class="vista-footer">
+        <a class="vista-place" href="{{base}}places/dindigul-rock-fort.html" aria-live="polite">
+          <svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#pin"/></svg>
+          <span data-ta="திண்டுக்கல் மலைக்கோட்டை">Dindigul Rock Fort</span><span aria-hidden="true">↗</span>
+        </a>
+        <div class="vista-controls" hidden>
+          <button type="button" aria-label="Previous destination">←</button>
+          <span aria-hidden="true"><b>01</b> / 04</span>
+          <button type="button" aria-label="Next destination">→</button>
+        </div>
+      </div>
+      <script type="module" src="{{base}}assets/js/vista.js"></script>
+    </div>
+  </section>
+  <nav class="journey-links wrap" aria-label="Discover Tamil Nadu">
+    <a href="#clock"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#clock"/></svg><span data-ta="24 மணி நேரம்">24-hour guide</span></a>
+    <a href="{{base}}districts.html"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#heritage"/></svg><span data-ta="38 மாவட்டங்கள்">38 districts</span></a>
+    <a href="{{base}}aatruppadai.html"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#mic"/></svg><span data-ta="ஆற்றுப்படை">Ask Aatruppadai</span></a>
+    <a href="#live"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#temple"/></svg><span data-ta="காத்திருப்பு">Temple waits</span></a>
+  </nav>
+
+  <section class="collection wrap" aria-labelledby="collection-heading">
+    <div class="row-between">
+      <h2 id="collection-heading" data-ta="தமிழ்நாட்டின் சிறப்புகள்">A taste of Tamil Nadu</h2>
+      <a href="{{base}}packages.html" data-ta="பயணத் தொகுப்புகள் →">View trip packages →</a>
+    </div>
+    <div class="postcard-grid">
+      <a href="{{base}}places/kanadukathan-chettinad-palace.html">
+        <img loading="lazy" src="{{base}}assets/img/places/kanadukathan-chettinad-palace-480.webp" alt="" width="480" height="320">
+        <small data-ta="பாரம்பரியம்">Heritage</small><strong data-ta="செட்டிநாடு அரண்மனை">Chettinad Palace</strong>
+      </a>
+      <a href="{{base}}places/athangudi-tiles.html">
+        <img loading="lazy" src="{{base}}assets/img/places/athangudi-tiles-480.webp" alt="" width="480" height="320">
+        <small data-ta="கைவினை">Craft</small><strong data-ta="ஆத்தங்குடி ஓடுகள்">Athangudi tiles</strong>
+      </a>
+      <a href="{{base}}places/sirumalai-hills.html">
+        <img loading="lazy" src="{{base}}assets/img/places/sirumalai-hills-480.webp" alt="" width="480" height="320">
+        <small data-ta="இயற்கை">Nature</small><strong data-ta="சிறுமலை">Sirumalai Hills</strong>
+      </a>
+      <a href="{{base}}places/immaiyil-nanmai-tharuvar-temple.html">
+        <img loading="lazy" src="{{base}}assets/img/places/immaiyil-nanmai-tharuvar-temple-480.webp" alt="" width="480" height="320">
+        <small data-ta="கோயில்கள்">Sacred spaces</small><strong data-ta="பழைய மதுரை">Madurai old town</strong>
+      </a>
+    </div>
+    <div class="travel-paths">
+      <b data-ta="உங்கள் பயணம்">Plan your visit</b>
+      <a href="{{base}}roots.html" data-ta="புலம்பெயர் குடும்பம்">Tamil family abroad</a>
+      <a href="{{base}}extend.html?who=abroad" data-ta="வெளிநாட்டுப் பயணி">International visitor</a>
+      <a href="{{base}}extend.html?who=state" data-ta="பிற மாநிலப் பயணி">From another state</a>
+      <a href="{{base}}extend.html?who=tn" data-ta="தமிழ்நாட்டில் வசிப்பவர்">Tamil Nadu resident</a>
     </div>
   </section>
 
@@ -71,7 +118,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Homecoming · <span lang="ta">வேர்களைத் தேடி</span></p>
-        <h2 id="home-title">Bring the Tamil world home</h2>
+        <h2 id="home-title" data-ta="உங்கள் குடும்பத்தின் ஊர் எது?">Where did your family story begin?</h2>
         <p class="lead">Tamil families live across the world, from Singapore to Dubai to Toronto. Roots helps them come back to the native village and the family temple, with a local friend waiting. We start in Madurai, where our team knows every street, and grow district by district across Tamil Nadu.</p>
       </div>
       <ol class="home-steps">
@@ -95,8 +142,8 @@
       <h2 id="madurai-title">Every town is our town</h2>
       <p class="lead">Begin in Madurai, a 2,500-year-old temple city that wakes at 4 am for halwa and still serves parotta at 1 am. Our team knows every street here; the rest of Tamil Nadu follows district by district.</p>
       <div class="hero-actions">
-        <a class="btn" href="#clock"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#play"/></svg>Play the 24 hours</a>
-        <a class="btn btn--ghost" href="#explore">Open the live map</a>
+        <a class="btn" href="#clock"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#play"/></svg><span data-ta="24 மணி நேரம்">Play the 24 hours</span></a>
+        <a class="btn btn--ghost" href="#explore" data-ta="வரைபடம்">Open the live map</a>
       </div>
       <ul class="hero-stats">
         <li><b>{{count}}</b><span>places with real hours</span></li>
@@ -155,22 +202,22 @@
   <section id="explore" class="section" aria-labelledby="explore-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Explore</p>
-        <h2 id="explore-title">What's open, and exactly where</h2>
-        <p class="lead">Markers sit at each place's real coordinates in <b data-cityname>Madurai</b> (<a href="#clock">change city</a>). Tap one for the story, live status and directions.</p>
+        <p class="eyebrow" data-ta="சுற்றிப் பார்க்க">Explore</p>
+        <h2 id="explore-title" data-ta="திறந்திருக்கும் இடங்கள்">What's open, and exactly where</h2>
+        <p class="lead"><span data-ta="வரைபடம் · ">Markers sit at each place's real coordinates in </span><b data-cityname>Madurai</b> (<a href="#clock" data-ta="நகரத்தை மாற்று">change city</a>). <span data-ta="விவரங்களுக்கு ஒரு இடத்தைத் தொடுங்கள்.">Tap one for the story, live status and directions.</span></p>
       </div>
       <div class="chips filters" id="filters" role="group" aria-label="Filter by type"></div>
       <div class="map-card" id="map">
         <div class="map-tools">
           <div class="seg" id="views" role="group" aria-label="Map zoom"></div>
           <div class="map-tools-right">
-            <div class="seg" role="group" aria-label="Map style"><button type="button" id="mode-2d" aria-pressed="true">Map</button><button type="button" id="mode-3d" aria-pressed="false">3D</button></div>
-            <button class="chip" id="near-me" type="button"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#locate"/></svg>Near me</button>
+            <div class="seg" role="group" aria-label="Map style"><button type="button" id="mode-2d" aria-pressed="true" data-ta="வரைபடம்">Map</button><button type="button" id="mode-3d" aria-pressed="false">3D</button></div>
+            <button class="chip" id="near-me" type="button"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#locate"/></svg><span data-ta="அருகில்">Near me</span></button>
           </div>
         </div>
         <p class="map-status" id="map-status" role="status" hidden></p>
         <div class="map-stage">
-          <svg class="map" id="map-svg" role="img" aria-label="Map of Madurai and its temples with places marked at their real locations"></svg>
+          <svg class="map" id="map-svg" role="group" aria-label="Map of Madurai and its temples with places marked at their real locations"></svg>
           <div class="spot" id="spot" aria-live="polite"></div>
         </div>
         <div class="legend" id="legend"></div>
@@ -179,9 +226,9 @@
       <div class="explore-grid">
         <div class="explore-plan">
           <section class="plan" aria-labelledby="plan-title">
-            <div class="row-between"><h3 id="plan-title">My <span data-cityname>Madurai</span> day</h3><button class="linkbtn" id="clear-plan" type="button" hidden>Clear</button></div>
+            <div class="row-between"><h3 id="plan-title">My <span data-cityname>Madurai</span> day</h3><button class="linkbtn" id="clear-plan" type="button" hidden data-ta="அழி">Clear</button></div>
             <ol id="plan-list"></ol>
-            <p class="note" id="plan-empty">Tap the star on any place. Roots orders your day by opening time.</p>
+            <p class="note" id="plan-empty" data-ta="இடத்தைச் சேர்க்க நட்சத்திரத்தைத் தொடவும்.">Tap the star on any place. Roots orders your day by opening time.</p>
             <div class="traindays" id="traindays" hidden>
               <p class="traindays-head"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#train"/></svg>Or take a ready-made day out</p>
               <div class="traindays-list" id="traindays-list"></div>
@@ -190,9 +237,9 @@
         </div>
         <div class="explore-tiles">
           <div class="status-tabs" id="status-tabs" role="group" aria-label="Show places by status">
-            <button type="button" data-tab="open"><span class="dot dot--open"></span>Open now <b id="n-open">0</b></button>
-            <button type="button" data-tab="later"><span class="dot dot--soon"></span>Opens later <b id="n-later">0</b></button>
-            <button type="button" data-tab="closed"><span class="dot dot--closed"></span>Closed today <b id="n-closed">0</b></button>
+            <button type="button" data-tab="open"><span class="dot dot--open"></span><span data-ta="திறந்துள்ளது">Open now</span> <b id="n-open">0</b></button>
+            <button type="button" data-tab="later"><span class="dot dot--soon"></span><span data-ta="பின்னர் திறக்கும்">Opens later</span> <b id="n-later">0</b></button>
+            <button type="button" data-tab="closed"><span class="dot dot--closed"></span><span data-ta="இன்று மூடப்பட்டது">Closed today</span> <b id="n-closed">0</b></button>
           </div>
           <p class="list-note"><span id="open-head" aria-live="polite"></span> <span class="note" id="sort-note"></span></p>
           <ul class="tiles" id="tiles"></ul>
@@ -499,9 +546,9 @@
             </dl>
             <div class="listing-foot"><span class="badge badge--veg">Vegetarian</span><span class="badge">Home dining</span><span class="badge badge--pending">Verification visit pending</span></div>
           </div>
-          <p class="note" id="host-note">The AI steps are simulated in this prototype.</p>
+          <p class="note" id="host-note">This sample is simulated. Try Tamil dictation in the listing form.</p>
           <button class="btn btn--ghost" id="reset-listing" type="button" hidden>Run again</button>
-          <a class="btn" href="{{base}}join.html">List your place on Roots, free</a>
+          <a class="btn" href="{{base}}join.html#host-voice">List your place on Roots, free</a>
         </div>
       </div>
     </div>

@@ -1,7 +1,8 @@
+import { timelineButton } from './modules/travel-book.js';
 // Trip packages: 1 to 7 days with stay, food, cab with pickup and drop, entry tickets and a Payana Nanbar
 // who stays with the group the whole time. Prices are worked out here from the assumptions in packages.json,
 // and differ by who is travelling: from India, an international visitor, or a Tamil family abroad.
-import { el, $, $$ } from './modules/dom.js';
+import { el, $, $$, t } from './modules/dom.js';
 import { cabFor, money, CURRENCIES, RATES_AS_OF } from './modules/cost.js';
 import { getFares, sampleOrigins } from './modules/fares.js';
 import { planTrip, GATEWAYS, KM_PER_DAY } from './modules/tripbuilder.js';
@@ -73,23 +74,23 @@ function card(p) {
     `Package: ${p.title} (${pl(p.days, 'day')})\nTravellers: ${state.who === 'india' ? 'From India' : state.who === 'intl' ? 'International' : 'Tamil diaspora'}, ${state.mode === 'group' ? 'small group' : pl(state.people, 'person')}\nEstimate shown: ${money(pr.per)} per person\nPreferred dates: \nPhone or WhatsApp: \n`)}`;
   const kids = [
     el('div', { class: 'pk-top' },
-      el('span', { class: 'pk-days' }, pl(p.days, 'day')),
-      el('h3', {}, p.title),
-      el('p', { class: 'pk-ta', lang: 'ta' }, p.ta),
+      el('span', { class: 'pk-days' }, t(pl(p.days, 'day'), `${p.days} நாள்`)),
+      el('h3', {}, t(p.title, p.ta)),
+      el('p', { class: 'pk-ta', lang: t('ta','en') }, t(p.ta, p.title)),
       el('p', { class: 'pk-sum' }, p.summary)),
     el('div', { class: 'pk-price' },
       el('strong', {}, money(Math.ceil(pr.per / 50) * 50)),
-      el('span', {}, state.mode === 'group' ? ' per person, small group' : ' per person'),
+      el('span', {}, state.mode === 'group' ? t(' per person, small group', ' ஒருவருக்கு · சிறு குழு') : t(' per person', ' ஒருவருக்கு')),
       state.who !== 'india' && state.cur !== 'INR' ? el('small', {}, `about ${money(pr.per, state.cur)}`) : '',
       el('small', {}, state.mode === 'group' ? `Shared with others: a group of ${pr.n}, twin share. Leaves when the group fills.` : `${money(pr.total)} for ${pl(pr.n, 'person')}`)),
     el('ul', { class: 'pk-inc' },
-      el('li', {}, p.days > 1 ? `${pl(p.days - 1, 'night')} in budget hotels, twin share` : 'Day trip, no hotel'),
-      el('li', {}, 'Breakfast, lunch and dinner'),
+      el('li', {}, p.days > 1 ? `${pl(p.days - 1, 'night')} in budget hotels, twin share` : t('Day trip, no hotel', 'ஒரு நாள் பயணம், தங்குமிடம் இல்லை')),
+      el('li', {}, t('Breakfast, lunch and dinner', 'மூன்று வேளை உணவு')),
       el('li', {}, `Pickup and drop: ${state.who === 'india' ? `${p.rail} or ${gw}` : gw}`),
-      el('li', {}, 'Payana Nanbar with you all the time'),
-      el('li', {}, 'Entry tickets')),
+      el('li', {}, t('Payana Nanbar with you all the time', 'முழு நேரமும் பயண நண்பர்')),
+      el('li', {}, t('Entry tickets', 'நுழைவுச் சீட்டுகள்'))),
     el('details', { class: 'pk-more' },
-      el('summary', {}, 'Day-by-day plan and price breakdown'),
+      el('summary', {}, t('Day-by-day plan and price breakdown', 'நாள்வாரித் திட்டமும் செலவு விவரமும்')),
       el('ol', { class: 'pk-plan' }, ...p.plan.map((d, i) => el('li', {},
         el('b', {}, `Day ${i + 1}. ${d.title}`),
         d.stops.length ? stopList(d.stops) : '',
@@ -105,14 +106,18 @@ function card(p) {
     kids.push(el('p', { class: 'pk-roots' }, el('b', {}, 'Add a roots day: '), `+${money(extra)} for your group. A day in your ancestral village with an Ooru Nanbar and a pongal at your Kuladeivam temple. `, el('a', { href: ROOTS }, 'Find your roots →')));
   }
   kids.push(el('div', { class: 'pk-actions' },
-    mail ? el('a', { class: 'btn btn--sm', href: mail }, 'Ask for this package') : '',
-    p.roots ? '' : el('a', { class: 'btn btn--sm btn--ghost', href: '#build', 'data-custom': p.id }, 'Change the places'),
+    mail ? el('a', { class: 'btn btn--sm', href: mail }, t('Ask for this package', 'தொகுப்பைப் பற்றி கேளுங்கள்')) : '',
+    p.roots ? '' : el('a', { class: 'btn btn--sm btn--ghost', href: '#build', 'data-custom': p.id }, t('Change the places', 'இடங்களை மாற்று')),
     state.who !== 'india' ? el('a', { class: 'btn btn--sm btn--ghost', href: '#flights', 'data-air': p.airport }, `Flights to ${p.airport}`) : ''));
   return el('article', { class: `pk-card${p.diaspora ? ' pk-card--roots' : ''}`, id: `pk-${p.id}` }, ...kids);
 }
 
 function render() {
-  $('#pk-whonote').textContent = WHO_NOTE[state.who];
+  $('#pk-whonote').textContent = t(WHO_NOTE[state.who], {
+    india: 'இந்தியக் குடிமக்களுக்கான கட்டணம். பயணம் தொடங்கும் ஊரில் விமான நிலையம், ரயில் நிலையம் அல்லது பேருந்து நிலையத்தில் வரவேற்பு.',
+    intl: 'விமான நிலைய வரவேற்பு, இந்திய சிம் அட்டை, வெளிநாட்டவருக்கான நுழைவுச் சீட்டுகள் அடங்கும்.',
+    diaspora: 'OCI அட்டை வைத்திருப்பவர்களுக்கு இந்தியக் கட்டணம். சொந்த ஊர் பயணத்தையும் சேர்க்கலாம்.'
+  }[state.who]);
   $('#pk-cur-f').hidden = state.who === 'india';
   $('#pk-oci-f').hidden = state.who !== 'diaspora';
   $('#pk-people-f').hidden = state.mode === 'group';
@@ -123,7 +128,7 @@ function render() {
   if (state.len === 'roots' && state.who !== 'diaspora') { state.len = 'all'; $('#pk-len input[value="all"]').checked = true; }
   const shown = list.filter((p) => state.len === 'all' || (state.len === 'roots' ? p.diaspora : !p.diaspora && String(p.days) === state.len));
   const out = [
-    el('p', { class: 'pk-count' }, `${shown.length} ${shown.length === 1 ? 'package' : 'packages'}${state.len === 'all' && shown.length > 1 ? ', shortest first' : ''}`),
+    el('p', { class: 'pk-count' }, t(`${shown.length} ${shown.length === 1 ? 'package' : 'packages'}${state.len === 'all' && shown.length > 1 ? ', shortest first' : ''}`, `${shown.length} பயணத் தொகுப்புகள்`)),
     el('div', { class: 'pk-grid' }, ...shown.map(card))
   ];
   $('#pk-list').replaceChildren(...out);
@@ -202,10 +207,10 @@ function renderResults() {
   $('#pb-results').replaceChildren(...shown.map((p) => el('li', {},
     el('span', { class: 'pb-name' }, el('b', {}, p.name), el('small', {}, `${TYPE_LABEL[p.type] || 'Place'} · ${areaName(p)}`)),
     chosen.has(p.id)
-      ? el('button', { class: 'btn btn--sm btn--ghost', type: 'button', 'data-del': p.id, 'aria-label': `Remove ${p.name}` }, 'Added ✓')
-      : el('button', { class: 'btn btn--sm', type: 'button', 'data-add': p.id, disabled: full ? '' : null, 'aria-label': `Add ${p.name}` }, 'Add'))),
+      ? el('button', { class: 'btn btn--sm btn--ghost', type: 'button', 'data-del': p.id, 'aria-label': t(`Added ✓ · Remove ${p.name}`, `சேர்த்தது ✓ · நீக்கு ${p.name}`) }, t('Added ✓', 'சேர்த்தது ✓'))
+      : el('button', { class: 'btn btn--sm', type: 'button', 'data-add': p.id, disabled: full ? '' : null, 'aria-label': t(`Add ${p.name}`,`சேர் ${p.name}`) }, t('Add', 'சேர்')))),
   hits.length > shown.length ? el('li', { class: 'pb-more' }, `${hits.length - shown.length} more. Type a name or pick an area to narrow the list.`) : '',
-  !hits.length ? el('li', { class: 'pb-more' }, 'No place matches. Try a town name, or “temple”.') : '');
+  !hits.length ? el('li', { class: 'pb-more' }, t('No place matches. Try a town name, or “temple”.', 'இடம் கிடைக்கவில்லை. ஊர் பெயரை முயற்சிக்கவும்.')) : '');
 }
 
 function renderBuild() {
@@ -254,6 +259,7 @@ function renderBuild() {
     el('div', { class: 'pb-detail' },
       el('div', {},
         el('h3', {}, 'Day by day'),
+        timelineButton('Trip builder',plan.days.map(d=>({title:dayTitle(d),detail:d.stops.map(s=>s.place.name).join(' · ')}))),
         el('p', { class: 'note' }, `Pickup at ${gw(plan.start)}. Drop at ${gw(plan.end)}${plan.end.id === plan.start.id ? '' : ', the nearest to your last stop, so you do not drive back'}.`),
         el('ol', { class: 'pk-plan pb-plan' }, ...plan.days.map((d, i) => el('li', {},
           el('b', {}, `Day ${i + 1}. ${dayTitle(d)}`),
@@ -313,12 +319,17 @@ async function init() {
   const [data, places] = await Promise.all([fetch(DATA_URL).then((r) => r.json()), fetch(PLACES_URL).then((r) => r.json())]);
   A = data.assumptions; PKGS = data.packages;
   NAMES = new Map(places.places.map((p) => [p.id, p.name]));
+  const route = new URLSearchParams(location.search).get('stops');
   initBuild(places);
+  if (route) {
+    route.split(',').slice(0, MAX_PICKS).forEach(addPick);
+    renderBuild();
+  }
 
   $('#pk-cur').replaceChildren(...Object.entries(CURRENCIES).map(([code, c]) => el('option', { value: code }, `${code} · ${c.name}`)));
   $('#pk-cur').value = state.cur;
   const now = new Date();
-  $('#fly-month').replaceChildren(el('option', { value: '' }, 'Any month'), ...Array.from({ length: 12 }, (_, i) => {
+  $('#fly-month').replaceChildren(el('option', { value: '' }, t('Any month', 'எந்த மாதமும்')), ...Array.from({ length: 12 }, (_, i) => {
     const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
     const label = d.toLocaleString('en', { month: 'long', year: 'numeric' });
     return el('option', { value: label }, label);
@@ -347,6 +358,6 @@ async function init() {
 }
 
 init().catch((err) => {
-  $('#pk-list').replaceChildren(el('p', { class: 'note' }, 'The packages could not load. Please refresh the page.'));
+  $('#pk-list').replaceChildren(el('p', { class: 'note' }, t('The packages could not load. Please refresh the page.', 'தொகுப்புகளை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.')));
   console.error(err);
 });

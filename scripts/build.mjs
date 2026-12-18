@@ -4,7 +4,8 @@
 //  - home page with server-rendered directory and postcards (works without JS)
 //  - sitemap.xml, robots.txt, security headers for Netlify / Cloudflare Pages / Vercel
 //  - .preview/ variant for single-page hosts (Claude artifact preview); never deployed
-// Zero dependencies: Node 18+.
+// Requires Node 22+ and the locked build dependencies.
+import { transform } from 'esbuild';
 
 import { readFile, writeFile, mkdir, rm, cp, readdir, rename } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -58,7 +59,7 @@ const hhmm = (x) => { x = ((x % 24) + 24) % 24; const h = Math.floor(x); const m
 const placeUrl = (p) => `${SITE}/places/${p.id}.html`;
 const absImage = (p) => p.image.local ? `${SITE}/${p.image.local}` : commonsImage(p.image.file, 1600);
 const isCommons = (img) => !img.local || credits[img.file];
-const hero = { file: 'Aerial view of Madurai Meenakshi amman temple.jpg', alt: 'Aerial view of the Meenakshi Amman Temple and its gopurams rising over Madurai' };
+const hero = { file: 'Temple atop the Dindigul Fort.jpg', alt: 'Stone temple at the summit of Dindigul Rock Fort' };
 
 function imageCredit(file) {
   const c = credits[file];
@@ -72,7 +73,7 @@ const CSP = [
   "style-src 'self'",
   "img-src 'self' data: https://tile.openstreetmap.org",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://rlyjyditckruurnqhnwo.supabase.co wss://rlyjyditckruurnqhnwo.supabase.co",
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -113,32 +114,34 @@ function head({ title, description, path, base, image, imageAlt, type = 'website
 <link rel="preload" href="${base}assets/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/noto-serif-tamil-tamil-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/css/main.css">
+<link rel="stylesheet" href="${base}assets/css/heritage.css">
 ${extra}`;
 }
 
-// The menu: "Find your roots" on its own, then three groups. Each link is [href, English, Tamil, one-line hint].
+// The menu: "Find your roots" on its own, then three groups. Each link is [href, English, Tamil, English hint, Tamil hint].
 const NAV_GROUPS = [
-  ['Plan a trip', 'பயணம் திட்டமிட', [
-    ['packages.html', 'Trip packages', 'பயணத் தொகுப்புகள்', '1 to 7 days, priced per person'],
-    ['extend.html#ttdc-tours', 'Official TTDC tours', 'அரசுச் சுற்றுலாக்கள் (TTDC)', 'Government tours, booked on ttdcbooking.com'],
-    ['extend.html', 'Stay longer', 'இன்னும் ஒரு நாள்', 'One more day near your temple'],
-    ['districts.html', 'Districts', 'மாவட்டங்கள்', 'Every city we cover']]],
+  ['Tours & trips', 'சுற்றுலாக்கள்', [
+    ['packages.html', 'Trip packages', 'பயணத் தொகுப்புகள்', '1 to 7 days, priced per person', 'ஒருவருக்கான கட்டணம், 1 முதல் 7 நாட்கள்'],
+    ['extend.html#my-journey', 'My Journey', 'என் பயணம்', 'Timeline and cultural passport', 'பயணமும் பண்பாட்டுக் கடவுச்சீட்டும்'],
+    ['extend.html#ttdc-tours', 'Official TTDC tours', 'அரசுச் சுற்றுலாக்கள் (TTDC)', 'Government tours, booked on ttdcbooking.com', 'அரசுச் சுற்றுலாவை முன்பதிவு செய்யுங்கள்'],
+    ['extend.html', 'Stay longer', 'இன்னும் ஒரு நாள்', 'One more day near your temple', 'கோயிலுக்கு அருகே இன்னொரு நாள்'],
+    ['districts.html', 'Districts', 'மாவட்டங்கள்', 'Every city we cover', 'அனைத்து மாவட்டங்களும்']]],
   ['Explore', 'சுற்றிப் பார்க்க', [
-    ['index.html#explore', 'Map', 'வரைபடம்', "What's open, and exactly where"],
-    ['index.html#clock', '24 hours', '24 மணி நேரம்', 'What to do at any hour'],
-    ['index.html#festivals', 'Festivals', 'திருவிழாக்கள்', 'In every season'],
-    ['index.html#live', 'Live wait', 'காத்திருப்பு', 'Temple queue times now']]],
-  ['On the ground', 'பயணத்தின்போது', [
-    ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்', 'A local friend in your village'],
-    ['aatruppadai.html', 'Aatruppadai', 'ஆற்றுப்படை', 'Ask the way: food, hours, routes'],
-    ['index.html#cabs', 'Cabs', 'வாடகை வண்டி', 'Fair fares and trusted drivers'],
-    ['health.html', 'Health &amp; safety', 'உடல்நலம் &amp; பாதுகாப்பு', 'Hospitals and emergency numbers']]]
+    ['index.html#explore', 'Map', 'வரைபடம்', "What's open, and exactly where", 'திறந்திருக்கும் இடங்கள்'],
+    ['index.html#clock', '24 hours', '24 மணி நேரம்', 'What to do at any hour', 'நேரத்திற்கேற்ற இடங்கள்'],
+    ['index.html#festivals', 'Festivals', 'திருவிழாக்கள்', 'In every season', 'ஒவ்வொரு பருவத்திலும்'],
+    ['index.html#live', 'Live wait', 'காத்திருப்பு', 'Temple queue times now', 'கோயில் வரிசை நேர மதிப்பீடு']]],
+  ['Local guide', 'பயணத்தின்போது', [
+    ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்', 'A local friend in your village', 'உங்கள் ஊரில் ஒரு நண்பர்'],
+    ['aatruppadai.html', 'Aatruppadai', 'ஆற்றுப்படை', 'Ask the way: food, hours, routes', 'உணவு, நேரம், வழிகள்'],
+    ['index.html#cabs', 'Cabs', 'வாடகை வண்டி', 'Fair fares and trusted drivers', 'வண்டிகளும் கட்டணங்களும்'],
+    ['health.html', 'Health &amp; safety', 'உடல்நலம் &amp; பாதுகாப்பு', 'Hospitals and emergency numbers', 'மருத்துவமனைகள், அவசர எண்கள்']]]
 ];
 const PARTNERS = [['join.html', 'List your place', 'இடத்தைச் சேர்க்க'], ['dept.html', 'For the department', 'துறைக்கு'], ['index.html#how', 'How it works', 'இது எப்படி வேலை செய்கிறது']];
-const navLinks = (base, links) => links.map(([href, label, ta, hint]) => `<a href="${base}${href}"><b data-ta="${ta}">${label}</b><span>${esc(hint)}</span></a>`).join('');
+const navLinks = (base, links) => links.map(([href, label, ta, hint, taHint]) => `<a href="${base}${href}"><b data-ta="${ta}">${label}</b><span data-ta="${esc(taHint)}">${esc(hint)}</span></a>`).join('');
 const header = (base) => `<header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${base}index.html" aria-label="${esc(config.name)} home"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots<small>of Tamil Nadu</small></span></a>
+    <a class="brand" href="${base}index.html"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots <small>of Tamil Nadu</small></span></a>
     <nav class="nav" aria-label="Primary">
       <a class="nav-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find your roots</a>
       ${NAV_GROUPS.map(([label, ta, links]) => `<details class="nav-group">
@@ -149,7 +152,7 @@ const header = (base) => `<header class="site-header">
     </nav>
     <button class="lang-btn" id="lang-btn" type="button" hidden></button>
     <details class="nav-menu">
-      <summary aria-label="Open menu"><span class="nav-burger" aria-hidden="true"></span><span data-ta="பட்டியல்">Menu</span></summary>
+      <summary aria-label="Menu"><span class="nav-burger" aria-hidden="true"></span><span data-ta="பட்டியல்">Menu</span></summary>
       <nav class="nav-drop" aria-label="Menu">
         <a class="nav-drop-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find your roots</a>
         ${NAV_GROUPS.map(([label, ta, links]) => `<p class="nav-drop-h" data-ta="${ta}">${label}</p>${navLinks(base, links)}`).join('\n        ')}
@@ -159,6 +162,9 @@ const header = (base) => `<header class="site-header">
       </nav>
     </details>
   </div>
+  <nav class="quick-nav" aria-label="Shortcuts">
+    ${[['index.html','home','Home','முகப்பு'],['index.html#explore','pin','Map','வரைபடம்'],['roots.html','temple','Roots','வேர்கள்'],['packages.html','route','Trips','பயணம்'],['aatruppadai.html','mic','Guide','வழிகாட்டி']].map(([href,id,en,ta]) => `<a href="${base}${href}">${iconSvg(base,id)}<span data-ta="${ta}">${en}</span></a>`).join('')}
+  </nav>
   <script type="module" src="${base}assets/js/nav.js"></script>
 </header>`;
 
@@ -166,7 +172,7 @@ function footer(base) {
   return `<footer class="site-footer">
   <div class="wrap">
     <div class="footer-note">
-      <a class="brand" href="${base}index.html"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots<small>of Tamil Nadu</small></span></a>
+      <a class="brand" href="${base}index.html"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots <small>of Tamil Nadu</small></span></a>
       <p>Bringing the Tamil world home: homecoming trips, heritage and food for every Tamil family. Madurai first, every district next. Built for the Tamil Nadu Tourism Innovation Challenge 2026.</p>
       <p>Opening hours come from public listings and shop signboards (last checked ${esc(config.dataCheckedOn)}). Hosts confirm their own details before launch; always check before you travel.</p>
       <p>No cookies, no ads, no trackers. "Near me" uses your location only on your device.</p>
@@ -691,7 +697,7 @@ async function renderHome(base, path) {
       title: 'Roots of Tamil Nadu · Come home to your village, temple and food',
       description: `Live opening hours and real locations for ${places.length} temples, heritage sites, eateries and stays in Madurai — from 4 am halwa to 1 am parotta.`,
       path, base, imageAlt: 'Roots of Tamil Nadu: Madurai Never Sleeps',
-      extra: [`<link rel="preload" as="image" href="${esc(base + credits[hero.file].local)}" imagesrcset="${esc(base + credits[hero.file].thumb)} 480w, ${esc(base + credits[hero.file].local)} 1200w" imagesizes="100vw">`, ...homeSchema().map(jsonld)].join('\n')
+      extra: [`<link rel="preload" as="image" href="${esc(base + credits[hero.file].local)}" imagesrcset="${esc(base + credits[hero.file].thumb)} 480w, ${esc(base + credits[hero.file].local)} 1200w" imagesizes="(max-width: 720px) 100vw, 74vw">`, ...homeSchema().map(jsonld)].join('\n')
     }),
     header: header(base),
     footer: footer(base),
@@ -837,7 +843,17 @@ async function build() {
   await rm(DIST, { recursive: true, force: true });
   await mkdir(join(DIST, 'places'), { recursive: true });
   await cp(join(SRC, 'assets'), join(DIST, 'assets'), { recursive: true });
+  await cp(join(ROOT, 'node_modules/@supabase/supabase-js/dist/umd/supabase.js'), join(DIST, 'assets/js/vendor/supabase.js'));
+  await cp(join(ROOT, 'node_modules/@supabase/supabase-js/LICENSE'), join(DIST, 'assets/js/vendor/LICENSE-supabase.txt'));
   await cp(join(SRC, 'data'), join(DIST, 'data'), { recursive: true });
+  // Keep the full catalogue for cross-city search. The map needs only its active city.
+  await mkdir(join(DIST, 'data/cities'), { recursive: true });
+  for (const id of ['madurai', ...cities.map(c => c.id)]) {
+    const local = allPlaces.filter(p => (p.city || 'madurai') === id);
+    await writeFile(join(DIST, 'data/cities', id + '.json'), JSON.stringify({
+      cities, moments: data.moments, places: local
+    }));
+  }
   await cp(join(ROOT, 'public'), DIST, { recursive: true });
   if (BASE_PATH) {
     // The 404 page is served at any depth, so it uses root-absolute links; point them at the sub-folder.
@@ -920,10 +936,12 @@ ${footer('')}
   await writeFile(join(DIST, 'districts.html'), districtsPage());
   // Tourism Department dashboard: real coverage per district, written as data for dept.js.
   const nanbarData = JSON.parse(await readFile(join(SRC, 'data/nanbars.json'), 'utf8'));
-  const coverage = [];
+  const coverage = [], villageDirectory = {};
   for (const d of districtData.districts) {
     let villages = 0;
-    try { const v = JSON.parse(await readFile(join(SRC, `data/villages/${d.id}.json`), 'utf8')); villages = Object.values(v.taluks).reduce((n, l) => n + l.length, 0); } catch { /* no directory */ }
+    const v = JSON.parse(await readFile(join(SRC, `data/villages/${d.id}.json`), 'utf8'));
+    villageDirectory[d.id] = v.taluks;
+    villages = Object.values(v.taluks).reduce((n, l) => n + l.length, 0);
     const g = districtGuide.districts[d.id] || {};
     coverage.push({ id: d.id, name: d.name, ta: d.ta, lat: d.lat, lng: d.lng, villages,
       places: allPlaces.filter((p) => districtOf(p) === d.id).length,
@@ -931,6 +949,7 @@ ${footer('')}
       festivals: (g.festivals || []).length,
       nanbars: nanbarData.nanbars.filter((n) => n.district === d.id).length });
   }
+  await writeFile(join(DIST, 'data/village-directory.json'), JSON.stringify(villageDirectory));
   const sum = (k) => coverage.reduce((n, c) => n + c[k], 0);
   await writeFile(join(DIST, 'data', 'coverage.json'), JSON.stringify({ districts: coverage }));
   // Stay longer: check every stop that looks like a place id really is one.
@@ -982,13 +1001,16 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmo
   // Security headers for hosts that read them (Netlify, Cloudflare Pages). vercel.json mirrors these.
   await writeFile(join(DIST, '_headers'), `/*
   Content-Security-Policy: ${CSP}; frame-ancestors 'none'
-  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(self), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+
+/guide-worker.js
+  Cache-Control: no-cache
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
@@ -1023,8 +1045,20 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmo
 
   // Cache busting: JS and CSS live in content-hashed folders, so browsers never mix a new page with old code.
   const hash = createHash('sha256');
+  // Preserve the module structure for import.meta.url and the offline manifest.
+  for (const dir of ['js','js/modules','css']) {
+    const folder=join(DIST,'assets',dir);
+    await Promise.all((await readdir(folder)).filter(f=>/\.(js|css)$/.test(f)).map(async file=>{
+      const path=join(folder,file);
+      const {code}=await transform(await readFile(path,'utf8'),{
+        loader:file.endsWith('.css')?'css':'js',target:'es2022',minify:true,charset:'utf8'
+      });
+      await writeFile(path,code);
+    }));
+  }
+  hash.update(await readFile(join(DIST, 'assets/js/vendor/supabase.js')));
   for (const dir of ['js', 'js/modules', 'css']) {
-    for (const f of (await readdir(join(SRC, 'assets', dir))).sort()) if (/\.(js|css)$/.test(f)) hash.update(await readFile(join(SRC, 'assets', dir, f)));
+    for (const f of (await readdir(join(SRC, 'assets', dir))).sort()) if (/\.(js|css)$/.test(f)) hash.update(await readFile(join(DIST, 'assets', dir, f)));
   }
   const v = hash.digest('hex').slice(0, 10);
   await rename(join(DIST, 'assets/js'), join(DIST, `assets/js-${v}`));
@@ -1037,7 +1071,31 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmo
     await writeFile(f, s.replaceAll('assets/js/', `assets/js-${v}/`).replaceAll('assets/css/', `assets/css-${v}/`));
   }
 
-  const pages = (await readdir(join(DIST, 'places'))).length + 1;
+  // Precache only the public guide and its dependencies, never authenticated responses.
+  const guideFiles = new Set(['aatruppadai.html', 'manifest.webmanifest',
+    'assets/img/brand/logo.svg', 'assets/img/brand/favicon.svg', 'assets/img/icons.svg',
+    'assets/img/aatruppadai.webp', 'assets/img/aatruppadai-768.webp',
+    'data/places.json','data/districts.json','data/guide.json','data/festivals.json',
+    `assets/css-${v}/main.css`,`assets/css-${v}/heritage.css`]);
+  for (const font of await readdir(join(DIST,'assets/fonts'))) {
+    if (font.endsWith('.woff2')) guideFiles.add('assets/fonts/'+font);
+  }
+  async function includeModule(file) {
+    if (guideFiles.has(file)) return;
+    guideFiles.add(file);
+    const source = await readFile(join(SRC,file.replace('js-'+v+'/','js/')),'utf8');
+    for (const [,path] of source.matchAll(/from ['"](\.[^'"]+\.js)['"]/g)) {
+      await includeModule(join(dirname(file),path).replaceAll('\\','/'));
+    }
+  }
+  for (const entry of ['nav','aatruppadai']) await includeModule(`assets/js-${v}/${entry}.js`);
+  const digest = createHash('sha256');
+  for (const file of guideFiles) digest.update(file).update(await readFile(join(DIST,file)));
+  const worker = await readFile(join(SRC,'guide-worker.js'),'utf8');
+  await writeFile(join(DIST,'guide-worker.js'),
+    `const VERSION = '${digest.digest('hex')}';\nconst FILES = ${JSON.stringify([...guideFiles])};\n` + worker);
+
+  const pages = htmlFiles.length - 1;
   console.log(`Built ${pages} pages for ${SITE} → dist/`);
 }
 

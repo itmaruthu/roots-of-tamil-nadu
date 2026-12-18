@@ -63,7 +63,7 @@ function initVoice(ask) {
     mic.addEventListener('click', () => {
       if (listening) { rec.stop(); return; }
       try {
-        speechSynthesis?.cancel();
+        window.speechSynthesis?.cancel();
         rec.start(); listening = true; mic.setAttribute('aria-pressed', 'true');
         micText.textContent = t('Listening… tap to stop', 'கேட்கிறேன்… நிறுத்தத் தொடுங்கள்');
         note.textContent = t('Your browser\'s own speech service turns your voice into text.', 'உங்கள் உலாவியின் குரல் சேவை உங்கள் பேச்சை எழுத்தாக மாற்றுகிறது.');
@@ -124,7 +124,8 @@ function initVerse(data, dist) {
     const title = `An Aatruppadai to ${town.name}`;
     const text = [`${title} · ${town.ta} ஆற்றுப்படை`, '', ...lines.map(([, en, t]) => `${en}: ${t}`), '', `From Roots of Tamil Nadu: ${SITE}`].join('\n');
     const copy = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', on: { click: async (e) => {
-      try { await navigator.clipboard.writeText(text); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available: select the text above'; }
+      const button = e.currentTarget;
+      try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; } catch { button.textContent = 'Copy not available: select the text above'; }
     } } }, 'Copy the text');
     card.replaceChildren(
       el('p', { class: 'eyebrow', lang: 'ta' }, `${town.ta} ஆற்றுப்படை`), el('h3', {}, title),
@@ -172,3 +173,27 @@ init().catch((err) => {
   console.error(err);
   const log = $('#cc-log'); if (log) log.textContent = 'The guide could not load. Please refresh the page.';
 });
+
+// The worker controls just the guide page, never Supabase, forms or dashboards.
+async function enableOfflineGuide() {
+  if (new URLSearchParams(location.search).has('pitch')) return;
+  const note = $('#offline-guide');
+  let cached = false;
+  function update() {
+    note.textContent = !navigator.onLine
+      ? t('Offline · Use typed questions. Links and voice may need a connection.', 'இணையம் இல்லை. கேள்விகளை எழுதுங்கள். குரல் மற்றும் இணைப்புகளுக்கு இணையம் தேவைப்படலாம்.')
+      : cached ? t('Guide ready offline · Plans stay in this tab.', 'இணையமின்றி வழிகாட்டி இயங்கும். திட்டம் இந்தத் தாவலில் இருக்கும்.')
+      : t('Planning on this device. Keep this page open for offline use.', 'இணையமின்றி பயன்படுத்த பக்கத்தைத் திறந்து வைக்கவும்.');
+  }
+  update();
+  addEventListener('online',update);
+  addEventListener('offline',update);
+  if (!('serviceWorker' in navigator)) return;
+  try {
+    await navigator.serviceWorker.register(new URL('../../guide-worker.js',import.meta.url),{scope:SITE});
+    await navigator.serviceWorker.ready;
+    cached = true;
+    update();
+  } catch { /* The current tab retains the loaded catalogue. */ }
+}
+enableOfflineGuide();

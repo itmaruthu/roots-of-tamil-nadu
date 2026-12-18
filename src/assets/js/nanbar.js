@@ -24,7 +24,8 @@ form.addEventListener('submit', (e) => {
   const text = lines.join('\n');
   const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(`Village report: ${f.family}, ${f.village}`)}&body=${encodeURIComponent(text)}`;
   const copy = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', on: { click: async (ev) => {
-    try { await navigator.clipboard.writeText(text); ev.currentTarget.textContent = t('Copied', 'நகலெடுக்கப்பட்டது'); } catch { ev.currentTarget.textContent = t('Copy not available', 'நகலெடுக்க முடியவில்லை'); }
+    const button = ev.currentTarget;
+    try { await navigator.clipboard.writeText(text); button.textContent = t('Copied', 'நகலெடுக்கப்பட்டது'); } catch { button.textContent = t('Copy not available', 'நகலெடுக்க முடியவில்லை'); }
   } } }, t('Copy my request', 'என் கோரிக்கையை நகலெடு'));
   const box = $('#nb-sent');
   box.replaceChildren(
@@ -54,18 +55,7 @@ for (const i of [visits, reports, tasks]) i.addEventListener('input', earn);
 earn();
 
 /* ----- Sample profiles ----- */
-const CHECKS = [['Identity and address checked', 'அடையாளமும் முகவரியும் சரிபார்க்கப்பட்டது'], ['Met in person by the Roots team', 'Roots குழு நேரில் சந்தித்தது'], ['Vouched for by the village panchayat or temple committee', 'ஊராட்சி அல்லது கோயில் குழு உறுதியளித்தது']];
-Promise.all([fetch(NANBAR_URL).then((r) => r.json()), fetch(DIST_URL).then((r) => r.json())]).then(([n, d]) => {
-  $('#nb-profiles').replaceChildren(...n.nanbars.map((p) => {
-    const dist = d.districts.find((x) => x.id === p.district);
-    return el('li', {}, el('article', { class: 'nanbar' },
-      el('div', { class: 'nanbar-top' },
-        el('span', { class: 'nanbar-face', 'aria-hidden': 'true' }, p.name.charAt(0)),
-        el('div', {}, el('h3', {}, p.name, ' ', el('span', { lang: 'ta' }, p.ta)),
-          el('p', { class: 'nanbar-where' }, `${p.village}, ${dist ? dist.name : ''}`), el('p', { class: 'nanbar-work' }, p.work)),
-        el('span', { class: 'nanbar-tag' }, t('Sample', 'மாதிரி'))),
-      el('p', { class: 'nanbar-langs' }, `${t('Speaks', 'பேசும் மொழிகள்:')} ${p.langs.join(', ')}`),
-      el('ul', { class: 'nanbar-knows' }, ...p.knows.map((k) => el('li', {}, k))),
-      el('ul', { class: 'nanbar-checks' }, ...CHECKS.map(([en, ta]) => el('li', {}, t(en, ta))))));
-  }));
-}).catch(() => {});
+import { sampleCard } from './modules/nanbar-card.js';
+Promise.all([fetch(NANBAR_URL).then(r=>r.json()),fetch(DIST_URL).then(r=>r.json())]).then(([n,d])=>{
+  $('#nb-profiles').replaceChildren(...n.nanbars.map(p=>el('li',{},sampleCard(p,d.districts.find(x=>x.id===p.district)))));
+}).catch(()=>{ $('#nb-profiles').textContent=t('Profiles unavailable.','விவரங்கள் கிடைக்கவில்லை.'); });

@@ -13,8 +13,9 @@
 
     <header class="pk-hero page-head">
       <p class="eyebrow" data-ta="பயணத் தொகுப்புகள்">Trip packages · 1 to 7 days</p>
-      <h1 data-ta="தங்குமிடம், உணவு, அழைத்துச் செல்லுதல், ஒரு நம்பகமான துணை — எல்லாம் ஒரே விலையில்">Stay, food, pickup and a trusted companion, in one budget price</h1>
-      <p class="lead" data-ta="ஒவ்வொரு தொகுப்பிலும் அறை, மூன்று வேளை உணவு, ஓட்டுநருடன் வாகனம், நுழைவுச் சீட்டுகள், முழு நேரமும் உங்களுடன் இருக்கும் பயண நண்பர் அடங்கும். விலை எப்படி வந்தது என்பதையும் காட்டுகிறோம்.">Every package includes your room, three meals a day, a cab with driver from pickup to drop, entry tickets, and a Payana Nanbar who stays with you the whole time. We show how each price is worked out, and what TTDC charges for the nearest government tour.</p>
+      <h1 data-ta="உங்கள் பயணத்தை அமைக்கவும்">Plan your Tamil Nadu trip</h1>
+      <p class="lead" data-ta="தங்குமிடம், உணவு, வாகனம், நுழைவுச் சீட்டுகள், பயண நண்பர் உட்பட செலவுகளை ஒப்பிடுங்கள்.">Compare stays, meals, transport, entry tickets and a local companion in one price.</p>
+      <a href="#build" data-ta="உங்கள் இடங்களைத் தேர்ந்தெடுங்கள் →">Build a trip with your own places →</a>
     </header>
 
     <form class="panel pk-form" id="pk-form" aria-label="Who is travelling">
@@ -25,7 +26,7 @@
         <label><input type="radio" name="who" value="diaspora"> <span><b data-ta="புலம்பெயர் தமிழர்">Tamil diaspora</b><small data-ta="வெளிநாட்டில் வாழும் தமிழ்க் குடும்பம்">A Tamil family abroad</small></span></label>
       </fieldset>
       <div class="field"><label for="pk-mode" data-ta="பயண வகை">Travel style</label>
-        <select id="pk-mode"><option value="group" selected>Small group: join others (cheapest)</option><option value="private">Private: just your group</option></select></div>
+        <select id="pk-mode"><option value="group" selected data-ta="சிறு குழு">Small group</option><option value="private" data-ta="தனிப் பயணம்">Private group</option></select></div>
       <div class="field" id="pk-people-f" hidden><label for="pk-people" data-ta="நபர்கள்">People</label>
         <select id="pk-people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div>
       <div class="field" id="pk-cur-f" hidden><label for="pk-cur" data-ta="நாணயம்">Also show in</label><select id="pk-cur"></select></div>
@@ -44,7 +45,7 @@
       <label><input type="radio" name="len" value="roots"> <span data-ta="வேர்ப் பயணம்">Homecoming</span></label>
     </fieldset>
 
-    <section class="pk-list" id="pk-list" aria-live="polite" aria-label="Packages"></section>
+    <section class="pk-list" id="pk-list" aria-live="polite" aria-label="Packages"><p data-ta="தொகுப்புகளை ஏற்றுகிறது…">Loading packages…</p></section>
 
     <section class="pk-build" id="build" aria-labelledby="build-title">
       <div class="section-head">
@@ -56,17 +57,17 @@
         <div class="panel pb-pick">
           <div class="pb-search">
             <div class="field"><label for="pb-q" data-ta="இடத்தைத் தேடுங்கள்">Search places</label><input id="pb-q" type="search" placeholder="Temple, palace, beach, town…" autocomplete="off"></div>
-            <div class="field"><label for="pb-area" data-ta="பகுதி">Area</label><select id="pb-area"><option value="">All of Tamil Nadu</option></select></div>
+            <div class="field"><label for="pb-area" data-ta="பகுதி">Area</label><select id="pb-area"><option value="" data-ta="தமிழ்நாடு முழுவதும்">All of Tamil Nadu</option></select></div>
           </div>
           <ul class="pb-results" id="pb-results" aria-live="polite" aria-label="Matching places"></ul>
         </div>
         <div class="panel pb-chosen">
           <div class="pb-head">
-            <h3 data-ta="உங்கள் இடங்கள்">Your places <span id="pb-count"></span></h3>
+            <h3><span data-ta="உங்கள் இடங்கள்">Your places</span> <span id="pb-count"></span></h3>
             <button class="btn btn--sm btn--ghost" type="button" id="pb-clear" hidden>Clear all</button>
           </div>
           <ul class="pb-chips" id="pb-chips" aria-label="Chosen places"></ul>
-          <div class="field"><label for="pb-start" data-ta="எங்கிருந்து தொடங்குவது">Start from</label><select id="pb-start"><option value="">Nearest airport or station to my places</option></select></div>
+          <div class="field"><label for="pb-start" data-ta="எங்கிருந்து தொடங்குவது">Start from</label><select id="pb-start"><option value="" data-ta="அருகிலுள்ள நிலையம்">Nearest airport or station</option></select></div>
         </div>
       </div>
       <div class="pb-out" id="pb-out" aria-live="polite"></div>
@@ -97,7 +98,7 @@
       <form class="panel pk-flyform" id="pk-fly">
         <div class="field"><label for="fly-from" data-ta="எங்கிருந்து">Flying from</label><input id="fly-from" list="fly-origins" placeholder="Singapore, Dubai, London…" autocomplete="off" required><datalist id="fly-origins"></datalist></div>
         <div class="field"><label for="fly-to" data-ta="உங்கள் தொகுப்பு தொடங்கும் இடம்">Your package starts near</label><select id="fly-to">
-          <option value="MAA">Chennai (MAA)</option><option value="TRZ">Tiruchirappalli (TRZ)</option><option value="IXM">Madurai (IXM)</option><option value="CJB">Coimbatore (CJB)</option><option value="TCR">Thoothukudi (TCR)</option><option value="TRV">Thiruvananthapuram (TRV), for Kanyakumari</option></select></div>
+          <option value="MAA">Chennai (MAA)</option><option value="TRZ">Tiruchirappalli (TRZ)</option><option value="IXM">Madurai (IXM)</option><option value="CJB">Coimbatore (CJB)</option><option value="TCR">Thoothukudi (TCR)</option><option value="TRV">TRV · Thiruvananthapuram</option></select></div>
         <div class="field"><label for="fly-month" data-ta="மாதம்">Month</label><select id="fly-month"></select></div>
         <button class="btn" type="submit" data-ta="கட்டணங்களை ஒப்பிடுக">Compare fares</button>
       </form>

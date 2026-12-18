@@ -4,12 +4,33 @@
   "private": true,
   "description": "Madurai Never Sleeps — a 24-hour guide to Madurai's temples, heritage and food, by Roots of Tamil Nadu.",
   "type": "module",
-  "engines": { "node": ">=18.17" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "start": "npm run build && npm run serve",
-    "images": "node scripts/fetch-images.mjs"
+    "images": "node scripts/fetch-images.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:phase3": "node tests/phase3.cjs",
+    "test:demo": "node tests/demo.cjs",
+    "test:memory": "node tests/memory.cjs",
+    "test:companion": "node tests/companion.cjs",
+    "test:journey": "node tests/journey.cjs",
+    "test:accessibility": "node tests/accessibility.cjs && DARK=1 node tests/accessibility.cjs",
+    "test:webkit": "WEBKIT=1 node tests/browser.cjs",
+    "check:release": "node scripts/check-release.mjs",
+    "release": "npm run validate && npm test && npm run build && npm run check:release"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "^1.66.1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.1"
   }
 }

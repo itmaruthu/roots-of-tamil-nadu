@@ -1,3 +1,4 @@
+import { groupPins, groupLabel, choosePlace } from './mapgroups.js';
 // Street map: Leaflet with OpenStreetMap tiles. No API key, no account.
 // Places sit at their real coordinates as coloured pins; open places are solid, closed ones faded.
 import { el, icon } from './dom.js';
@@ -33,6 +34,8 @@ export async function createStreetMap(stage, onBlocked = () => {}) {
   map.on('mouseout', () => map.scrollWheelZoom.disable());
 
   const layer = L.layerGroup().addTo(map);
+  let redraw = () => {};
+  map.on('zoomend', () => redraw());
   let lastView = '', lastCentre = '';
 
   function fit(view) {
@@ -50,18 +53,25 @@ export async function createStreetMap(stage, onBlocked = () => {}) {
     update({ places, view, selected, isOpen, onSelect, me }) {
       const centre = `${FOCUS.lat},${FOCUS.lng}`;
       if (view !== lastView || centre !== lastCentre) { map.invalidateSize(); fit(view); lastView = view; lastCentre = centre; }
-      layer.clearLayers();
-      for (const p of places) {
-        const on = isOpen(p), sel = p.id === selected;
-        const pin = el('span', { class: `lpin${on ? '' : ' is-closed'}${sel ? ' is-selected' : ''}`, dataset: { group: groupOf(p) } }, icon(p.type));
-        const m = L.marker([p.lat, p.lng], {
-          icon: L.divIcon({ html: pin, className: 'lpin-wrap', iconSize: sel ? [38, 38] : [28, 28], iconAnchor: sel ? [19, 19] : [14, 14] }),
-          title: `${p.name}${on ? '' : ' (closed now)'}`, alt: p.name, keyboard: true, zIndexOffset: sel ? 1000 : on ? 100 : 0, riseOnHover: true
-        });
-        m.on('click', () => onSelect(p.id));
-        m.addTo(layer);
-      }
-      if (me) L.circleMarker([me.lat, me.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).bindTooltip('You are here').addTo(layer);
+      redraw = () => {
+        layer.clearLayers();
+        const points = places.map(p => ({ p, ...map.latLngToContainerPoint([p.lat, p.lng]) }));
+        points.sort((a,b) => Number(b.p.id === selected) - Number(a.p.id === selected));
+        for (const { anchor: { p }, places: neighbours } of groupPins(points)) {
+          const on = isOpen(p), sel = p.id === selected, count = neighbours.length;
+          const pin = count > 1 ? el('span', { class: 'pin-count' }, count)
+            : el('span', { class: `lpin${on ? '' : ' is-closed'}${sel ? ' is-selected' : ''}`, dataset: { group: groupOf(p) } }, icon(p.type));
+          const title = count > 1 ? groupLabel(count) : `${p.name}${on ? '' : ' (closed now)'}`;
+          const marker = L.marker([p.lat, p.lng], {
+            icon: L.divIcon({ html: pin, className: 'lpin-wrap', iconSize: [40, 40] }),
+            title, alt: title, keyboard: true, riseOnHover: true
+          }).addTo(layer);
+          marker.getElement().setAttribute('aria-label', title);
+          marker.on('click', () => choosePlace(neighbours, onSelect));
+        }
+        if (me) L.circleMarker([me.lat, me.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).bindTooltip('You are here').addTo(layer);
+      };
+      redraw();
       const s = places.find((p) => p.id === selected);
       if (s && !map.getBounds().pad(-0.1).contains([s.lat, s.lng])) map.panTo([s.lat, s.lng]);
     }

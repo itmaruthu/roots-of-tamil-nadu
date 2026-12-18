@@ -28,9 +28,26 @@
         <h2 id="ask-title" data-ta="உங்களுக்கு என்ன வேண்டும்?">What do you need?</h2>
         <p class="lead" data-ta="ஒரு தேவையைத் தொடுங்கள் அல்லது உங்கள் கேள்வியை எழுதுங்கள். 'என் அருகில்' உங்கள் இருப்பிடத்தை இந்தக் கருவியில் மட்டுமே பயன்படுத்தும்.">Tap a need or type your own question. "Near me" uses your location only on this device.</p>
       </div>
+      <details class="panel ai-tools" id="personalise">
+        <summary data-ta="ஆற்றுப்படை AI · பயணத்தைத் திட்டமிடுங்கள்">Aatruppadai AI · Plan a personalised trip</summary>
+        <p class="note" data-ta="உங்கள் விருப்பம், தூரம், திறக்கும் நேரம் ஆகியவற்றின் அடிப்படையில் இந்தக் கருவியில் பரிந்துரைக்கப்படும்.">An on-device model ranks places by your interests, distance and listed hours. Or ask below, “Plan two days in Chennai with museums and food”.</p>
+        <form class="join-fields" id="guide-plan">
+          <label class="field"><span data-ta="நகரம்">City</span><select id="guide-city" required></select></label>
+          <label class="field"><span data-ta="முதல் நாள்">Start date</span><input type="date" id="guide-date" required></label>
+          <label class="field"><span data-ta="நாட்கள்">Days</span><select id="guide-length"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label class="field"><span data-ta="விருப்பங்கள்">Interests</span><input id="guide-interest" maxlength="160" placeholder="Temples, weaving, coffee…" data-ta-ph="கோயில், நெசவு, உணவு…"></label>
+          <label class="field"><span data-ta="ஒருவருக்கான மொத்தச் சுற்றுலா வரம்பு (₹)">Outing budget per person · ₹ for all days</span><input id="guide-budget" type="number" min="0" max="10000000" inputmode="numeric" placeholder="Optional" data-ta-ph="விருப்பம்"></label>
+          <label><input type="checkbox" id="guide-easy"> <span data-ta="மெதுவாக · தினமும் இரண்டு இடங்கள் வரை">Easy pace · up to two stops per day</span></label>
+          <button class="btn" data-ta="திட்டம் உருவாக்கு">Build my itinerary</button>
+        </form>
+      </details>
       <div class="aat-ask-grid">
         <div class="aat-needs" id="aat-needs" role="group" aria-label="Common needs"></div>
         <div class="panel concierge">
+          <div class="companion" id="companion" hidden>
+            <strong id="trip-context"></strong>
+            <div class="chips" id="trip-actions"></div>
+          </div>
           <div class="cc-log" id="cc-log" aria-live="polite"></div>
           <div class="chips" id="cc-chips"></div>
           <div class="cc-voice">
@@ -43,7 +60,7 @@
             <input id="cc-input" name="q" type="text" maxlength="200" placeholder="Ask in English or Tamil…" data-ta-ph="தமிழிலோ ஆங்கிலத்திலோ கேளுங்கள்…">
             <button class="btn btn--sm" type="submit" data-ta="கேள்">Ask</button>
           </form>
-          <p class="note" data-ta="பதில்கள் Roots தரவிலிருந்து, உங்கள் உலாவியிலேயே வருகின்றன. Roots-க்குத் தெரியாததை அது தெரியாது என்றே சொல்லும். பதில்கள் இப்போதைக்கு ஆங்கிலத்தில் வரும்.">Answers come from Roots data, in your browser. What Roots does not know yet, it says so. In production it answers on WhatsApp and Telegram.</p>
+          <p class="note" role="status" id="offline-guide" data-ta="இந்தச் சாதனத்தில் வழிகாட்டி இயங்குகிறது.">Planning on this device.</p>
         </div>
       </div>
     </section>

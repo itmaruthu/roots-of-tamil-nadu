@@ -1,0 +1,85 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const base=require('./site.cjs');
+async function run(browser,width,lang){
+  const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+  page.setDefaultTimeout(5500);
+  const errors=[];
+  page.on('pageerror',e=>{errors.push(e.message);console.error(e.message);});
+  await page.addInitScript(lang=>localStorage.setItem('roots-lang',lang),lang);
+  const fits=async (section,name)=>{
+    await page.locator(section).evaluate(e=>e.scrollIntoView());
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflow '+width);
+    if(process.env.PREVIEW_DIR) await page.screenshot({path:process.env.PREVIEW_DIR+'/'+name+width+lang+'.png'});
+  };
+  await page.goto(base+'extend.html?to=madurai&who=state#ext-result');
+  await page.waitForSelector('.ext-add');
+  await page.selectOption('#ext-interest','culture');
+  assert.match(await page.locator('.ext-card h3').first().innerText(),/Chettinad|செட்டிநா/);
+  await page.locator('.ext-add').first().click();
+  await fits('#ext-result','extra');
+  await page.click('#save-days');
+  await page.click('#save-days');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('roots-extensions')).length),1);
+  const days=page.locator('.day-thread li');
+  assert.equal(await days.count(),3);
+  assert.equal(await page.locator('.book-seal').count(),0);
+  await days.last().locator('[aria-pressed]').click();
+  await days.last().locator('button').first().click();
+  await page.reload();
+  await page.waitForSelector('.book-seal');
+  await fits('#passport-heading','passport');
+  assert.equal(await days.nth(1).locator('[aria-pressed]').getAttribute('aria-pressed'),'true');
+  await page.fill('#tour-search','Ooty');
+  assert.equal(await page.locator('.ttdc-list li:visible button').count(),1);
+  await page.fill('#tour-budget','4000');
+  assert.equal(await page.locator('.ttdc-list li:visible button').count(),0);
+  await page.click('#tour-clear');
+  await page.selectOption('#tour-duration','3');
+  const buttons=page.locator('.ttdc-list li:visible button');
+  for(let i=0;i<3;i++) await buttons.nth(i).click();
+  assert(await buttons.nth(3).isDisabled());
+  assert.equal(await page.locator('#tour-output article').count(),3);
+  await fits('#tour-compare','compare');
+  await page.locator('#tour-output .btn').first().click();
+  assert.equal(await days.count(),4);
+  await fits('#my-journey','book');
+  assert.doesNotMatch(await page.innerText('#my-journey'),/undefined|NaN/);
+  if (width===375 && lang==='en') {
+    const [download]=await Promise.all([page.waitForEvent('download'),page.getByText('Save keepsake').click()]);
+    const text=require('node:fs').readFileSync(await download.path(),'utf8');
+    assert.match(text,/Chettinad/);
+    assert.doesNotMatch(text,/Mark visited|undefined/);
+  }
+  await page.goto(base+'extend.html?who=tn&to=madurai&see=madurai#ext-result');
+  await page.locator('.ext-add').first().click();
+  assert.equal(await page.locator('.ext-add[aria-pressed="true"]').count(),1);
+  await page.goto(base+'aatruppadai.html');
+  await page.fill('#cc-input','2 days in Chennai with food');
+  await page.press('#cc-input','Enter');
+  await page.click('.journey-save button');
+  await page.click('.journey-save a');
+  await page.waitForSelector('.day-thread li');
+  assert.equal(await days.count(),6);
+  if(width===375) {
+    await page.goto(base+'roots.html?district=sivaganga&village=PrivateVillage&family=PrivateName&days=2');
+    await page.click('#roots-plan .journey-save button');
+    assert.doesNotMatch(await page.evaluate(()=>localStorage.getItem('roots-travel-book-v1')),/PrivateVillage|PrivateName/);
+    await page.goto(base+'packages.html?stops=meenakshi-amman-temple,famous-jigarthanda#build');
+    await page.click('#pb-out .journey-save button');
+    await page.click('#pb-out .journey-save a');
+    await page.waitForSelector('.day-thread li');
+    assert((await days.count())>8);
+  }
+  await page.goto(base+'dept.html#day-impact');
+  await page.waitForFunction(()=>document.querySelector('#impact-result').textContent.includes('2,00,00,000'));
+  await page.fill('#impact-rate','0');
+  assert.match(await page.innerText('#impact-result'),/₹0/);
+  await page.fill('#impact-rate','101');
+  assert.doesNotMatch(await page.innerText('#impact-result'),/₹/);
+  await fits('#day-impact','impact');
+  assert.deepEqual(errors,[]);
+  await page.close();
+  console.log('Journey passed',width,lang);
+}
+(async()=>{const b=await chromium.launch();try{for(const w of [320,375,768,1440])for(const lang of ['en','ta'])await run(b,w,lang);}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

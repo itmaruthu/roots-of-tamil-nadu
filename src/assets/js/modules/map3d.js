@@ -1,3 +1,4 @@
+import { groupPins, groupLabel, choosePlace } from './mapgroups.js';
 // The Explore map in real 3D (WebGL, three.js). Places stand at their real coordinates on a ground plane
 // measured in kilometres. Temples are modelled as gopurams; the sun and moon follow the 24-hour clock.
 // Markers and names are HTML laid over the canvas, so they stay focusable and readable by screen readers.
@@ -187,6 +188,18 @@ export function createMap3d(stage, before) {
       it.sx = (v3.x + 1) / 2 * w; it.sy = (1 - v3.y) / 2 * h; it.depth = v3.z;
       it.on = v3.z < 1 && it.sx > -20 && it.sx < w + 20 && it.sy > -20 && it.sy < h + 20;
     }
+    const points = list.filter(it => it.on).sort((a,b) => b.sel - a.sel || a.depth - b.depth)
+      .map(it => ({ it, p: it.p, x: it.sx, y: it.sy }));
+    for (const it of list) it.on = false;
+    for (const { anchor: { it }, places } of groupPins(points)) {
+      it.on = true;
+      it.neighbours = places;
+      const grouped = places.length > 1;
+      it.chip.classList.toggle('pin-count', grouped);
+      it.chip.setAttribute('aria-label', grouped ? groupLabel(places.length) : it.label);
+      if (grouped) it.chip.dataset.count = places.length;
+      else delete it.chip.dataset.count;
+    }
     list.sort((a, b) => b.depth - a.depth);
     list.forEach((it, i) => {
       it.chip.hidden = !it.on;
@@ -225,7 +238,7 @@ export function createMap3d(stage, before) {
     markers.add(group);
     const kind = TYPES[p.type].group;
     const chip = el('button', { type: 'button', class: `chip3d marker--${kind}${p.type === 'temple' ? ' chip3d--temple' : ''}${STAR.has(p.id) ? ' is-star' : ''}`,
-      on: { click: () => onSelect(p.id) } }, p.type === 'temple' ? '' : icon(p.type));
+      on: { click: () => choosePlace(items.get(p.id).neighbours, onSelect) } }, p.type === 'temple' ? '' : icon(p.type));
     tags.append(chip);
     return { p, group, chip, tag: null, top, parts, kind };
   }
@@ -344,7 +357,7 @@ export function createMap3d(stage, before) {
         it.group.visible = !(viewKey === 'old' && p.id === 'meenakshi-amman-temple');
         for (const m of it.parts) m.material = m.userData.stem ? (open ? mat.stemOpen : mat.stemShut) : mat[open ? 'open' : 'shut'][m.userData.role];
         it.chip.className = `chip3d marker--${it.kind}${p.type === 'temple' ? ' chip3d--temple' : ''}${star ? ' is-star' : ''}${open ? ' is-open' : ''}${sel ? ' is-selected' : ''}`;
-        it.chip.setAttribute('aria-label', `${p.name}, ${open ? 'open' : 'closed'}`);
+        it.label = `${p.name}, ${open ? 'open' : 'closed'}`;
         it.chip.setAttribute('aria-pressed', String(sel));
         const name = viewKey === 'trips' ? (p.trip ? p.short || p.name : p.id === CITY_LABEL.id ? CITY_LABEL.name : null) : LANDMARKS[p.id];
         const text = sel ? (name || p.short || p.name) : name;

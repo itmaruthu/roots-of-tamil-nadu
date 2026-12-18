@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roots of Tamil Nadu · Offline walkthrough</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#211410;color:#fff5df;font:16px/1.4 system-ui;display:flex;flex-direction:column;height:100dvh}
+img{min-height:0;flex:1;width:100%;object-fit:contain}
+footer{border-top:3px solid #dbb365;display:flex;align-items:center;gap:12px;padding:14px 3%;background:#40171a}
+section{flex:1}strong{display:block;color:#ffd789;font: bold 21px Georgia}button{font:inherit;background:#fff3da;border:none;border-radius:8px;padding:12px 20px;color:#451918;cursor:pointer}
+button:disabled{opacity:.5}small{letter-spacing:.1em;color:#ffdfaa}
+@media(max-width:750px){footer{flex-wrap:wrap}section{flex-basis:100%}}
+</style>
+<img alt="Roots of Tamil Nadu walkthrough">
+<footer><small>OFFLINE REPLAY</small><section aria-live="polite"><strong></strong><span></span></section>
+<button id="back">Back</button><button id="next">Next →</button></footer>
+<script>
+const slides = /*slides*/;
+let i = 0;
+function show(n){
+  i = Math.max(n,0)%slides.length;
+  const s = slides[i];
+  document.querySelector('img').src='data:image/jpeg;base64,'+s.image;
+  document.querySelector('strong').textContent=s.label;
+  document.querySelector('span').textContent=s.cue;
+  back.disabled=i===0;
+  next.textContent=i===slides.length-1?'Restart':'Next →';
+}
+back.onclick=()=>show(i-1);
+next.onclick=()=>show(i+1);
+document.onkeydown=e=>{
+  if(e.key==='ArrowRight')show(i+1);
+  if(e.key==='ArrowLeft')show(i-1);
+  if(/^[1-9]$/.test(e.key))show(Number(e.key)-1);
+};
+show(0);
+</script></html>

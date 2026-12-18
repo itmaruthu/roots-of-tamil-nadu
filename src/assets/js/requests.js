@@ -1,0 +1,248 @@
+// Only the publishable key ships to browsers. Database policies enforce permissions.
+import { $, el, t } from './modules/dom.js';
+
+import {hostDesk} from './modules/host-desk.js';
+import {renderDemand} from './modules/demand.js';
+import {listenTamil} from './modules/nanbar-card.js';
+
+const db = window.supabase.createClient('https://rlyjyditckruurnqhnwo.supabase.co', 'sb_publishable_bBkwk4MQCcLgatBvnOfoSA_YCXxQUY0', {
+  auth: { detectSessionInUrl: false }
+});
+const panel = $('#live-requests'), mode = panel.dataset.page;
+const account = $('#account'), data = $('#request-data'), sync = $('#sync-state');
+const notice = el('p', { role: 'status', class: 'note', hidden: true });
+account.after(notice);
+const districts = fetch(new URL('../../data/districts.json', import.meta.url))
+  .then(r => r.json()).then(d => d.districts).catch(() => []);
+let user, version = 0, subscribed = false, busy = false;
+const note = text => el('p', { class: 'note' }, text);
+function message(text) {
+  notice.textContent = text;
+  notice.hidden = !text;
+}
+function button(label, action, secondary = false) {
+  return el('button', { type: 'button', class: secondary ? 'btn btn--ghost' : 'btn',
+    on: { click: e => run(e.currentTarget, action) } }, label);
+}
+async function run(control, action) {
+  if (busy) return;
+  busy = true;
+  control.disabled = true;
+  message('');
+  try { await action(); }
+  catch (err) {
+    message(err.code === '23505' ? t('A matching request is already pending.', 'இந்தக் கோரிக்கை ஏற்கனவே உள்ளது.')
+      : err.code === 'invalid_credentials' ? t('Check your email and password.', 'மின்னஞ்சல், கடவுச்சொல்லைச் சரிபார்க்கவும்.')
+      : err.code === 'email_not_confirmed' ? t('Confirm your email before signing in.', 'மின்னஞ்சலை உறுதிப்படுத்தவும்.')
+      : t('Could not complete this action. Check your connection and try again.', 'இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'));
+  } finally { busy = false; control.disabled = false; }
+}
+function renderAccount() {
+  account.replaceChildren();
+  if (mode === 'dept') return;
+  if (user) {
+    account.append(el('div', { class: 'row-between' }, el('span', {}, user.email),
+      button(t('Sign out', 'வெளியேறு'), async () => {
+        const { error } = await db.auth.signOut({ scope: 'local' });
+        if (error) throw error;
+      }, true)));
+    return;
+  }
+  const email = el('input', { type: 'email', required: true, autocomplete: 'email' });
+  const password = el('input', { type: 'password', required: true, minlength: 8, autocomplete: 'current-password' });
+  const signin = el('button', { type: 'submit', class: 'btn' }, t('Sign in', 'உள்நுழை'));
+  const signup = el('button', { type: 'submit', class: 'btn btn--ghost' }, t('Create account', 'கணக்கை உருவாக்கு'));
+  const form = el('form', { class: 'request-auth' },
+    el('label', { class: 'field' }, t('Email','மின்னஞ்சல்'), email),
+    el('label', { class: 'field' }, t('Password · 8+ characters','கடவுச்சொல் · 8+ எழுத்துகள்'), password),
+    signin, signup);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const create = e.submitter === signup;
+    run(e.submitter || signin, async () => {
+      const credentials = { email: email.value.trim(), password: password.value };
+      const result = await (create ? db.auth.signUp({ ...credentials, options: { emailRedirectTo: location.origin + location.pathname } })
+        : db.auth.signInWithPassword(credentials));
+      password.value = '';
+      if (result.error) throw result.error;
+      if (!result.data.session) message(t('Check your inbox to confirm your email, then return here to sign in.', 'மின்னஞ்சலை உறுதிசெய்த பின் இங்கு உள்நுழையவும்.'));
+    });
+  });
+  account.append(form);
+}
+
+const management=el('div',{id:'host-management'});
+data.before(management);
+let desk, tab='pending', lastRows;
+function showDesk(host,name) {
+  if (desk) { desk.update(host); return; }
+  const update=values=>db.from('roots_hosts').update(values).eq('user_id',host.user_id);
+  desk=hostDesk({host,name,
+    saveProfile:(submit,values)=>run(submit,async()=>{
+      const {error}=await update(values).select().single();
+      if(error) throw error;
+      if (!desk || user?.id!==host.user_id) return;
+      desk.editor.open=false;
+      message(t('Profile saved.','விவரம் சேமிக்கப்பட்டது.'));
+      await refresh();
+    }),
+    toggle:row=>button(row.available?t('இடைநிறுத்து · Pause requests','கோரிக்கைகளை இடைநிறுத்து'):
+      t('தொடங்கு · Resume requests','கோரிக்கைகளை மீண்டும் தொடங்கு'),
+      ()=>save(update({available:!row.available}).eq('available',row.available),
+        row.available?t('New requests paused.','புதிய கோரிக்கைகள் நிறுத்தப்பட்டன.'):t('Available for requests.','கோரிக்கைகள் தொடங்கின.')),true)
+  });
+  management.replaceChildren(desk.heading,desk.editor);
+}
+function renderInbox(name,rows,host) {
+  const signature=JSON.stringify([host?.available,rows,tab]);
+  if (mode==='nanbar' && lastRows===signature && data.querySelector('.inbox-tabs')) return;
+  if (host) {
+    lastRows=signature;
+    const tabs=el('div',{class:'inbox-tabs'});
+    for (const [id,label] of [['pending',t('புதியவை · New','புதியவை')],['accepted',t('ஏற்றவை · Accepted','ஏற்றவை')]]) {
+      const group=rows.filter(r=>Boolean(r.host_id)===(id==='accepted'));
+      tabs.append(el('button',{type:'button',class:'chip','data-tab':id,'aria-pressed':String(id===tab),
+        on:{click:()=>{tab=id;renderInbox(name,rows,host);data.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});}}},label+' · '+group.length));
+    }
+    data.replaceChildren(tabs);
+    rows=rows.filter(r=>Boolean(r.host_id)===(tab==='accepted'));
+    if (!host.available && tab==='pending') {
+      data.append(note(t('Paused. Accepted visits remain in your inbox.','இடைநிறுத்தப்பட்டது. ஏற்ற பயணங்கள் தொடரும்.')));
+      return;
+    }
+  }
+  const list=el('ul',{class:'request-list'});
+  for (const r of rows) {
+    const title=r.village || name(r.district);
+    const summary=[name(r.district),t(r.days+' days',r.days+' நாட்கள்'),new Date(r.created_at).toLocaleDateString('en-IN')].join(' · ');
+    const card=el('li',{'data-request':r.id},el('div',{},el('b',{},title),note(summary)));
+    if (r.host_id) {
+      card.append(el('strong',{class:'visit-state'},t('Accepted','ஏற்கப்பட்டது')+(r.accepted_at?' · '+new Date(r.accepted_at).toLocaleDateString('en-IN'):'')));
+      if (!host && r.host_card) card.append(el('div',{class:'host-preview'},
+        el('b',{},r.host_card.name||t('Ooru Nanbar','ஊர் நண்பர்')),el('small',{},r.host_card.languages),el('p',{},r.host_card.introduction)));
+    } else if (!host) card.append(el('strong',{},t('Pending','காத்திருப்பு')));
+    else {
+      const confirm=el('details',{class:'claim'});
+      confirm.append(el('summary',{},t('ஏற்கவும் · Accept','ஏற்கவும்')),
+        note(t('Share your displayed profile with this traveller and accept this visit?','உங்கள் விவரங்களைப் பகிர்ந்து பயணத்தை ஏற்கிறீர்களா?')),
+        button(t('உறுதிசெய் · Confirm','உறுதிசெய்'),async()=>{
+          const {data:claim,error}=await db.from('roots_requests').update({host_id:user.id}).eq('id',r.id).is('host_id',null).select('id').maybeSingle();
+          if(error) throw error;
+          if(claim) tab='accepted';
+          message(claim?t('Request accepted.','கோரிக்கை ஏற்கப்பட்டது.'):t('Request no longer available.','இந்தக் கோரிக்கை இனி கிடைக்காது.'));
+          await refresh();
+        }));
+      card.append(listenTamil(title+' · '+r.days+' நாட்கள்'),confirm);
+    }
+    list.append(card);
+  }
+  data.append(rows.length?list:note(t('No requests here yet.','கோரிக்கைகள் இல்லை.')));
+}
+
+async function save(query, success) {
+  const { data: row, error } = await query.select().maybeSingle();
+  if (error) throw error;
+  if (row && mode === 'roots') delete panel.plan;
+  message(row ? success : t('This request is no longer available.', 'இந்தக் கோரிக்கை இனி கிடைக்காது.'));
+  await refresh();
+}
+
+function renderTraveller(name, rows) {
+  const draft = panel.plan;
+  if (!draft) {
+    data.append(el('a', { href: '#roots-form' }, t('Plan a homecoming to request a host →', 'முதலில் பயணத்தைத் திட்டமிடுங்கள் →')));
+    return;
+  }
+  if (rows.some(r => !r.host_id && r.district === draft.district && r.village.trim().toLowerCase() === draft.village.trim().toLowerCase())) {
+    data.append(note(t('You already have a pending request for this destination.', 'இங்கு உங்கள் கோரிக்கை ஏற்கனவே உள்ளது.')));
+    return;
+  }
+  data.append(note(t('Approved hosts in this district can see the village and trip length. Your family name, temple and email stay private.',
+    'அங்கீகரிக்கப்பட்ட ஊர் நண்பர்களுக்கு ஊரும் பயண நாட்களும் தெரியும்.')),
+    el('b', {}, [name(draft.district), draft.village, t(`${draft.days} days`, `${draft.days} நாட்கள்`)].filter(Boolean).join(' · ')),
+    button(t('Send to district hosts', 'கோரிக்கையை அனுப்பு'), () => save(db.from('roots_requests').insert(draft),
+      t('Request sent.', 'கோரிக்கை அனுப்பப்பட்டது.'))));
+}
+
+async function refresh() {
+  const seq = ++version;
+  if (mode !== 'dept' && !user) {
+    sync.textContent = mode === 'roots' ? t('Sign in to request a host or track your trips. Planning is available without an account.', 'கோரிக்கைகளைப் பார்க்க உள்நுழையுங்கள்.')
+      : t('Sign in to apply or manage district requests.', 'ஊர் நண்பராக உள்நுழையுங்கள்.');
+    return;
+  }
+  try {
+    const places = await districts;
+    if (seq !== version) return;
+    const name = id => {
+      const d = places.find(x => x.id === id);
+      return d ? t(d.name, d.ta) : id;
+    };
+    let query = db.from('roots_requests').select().order('created_at', { ascending: false });
+    let host;
+    if (mode === 'nanbar') {
+      host = (await db.from('roots_hosts').select().maybeSingle().throwOnError()).data;
+      if (seq !== version) return;
+      query = query.neq('traveller_id', user.id);
+    } else if (mode === 'roots') query = query.eq('traveller_id', user.id);
+    else query = db.from('roots_demand').select().order('district');
+    const rows = host || mode !== 'nanbar' ? (await query.throwOnError()).data : [];
+    if (seq !== version) return;
+    sync.textContent = subscribed ? t('Live updates connected', 'நேரடி இணைப்பு') : t('Checking for updates every 30 seconds', '30 விநாடிக்கு ஒருமுறை புதுப்பிக்கப்படும்');
+    if (mode==='dept') return renderDemand(data,rows,name);
+    if (mode==='nanbar') {
+      if (host) {
+        showDesk(host,name(host.district));
+        if (host.approved) return renderInbox(name,rows,host);
+      } else {desk=null;management.replaceChildren();}
+    }
+    if (mode === 'nanbar' && !host && data.contains(document.activeElement)) return;
+    data.replaceChildren();
+    if (mode === 'roots') renderTraveller(name, rows);
+    else if (!host) {
+      const select = el('select', {}, ...places.map(d => el('option', { value: d.id }, name(d.id))));
+      const requested = new URLSearchParams(location.search).get('district');
+      select.value = panel.area || (places.some(d => d.id === requested) ? requested : 'madurai');
+      select.onchange = () => { panel.area = select.value; };
+      data.append(note(t('An operator must verify your application before you can receive requests.', 'ஒப்புதலுக்குப் பிறகு கோரிக்கைகளைப் பார்க்கலாம்.')),
+        el('label', { class: 'field' }, t('Your district','மாவட்டம்'), select),
+        button(t('Apply as Ooru Nanbar','ஊர் நண்பராக விண்ணப்பி'), () => save(db.from('roots_hosts').insert({ district: select.value }), t('Application submitted.', 'விண்ணப்பம் அனுப்பப்பட்டது.'))));
+      return;
+    } else if (!host.approved) {
+      data.append(note(name(host.district) + t(' · Awaiting host verification', ' · ஒப்புதலுக்காகக் காத்திருக்கிறது')));
+      return;
+    }
+    renderInbox(name,rows,null);
+  } catch {
+    if (seq !== version) return;
+    data.replaceChildren(button(t('Try again','மீண்டும் முயற்சி'), refresh));
+    sync.textContent = t('Unable to load online requests.', 'கோரிக்கைகளை ஏற்ற முடியவில்லை.');
+  }
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event !== 'INITIAL_SESSION' && user?.id === session?.user.id) return;
+  if (user && user.id !== session?.user?.id) delete panel.plan;
+  user = session?.user;
+  desk=null;tab='pending';lastRows=null;
+  management.replaceChildren();
+  delete panel.area;
+  data.replaceChildren();
+  message('');
+  renderAccount();
+  setTimeout(refresh, 0);
+});
+document.addEventListener('roots:plan', refresh);
+window.addEventListener('online',refresh);
+window.addEventListener('offline',()=>{
+  subscribed=false;
+  sync.textContent=t('Offline · reconnect to confirm updates','இணையம் இல்லை. மீண்டும் இணைக்கவும்.');
+});
+db.channel('district-demand').on('postgres_changes', {
+  event: 'UPDATE', schema: 'public', table: 'roots_demand'
+}, () => { if (mode==='dept'||user) refresh(); }).subscribe(status => {
+  subscribed = status === 'SUBSCRIBED';
+  refresh();
+});
+setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

@@ -15,9 +15,14 @@
       <p class="eyebrow">Stay longer · <span lang="ta">இன்னும் ஒரு நாள்</span></p>
       <h1 id="ext-title">Stay one more day</h1>
       <p class="lead" data-ta="பெரும்பாலானோர் ஒரு கோயிலுக்காகவோ ஒரு மலைப் பிரதேசத்துக்காகவோ வந்து இரண்டு மூன்று நாட்களில் கிளம்பிவிடுகிறார்கள். எங்கே செல்கிறீர்கள் என்று சொல்லுங்கள்; ஒரு மணி நேரத் தொலைவில் என்ன இருக்கிறது என்று காட்டுகிறோம்.">Most visitors come to Tamil Nadu for one temple or one hill station and leave in two or three days. Tell us where you are going, and we will show you what is an hour away, and why it is worth one more night.</p>
+      <nav class="book-actions" aria-label="Journey">
+        <a href="#my-journey" data-ta="என் பயணம்">My Journey</a>
+        <a href="#passport-heading" data-ta="பண்பாட்டுக் கடவுச்சீட்டு">Cultural passport</a>
+        <a href="#ttdc-tours" data-ta="சுற்றுலாக்களை ஒப்பிடு">Compare TTDC tours</a>
+      </nav>
     </header>
 
-    <div class="ext-who" role="group" aria-label="Who is travelling">
+    <div class="ext-who" id="day-options" role="group" aria-label="Who is travelling">
       <button type="button" data-who="roots" aria-pressed="false"><b data-ta="வெளிநாட்டுத் தமிழ்க் குடும்பம்">A Tamil family abroad</b><span data-ta="உங்கள் சொந்த ஊரையும் உறவுகளையும் தேடுங்கள்">Find your village and relatives</span></button>
       <button type="button" data-who="abroad" aria-pressed="false"><b data-ta="வெளிநாட்டிலிருந்து வருகிறேன்">Visiting from abroad</b><span data-ta="யுனெஸ்கோ தளங்கள், கோயில்கள், மலைகள்">UNESCO sites, temples and hills</span></button>
       <button type="button" data-who="state" aria-pressed="true"><b data-ta="வேறு மாநிலத்திலிருந்து">From another state</b><span data-ta="ஆன்மிகப் பயணத்தை நீட்டியுங்கள்">Make the pilgrimage a holiday</span></button>
@@ -36,18 +41,37 @@
       <div class="field"><label for="ext-people" id="ext-people-l">People</label><select id="ext-people"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div>
       <div class="field field--month"><label for="ext-month" id="ext-month-l">Month of travel</label><select id="ext-month"></select></div>
       <div class="field"><label for="ext-lang">Language · மொழி · भाषा</label><select id="ext-lang"></select></div>
+      <label class="field"><span data-ta="விருப்பம்">Interest</span><select id="ext-interest">
+        <option value="" data-ta="எல்லாம்">Any interest</option><option value="heritage" data-ta="பாரம்பரியம்">Heritage</option>
+        <option value="nature" data-ta="இயற்கை">Nature</option><option value="spiritual" data-ta="ஆன்மிகம்">Spirituality</option>
+        <option value="culture" data-ta="உணவு, கைவினை">Food &amp; crafts</option></select></label>
+      <label class="field"><span data-ta="விரும்பும் தூரம்">Preferred distance</span><select id="ext-limit">
+        <option value="" data-ta="எந்த தூரமும்">Any distance</option><option value="30">≤ 30 km</option><option value="60">≤ 60 km</option><option value="100">≤ 100 km</option></select></label>
       <button class="btn" type="submit" id="ext-go">Show me what I would miss</button>
     </form>
     <p class="note ext-langnote">Page labels in Tamil, Hindi, Telugu, Kannada and Malayalam. Trip titles and reasons in Hindi, Telugu and Kannada too (draft translations, to be checked by native speakers); place names stay in English.</p>
 
     <section class="ext-result" id="ext-result" hidden aria-live="polite"></section>
 
+    <section class="panel" id="my-journey" aria-label="My Journey"></section>
     <section class="ttdc" id="ttdc-tours" aria-labelledby="ttdc-title">
       <div class="section-head">
         <p class="eyebrow" data-ta="அரசுச் சுற்றுலாக்கள்">Official government tours</p>
         <h2 id="ttdc-title" data-ta="தமிழ்நாடு சுற்றுலா வளர்ச்சிக் கழகத்தின் சுற்றுலாக்கள்">Prefer a guided tour? TTDC runs these</h2>
-        <p class="lead" data-ta="தமிழ்நாடு அரசின் சுற்றுலா வளர்ச்சிக் கழகம் நடத்தும் சுற்றுலாக்கள் மட்டும். ஒவ்வொன்றும் அதிகாரப்பூர்வ TTDC பக்கத்தில் சரிபார்க்கப்பட்டது.">Only tours run by the Tamil Nadu Tourism Development Corporation, each checked against TTDC's own pages. Book only on the official site.</p>
+        <p class="lead" data-ta="மூன்று சுற்றுலாக்கள் வரை ஒப்பிடுங்கள். கட்டணம், தேதி, வசதிகளை TTDC தளத்தில் உறுதி செய்யுங்கள்.">Compare up to three tours. These are catalogue fares. Confirm dates, inclusions and current prices with TTDC before booking.</p>
       </div>
+      <div id="tour-compare">
+        <div class="tour-filters">
+          <label class="field"><span data-ta="இடம் அல்லது சுற்றுலா">Place or tour</span><input type="search" id="tour-search" placeholder="Madurai · மதுரை"></label>
+          <label class="field"><span data-ta="அதிகபட்ச நாட்கள்">Maximum days</span><select id="tour-duration"><option value="" data-ta="எல்லாம்">Any length</option><option>1</option><option>3</option><option>5</option><option>7</option><option>14</option></select></label>
+          <label class="field"><span data-ta="தொடக்கக் கட்டண வரம்பு ₹">Max starting fare · ₹</span><input type="number" min="0" inputmode="numeric" id="tour-budget" placeholder="₹"></label>
+          <button class="chip" type="button" id="tour-clear" data-ta="மீட்டமை">Reset</button>
+        </div>
+        <p id="tour-count" role="status"></p>
+        <div id="tour-output" tabindex="-1"></div>
+        <a href="#my-journey" data-ta="என் பயணம்">View My Journey ↑</a>
+      </div>
+      <button type="button" class="btn" id="tour-jump" hidden data-ta="ஒப்பீட்டைக் காண்க">View comparison ↑</button>
       <h3 class="ttdc-group">Multi-day tours <span lang="ta">· பல நாள் சுற்றுலா</span></h3>
       <ul class="ttdc-list">
           <li><a href="https://www.ttdcbooking.com/tours" target="_blank" rel="noopener"><b>14-day Sunny South</b><span class="ttdc-ta" lang="ta">14 நாள் தென்னகச் சுற்றுலா</span><span>AC coach: Pondicherry, Pichavaram, Chidambaram and the far south</span><strong>from ₹17,500</strong></a></li>

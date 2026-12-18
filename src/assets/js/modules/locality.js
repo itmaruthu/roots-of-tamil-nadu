@@ -20,8 +20,10 @@ export async function locality({ district, taluk, village, start }) {
     taluks = {};
     for (const i of [taluk, village]) { i.disabled = !d; i.placeholder = d ? t('Loading…', 'ஏற்றுகிறது…') : t('Choose a district first', 'முதலில் மாவட்டத்தைத் தேர்வு செய்யுங்கள்'); }
     if (!d) return;
-    try { taluks = (await fetch(VILLAGE_URL(d.id)).then((r) => r.json())).taluks; } catch { taluks = {}; }
+    let loaded = {};
+    try { loaded = (await fetch(VILLAGE_URL(d.id)).then((r) => r.json())).taluks; } catch { /* allow manual entry */ }
     if (current !== d.id) return; // another district was chosen meanwhile
+    taluks = loaded;
     const has = Object.keys(taluks).length;
     taluk.placeholder = has ? t(`Type or choose a taluk in ${d.name}`, 'வட்டத்தை எழுதுங்கள் அல்லது தேர்வு செய்யுங்கள்') : t('Type the taluk', 'வட்டத்தை எழுதுங்கள்');
     village.placeholder = has ? t('Type or choose a town or village', 'ஊரை எழுதுங்கள் அல்லது தேர்வு செய்யுங்கள்') : t('Type the town or village', 'ஊரை எழுதுங்கள்');
@@ -47,4 +49,16 @@ export async function locality({ district, taluk, village, start }) {
   try { districts = (await fetch(DIST_URL).then((r) => r.json())).districts; } catch { districts = []; }
   const first = start && districts.find((d) => d.id === start);
   if (first && !district.value) { districtBox.set(first.name); await choose(first); }
+  return {
+    districtId: () => current,
+    async selectDistrict(name) {
+      const d = districts.find(x => [x.ta, x.id, x.name.toLowerCase()].includes(name.trim().toLowerCase()));
+      if (!d) return false;
+      if (d.id === current) return true;
+      if (village.value || taluk.value) return false;
+      districtBox.set(d.name);
+      await choose(d);
+      return current === d.id;
+    }
+  };
 }

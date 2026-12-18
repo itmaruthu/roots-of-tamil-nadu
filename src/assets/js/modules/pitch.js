@@ -1,81 +1,99 @@
-// Pitch guide: a step-by-step bar for presenting Roots live. Start it with ?pitch=1 or #pitch on any page.
-// It walks one family's homecoming, then the live city, in the order of the five-minute demo.
-import { el } from './dom.js';
+import { $, el } from './dom.js';
 
-const ROOT = new URL('../../../', import.meta.url);
-const FAMILY = 'roots.html?district=sivaganga&village=Kanadukathan&temple=Ayyanar&family=Raman&from=Singapore&days=5';
-const STEPS = [
-  { t: 'The one line', url: 'index.html',
-    say: 'We scale the state\'s 200-seat Reaching Your Roots scheme to every Tamil family abroad, with Madurai\'s live 24-hour city as the first stop.' },
-  { t: 'Plan a homecoming', url: FAMILY, hash: 'roots-plan',
-    say: 'The Raman family in Singapore, from Kanadukathan in Sivaganga. Every day shows See, Eat, Shop, Stay and the government service to book.' },
-  { t: 'The share moment and the price', url: FAMILY, hash: 'roots-extras',
-    say: 'The roots card goes to the family WhatsApp group. The price is in Singapore dollars, and the split shows what reaches local people, the government and Roots.' },
-  { t: 'The Ooru Nanbar', url: FAMILY, hash: 'your-nanbar',
-    say: 'A verified friend in the village: the heart of the idea, and income for a villager from every visit.' },
-  { t: 'The 24-hour city', url: 'index.html', hash: 'clock',
-    say: 'Tap 4 am, then 1 am: halwa at dawn, parotta at night. The live layer serves every traveller.' },
-  { t: 'A temple page', url: 'places/meenakshi-amman-temple.html',
-    say: 'The "Why visit" story, the bus from Mattuthavani, "Near me" distances, health and safety.' },
-  { t: 'The ask', url: 'index.html', hash: 'homecoming',
-    say: 'Partner with the NRT Welfare Board to scale Reaching Your Roots, and pilot in Madurai with TN Tourism.' }
+const family = 'roots.html?district=sivaganga&village=Kanadukathan&temple=Ayyanar&family=Raman&from=Singapore&days=5';
+const steps = [
+  ['0:00', '', 'One name, one journey', 'A family in Singapore remembers a village name. Where do they begin?'],
+  ['0:25', 'roots.html', 'From memory to a map', 'Find Kanadukathan in Tamil. A match is a lead, never proof of ancestry.', '#village-finder'],
+  ['1:00', family, 'Five days in Sivaganga', 'Show how the village anchors a day-by-day homecoming.', '.roots-days'],
+  ['1:40', 'aatruppadai.html', 'Aatruppadai AI', 'Add two gentle days in Madurai for temples and food.', '#cc-log'],
+  ['2:20', 'join.html', 'A host speaks Tamil', 'A sample transcript becomes an editable listing for Selvi.', '#host-voice'],
+  ['2:55', 'roots.html', 'Ask for a welcome', 'Request a host for the village visit in the simulation.', '#live-requests'],
+  ['3:25', 'nanbar.html', 'Ooru Nanbar', 'Accept the visit as the local host.', '#live-requests'],
+  ['3:55', 'dept.html', 'The district view', 'Track accepted visits without exposing family details.', '#live-requests'],
+  ['4:30', family, 'A pilot in Sivaganga', 'One district, ten hosts, thirty families. Measure completed visits and local spend.', '#roots-plan']
 ];
-
-const save = (i) => { try { sessionStorage.setItem('pitch', String(i)); } catch { /* private mode: the bar still works on this page */ } };
-const clear = () => { try { sessionStorage.removeItem('pitch'); } catch { /* nothing stored */ } };
-const read = () => { try { return sessionStorage.getItem('pitch'); } catch { return null; } };
-const page = (u) => u.pathname.replace(/index\.html$/, '');
-const query = (u) => { const q = new URLSearchParams(u.search); q.delete('pitch'); q.sort(); return q.toString(); };
-
-const asked = new URLSearchParams(location.search).get('pitch') ?? (location.hash === '#pitch' ? '1' : null);
-let at = asked !== null ? Math.max(0, (Number(asked) || 1) - 1) : Number(read()) || 0;
-at = Math.min(at, STEPS.length - 1);
-save(at);
-
-const bar = el('div', { class: 'pitch', role: 'region', 'aria-label': 'Pitch guide' });
-document.body.append(bar);
-document.body.classList.add('has-pitch');
-
-function seek(hash) {
-  if (!hash) { scrollTo({ top: 0 }); return; }
-  let tries = 0;
-  const t = setInterval(() => {
-    const node = document.getElementById(hash);
-    if (node && !node.hidden) { clearInterval(t); setTimeout(() => node.scrollIntoView({ block: 'start' }), 500); }
-    if (++tries > 20) clearInterval(t);
-  }, 250);
+const index = Number(new URLSearchParams(location.search).get('pitch')) - 1;
+const at = steps[index] ? index : 0;
+const [time,, title, cue, target] = steps[at];
+if (!at) {
+  try { sessionStorage.removeItem('pitch-request'); } catch { /* no storage */ }
 }
+document.addEventListener('submit', event => {
+  if (event.target.matches('#join-form, #nb-form')) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, true);
 
 function go(i) {
-  if (i < 0 || i >= STEPS.length) return;
-  at = i; save(i);
-  const target = new URL(STEPS[i].url, ROOT);
-  if (page(target) === page(location) && query(target) === query(location)) { draw(); seek(STEPS[i].hash); return; }
-  location.href = target.href;
+  if (i < 0) return;
+  if (i > at && (at === 5 || at === 6)) $('#demo-action:not([hidden])')?.click();
+  const next = i % steps.length;
+  const url = new URL(steps[next][1], new URL('../../../', import.meta.url));
+  url.searchParams.set('pitch', next + 1);
+  location.assign(url);
 }
-
-function quit() {
-  clear();
-  bar.remove();
-  document.body.classList.remove('has-pitch');
-}
-
-function draw() {
-  const s = STEPS[at];
-  bar.replaceChildren(
-    el('p', { class: 'pitch-n' }, `${at + 1} / ${STEPS.length}`),
-    el('div', { class: 'pitch-say' }, el('b', {}, s.t), el('span', {}, s.say)),
-    el('div', { class: 'pitch-nav' },
-      el('button', { type: 'button', class: 'pitch-btn', disabled: at === 0, on: { click: () => go(at - 1) } }, 'Back'),
-      el('button', { type: 'button', class: 'pitch-btn pitch-btn--next', disabled: at === STEPS.length - 1, on: { click: () => go(at + 1) } }, 'Next'),
-      el('button', { type: 'button', class: 'pitch-btn pitch-btn--x', 'aria-label': 'Close the pitch guide', on: { click: quit } }, '×')));
-}
-
-document.addEventListener('keydown', (e) => {
-  if (!bar.isConnected || e.target.closest('input, select, textarea, [contenteditable]')) return;
-  if (e.key === 'ArrowRight') go(at + 1);
-  if (e.key === 'ArrowLeft') go(at - 1);
+const quit = () => location.assign(location.pathname);
+const button = (label, click, extra = {}) => el('button', {
+  type:'button', class:'pitch-btn', on:{click}, ...extra
+}, label);
+const bar = el('nav', {class:'pitch', 'aria-label':'Five-minute presentation'},
+  el('p', {class:'pitch-n'}, time),
+  el('div', {class:'pitch-say'}, el('b', {}, (at+1) + '/9 · ' + title), el('span', {}, cue)),
+  el('div', {class:'pitch-nav'},
+    button('Back', () => go(at-1), {disabled:!at}),
+    button(at === steps.length-1 ? 'Restart' : 'Next', () => go(at+1), {class:'pitch-btn pitch-btn--next'}),
+    button('×', quit, {'aria-label':'Exit presentation', class:'pitch-btn pitch-btn--x'})));
+document.body.classList.add('has-pitch');
+document.body.append(bar);
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,select,textarea,[contenteditable],[role=tab]')) return;
+  if (e.key === 'ArrowRight') go(at+1);
+  if (e.key === 'ArrowLeft') go(at-1);
+  if (e.key === 'Escape') quit();
 });
 
-draw();
-seek(STEPS[at].hash);
+async function wait(selector) {
+  for (let n = 0; n < 160; n++) {
+    if ($(selector)) return;
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+  throw Error(selector);
+}
+
+async function prepare() {
+  if (document.readyState !== 'complete') await new Promise(resolve => window.addEventListener('load', resolve));
+  if (at === 1) {
+    $(target).open = true;
+    $('#village-clue').value = 'கானாடுகாத்தான்';
+    $('#village-search').requestSubmit();
+    await wait('#village-results button');
+  }
+  if (at === 3) {
+    await wait('#guide-city option[value=madurai]');
+    $('#personalise').open = true;
+    $('#guide-city').value = 'madurai';
+    $('#guide-interest').value = 'temples and food';
+    $('#guide-length').value = '2';
+    $('#guide-easy').checked = true;
+    $('#guide-plan').requestSubmit();
+    await wait('#cc-log li');
+    $('#personalise').open = false;
+  }
+  if (at === 4) {
+    $(target).open = true;
+    $('#host-transcript').value = 'கடை பெயர் செல்வி சமையல். மாவட்டம் மதுரை. ஊர் வாடிப்பட்டி. நேரம் காலை 9 முதல் 2 வரை. சிறப்பு சைவ உணவு.';
+    $('#host-transcript').dispatchEvent(new Event('input'));
+    await wait('#host-preview li');
+  }
+  if (target === '#live-requests') await wait('#request-data[data-sample]');
+  if (at === 2 || at === 8) await wait('.roots-days');
+  await document.fonts.ready;
+  const focusTarget = at === 1 && innerWidth <= 800 ? '#village-results' : target;
+  if (focusTarget) window.scrollTo({top: $(focusTarget).getBoundingClientRect().top + scrollY - 90, behavior:'instant'});
+  bar.dataset.ready = 'true';
+}
+prepare().catch(() => {
+  bar.querySelector('span').textContent = 'Section unavailable. Continue with Next or open the offline deck.';
+  bar.dataset.error = 'true';
+});

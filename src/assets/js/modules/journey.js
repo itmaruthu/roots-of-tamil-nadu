@@ -157,7 +157,7 @@ export function journey(o) {
     if (prefersReducedMotion()) return;
     // Plays each step in turn; "Next step" skips ahead.
     timer = setInterval(() => { if (req.stage >= STAGES.length - 1) clearInterval(timer); else show(req.stage + 1); }, 2200);
-  } } }, t('Send my request and follow it', 'கோரிக்கையை அனுப்பிப் பின்தொடர்'));
+  } } }, t('Run the local demo', 'மாதிரியை இயக்கவும்'));
   steps.hidden = true;
 
   box.append(

@@ -14,8 +14,15 @@
     <header class="dept-hero page-head">
       <p class="eyebrow">For Tamil Nadu Tourism · <span lang="ta">சுற்றுலாத் துறைக்கு</span></p>
       <h1 data-ta="பயணி வருவதற்கு முன்பே தேவையைப் பாருங்கள்">See the demand before the traveller lands</h1>
-      <p class="lead" data-ta="ஒவ்வொரு ஊர்வருகைக் கோரிக்கையும் ஒரு மாவட்டம், ஓர் ஊர், ஒரு கோயில், ஒரு நாடு, ஒரு பயணக் காலம். அவற்றைச் சேர்த்தால், புலம்பெயர் குடும்பங்கள் எங்கே வர விரும்புகிறார்கள், எந்த மாவட்டங்களுக்கு ஊர் நண்பர்கள் தேவை, எவ்வளவு பணம் ஊர்களுக்குச் செல்கிறது என்பதைத் துறை பார்க்கலாம்.">Every homecoming request carries a district, a village, a temple, a country and a travel window. Added up, they show the department where diaspora families want to come, which districts need Ooru Nanbars next, and how much money reaches villages, months before anyone books a flight.</p>
+      <p class="lead" data-ta="மாவட்ட வாரியாகக் கோரிக்கைகள், ஏற்புகள், தயாராக உள்ள ஊர் நண்பர்கள் ஆகியவற்றை ஒப்பிடுங்கள். குடும்ப விவரங்கள் இங்கே காட்டப்படுவதில்லை.">Compare requests, acceptances and available hosts across districts. Find places where families are waiting and no host is available. Family details stay private.</p>
     </header>
+
+    <section id="live-requests" class="panel request-panel" data-page="dept" aria-labelledby="request-heading">
+      <h2 id="request-heading" data-ta="மாவட்டக் கோரிக்கைகள்">Live district requests</h2>
+      <p class="note" id="sync-state" role="status" data-ta="இணைக்கிறது…">Connecting…</p>
+      <div id="account"></div>
+      <div id="request-data" aria-live="polite"></div>
+    </section>
 
     <ul class="dept-kpis" aria-label="What Roots covers today">
       <li><b>{{nDistricts}}</b><span data-ta="மாவட்டங்கள்">districts planned for</span></li>
@@ -69,6 +76,16 @@
         <p class="note" id="dept-ext-mine"></p>
       </div>
       <ul class="dept-money" id="dept-ext-tiles"></ul>
+      <section class="panel" id="day-impact" aria-labelledby="impact-title">
+        <h3 id="impact-title" data-ta="ஒரு நாள் கூடுதலாகத் தங்கினால்?">What if visitors stayed one more day?</h3>
+        <p class="note" data-ta="இவை எடுத்துக்காட்டு எண்கள். உண்மையான வருகையோ வருமானமோ அல்ல.">Scenario only. Change these assumptions to estimate potential spending for one extra day.</p>
+        <div class="tour-filters">
+          <label class="field"><span data-ta="பயணிகள்">Travellers</span><input id="impact-visitors" type="number" required min="0" max="100000000" value="100000"></label>
+          <label class="field"><span data-ta="கூடுதல் நாள் தங்குவோர் %">Staying longer (%)</span><input id="impact-rate" type="number" required min="0" max="100" step="0.1" value="10"></label>
+          <label class="field"><span data-ta="ஒருவரின் செலவு ₹">Spend per traveller (₹)</span><input id="impact-spend" type="number" required min="0" max="1000000" value="2000"></label>
+        </div>
+        <output id="impact-result" for="impact-visitors impact-rate impact-spend"></output>
+      </section>
       <div class="dept-grid dept-grid--2">
         <div class="panel"><h3 data-ta="எந்த நகரங்களிலிருந்து நீட்டிப்பு">Where stays get extended</h3><ol class="dept-bars" id="dept-ext-anchors"></ol></div>
         <div class="panel"><h3 data-ta="பயணிகள் எங்கிருந்து (மொழி வாரியாக)">Who extends, by language</h3><ol class="dept-bars" id="dept-ext-origin"></ol></div>
@@ -120,5 +137,7 @@
 
 {{footer}}
 <script type="module" src="{{base}}assets/js/dept.js"></script>
+<script defer src="{{base}}assets/js/vendor/supabase.js"></script>
+<script type="module" src="{{base}}assets/js/request-entry.js"></script>
 </body>
 </html>

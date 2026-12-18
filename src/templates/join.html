@@ -25,6 +25,17 @@
       </ol>
     </header>
 
+    <details id="host-voice" class="panel ai-tools">
+      <summary lang="ta">தமிழில் பேசிப் பதிவு செய்யுங்கள் · <span lang="en">Create a listing by voice</span></summary>
+      <p class="note" data-ta="உலாவியின் குரல் சேவை ஒலியைச் செயலாக்கலாம். தனிப்பட்ட தகவல்களைச் சொல்ல வேண்டாம். அனுப்புவதற்கு முன் திருத்தலாம்.">Your browser’s speech service may process audio remotely. Leave out private details. Review the draft before sending.</p>
+      <p lang="ta">எடுத்துக்காட்டு · கடை பெயர் செல்வி சமையல். மாவட்டம் மதுரை. ஊர் வாடிப்பட்டி. நேரம் காலை 9 முதல் மதியம் 2 வரை. சிறப்பு சைவ உணவு.</p>
+      <button class="btn btn--ghost" id="host-mic" type="button" lang="ta" aria-pressed="false">தமிழில் பேசுங்கள்</button>
+      <label class="field"><span data-ta="பேசியதைத் திருத்துங்கள்">Speak or type in Tamil, then edit</span><textarea lang="ta" id="host-transcript" rows="3" maxlength="600"></textarea></label>
+      <ul id="host-preview"></ul>
+      <button class="btn" type="button" id="host-apply" data-ta="படிவத்தில் சேர்" disabled>Apply draft to form</button>
+      <p class="note" id="host-feedback" role="status"></p>
+      <a id="host-account" href="{{base}}nanbar.html#live-requests" data-ta="ஊர் நண்பராக விண்ணப்பி →">Apply for an Ooru Nanbar account →</a>
+    </details>
     <div class="join-grid">
       <form class="panel join-form" id="join-form" name="join" method="POST" action="{{base}}join.html" data-netlify="true" netlify-honeypot="company_website" autocomplete="on">
         <input type="hidden" name="form-name" value="join">

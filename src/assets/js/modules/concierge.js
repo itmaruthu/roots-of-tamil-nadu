@@ -1,8 +1,9 @@
+import { trainGuide } from './recommend.js';
+import { guidePlanner } from './guide-plan.js';
 // Aatruppadai, the Roots guide (prototype). It answers in the browser from everything Roots knows:
 // every place in every city, the famous foods and crafts of all 38 districts, festivals, homecoming and
 // prices, and (with permission) the visitor's own location. Simple English and a few Tamil keywords.
-// It does not go to the internet: what Roots does not know, it says so. In production the same
-// answers are served on WhatsApp, with a language model for free-form questions.
+// Typed queries are handled locally. Speech recognition uses the browser service.
 import { el, $, store, t, isTa } from './dom.js';
 import { isOpen, status, formatHour, hoursFor, is24h } from './hours.js';
 import { darshanWait } from './livewait.js';
@@ -14,7 +15,7 @@ import { estimate, money } from './cost.js';
 const DATA = (name) => new URL(`../../../data/${name}.json`, import.meta.url);
 const PAGE = (path) => new URL(`../../../${path}`, import.meta.url).href;
 
-const SUGGESTIONS = ['Places to visit near me', 'Best food near me', 'Famous food of Madurai', 'I have 3 hours in Madurai', 'Famous food in Thanjavur',
+const SUGGESTIONS = ['2 days in Madurai with temples and food', 'Places to visit near me', 'Best food near me', 'Famous food of Madurai', 'I have 3 hours in Madurai', 'Famous food in Thanjavur',
   'What to see in Trichy?', 'How long is the queue at Konar Kadai?', 'How do I get a safe cab?', 'இப்போ என்ன திறந்திருக்கு?'];
 
 // Dishes people ask for by name, and where Roots sends them.
@@ -75,7 +76,7 @@ export function initConcierge(ctx) {
   let me = ctx.state.me || null;
 
   const chips = $('#cc-chips');
-  const SUGGESTIONS_TA = ['அருகில் உணவு', 'மதுரையில் பிரபல உணவு', 'தஞ்சாவூரில் என்ன பார்க்கலாம்', 'ஜிகர்தண்டா எங்கே', 'அருகிலுள்ள கோயில்கள்', 'சித்திரை திருவிழா', 'இப்போ என்ன திறந்திருக்கு?'];
+  const SUGGESTIONS_TA = ['மதுரையில் 2 நாட்கள் கோயில்கள் உணவு', 'அருகில் உணவு', 'மதுரையில் பிரபல உணவு', 'தஞ்சாவூரில் என்ன பார்க்கலாம்', 'ஜிகர்தண்டா எங்கே', 'அருகிலுள்ள கோயில்கள்', 'சித்திரை திருவிழா', 'இப்போ என்ன திறந்திருக்கு?'];
   for (const s of (isTa() ? SUGGESTIONS_TA : SUGGESTIONS)) chips.append(el('button', { type: 'button', class: 'chip chip--sm', on: { click: () => ask(s) } }, s));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -87,12 +88,16 @@ export function initConcierge(ctx) {
   say('bot', [t('Vanakkam! I\'m Aatruppadai, your guide, like the Sangam bards who showed travellers the way. Ask me where to eat, what a town is famous for, what to see near you, how long the queue is, or how to plan a homecoming. I answer from what Roots knows, for this hour in Madurai.',
     'வணக்கம்! நான் ஆற்றுப்படை, உங்கள் வழிகாட்டி. பயணிகளுக்கு வழி காட்டிய சங்க காலப் பாணர்களைப் போல. எங்கே சாப்பிடலாம், ஓர் ஊர் எதற்குப் புகழ் பெற்றது, உங்கள் அருகில் என்ன பார்க்கலாம், வரிசை எவ்வளவு, ஊருக்கு எப்படி வருவது என்று கேளுங்கள். தமிழிலும் கேட்கலாம்; பதில்கள் இப்போதைக்கு ஆங்கிலத்தில் வரும்.')], true);
 
+  let model;
+  const rank = (query, pool) => (model ||= trainGuide(all))(query, pool);
+  const plan = $('#guide-plan') && guidePlanner({ rank, regions, scope, say, ctx, ready, page: PAGE });
   const NEAR = ['near me', 'nearby', 'near by', 'around me', 'close to me', 'my location', 'where am i', 'from here', 'around here', 'அருகில்', 'அருகிலுள்ள', 'அருகே', 'பக்கத்தில்', 'பக்கத்துல', 'பக்கத்தில'];
+  const urgentQuery = low => /hospital|emergency|doctor|ambulance|police|pharmacy|medical|unwell|sick|மருத்துவ|ஆஸ்பத்திரி|டாக்டர்|அவசர|போலீஸ்|காவல்|மருந்து/.test(low);
   async function ask(q) {
     say('me', [q]);
     await ready;
     const low = q.toLowerCase();
-    const urgent = /hospital|emergency|doctor|ambulance|police|pharmacy|medical/.test(low); // never make someone wait for a location first
+    const urgent = urgentQuery(low); // never make someone wait for a location first
     if (NEAR.some((w) => low.includes(w)) && !me && !urgent) {
       me = ctx.state.me || null;
       if (!me) {
@@ -102,6 +107,7 @@ export function initConcierge(ctx) {
         if (!me) { say('bot', ['I could not get your location, so here is the answer for Madurai. You can also name a town: "food in Thanjavur".', ...answer(q).filter(Boolean)]); return; }
       }
     }
+    if (!urgent && !/ancestr|homecoming|family temple|குலதெய்வ|சொந்த ஊர்/.test(low) && plan?.(low)) return;
     say('bot', answer(q).filter(Boolean));
   }
   function locate() {
@@ -170,7 +176,8 @@ export function initConcierge(ctx) {
     // English words match from the start of a word ("eat" finds "eating", not "weather"); Tamil words match anywhere.
     const has = (...words) => words.some((w) => (/^[a-z]/.test(w) ? new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(q) : q.includes(w)));
     const veg = /\bveg(etarian)?\b/.test(q) || q.includes('சைவ');
-    const sc = scope(q);
+    const explicit = scope(q);
+    const sc = explicit.named || NEAR.some(w=>q.includes(w)) || urgentQuery(q) ? explicit : plan?.context() || explicit;
     const byDistance = (a, b) => distanceKm(sc.anchor, a) - distanceKm(sc.anchor, b);
     const openNow = (p) => isOpen(p, day, hour);
     const openFirst = (arr) => [...arr].sort((a, b) => (openNow(b) - openNow(a)) || byDistance(a, b));
@@ -230,7 +237,7 @@ export function initConcierge(ctx) {
         more(PAGE(`roots.html${sc.district ? `?district=${sc.district.id}` : ''}`), 'Plan and price my homecoming')];
     }
     if (has('roots', 'homecoming', 'home coming', 'native', 'ancestral', 'village', 'kuladeivam', 'kula deivam', 'ooru nanbar', 'nanbar', 'grandfather', 'grandmother', 'family temple', 'சொந்த ஊர்', 'குலதெய்வ', 'ஊர் நண்பர்', 'வேர்', 'பூர்வீக')) {
-      return ['Roots brings Tamil families home. Tell us your native district, taluk and village and your kuladeivam, and you get a day-by-day trip. An Ooru Nanbar, a verified friend in your own village, meets you there, finds the old house and the family temple and introduces the elders.',
+      return [more(PAGE('roots.html#village-finder'), t('Search for a village by sound', 'ஊரின் பெயரைத் தேடுங்கள்')), 'Roots brings Tamil families home. Tell us your native district, taluk and village and your kuladeivam, and you get a day-by-day trip. An Ooru Nanbar, a verified friend in your own village, meets you there, finds the old house and the family temple and introduces the elders.',
         more(PAGE(`roots.html${sc.district && sc.district.id !== 'madurai' ? `?district=${sc.district.id}` : ''}`), 'Find your roots')];
     }
     if (has('list my', 'my shop', 'my hotel', 'my mess', 'join', 'register', 'become a host', 'i am a guide', 'சேர')) {
@@ -345,6 +352,12 @@ export function initConcierge(ctx) {
     if (has('open', 'now', 'திறந்', 'இப்போ', 'இப்ப')) {
       const o = sc.pool.filter((p) => openNow(p) && p.type !== 'stay' && !is24h(hoursFor(p, day))).sort(byDistance);
       return o.length ? [`${o.length} places ${sc.where} are open at ${formatHour(hour)}. Nearest first:`, list(o, sc.anchor, 6, false)] : ['Almost everything is resting now. Hotels and the flower market are awake; halwa returns at 4 am.'];
+    }
+
+    // Use ranked, linked catalogue results for open-ended interest questions.
+    if (/recommend|suggest|interested|looking for|love |பரிந்துரை|விருப்பம்/.test(q)) {
+      const picks = rank(q, sc.pool).filter(item => item.score > .13).map(item => item.p);
+      if (picks.length) return [t('Matches from the Roots catalogue', 'பொருத்தமான இடங்கள்'), list(picks, sc.anchor, 4)];
     }
 
     // ---- a town or district on its own ----

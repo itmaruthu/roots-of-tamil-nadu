@@ -1,5 +1,5 @@
 // Language: pages that carry Tamil text (they set data-langs on <html>) offer a switch between English and Tamil.
-// Elements hold their Tamil wording in data-ta; the English nodes are kept aside so the switch can go back.
+// Only leaf labels carry translations. Never replace controls or live counters.
 const root = document.documentElement;
 const offersTamil = (root.dataset.langs || '').includes('ta');
 let lang = 'en';
@@ -8,7 +8,7 @@ root.dataset.lang = lang;
 function applyLang() {
   if (lang !== 'ta') return;
   root.lang = 'ta';
-  for (const n of document.querySelectorAll('[data-ta]')) { n.textContent = n.dataset.ta; if (!n.closest('[lang="en"]')) n.lang = 'ta'; }
+  for (const n of document.querySelectorAll('[data-ta]:not(:has(*))')) { n.textContent = n.dataset.ta; if (!n.closest('[lang="en"]')) n.lang = 'ta'; }
   for (const n of document.querySelectorAll('[data-ta-ph]')) n.placeholder = n.dataset.taPh;
 }
 applyLang();
@@ -25,6 +25,26 @@ if (langBtn && offersTamil) {
 }
 
 // Mobile menu: close it after choosing a link, on Escape, or when tapping outside.
+const shortcuts = document.querySelectorAll('.quick-nav a');
+function markCurrent() {
+  const page = location.pathname.replace(/\/$/, '/index.html');
+  const onMap = location.hash === '#explore';
+  for (const link of document.querySelectorAll('.nav a, .nav-drop a')) {
+    const url = new URL(link.href);
+    const exact = url.hash === location.hash;
+    const active = url.pathname === page && (exact || (!url.hash && !['#ttdc-tours','#my-journey'].includes(location.hash)));
+    if (active) link.setAttribute('aria-current', url.hash ? 'location' : 'page');
+    else link.removeAttribute('aria-current');
+  }
+  for (const link of shortcuts) {
+    const url = new URL(link.href);
+    if (url.pathname === page && Boolean(url.hash) === onMap) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+}
+markCurrent();
+addEventListener('hashchange', markCurrent);
+
 const menu = document.querySelector('.nav-menu');
 if (menu) {
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
@@ -45,10 +65,7 @@ document.addEventListener('keydown', (e) => {
   if (g) { g.open = false; g.querySelector('summary').focus(); }
 });
 
-// Pitch guide: a step-by-step bar for live demos. Start it with ?pitch=1 or #pitch; it follows across pages until closed.
-let pitching = null;
-try { pitching = sessionStorage.getItem('pitch'); } catch { /* storage unavailable */ }
-if (new URLSearchParams(location.search).has('pitch') || location.hash === '#pitch' || pitching !== null) import('./modules/pitch.js');
+if (new URLSearchParams(location.search).has("pitch") || location.hash === "#pitch") import("./modules/pitch.js");
 
 // Line drawings (the gopuram marks on temple and trip cards) draw themselves when they scroll into view.
 // The class goes on <html> only when the browser can watch scrolling and the visitor allows motion,

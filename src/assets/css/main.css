@@ -1385,17 +1385,6 @@ section[id] { scroll-margin-top: 84px; }
 .doors-list span[lang] { color: var(--accent); font-size: .875rem; }
 .doors-list em { margin-top: auto; padding-top: 8px; font-style: normal; font-weight: 600; color: var(--accent); }
 
-/* Home hero: the message and the four doors */
-.hero h1#hero-title { max-width: 16ch; text-wrap: balance; }
-.hero-doors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 1080px; }
-.hero-doors a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 16px; border: 1px solid rgb(232 163 23 / 40%); border-radius: var(--radius); background: rgb(20 16 14 / 86%); color: var(--on-night); text-decoration: none; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
-.hero-doors a:hover, .hero-doors a:focus-visible { border-color: var(--zari); background: rgb(20 16 14 / 80%); }
-.hero-doors b { font: 600 1.2rem/1.25 var(--font-display); }
-.hero-doors span { color: #DDD3C5; font-size: .875rem; }
-.hero-doors .door-ta { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgb(232 163 23 / 25%); font: 600 1rem/1.4 var(--font-tamil); color: var(--zari); }
-.hero-doors em { margin-top: auto; padding-top: 4px; font-style: normal; font-weight: 600; color: var(--zari); }
-@media (max-width: 980px) { .hero-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .hero-doors { grid-template-columns: 1fr; } }
 .madurai-band { background: var(--night); color: var(--on-night); padding: 56px 0; }
 .madurai-band .wrap { display: flex; flex-direction: column; gap: 16px; }
 .madurai-band h2 { color: var(--on-night); }
@@ -1857,4 +1846,15 @@ h4, h5, h6 { line-height: 1.25; }
   .pb-stats dd { font-size: 1.2rem; }
   .pb-stats div { padding: 4px 8px; }
   .pb-per { grid-column: 1 / -1; border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--line); padding-top: 12px !important; }
+}
+
+html:has(.has-pitch) { scroll-padding-bottom: 110px; }
+.has-pitch #demo-action[hidden] { display: none; }
+.has-pitch #demo-action { margin-top: 1rem; }
+@media (max-width: 760px) {
+  html:has(.has-pitch) { scroll-padding-bottom: 190px; }
+  .pitch { grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; padding-inline: 12px; }
+  .pitch-nav { grid-column: 1 / -1; }
+  .pitch-btn { flex: 1; padding-inline: 8px; }
+  .pitch-say span { font-size: .8rem; }
 }

@@ -20,7 +20,8 @@ if (tabbed.length) {
   const block = document.createElement('section');
   block.className = 'section discover';
   block.setAttribute('aria-labelledby', 'discover-title');
-  block.innerHTML = `<div class="wrap"><div class="section-head"><p class="eyebrow">Discover <span data-cityname>${document.querySelector('[data-cityname]')?.textContent || 'Madurai'}</span></p><h2 id="discover-title">Temples, stories and festivals</h2></div><div class="discover-tabs" role="group" aria-label="Choose a topic"></div></div>`;
+  block.innerHTML = `<div class="wrap"><div class="section-head"><p class="eyebrow">Discover <span data-cityname>Madurai</span></p><h2 id="discover-title">Temples, stories and festivals</h2></div><div class="discover-tabs" role="group" aria-label="Choose a topic"></div></div>`;
+  block.querySelector('[data-cityname]').textContent = document.querySelector('[data-cityname]')?.textContent || 'Madurai';
   bar = block.querySelector('.discover-tabs');
   tabbed[0].before(block);
   // Gather every tabbed section (all cities) right after the block, in tab order.

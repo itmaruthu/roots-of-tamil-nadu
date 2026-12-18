@@ -1,9 +1,13 @@
+import { timelineButton } from './modules/travel-book.js';
 // Find your roots: builds a homecoming trip for a diaspora family from their native district,
 // village and family temple, using Roots places near the district and each district's landmarks.
 import { el, $, icon, t } from './modules/dom.js';
 import { EMERGENCY, SEARCHES, PHARMACY_TIP, mapSearch } from './modules/health.js';
 import { TIERS, CURRENCIES, RATES_AS_OF, currencyFor, estimate, split, money } from './modules/cost.js';
 import { drawCard, shareCard, saveCard } from './modules/rootscard.js';
+import { memoryMap, welcome } from './modules/memory-map.js';
+import { initPaati } from './modules/paati.js';
+import { memoryMatches, soundKey } from './modules/villages.js';
 import { combo } from './modules/combo.js';
 import { COUNTRIES } from './modules/countries.js';
 import { journey } from './modules/journey.js';
@@ -172,26 +176,14 @@ function plan(form) {
 }
 
 const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-const CHECKS = ['Identity and address checked', 'Met in person by the Roots team', 'Vouched for by the village panchayat or temple committee'];
-function nanbarCard(n) {
-  const d = districts.find((x) => x.id === n.district);
-  return el('article', { class: 'nanbar' },
-    el('div', { class: 'nanbar-top' },
-      el('span', { class: 'nanbar-face', 'aria-hidden': 'true' }, n.name.charAt(0)),
-      el('div', {}, el('h4', {}, n.name, ' ', el('span', { lang: 'ta' }, n.ta)),
-        el('p', { class: 'nanbar-where' }, `${n.village}, ${d ? d.name : ''}`),
-        el('p', { class: 'nanbar-work' }, n.work)),
-      el('span', { class: 'nanbar-tag' }, 'Sample')),
-    el('p', { class: 'nanbar-langs' }, `Speaks ${n.langs.join(', ')}`),
-    el('ul', { class: 'nanbar-knows' }, ...n.knows.map((k) => el('li', {}, k))),
-    el('ul', { class: 'nanbar-checks' }, ...CHECKS.map((c) => el('li', {}, c))));
-}
+import { sampleCard } from './modules/nanbar-card.js';
+const nanbarCard = n => sampleCard(n,districts.find(d=>d.id===n.district));
 
 function render(f, res) {
   const box = $('#roots-plan');
-  const title = `${f.family ? `The ${f.family} family` : 'Your family'}: homecoming to ${f.village || res.d.name}`;
+  const title = t(`${f.family ? `The ${f.family} family` : 'Your family'}: homecoming to ${f.village || res.d.name}`, `${f.family || "உங்கள் குடும்பம்"} · ${f.village || res.d.ta} பயணம்`);
   const lines = [title, `${f.taluk ? `${f.taluk} taluk, ` : ''}${res.d.name} district (${res.d.ta}) · ${pl(res.days, 'day')}${f.from ? ` · from ${f.from}` : ''}`, ''];
-  const PARTS = [['see', 'See'], ['eat', 'Eat'], ['shop', 'Shop'], ['stay', 'Stay'], ['gov', 'Govt']];
+  const PARTS = [['see', t('See', 'காண')], ['eat', t('Eat', 'உணவு')], ['shop', t('Shop', 'கடைகள்')], ['stay', t('Stay', 'தங்க')], ['gov', t('Govt', 'அரசு')]];
   const entry = (e) => (typeof e === 'string' ? el('li', {}, e)
     : e.href ? el('li', {}, el('a', { href: e.href, target: '_blank', rel: 'noopener noreferrer' }, e.t), e.x ? ` · ${e.x}` : '')
     : placeLink(e.p, e.x));
@@ -205,7 +197,7 @@ function render(f, res) {
     const has = ([k]) => day[k]?.length;
     // The plan for one day: what to see and eat in one column, what to buy, where to sleep and the government services in the next.
     return el('div', { class: 'roots-day', id: `roots-day-${i + 1}`, role: 'tabpanel', 'aria-labelledby': `roots-tab-${i + 1}`, tabindex: '-1', hidden: i ? '' : null },
-      el('p', { class: 'roots-day-n' }, `Day ${i + 1} of ${res.out.length}`),
+      el('p', { class: 'roots-day-n' }, t(`Day ${i + 1} of ${res.out.length}`, `நாள் ${i + 1} / ${res.out.length}`)),
       el('h3', {}, day.t),
       el('div', { class: 'roots-day-cols' },
         el('div', { class: 'roots-day-col' }, ...PARTS.slice(0, 2).filter(has).map(part)),
@@ -215,7 +207,7 @@ function render(f, res) {
   // Column 1 lists the days; picking one shows its plan in columns 2 and 3.
   const tabs = res.out.map((day, i) => el('button', { type: 'button', class: 'roots-tab', id: `roots-tab-${i + 1}`, role: 'tab',
     'aria-selected': i ? 'false' : 'true', 'aria-controls': `roots-day-${i + 1}`, tabindex: i ? '-1' : '0' },
-    el('span', { class: 'roots-tab-n' }, `Day ${i + 1}`), el('span', { class: 'roots-tab-t' }, day.t)));
+    el('span', { class: 'roots-tab-n' }, t(`Day ${i + 1}`, `நாள் ${i + 1}`)), el('span', { class: 'roots-tab-t' }, day.t)));
   const pickDay = (n, focus) => {
     tabs.forEach((b, i) => { const on = i === n; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; days[i].hidden = !on; });
     if (focus) tabs[n].focus();
@@ -225,7 +217,7 @@ function render(f, res) {
     b.addEventListener('click', () => {
       pickDay(i);
       // On a phone the plan sits under the day strip: bring it into view.
-      if (matchMedia('(max-width: 760px)').matches) days[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (matchMedia('(max-width: 760px)').matches) days[i].scrollIntoView({ behavior: 'auto', block: 'start' });
     });
     b.addEventListener('keydown', (e) => {
       const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
@@ -234,7 +226,7 @@ function render(f, res) {
     });
   });
   const dayPlan = el('div', { class: 'roots-days' },
-    el('div', { class: 'roots-days-head' }, el('h3', {}, 'Your plan, day by day'), el('p', { class: 'note' }, 'Pick a day to see where to go, eat, shop and stay.')),
+    el('div', { class: 'roots-days-head' }, el('h3', {}, t('Your plan, day by day', 'நாள்வாரிப் பயணம்')), el('p', { class: 'note' }, t('Pick a day to see where to go, eat, shop and stay.', 'இடங்கள், உணவு, கடைகள், தங்குமிடம் அறிய நாளைத் தேர்ந்தெடுங்கள்.'))),
     el('div', { class: 'roots-days-grid' },
       el('div', { class: 'roots-tabs', role: 'tablist', 'aria-label': 'Days', 'aria-orientation': 'vertical' }, ...tabs),
       el('div', { class: 'roots-day-view' }, ...days)));
@@ -265,8 +257,9 @@ function render(f, res) {
   const mailHelp = el('div', { class: 'mail-help', hidden: true, role: 'status' });
   const showMailHelp = () => {
     const copyReq = el('button', { class: 'btn btn--sm btn--ghost', type: 'button', on: { click: async (e) => {
-      try { await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${subject}\n\n${requestText()}`); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
-    } } }, 'Copy the request');
+      const button = e.currentTarget;
+      try { await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${subject}\n\n${requestText()}`); button.textContent = t('Copied', 'நகலெடுக்கப்பட்டது'); } catch { button.textContent = t('Copy not available', 'நகலெடுக்க முடியவில்லை'); }
+    } } }, t('Copy the request', 'கோரிக்கையை நகலெடு'));
     mailHelp.replaceChildren(
       el('p', {}, 'If no email opened, send it another way:'),
       el('div', { class: 'mail-help-acts' },
@@ -276,11 +269,12 @@ function render(f, res) {
     mailHelp.hidden = false;
   };
   // Browsers cannot tell a page whether a mail app opened, so the other ways appear after every click.
-  const mail = el('a', { class: 'btn btn--ghost', on: { click: () => setTimeout(showMailHelp, 400) } }, 'Email the request');
+  const mail = el('a', { class: 'btn btn--ghost', on: { click: () => setTimeout(showMailHelp, 400) } }, t('Email the request', 'மின்னஞ்சல் அனுப்பு'));
   const setMail = () => mail.setAttribute('href', mailHref());
   const copy = el('button', { class: 'btn btn--ghost', type: 'button', on: { click: async (e) => {
-    try { await navigator.clipboard.writeText(fullText()); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
-  } } }, 'Copy this plan');
+    const button = e.currentTarget;
+    try { await navigator.clipboard.writeText(fullText()); button.textContent = t('Copied', 'நகலெடுக்கப்பட்டது'); } catch { button.textContent = t('Copy not available', 'நகலெடுக்க முடியவில்லை'); }
+  } } }, t('Copy this plan', 'திட்டத்தை நகலெடு'));
 
   const select = (label, id, options, value, on) => el('label', { class: 'field' }, label,
     el('select', { id, on: { change: (e) => { on(e.target.value); update(); } } },
@@ -337,7 +331,7 @@ function render(f, res) {
   } } }, 'Share my roots card');
   const saveBtn = el('button', { class: 'btn btn--ghost', type: 'button', on: { click: () => saveCard(canvas, fileName) } }, 'Save image');
   const cardPanel = el('div', { class: 'panel roots-card' },
-    el('h3', {}, 'Your family roots card'),
+    el('h3', {}, t('Your family roots card', 'உங்கள் குடும்ப அட்டை')),
     el('p', { class: 'note' }, 'Share it on WhatsApp with the family. It is made on this device; nothing is uploaded.'),
     canvas,
     el('div', { class: 'roots-actions' }, shareBtn, saveBtn));
@@ -347,21 +341,32 @@ function render(f, res) {
   const dkm = (n) => { const nd = districts.find((x) => x.id === n.district); return nd ? km(res.d, nd) : 1e9; };
   const mine = [...nanbars].sort((a, b) => dkm(a) - dkm(b))[0];
   const nanbarPanel = mine ? el('div', { class: 'panel nanbar-match', id: 'your-nanbar' },
-    el('h3', {}, 'Your Ooru Nanbar'),
+    el('h3', {}, t('Your Ooru Nanbar', 'உங்கள் ஊர் நண்பர்')),
     nanbarCard(mine),
     el('p', { class: 'note' }, `A sample profile. After your request, Roots matches a verified Ooru Nanbar from ${f.village || res.d.name} and sends you their name, photo and phone number.`)) : '';
 
   box.replaceChildren(
     el('div', { class: 'roots-plan-head' },
       el('div', {}, el('p', { class: 'eyebrow' }, `${f.taluk ? `${f.taluk} taluk · ` : ''}${res.d.name} · ${res.d.ta}`), el('h2', {}, title),
-        el('p', { class: 'lead' }, `A ${res.days}-day homecoming. Nearest airport: ${res.air.name}, about ${road(res.air, res.d)} km from ${res.d.name}.`)),
+        el('p', { class: 'lead' }, t(`A ${res.days}-day homecoming. Nearest airport: ${res.air.name}, about ${road(res.air, res.d)} km from ${res.d.name}.`, `${res.days} நாள் பயணம். அருகிலுள்ள விமான நிலையம் ${res.air.name} · ${res.d.ta} முதல் சுமார் ${road(res.air, res.d)} கி.மீ.`))),
       el('div', { class: 'roots-actions' },
-        el('a', { class: 'btn', href: '#journey' }, 'Request my Ooru Nanbar'), mail, copy,
+        el('button', { type: 'button', class: 'btn btn--ghost', on: { click: () => showStep(0) } }, t('Edit journey', 'பயணத்தை மாற்று')),
+        el('a', {class:'btn btn--ghost', href:new URL('../../aatruppadai.html#ask',import.meta.url).href,
+          on:{click:()=> {
+            // Pass just the district and duration in this tab. No village or family identifiers.
+            try { sessionStorage.setItem('roots-guide-handoff',JSON.stringify({district:res.d.name,days:res.days})); } catch { /* open the guide normally */ }
+          }}}, t('Explore this district with Aatruppadai','ஆற்றுப்படையுடன் மாவட்டத்தைச் சுற்றுங்கள்')),
+        el('a', { class: 'btn', href: '#live-requests' }, t('Request my Ooru Nanbar', 'ஊர் நண்பரை நாடுங்கள்')), mail, copy,
         mailHelp,
-        el('p', { class: 'note' }, `Or email ${EMAIL}. A Roots team member replies within two working days.`))),
+        el('p', { class: 'note' }, t(`Or email ${EMAIL}. A Roots team member replies within two working days.`, `மின்னஞ்சல் முகவரி ${EMAIL}. இரண்டு வேலை நாட்களில் பதில் கிடைக்கும்.`)))),
+    dayPlan,
+    timelineButton('Homecoming',res.out.map((day,i)=>({
+      title:res.d.name+' · '+t('Day ','நாள் ')+(i+1),
+      detail:day.see?.filter(e=>e.p).map(e=>e.p.name).join(' · ') || t('Family visit','குடும்ப சந்திப்பு')
+    }))),
+    el('a', { href: '#journey' }, t('Preview the five steps in demo mode', 'மாதிரிப் பயணத்தைப் பார்க்கவும்')),
     journey({ f, res, nanbars, districts, places, guide, people: cost.people }),
     el('div', { class: 'roots-extras', id: 'roots-extras' }, el('div', { class: 'roots-stack' }, cardPanel, nanbarPanel), costPanel),
-    dayPlan,
     el('div', { class: 'panel roots-next' },
       el('h3', {}, 'Now see the rest of the state'),
       el('p', {}, `After the village, stay on: temple towns, hills and less-visited districts within a day of ${res.d.name}, with the reason to go and where to stay.`),
@@ -374,8 +379,20 @@ function render(f, res) {
       el('p', { class: 'health-l' }, 'Emergency numbers'),
       el('ul', { class: 'health-nums' }, ...EMERGENCY.map((e) => el('li', {}, el('a', { class: 'health-num', href: `tel:${e.n}` }, icon('phone'), el('b', {}, e.n)), el('span', {}, e.label)))),
       el('p', { class: 'note' }, PHARMACY_TIP)));
+  if (f.village && f.from && !new URLSearchParams(location.search).has('pitch')) {
+    const arrival = el('div');
+    welcome({name:f.village,taluk:f.taluk},res.d,f.from,arrival);
+    box.querySelector('.roots-plan-head').after(arrival);
+    clearWelcome();
+  }
+  $('#live-requests').plan = { district: res.d.id, village: f.village, days: res.days };
+  document.dispatchEvent(new Event('roots:plan'));
   box.hidden = false;
-  ($(location.hash === '#journey' ? '#journey' : '#roots-plan') || box).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  markStep(2);
+  const heading = box.querySelector('h2');
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  ($(location.hash === '#journey' ? '#journey' : '#roots-plan') || box).scrollIntoView({ behavior: 'auto', block: 'start' });
 }
 
 // Load data once; the button works even if clicked before the data arrives.
@@ -393,8 +410,10 @@ async function setDistrict(d) {
   taluks = {};
   for (const i of [iTaluk, iVillage]) { i.disabled = !d; i.placeholder = d ? t('Loading…', 'ஏற்றுகிறது…') : t('Choose a district first', 'முதலில் மாவட்டத்தைத் தேர்வு செய்யுங்கள்'); }
   if (!d) return;
-  try { taluks = (await fetch(VILLAGE_URL(d.id)).then((r) => r.json())).taluks; } catch { taluks = {}; }
+  let loaded = {};
+  try { loaded = (await fetch(VILLAGE_URL(d.id)).then((r) => r.json())).taluks; } catch { /* allow manual entry */ }
   if (fDistrict.value !== d.id) return; // the visitor has already chosen another district
+  taluks = loaded;
   const has = Object.keys(taluks).length;
   iTaluk.placeholder = has ? t(`Type or choose a taluk in ${d.name}`, 'வட்டத்தை எழுதுங்கள் அல்லது தேர்வு செய்யுங்கள்') : t('Type the taluk', 'வட்டத்தை எழுதுங்கள்');
   iVillage.placeholder = has ? t('Type or choose a village', 'ஊரை எழுதுங்கள் அல்லது தேர்வு செய்யுங்கள்') : t('Type the village or town', 'ஊரை எழுதுங்கள்');
@@ -439,9 +458,41 @@ async function go() {
   }
 }
 
+const origin = $('#origin-step'), travel = $('#travel-step');
+const next = $('#next-step'), back = $('#previous-step');
+function markStep(index) {
+  form.querySelectorAll('.plan-progress li').forEach((item, i) => {
+    if (i === index) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
+  });
+}
+function showStep(index, focus = true) {
+  markStep(index);
+  origin.hidden = next.hidden = index !== 0;
+  travel.hidden = back.hidden = form.querySelector('[type=submit]').hidden = index !== 1;
+  if (focus) {
+    (index ? travel : origin).querySelector('h2').focus({ preventScroll: true });
+    form.scrollIntoView({ block: 'start' });
+  }
+}
+function advance() {
+  iDistrict.blur();
+  if (iDistrict.reportValidity() && fDistrict.value) showStep(1);
+}
+showStep(0, false);
+next.addEventListener('click', advance);
+back.addEventListener('click', () => showStep(0));
+// Enter on the first step must not trigger a hidden submit or validate a later step.
+origin.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !event.defaultPrevented && !event.isComposing) {
+    event.preventDefault();
+    advance();
+  }
+});
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  if (form.reportValidity()) go();
+  if (!origin.hidden) advance();
+  else if (form.reportValidity()) go();
 });
 
 // Arriving with a district chosen (from the home page or a shared link): show the plan straight away.
@@ -467,3 +518,59 @@ ready.then(() => {
   const list = $('#nanbar-list');
   if (list && nanbars.length) list.replaceChildren(...nanbars.map((n) => el('li', {}, nanbarCard(n))));
 }).catch(() => {});
+
+// Load the statewide index only after an explicit search. Keep family clues off the URL.
+let directory;
+const finder = $('#village-finder');
+initPaati(finder);
+const clearWelcome = () => $('#welcome-home').replaceChildren();
+for (const field of [iDistrict,iTaluk,iVillage]) field.addEventListener('input', clearWelcome);
+let searchId = 0;
+$('#village-search').addEventListener('input', () => {
+  searchId++;
+  $('#village-results').replaceChildren();
+  $('#village-search button').disabled = false;
+});
+$('#village-search').addEventListener('submit', async event => {
+  event.preventDefault();
+  const id = ++searchId;
+  const output = $('#village-results'), submit = event.currentTarget.querySelector('button');
+  submit.disabled = true;
+  output.textContent = t('Checking the directory…', 'தேடுகிறது…');
+  try {
+    await ready;
+    if (!directory) {
+      const raw = await fetch(new URL('../../data/village-directory.json', import.meta.url)).then(r => r.json());
+      directory = Object.entries(raw).flatMap(([district, areas]) => Object.entries(areas).flatMap(([taluk, names]) =>
+        names.map(name => ({ district, taluk, name, key: soundKey(name) }))));
+    }
+    if (id !== searchId) return;
+    const matches = memoryMatches($('#village-clue').value, directory, $('#village-area').value, $('#village-near').value);
+    output.replaceChildren(el('p', {class:'note'}, matches.length
+      ? t(`Possible matches · ${matches.length}. Choose a village to fill your planner.`,
+          `பொருத்தங்கள் · ${matches.length}. ஊரைத் தேர்ந்தெடுங்கள்.`)
+      : t('No close match. Try another spelling, remove the district filter or enter the village manually below.',
+          'வேறு பெயர் அல்லது மாவட்டத்தை முயலுங்கள். கீழே ஊரை எழுதலாம்.')));
+    if (matches.length) output.append(memoryMap(districts,matches,async (match,d) => {
+      districtBox.set(d.name);
+      await setDistrict(d);
+      if (id !== searchId || fDistrict.value !== d.id) return;
+      talukBox.set(match.taluk);
+      villageBox.set(match.name);
+      finder.open = false;
+      $('#ask-paati').open = false;
+      showStep(0,false);
+      welcome(match,d);
+      origin.querySelector('h2').focus({preventScroll:true});
+      $('#welcome-home').scrollIntoView({block:'start'});
+    }));
+    if (!new URLSearchParams(location.search).has('pitch')) {
+      output.tabIndex = -1;
+      output.focus({preventScroll:true});
+      output.scrollIntoView({block:'start'});
+    }
+  } catch {
+    if (id !== searchId) return;
+    output.textContent = t('Directory unavailable. You can still fill the planner below.', 'பட்டியல் கிடைக்கவில்லை. கீழே விவரங்களை நிரப்பலாம்.');
+  } finally { if (id === searchId) submit.disabled = false; }
+});

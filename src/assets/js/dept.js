@@ -172,3 +172,18 @@ Promise.all([fetch(COV_URL).then((r) => r.json()), fetch(EXT_URL).then((r) => r.
   render();
   $('#dept-sample').addEventListener('change', render);
 }).catch((err) => { console.error(err); $('#dept-mine').textContent = 'The dashboard data could not load. Please refresh.'; });
+
+// This what-if calculation never feeds visit counts or live district metrics.
+function showScenario() {
+  const fields = [...document.querySelectorAll('#day-impact input')];
+  const result = $('#impact-result');
+  if (fields.some(field=>!field.validity.valid)) {
+    result.textContent=t('Enter valid amounts and a percentage from 0 to 100.','சரியான தொகையும் 0 முதல் 100 வரை சதவீதமும் எழுதவும்.');
+    return;
+  }
+  const [visitors,rate,spend]=fields.map(field=>field.valueAsNumber);
+  const additional=Math.round(visitors*rate/100);
+  result.textContent=additional.toLocaleString('en-IN')+t(' extra visitor-days · ',' கூடுதல் பயண நாட்கள் · ')+'₹'+(additional*spend).toLocaleString('en-IN')+t(' potential spending',' சாத்தியமான செலவு');
+}
+$('#day-impact').addEventListener('input',showScenario);
+showScenario();

@@ -1,5 +1,5 @@
 // Home page: 24-hour clock, filters, live list, real-coordinate map, day planner and host demo.
-import { el, icon, $, $$, store, prefersReducedMotion, spriteUrl } from './modules/dom.js';
+import { el, icon, $, $$, store, t, prefersReducedMotion, spriteUrl } from './modules/dom.js';
 import { DAYS, DAYS_SHORT, nowInMadurai, isOpen, status, hoursFor, is24h, formatHour, closedLabel, closedDays } from './modules/hours.js';
 import { railFor } from './modules/rail.js';
 import { TRAIN_DAYS } from './modules/traindays.js';
@@ -11,9 +11,10 @@ import { drawMap } from './modules/map.js';
 import { initSky, paintSky } from './modules/sky.js';
 import { initHostDemo } from './modules/host.js';
 import { initLiveWait } from './modules/livewait.js';
-import { initConcierge } from './modules/concierge.js';
 
-const DATA_URL = new URL('../../data/places.json', import.meta.url);
+const cityParam = new URLSearchParams(location.search).get('city') || store.get('roots-city', 'madurai');
+const activeCity = $$('[data-city]').some(n => n.dataset.city === cityParam) ? cityParam : 'madurai';
+const DATA_URL = new URL(`../../data/cities/${activeCity}.json`, import.meta.url);
 const PLACE_URL = (id) => new URL(`../../places/${id}.html`, import.meta.url).href;
 // The city on show: Madurai unless the visitor is elsewhere (live location) or picks another city.
 let city = { id: 'madurai', name: 'Madurai' }, setup = setupFor('madurai', []), regions = [], allPlaces = [];
@@ -37,7 +38,8 @@ async function init() {
   fixBrokenImages(document);
   initHostDemo();
   initSky($('#stars'));
-  const res = await fetch(DATA_URL, { credentials: 'same-origin' });
+  let res = await fetch(DATA_URL).catch(() => null);
+  if (!res?.ok) res = await fetch(new URL('../../data/places.json', import.meta.url));
   if (!res.ok) throw new Error(`places.json ${res.status}`);
   const data = await res.json();
   allPlaces = data.places;
@@ -55,13 +57,10 @@ async function init() {
   if (seen && Date.now() - seen.at < 30 * 60_000) state.me = { lat: seen.lat, lng: seen.lng };
   showCity();
   buildControls();
-  const ctx = { state, places: state.places, allPlaces: data.places, cities: data.cities || [], placeUrl: PLACE_URL, shops: setup.shops }; // the guide knows every city
-  liveWait = initLiveWait(ctx);
-  ctx.liveWait = liveWait; // the guide reads live queue figures from it
-  initConcierge(ctx);
+  liveWait = initLiveWait({ state, places: state.places, placeUrl: PLACE_URL, shops: setup.shops });
   renderFeatured();
   render();
-  autoLocate();
+  if (!new URLSearchParams(location.search).has('pitch')) autoLocate();
 }
 
 /* ---------- Which city ---------- */
@@ -114,8 +113,7 @@ async function autoLocate() {
   try {
     if (!navigator.permissions || !('geolocation' in navigator)) return;
     const s = await navigator.permissions.query({ name: 'geolocation' });
-    // Already allowed: look quietly. Never asked and no city chosen yet: ask once, so the page opens on the city they are in.
-    if (s.state === 'granted' || (s.state === 'prompt' && !store.get('roots-city', null))) locate(true);
+    if (s.state === 'granted') locate(true);
   } catch { /* permissions query not supported */ }
 }
 
@@ -125,7 +123,7 @@ function buildControls() {
   DAYS_SHORT.forEach((d, i) => days.append(el('button', {
     type: 'button', class: 'chip chip--sm', 'aria-pressed': 'false', dataset: { day: i },
     on: { click: () => { state.live = false; state.day = i; render(); } }
-  }, d)));
+  }, t(d, ['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'][i]))));
 
   const moments = $('#moments');
   setup.quick.forEach(([h, label, id]) => moments.append(el('button', {
@@ -138,12 +136,13 @@ function buildControls() {
   markSeason();
   const filters = $('#filters');
   const all = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'true', dataset: { filter: 'all' }, on: { click: () => setFilter('all') } },
-    'All ', el('span', { class: 'n' }, state.places.length));
+    t('All ', 'அனைத்தும் '), el('span', { class: 'n' }, state.places.length));
   filters.append(all);
+  const tamilGroups = { eat: 'உணவு', temple: 'கோயில்கள்', heritage: 'பாரம்பரியம்', stay: 'தங்குமிடம்', market: 'சந்தைகள்', trips: 'ஒரு நாள் பயணம்' };
   for (const [key, g] of Object.entries(GROUPS)) {
     const n = state.places.filter((p) => groupOf(p) === key).length;
     filters.append(el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', dataset: { filter: key, group: key }, on: { click: () => setFilter(key) } },
-      icon(g.icon), `${g.label} `, el('span', { class: 'n' }, n)));
+      icon(g.icon), `${t(g.label, tamilGroups[key])} `, el('span', { class: 'n' }, n)));
   }
 
   const legend = $('#legend');
@@ -327,7 +326,7 @@ function render() {
   $('#time').textContent = formatHour(state.hour);
   $('#live-tag').hidden = !state.live;
   $('#now').setAttribute('aria-pressed', String(state.live));
-  $('#count').textContent = `${on.length} of ${vis.length} open`;
+  $('#count').textContent = t(`${on.length} of ${vis.length} open`, `${vis.length} இடங்களில் ${on.length} திறந்துள்ளன`);
   const m = state.moments.find((x) => state.hour >= x.s && state.hour < x.e);
   $('#moment').textContent = m ? m.t : '';
   $('#sky-text').classList.toggle('is-light', paintSky($('#sky'), $('#orb'), $('#stars'), state.hour));
@@ -344,20 +343,23 @@ function render() {
   const list = lists[state.tab];
   const LIMIT = 12;
   const shown = state.showAll ? list : list.slice(0, LIMIT);
-  $('#tiles').replaceChildren(...shown.map((p) => card(p, state.tab === 'open')));
+  const exploring = !$('#explore').classList.contains('menu-off');
+  if (exploring) $('#tiles').replaceChildren(...shown.map((p) => card(p, state.tab === 'open')));
   $('#open-head').textContent = list.length
     ? { open: `${on.length} places open at ${formatHour(state.hour)}.`, later: 'Opening later today, soonest first.', closed: 'Closed for the rest of today.' }[state.tab]
     : { open: 'Everything here is resting at this hour.', later: 'Nothing else opens later today.', closed: 'Nothing is closed for the day.' }[state.tab];
   $('#sort-note').textContent = state.me && state.tab !== 'later' ? 'Nearest first.' : '';
   const more = $('#more');
   more.hidden = list.length <= LIMIT;
-  more.textContent = state.showAll ? 'Show fewer' : `Show all ${list.length}`;
+  more.textContent = state.showAll ? t('Show fewer', 'குறைக்கவும்') : t(`Show all ${list.length}`, `அனைத்தையும் காட்டு (${list.length})`);
 
   $('#mode-3d').setAttribute('aria-pressed', String(state.tilt));
   $('#mode-2d').setAttribute('aria-pressed', String(!state.tilt));
-  drawStage(vis);
-  renderSpot();
-  renderPlan();
+  if (exploring) {
+    drawStage(vis);
+    renderSpot();
+    renderPlan();
+  }
   liveWait.update();
 }
 
@@ -467,8 +469,8 @@ function card(p, isOn) {
     railLine(p, 'ptile-rail'),
     closedPill(p, 'ptile-closed'),
     el('div', { class: 'ptile-actions' },
-      el('a', { class: 'iconbtn', href: directionsUrl(p), target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Directions to ${p.name}`, on: { click: (e) => e.stopPropagation() } }, icon('route'), 'Go'),
-      el('a', { class: 'iconbtn', href: PLACE_URL(p.id) + '#bus', 'aria-label': `Buses to ${p.name}`, on: { click: (e) => e.stopPropagation() } }, icon('bus'), 'Bus'),
+      el('a', { class: 'iconbtn', href: directionsUrl(p), target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Go · Directions to ${p.name}`, on: { click: (e) => e.stopPropagation() } }, icon('route'), 'Go'),
+      el('a', { class: 'iconbtn', href: PLACE_URL(p.id) + '#bus', 'aria-label': `Bus · Routes to ${p.name}`, on: { click: (e) => e.stopPropagation() } }, icon('bus'), 'Bus'),
       el('a', { class: 'iconbtn', href: PLACE_URL(p.id), on: { click: (e) => e.stopPropagation() } }, 'Details', icon('arrow'))))
   );
 }

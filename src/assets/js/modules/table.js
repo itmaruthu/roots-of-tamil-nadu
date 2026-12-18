@@ -39,9 +39,11 @@ export function encode(o) {
 export function decode(str, places) {
   const q = new URLSearchParams(String(str || '').replace(/^#?(table=)?/, ''));
   const p = places.find((x) => x.id === q.get('s'));
+  // Midnight is valid, but Number(null) and Number('') also produce zero.
+  if (!q.get('t')?.trim() || (q.get('a') === 'alt' && !q.get('at')?.trim())) return null;
   const n = Number(q.get('n')), t = Number(q.get('t')), r = q.get('r') || '', g = cleanPhone(q.get('g'));
   const a = q.get('a'), at = Number(q.get('at'));
-  if (!p || !(n >= 1 && n <= 50) || !(t >= 0 && t < 24.5) || !/^R-\d{3}$/.test(r) || !g) return null;
+  if (!p || !Number.isInteger(n) || !(n >= 1 && n <= 50) || !(t >= 0 && t < 24.5) || !/^R-\d{3}$/.test(r) || !g) return null;
   if (a && !['yes', 'alt', 'full'].includes(a)) return null;
   if (a === 'alt' && !(at >= 0 && at < 24.5)) return null;
   return { p, n, t, r, g, a: a || null, at: a === 'alt' ? at : a === 'yes' ? t : null };

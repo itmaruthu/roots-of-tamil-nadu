@@ -15,19 +15,59 @@
       <div>
         <p class="eyebrow">Homecoming · <span lang="ta">வேர்களைத் தேடி</span></p>
         <h1 data-ta="உங்கள் வேர்களைத் தேடுங்கள்">Find your roots</h1>
-        <p class="lead" data-ta="உங்கள் தாத்தா பாட்டியின் ஊர், உங்கள் குலதெய்வக் கோயில், கேட்டு வளர்ந்த உணவு. உங்கள் குடும்பம் எங்கிருந்து வந்தது என்று சொல்லுங்கள்; ஊரில் காத்திருக்கும் ஒரு நண்பருடன் உங்கள் பயணத்தை நாங்கள் திட்டமிடுகிறோம்.">Your grandparents' village, your family temple, the food you grew up hearing about. Tell us where your family comes from and we will plan the trip home, with a local friend waiting in the village.</p>
-        <p class="lead" lang="ta">உங்கள் சொந்த ஊருக்கு, உங்கள் குலதெய்வக் கோயிலுக்கு, உங்கள் குழந்தைகளுடன்.</p>
+        <p class="lead" data-ta="மாவட்டத்தைத் தேர்ந்தெடுங்கள். உங்கள் ஊரும் குலதெய்வமும் தெரிந்தால் சேர்க்கலாம்.">Start with a district. Add the village or family temple you remember, and we’ll build a day-by-day journey.</p>
+        <a href="#live-requests" data-ta="உள்நுழை · என் கோரிக்கைகள் →">Sign in or track requests →</a>
       </div>
-      <ol class="join-steps">
-        <li><b data-ta="உங்கள் வேர்களைச் சொல்லுங்கள்">Tell us your roots</b><span data-ta="மாவட்டம், ஊர், குலதெய்வக் கோயில்.">District, village and kuladeivam temple.</span></li>
-        <li><b data-ta="உங்கள் ஊர் நண்பரைச் சந்தியுங்கள்">Meet your Ooru Nanbar</b><span data-ta="ஊரையும் கோயிலையும் பெரியவர்களையும் அறிந்த, சரிபார்க்கப்பட்ட உள்ளூர் நண்பர்.">A verified local friend who knows the village, the temple and the elders.</span></li>
-        <li><b data-ta="ஊருக்கு வாருங்கள்">Come home</b><span data-ta="நாள்வாரிப் பயணம்: ஊர், கோயில், பாரம்பரியம், உங்கள் மாவட்டத்தின் உணவு.">A day-by-day trip: village, temple, heritage and the food of your district.</span></li>
-      </ol>
+      <img class="roots-photo" srcset="{{base}}assets/img/places/kanadukathan-chettinad-palace-480.webp 480w, {{base}}assets/img/places/kanadukathan-chettinad-palace.webp 1200w" sizes="(max-width:860px) 1px, 42vw" src="{{base}}assets/img/places/kanadukathan-chettinad-palace.webp" alt="Chettinad Palace at Kanadukathan" width="640" height="360">
     </header>
 
+    <section class="memory" aria-labelledby="memory-title">
+      <div class="memory-head">
+        <div>
+          <h2 id="memory-title" data-ta="நினைவுகளின் வரைபடம்">Memory Map</h2>
+          <p data-ta="ஊரின் பெயரில் சிறிது நினைவிருந்தாலும் போதும்.">Even part of a village name is a place to start.</p>
+        </div>
+        <a class="btn" href="#ask-paati"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#mic"/></svg><span data-ta="பாட்டியிடம் கேளுங்கள்">Ask Paati</span></a>
+      </div>
+      <details id="ask-paati" class="ai-tools">
+        <summary lang="ta">பாட்டி, நம் ஊர் எது? <span lang="en">· Family memories</span></summary>
+        <p class="note" data-ta="அனுமதி பெற்றுப் பேசுங்கள். உலாவி குரலை வெளிச் சேவையில் செயலாக்கலாம். இங்கே ஒலியைச் சேமிப்பதில்லை.">Ask permission before dictating. Your browser may process speech online. Roots does not store audio. Type instead to keep answers on this page.</p>
+        <div id="paati-fields"></div>
+        <p class="note" id="paati-status" role="status"></p>
+        <div class="memory-actions">
+          <button class="btn" id="use-memory" type="button" data-ta="ஊரைத் தேடு">Search with these clues</button>
+          <button class="btn btn--ghost" id="invite-paati" type="button" data-ta="கேள்விகளை மட்டும் பகிரவும்">Invite family · questions only</button>
+          <button class="btn btn--ghost" id="answer-paati" type="button" data-ta="பதில்களைச் சரிபார்க்க">Review answers to share</button>
+          <button class="btn btn--ghost" id="clear-paati" type="button" data-ta="பதில்களை அழி">Clear answers</button>
+        </div>
+        <div id="paati-share" hidden>
+          <label class="field"><span data-ta="பகிரும் முன் சரிபார்க்கவும்">Review before sharing</span><textarea id="paati-preview" rows="4" readonly></textarea></label>
+          <button class="btn" type="button" id="copy-paati" data-ta="நகலெடு">Copy message</button>
+        </div>
+      </details>
+    <details id="village-finder" class="ai-tools">
+      <summary data-ta="மாவட்டம் தெரியவில்லையா? ஊரின் பெயரைத் தேடுங்கள்">Find a village by sound or spelling</summary>
+      <p class="note" data-ta="2011 மக்கள்தொகைக் கணக்கெடுப்பின் ஊர்ப் பட்டியல். பெயர் பொருத்தம் மட்டுமே, குடும்ப உறவுக்கான சான்றல்ல.">Search the 2011 Census directory in Tamil or English. Similar names are clues, not proof of family history.</p>
+      <form id="village-search" class="join-fields">
+        <label class="field"><span data-ta="நினைவில் உள்ள ஊர்">Village as you remember it</span><input id="village-clue" required maxlength="80" placeholder="கானாடுகாத்தான் · Kanadukathan"></label>
+        <label class="field"><span data-ta="மாவட்டம்">District</span><select id="village-area"><option value="" data-ta="அனைத்து மாவட்டங்கள்">All districts</option>{{districtOptions}}</select></label>
+        <label class="field"><span data-ta="அருகிலுள்ள ஊர் அல்லது வட்டம்">Nearby town or taluk (optional)</span><input id="village-near" maxlength="60" placeholder="Karaikudi · காரைக்குடி"></label>
+        <button class="btn" data-ta="பொருத்தங்களைத் தேடு">Find possible matches</button>
+      </form>
+      <div id="village-results" aria-live="polite"></div>
+    </details>
+    </section>
+    <div id="welcome-home" role="status"></div>
     <div class="join-grid">
       <form class="panel join-form" id="roots-form" autocomplete="on">
-        <div class="join-fields">
+        <ol class="plan-progress">
+          <li aria-current="step" data-ta="ஊர்">Your roots</li>
+          <li data-ta="பயணம்">Travel details</li>
+          <li data-ta="திட்டம்">Itinerary</li>
+        </ol>
+        <div id="origin-step">
+          <h2 tabindex="-1" data-ta="உங்கள் சொந்த ஊர் எது?">Where is your family from?</h2>
+          <div class="join-fields">
           <div class="field"><label for="r-district-name" data-ta="சொந்த மாவட்டம்">Native district</label>
             <div class="combo"><input id="r-district-name" required placeholder="Type or choose a district" data-ta-ph="மாவட்டத்தை எழுதுங்கள் அல்லது தேர்வு செய்யுங்கள்"></div>
             <input type="hidden" id="r-district" name="district"><small data-ta="தமிழ்நாட்டின் 38 மாவட்டங்களும்">All 38 districts of Tamil Nadu</small></div>
@@ -37,6 +77,11 @@
             <div class="combo"><input id="r-village" name="village" maxlength="80" placeholder="Choose a district first" disabled></div>
             <small data-ta="பட்டியலில் இல்லையா? பெயரை எழுதுங்கள்.">Not on the list? Type its name.</small></div>
           <label class="field"><span data-ta="குலதெய்வம்">Kuladeivam (family temple)</span><input id="r-temple" name="temple" maxlength="80" placeholder="e.g. Ayyanar, Karuppasamy, Mariamman" data-ta-ph="எ.கா. அய்யனார், கருப்பசாமி, மாரியம்மன்"></label>
+          </div>
+        </div>
+        <div id="travel-step">
+          <h2 tabindex="-1" data-ta="யார் வருகிறார்கள்?">Who’s coming along?</h2>
+          <div class="join-fields">
           <div class="field"><label for="r-days" data-ta="தமிழ்நாட்டில் எத்தனை நாட்கள்">Days in Tamil Nadu</label>
             <div class="combo"><input id="r-days" name="days" value="5" required inputmode="numeric" maxlength="2"></div><small data-ta="1 முதல் 30 நாட்கள்">1 to 30 days</small></div>
           <div class="field"><label for="r-from" data-ta="எங்கிருந்து வருகிறீர்கள்">Travelling from</label>
@@ -47,7 +92,12 @@
           <label><input type="checkbox" name="kids" id="r-kids" checked> <span data-ta="குழந்தைகள் வருகிறார்கள்; அவர்களுக்கானவற்றையும் சேர்க்கவும்">Children are coming, so add things for them</span></label>
           <label><input type="checkbox" name="tamil" id="r-tamil"> <span data-ta="தமிழ்-ஆங்கிலம் பேசும் வழிகாட்டி வேண்டும்">We would like a Tamil-English speaking guide</span></label>
         </div>
+        </div>
+        <div class="step-controls">
+        <button type="button" class="btn btn--ghost" id="previous-step" hidden data-ta="பின்செல்">Back</button>
+        <button type="button" class="btn" id="next-step" hidden data-ta="தொடரவும் →">Continue →</button>
         <button class="btn" type="submit" data-ta="என் பயணத்தைத் திட்டமிடு">Plan my homecoming</button>
+        </div>
       </form>
 
       <aside class="join-side">
@@ -68,6 +118,13 @@
       </aside>
     </div>
 
+    <section id="live-requests" class="panel request-panel" data-page="roots" aria-labelledby="request-heading">
+      <h2 id="request-heading" data-ta="என் கோரிக்கைகள்">My homecoming requests</h2>
+      <p class="note" id="sync-state" role="status" data-ta="இணைக்கிறது…">Connecting…</p>
+      <div id="account"></div>
+      <div id="request-data" aria-live="polite"></div>
+    </section>
+
     <section class="roots-plan" id="roots-plan" hidden aria-live="polite"></section>
 
     <section class="nanbars" id="ooru-nanbar" aria-labelledby="nanbars-title">
@@ -84,5 +141,7 @@
 
 {{footer}}
 <script type="module" src="{{base}}assets/js/roots.js" data-email="{{email}}"></script>
+<script defer src="{{base}}assets/js/vendor/supabase.js"></script>
+<script type="module" src="{{base}}assets/js/request-entry.js"></script>
 </body>
 </html>

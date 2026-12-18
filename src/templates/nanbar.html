@@ -17,7 +17,9 @@
         <h1><span lang="ta">ஊர் நண்பர்</span> Ooru Nanbar</h1>
         <p class="lead" data-ta="உங்கள் சொந்த ஊரிலேயே ஒரு நண்பர். கோயிலையும் பழைய தெருக்களையும் பெரியவர்களையும் அறிந்தவர்; உங்கள் குடும்பம் விட்டுச் சென்றதைக் கண்டுபிடித்து, நீங்கள் ஊருக்கு வரும்போது வரவேற்பவர்.">A friend in your own village. Someone who knows the temple, the old streets and the elders, who finds what your family left behind and welcomes you when you come home.</p>
         <div class="chips">
-          <a class="btn" href="#report" data-ta="என் ஊரைக் கண்டுபிடி">Find my village</a>
+          <a class="btn" href="#live-requests" lang="ta">என் கோரிக்கைகள் · Inbox</a>
+          <a class="btn btn--ghost" href="#profiles" data-ta="ஊர் நண்பர்கள்">Meet the hosts</a>
+          <a class="btn btn--ghost" href="#report" data-ta="என் ஊரைக் கண்டுபிடி">Find my village</a>
           <a class="btn btn--ghost" href="{{base}}join.html?type=ooru-nanbar" data-ta="ஊர் நண்பர் ஆகுங்கள்">Become an Ooru Nanbar</a>
         </div>
         <p class="note" data-ta="Roots இப்போது ஒரு முன்மாதிரி. ஊர் நண்பர் வலையமைப்பு மதுரை முன்னோட்டத் திட்டத்தில் தொடங்கும்; அது எப்படிச் செயல்படும் என்பதை இந்தப் பக்கம் காட்டுகிறது.">Roots is a prototype. The Ooru Nanbar network begins with the Madurai pilot, and this page shows how it will work.</p>
@@ -28,6 +30,13 @@
         <li><b data-ta="வருகைகளுக்கு இடையில்">Between visits</b><span data-ta="உங்கள் பெயரில் பூஜை செய்து வீடியோ அனுப்புவார்; வயதான உறவினர்களைப் பார்த்துக்கொள்வார்; பழைய வீட்டைக் கவனிப்பார்.">Offers a pooja in your name with a video, looks in on elderly relatives and keeps an eye on the old house.</span></li>
       </ul>
     </header>
+
+    <section id="live-requests" class="panel request-panel" data-page="nanbar" aria-labelledby="request-heading">
+      <h2 id="request-heading" data-ta="ஊர் நண்பர் கோரிக்கைகள்">Ooru Nanbar inbox</h2>
+      <p class="note" id="sync-state" role="status" data-ta="இணைக்கிறது…">Connecting…</p>
+      <div id="account"></div>
+      <div id="request-data" aria-live="polite"></div>
+    </section>
 
     <section id="report" aria-labelledby="report-title">
       <div class="section-head">
@@ -128,7 +137,7 @@
     <section id="profiles" aria-labelledby="profiles-title">
       <div class="section-head">
         <h2 id="profiles-title" data-ta="மாதிரி விவரங்கள்">Sample profiles</h2>
-        <p class="lead" data-ta="இம்மூவரும் எடுத்துக்காட்டுகள்; உண்மையான நபர்கள் அல்ல. ஒவ்வொரு மாவட்டமும் தொடங்கும்போது உண்மையான ஊர் நண்பர்கள் இங்கே தோன்றுவார்கள்.">These three are examples, not real people. Real Ooru Nanbar hosts appear here as each district opens.</p>
+        <p class="lead" data-ta="இவை கற்பனை எடுத்துக்காட்டுகள். கோரிக்கையை ஏற்ற நண்பரின் விவரங்களை உங்கள் கோரிக்கையில் பார்க்கலாம்.">These fictional examples introduce local traditions. When a host accepts, their profile appears in your request.</p>
       </div>
       <ul class="nanbar-list" id="nb-profiles"></ul>
     </section>
@@ -155,5 +164,7 @@
 
 {{footer}}
 <script type="module" src="{{base}}assets/js/nanbar.js" data-email="{{email}}"></script>
+<script defer src="{{base}}assets/js/vendor/supabase.js"></script>
+<script type="module" src="{{base}}assets/js/request-entry.js"></script>
 </body>
 </html>
