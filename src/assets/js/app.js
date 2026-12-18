@@ -224,7 +224,7 @@ function renderFeatured() {
     if (!p) continue;
     const st = status(p, t.day, t.hour);
     n.className = `feature-live status--${st.state}`;
-    n.textContent = `Right now: ${st.text}`;
+    n.textContent = st.text;
   }
 }
 function setHour(h) { state.hour = h; $('#clock-range').value = String(h); }

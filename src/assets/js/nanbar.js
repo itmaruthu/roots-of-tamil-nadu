@@ -61,7 +61,7 @@ Promise.all([fetch(NANBAR_URL).then((r) => r.json()), fetch(DIST_URL).then((r) =
     return el('li', {}, el('article', { class: 'nanbar' },
       el('div', { class: 'nanbar-top' },
         el('span', { class: 'nanbar-face', 'aria-hidden': 'true' }, p.name.charAt(0)),
-        el('div', {}, el('h4', {}, p.name, ' ', el('span', { lang: 'ta' }, p.ta)),
+        el('div', {}, el('h3', {}, p.name, ' ', el('span', { lang: 'ta' }, p.ta)),
           el('p', { class: 'nanbar-where' }, `${p.village}, ${dist ? dist.name : ''}`), el('p', { class: 'nanbar-work' }, p.work)),
         el('span', { class: 'nanbar-tag' }, t('Sample', 'மாதிரி'))),
       el('p', { class: 'nanbar-langs' }, `${t('Speaks', 'பேசும் மொழிகள்:')} ${p.langs.join(', ')}`),

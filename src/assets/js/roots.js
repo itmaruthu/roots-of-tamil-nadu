@@ -200,13 +200,44 @@ function render(f, res) {
     lines.push(`Day ${i + 1}: ${day.t}`);
     for (const [k, label] of PARTS) if (day[k]?.length) lines.push(`  ${label}: ${day[k].map(entryText).join('; ')}`);
     if (day.go) lines.push(`  ${day.go}`);
-    return el('li', { class: 'roots-day' },
-      el('p', { class: 'roots-day-n' }, `Day ${i + 1}`),
+    const part = ([k, label]) => el('div', { class: `roots-part roots-part--${k}` },
+      el('p', { class: 'roots-part-l' }, label), el('ul', {}, ...day[k].map(entry)));
+    const has = ([k]) => day[k]?.length;
+    // The plan for one day: what to see and eat in one column, what to buy, where to sleep and the government services in the next.
+    return el('div', { class: 'roots-day', id: `roots-day-${i + 1}`, role: 'tabpanel', 'aria-labelledby': `roots-tab-${i + 1}`, tabindex: '-1', hidden: i ? '' : null },
+      el('p', { class: 'roots-day-n' }, `Day ${i + 1} of ${res.out.length}`),
       el('h3', {}, day.t),
-      ...PARTS.filter(([k]) => day[k]?.length).map(([k, label]) => el('div', { class: `roots-part roots-part--${k}` },
-        el('p', { class: 'roots-part-l' }, label), el('ul', {}, ...day[k].map(entry)))),
+      el('div', { class: 'roots-day-cols' },
+        el('div', { class: 'roots-day-col' }, ...PARTS.slice(0, 2).filter(has).map(part)),
+        el('div', { class: 'roots-day-col' }, ...PARTS.slice(2).filter(has).map(part))),
       day.go ? el('p', { class: 'roots-go' }, day.go) : '');
   });
+  // Column 1 lists the days; picking one shows its plan in columns 2 and 3.
+  const tabs = res.out.map((day, i) => el('button', { type: 'button', class: 'roots-tab', id: `roots-tab-${i + 1}`, role: 'tab',
+    'aria-selected': i ? 'false' : 'true', 'aria-controls': `roots-day-${i + 1}`, tabindex: i ? '-1' : '0' },
+    el('span', { class: 'roots-tab-n' }, `Day ${i + 1}`), el('span', { class: 'roots-tab-t' }, day.t)));
+  const pickDay = (n, focus) => {
+    tabs.forEach((b, i) => { const on = i === n; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; days[i].hidden = !on; });
+    if (focus) tabs[n].focus();
+    tabs[n].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      pickDay(i);
+      // On a phone the plan sits under the day strip: bring it into view.
+      if (matchMedia('(max-width: 760px)').matches) days[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    b.addEventListener('keydown', (e) => {
+      const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); pickDay((n + tabs.length) % tabs.length, true);
+    });
+  });
+  const dayPlan = el('div', { class: 'roots-days' },
+    el('div', { class: 'roots-days-head' }, el('h3', {}, 'Your plan, day by day'), el('p', { class: 'note' }, 'Pick a day to see where to go, eat, shop and stay.')),
+    el('div', { class: 'roots-days-grid' },
+      el('div', { class: 'roots-tabs', role: 'tablist', 'aria-label': 'Days', 'aria-orientation': 'vertical' }, ...tabs),
+      el('div', { class: 'roots-day-view' }, ...days)));
   lines.push('', `Emergency: ${EMERGENCY.map((e) => `${e.n} ${e.label}`).join(' · ')}`);
   const subject = `Ooru Nanbar request: ${f.family || 'family'} to ${f.village || res.d.name}, ${res.d.name}`;
 
@@ -330,7 +361,7 @@ function render(f, res) {
         el('p', { class: 'note' }, `Or email ${EMAIL}. A Roots team member replies within two working days.`))),
     journey({ f, res, nanbars, districts, places, guide, people: cost.people }),
     el('div', { class: 'roots-extras', id: 'roots-extras' }, el('div', { class: 'roots-stack' }, cardPanel, nanbarPanel), costPanel),
-    el('ol', { class: 'roots-days' }, ...days),
+    dayPlan,
     el('div', { class: 'panel roots-next' },
       el('h3', {}, 'Now see the rest of the state'),
       el('p', {}, `After the village, stay on: temple towns, hills and less-visited districts within a day of ${res.d.name}, with the reason to go and where to stay.`),

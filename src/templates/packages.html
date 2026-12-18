@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-IN" data-langs="en ta" data-sprite="{{base}}assets/img/icons.svg">
+<head>
+{{head}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{header}}
+
+<main id="main" class="pk-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{base}}index.html">Roots of Tamil Nadu</a> › <span aria-current="page">Trip packages</span></nav>
+
+    <header class="pk-hero page-head">
+      <p class="eyebrow" data-ta="பயணத் தொகுப்புகள்">Trip packages · 1 to 7 days</p>
+      <h1 data-ta="தங்குமிடம், உணவு, அழைத்துச் செல்லுதல், ஒரு நம்பகமான துணை — எல்லாம் ஒரே விலையில்">Stay, food, pickup and a trusted companion, in one budget price</h1>
+      <p class="lead" data-ta="ஒவ்வொரு தொகுப்பிலும் அறை, மூன்று வேளை உணவு, ஓட்டுநருடன் வாகனம், நுழைவுச் சீட்டுகள், முழு நேரமும் உங்களுடன் இருக்கும் பயண நண்பர் அடங்கும். விலை எப்படி வந்தது என்பதையும் காட்டுகிறோம்.">Every package includes your room, three meals a day, a cab with driver from pickup to drop, entry tickets, and a Payana Nanbar who stays with you the whole time. We show how each price is worked out, and what TTDC charges for the nearest government tour.</p>
+    </header>
+
+    <form class="panel pk-form" id="pk-form" aria-label="Who is travelling">
+      <fieldset class="pk-who">
+        <legend data-ta="யார் பயணம் செய்கிறார்கள்?">Who is travelling?</legend>
+        <label><input type="radio" name="who" value="india" checked> <span><b data-ta="இந்தியாவிலிருந்து">From India</b><small data-ta="தமிழ்நாடு அல்லது பிற மாநிலம்">Tamil Nadu or another state</small></span></label>
+        <label><input type="radio" name="who" value="intl"> <span><b data-ta="வெளிநாட்டுப் பயணி">International visitor</b><small data-ta="வெளிநாட்டுக் கடவுச்சீட்டு">Foreign passport</small></span></label>
+        <label><input type="radio" name="who" value="diaspora"> <span><b data-ta="புலம்பெயர் தமிழர்">Tamil diaspora</b><small data-ta="வெளிநாட்டில் வாழும் தமிழ்க் குடும்பம்">A Tamil family abroad</small></span></label>
+      </fieldset>
+      <div class="field"><label for="pk-mode" data-ta="பயண வகை">Travel style</label>
+        <select id="pk-mode"><option value="group" selected>Small group: join others (cheapest)</option><option value="private">Private: just your group</option></select></div>
+      <div class="field" id="pk-people-f" hidden><label for="pk-people" data-ta="நபர்கள்">People</label>
+        <select id="pk-people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div>
+      <div class="field" id="pk-cur-f" hidden><label for="pk-cur" data-ta="நாணயம்">Also show in</label><select id="pk-cur"></select></div>
+      <label class="pk-oci" id="pk-oci-f" hidden><input type="checkbox" id="pk-oci" checked> <span data-ta="OCI அட்டை உள்ளது (நினைவுச் சின்னங்களில் இந்தியக் கட்டணம்)">We hold OCI cards (Indian ticket rates at monuments)</span></label>
+    </form>
+    <p class="note pk-whonote" id="pk-whonote" aria-live="polite"></p>
+
+    <fieldset class="pk-len" id="pk-len">
+      <legend data-ta="பயண நாள்கள்">Trip length</legend>
+      <label><input type="radio" name="len" value="all" checked> <span data-ta="எல்லாம்">All</span></label>
+      <label><input type="radio" name="len" value="1"> <span data-ta="ஒரு நாள்">1 day</span></label>
+      <label><input type="radio" name="len" value="2"> <span data-ta="2 நாள்">2 days</span></label>
+      <label><input type="radio" name="len" value="3"> <span data-ta="3 நாள்">3 days</span></label>
+      <label><input type="radio" name="len" value="5"> <span data-ta="5 நாள்">5 days</span></label>
+      <label><input type="radio" name="len" value="7"> <span data-ta="ஒரு வாரம்">A week</span></label>
+      <label><input type="radio" name="len" value="roots"> <span data-ta="வேர்ப் பயணம்">Homecoming</span></label>
+    </fieldset>
+
+    <section class="pk-list" id="pk-list" aria-live="polite" aria-label="Packages"></section>
+
+    <section class="pk-build" id="build" aria-labelledby="build-title">
+      <div class="section-head">
+        <p class="eyebrow" data-ta="உங்கள் பயணத்தை நீங்களே அமையுங்கள்">Build your own trip</p>
+        <h2 id="build-title" data-ta="நீங்கள் பார்க்க விரும்பும் இடங்களைத் தேர்ந்தெடுங்கள்">Pick the places, we plan the days and the price</h2>
+        <p class="lead" data-ta="இடங்களைச் சேர்த்தால், குறைந்த தூரப் பாதையில் நாள் வாரியாகத் திட்டமிட்டு விலையைக் காட்டுகிறோம். அருகிலுள்ள இடங்கள் குறைந்த செலவு; மாநிலத்தின் இரு முனைகள் என்றால் பயண நாள்களும் கிலோமீட்டர்களும் கூடும்.">Add the places you want to see. We put them in the order with the least driving, split them into days and price the trip the same way as the packages above. Places close together cost less; the two ends of the state add driving days and kilometres, and the price shows it.</p>
+      </div>
+      <div class="pb-grid">
+        <div class="panel pb-pick">
+          <div class="pb-search">
+            <div class="field"><label for="pb-q" data-ta="இடத்தைத் தேடுங்கள்">Search places</label><input id="pb-q" type="search" placeholder="Temple, palace, beach, town…" autocomplete="off"></div>
+            <div class="field"><label for="pb-area" data-ta="பகுதி">Area</label><select id="pb-area"><option value="">All of Tamil Nadu</option></select></div>
+          </div>
+          <ul class="pb-results" id="pb-results" aria-live="polite" aria-label="Matching places"></ul>
+        </div>
+        <div class="panel pb-chosen">
+          <div class="pb-head">
+            <h3 data-ta="உங்கள் இடங்கள்">Your places <span id="pb-count"></span></h3>
+            <button class="btn btn--sm btn--ghost" type="button" id="pb-clear" hidden>Clear all</button>
+          </div>
+          <ul class="pb-chips" id="pb-chips" aria-label="Chosen places"></ul>
+          <div class="field"><label for="pb-start" data-ta="எங்கிருந்து தொடங்குவது">Start from</label><select id="pb-start"><option value="">Nearest airport or station to my places</option></select></div>
+        </div>
+      </div>
+      <div class="pb-out" id="pb-out" aria-live="polite"></div>
+    </section>
+
+    <section class="pk-nanbar" id="companion" aria-labelledby="companion-title">
+      <div class="section-head">
+        <p class="eyebrow" data-ta="பயண நண்பர்">Payana Nanbar · your travel companion</p>
+        <h2 id="companion-title" data-ta="முழு நேரமும் உங்களுடன் ஒரு நம்பகமான நபர்">One reliable person with you, all the time</h2>
+        <p class="lead" data-ta="வழிகாட்டவும் அவசர நேரத்தில் உதவவும், அழைத்துச் செல்வதிலிருந்து விடைபெறும் வரை ஒருவர் உங்களுடனே இருப்பார்.">From the moment you are picked up to the moment you are dropped, one named person travels with you, guides you and handles any emergency.</p>
+      </div>
+      <ul class="pk-checks">
+        <li><b data-ta="சரிபார்க்கப்பட்டவர்">Verified</b><span data-ta="காவல்துறைச் சரிபார்ப்பு, அடையாள அட்டை, முந்தைய பயணிகளின் மதிப்பீடு.">Police verification, government ID and reviews from past travellers, the same five checks as an Ooru Nanbar.</span></li>
+        <li><b data-ta="முதலுதவிப் பயிற்சி">First-aid trained</b><span data-ta="முதலுதவிப் பெட்டியுடன்; ஒவ்வொரு ஊரிலும் அருகிலுள்ள மருத்துவமனை தெரியும்.">Carries a first-aid kit and knows the nearest hospital in every town on your route.</span></li>
+        <li><b data-ta="உங்கள் மொழியில்">Speaks your language</b><span data-ta="தமிழ், ஆங்கிலம், தேவைப்பட்டால் இந்தி, தெலுங்கு, கன்னடம், மலாய்.">Tamil and English, and Hindi, Telugu, Kannada or Malay on request.</span></li>
+        <li><b data-ta="24 மணி நேரத் தொடர்பு">24-hour contact</b><span data-ta="இரவிலும் ஒரு தொலைபேசி அழைப்பில்; ஹோட்டல் அருகிலேயே தங்குவார்.">Stays at or near your hotel and answers the phone at night. A Roots duty manager backs them up.</span></li>
+        <li><b data-ta="பாதுகாப்பு முதலில்">Safety first</b><span data-ta="குடும்பங்களுக்கும் தனியாகப் பயணிக்கும் பெண்களுக்கும் பெண் துணை கிடைக்கும்.">A woman companion on request for families and women travelling alone. Daily check-in message to someone at home, if you want.</span></li>
+      </ul>
+      <p class="note">Emergency numbers in India: <b>112</b> (all emergencies), <b>108</b> (ambulance), <b>1363</b> (India tourist helpline). <a href="{{base}}health.html">Hospitals and safety, city by city →</a></p>
+    </section>
+
+    <section class="pk-flights" id="flights" aria-labelledby="flights-title">
+      <div class="section-head">
+        <p class="eyebrow" data-ta="விமானக் கட்டணம்">Flights</p>
+        <h2 id="flights-title" data-ta="மலிவான விமானச் சீட்டைக் கண்டுபிடிக்க">Find a fair flight fare</h2>
+        <p class="lead" data-ta="நீங்கள் புறப்படும் நகரிலிருந்து தமிழ்நாட்டின் ஒவ்வொரு விமான நிலையத்துக்குமான கட்டணத்தை ஒப்பிட்டு, மலிவானதைக் காட்டுகிறோம்.">Tell us where you fly from. We compare the fare to every Tamil Nadu airport and show the cheapest first, with the drive to your package.</p>
+      </div>
+      <form class="panel pk-flyform" id="pk-fly">
+        <div class="field"><label for="fly-from" data-ta="எங்கிருந்து">Flying from</label><input id="fly-from" list="fly-origins" placeholder="Singapore, Dubai, London…" autocomplete="off" required><datalist id="fly-origins"></datalist></div>
+        <div class="field"><label for="fly-to" data-ta="உங்கள் தொகுப்பு தொடங்கும் இடம்">Your package starts near</label><select id="fly-to">
+          <option value="MAA">Chennai (MAA)</option><option value="TRZ">Tiruchirappalli (TRZ)</option><option value="IXM">Madurai (IXM)</option><option value="CJB">Coimbatore (CJB)</option><option value="TCR">Thoothukudi (TCR)</option><option value="TRV">Thiruvananthapuram (TRV), for Kanyakumari</option></select></div>
+        <div class="field"><label for="fly-month" data-ta="மாதம்">Month</label><select id="fly-month"></select></div>
+        <button class="btn" type="submit" data-ta="கட்டணங்களை ஒப்பிடுக">Compare fares</button>
+      </form>
+      <div class="fly-result" id="fly-result" aria-live="polite"></div>
+      <ul class="pk-tips">
+        <li><b data-ta="எல்லா விமான நிலையங்களையும் ஒப்பிடுங்கள்">Compare every Tamil Nadu airport.</b> Trichy, Madurai and Coimbatore also have international flights (Singapore, Kuala Lumpur, Colombo and the Gulf). Landing nearer your package often saves a day's drive.</li>
+        <li><b data-ta="முன்பதிவு நேரம்">Book at the right time.</b> Within India, fares are usually lowest three to six weeks ahead. From abroad, two to four months ahead. Tuesday and Wednesday flights are often cheaper.</li>
+        <li><b data-ta="உச்ச காலம்">Avoid the peaks if you can.</b> Late December to Pongal in mid-January, Diwali, and the April–June school holidays are the dearest weeks. February–March and August–September are calmer and cheaper.</li>
+        <li><b data-ta="ரயில்">Within India, look at trains too.</b> Overnight trains to Madurai, Trichy and Coimbatore often cost less than flying and save a hotel night. Book on <a href="https://www.irctc.co.in/" target="_blank" rel="noopener">IRCTC</a>.</li>
+        <li><b data-ta="பாதுகாப்பான முன்பதிவு">Book safely.</b> Pay only on the airline's own site or a well-known booking site. Set a price alert on Google Flights and book when it drops.</li>
+      </ul>
+    </section>
+
+    <p class="note pk-foot">These packages are a Roots prototype: the prices are planning estimates built from the costs shown, not quotes, and no booking is taken on this page. Hotel, cab and companion rates would be fixed with TTDC and local partners before launch. Ticket prices are approximate; foreign nationals pay higher rates at monuments run by the Archaeological Survey of India, and OCI card holders pay Indian rates.</p>
+  </div>
+</main>
+
+{{footer}}
+<script type="module" src="{{base}}assets/js/packages.js" data-email="{{email}}"></script>
+</body>
+</html>

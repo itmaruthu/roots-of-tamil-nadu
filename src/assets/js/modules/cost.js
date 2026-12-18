@@ -9,7 +9,7 @@ export const TIERS = {
 
 // Cab per day by group size, with driver and fuel for about 250 km (government-permitted taxis).
 const VEHICLES = [[4, 'Sedan', 3000], [7, 'SUV', 4000], [12, 'Tempo Traveller', 6000], [20, 'Mini coach', 9000], [35, 'Coach', 14000], [50, 'Large coach', 18000]];
-const cabFor = (people) => { const [, kind, day] = VEHICLES.find(([seats]) => people <= seats) || VEHICLES.at(-1); return { kind, day }; };
+export const cabFor = (people) => { const [, kind, day] = VEHICLES.find(([seats]) => people <= seats) || VEHICLES.at(-1); return { kind, day }; };
 const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 export const NANBAR_DAY = 2500;      // Ooru Nanbar, per day with the family

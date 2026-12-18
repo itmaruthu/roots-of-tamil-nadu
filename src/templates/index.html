@@ -12,13 +12,7 @@
     <figure class="hero-media">
       <img id="hero-img" src="{{heroSrc}}" srcset="{{heroSrcset}}" sizes="100vw" alt="{{heroAlt}}" width="1600" height="1067" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
     </figure>
-    <svg class="hero-art" viewBox="0 0 600 260" aria-hidden="true">
-      <g fill="#E8A317" fill-opacity=".12">
-        <path d="M60 260V200h70v60zM70 200l8-30h54l8 30zM84 170l7-26h38l7 26zM97 144l6-22h22l6 22zM109 122l5-18h10l5 18z"/>
-        <path d="M250 260V170h110v90zM262 170l12-44h72l12 44zM280 126l10-38h40l10 38zM296 88l8-30h24l8 30zM310 58l6-24h4l6 24z"/>
-        <path d="M460 260v-52h76v52zM470 208l9-32h56l9 32zM486 176l7-26h40l7 26zM499 150l6-22h20l6 22z"/>
-      </g>
-    </svg>
+    {{heroKolam}}
     <div class="wrap">
       <div class="hero-eyebrow">
         <p class="hero-ta" lang="ta"><span>யாதும் ஊரே</span> · <span>யாவரும் கேளிர்</span></p>
@@ -271,12 +265,15 @@
         <p class="note">The table request is real and needs no server: the request travels to the owner inside a WhatsApp link, and the owner's one-tap answer travels back to the guest inside another. The owner's phone shown here has the same three answers, so the whole flow can also be seen on one screen. The crowd status follows the clock above until the owner taps; in the pilot it is shared between real phones through a free realtime database.</p>
       </div>
 
+      <details class="lw-more">
+        <summary>How Live wait works for owners</summary>
       <ul class="lw-facts">
         <li><b>What the owner needs</b><span>Only the phone already in their pocket. No TV, no printer, nothing to install.</span></li>
         <li><b>What it costs</b><span>Free to show the crowd. Table requests are free in the pilot; later a small fee per confirmed family table.</span></li>
         <li><b>What the city gains</b><span>The crowd spreads: guests move to quieter hours and nearby places instead of standing on the pavement.</span></li>
         <li><b>What it will not do</b><span>It never moves anyone ahead of the line, and no table is promised until the owner says yes. At rush hour the owner may offer another time.</span></li>
       </ul>
+      </details>
 
       <div class="live-grid live-grid--two">
         <div class="panel">
@@ -516,15 +513,19 @@
         <p class="eyebrow">Directory</p>
         <h2 id="directory-title">Every place on Roots in <span data-cityname>Madurai</span></h2>
       </div>
+      <details class="dir-fold">
+        <summary>Show every place, grouped by kind</summary>
       <div class="directory" data-city="madurai">
 {{directory}}
       </div>
 {{altDirectory}}
+      </details>
     </div>
   </section>
 </main>
 
 {{footer}}
 <script type="module" src="{{base}}assets/js/app.js"></script>
+<script type="module" src="{{base}}assets/js/fold.js"></script>
 </body>
 </html>

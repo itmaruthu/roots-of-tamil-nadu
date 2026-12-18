@@ -1,0 +1,128 @@
+{
+  "$comment": "Roots trip packages for the prototype. Prices are worked out in packages.js from the cost assumptions below, not quoted by any hotel or operator. tickets: approximate entry, darshan, ferry and train tickets per person for the whole trip, at Indian rates (in) and foreigner rates (fx). OCI card holders pay Indian rates at monuments.",
+  "assumptions": {
+    "room": 2000,
+    "room_note": "TTDC Hotel Tamil Nadu or a checked budget hotel, twin share, AC where available",
+    "food": { "breakfast": 200, "lunch": 300, "dinner": 300, "extras": 200 },
+    "food_abroad": { "breakfast": 300, "lunch": 400, "dinner": 500, "extras": 300 },
+    "food_note": "Per person per day. Breakfast, a full meals lunch and dinner at clean messes and local restaurants, plus tea, coffee, bottled water and snacks. Visitors from abroad are priced for AC restaurants and more bottled water.",
+    "companion_day": 2500,
+    "companion_night": 1000,
+    "airport_transfer": 1500,
+    "sim": 400,
+    "roots_fee": 5000,
+    "temple_offering": 1500,
+    "group_size": 10
+  },
+  "packages": [
+    {
+      "id": "madurai-day", "days": 1, "title": "Madurai in a day", "ta": "ஒரு நாளில் மதுரை",
+      "summary": "The great temple at dawn, the Nayak palace, Gandhi's blood-stained dhoti, and jigarthanda after dark.",
+      "airport": "IXM", "airportName": "Madurai", "rail": "Madurai Jn",
+      "tickets": { "in": 150, "fx": 450 },
+      "plan": [
+        { "title": "Temple, palace, museum and a night food walk", "stops": ["meenakshi-amman-temple", "thirumalai-nayakkar-mahal", "gandhi-memorial-museum", "vandiyur-mariamman-teppakulam", "famous-jigarthanda"] }
+      ],
+      "ttdc": "TTDC runs one-day Madurai temple circuits only in the Aadi month (about ₹1,400)."
+    },
+    {
+      "id": "kanchi-mamalla-day", "days": 1, "title": "Kanchipuram and Mamallapuram from Chennai", "ta": "சென்னையிலிருந்து காஞ்சிபுரம், மாமல்லபுரம்",
+      "summary": "Pallava temples, silk looms and the Shore Temple, back in Chennai by night.",
+      "airport": "MAA", "airportName": "Chennai", "rail": "Chennai Central or Egmore",
+      "tickets": { "in": 100, "fx": 700 },
+      "plan": [
+        { "title": "Silk town in the morning, the sea temples by afternoon", "stops": ["kailasanathar-temple-kanchipuram", "kanchipuram-silk-street", "tiger-cave-saluvankuppam", "mahabalipuram-shore-temple"] }
+      ],
+      "ttdc": "TTDC's one-day Kanchipuram + Mamallapuram coach tour: ₹1,000 – ₹1,800, no stay or companion."
+    },
+    {
+      "id": "rameswaram-2", "days": 2, "title": "Rameswaram and Dhanushkodi", "ta": "ராமேஸ்வரம், தனுஷ்கோடி",
+      "summary": "Across the Pamban bridge to the temple of the long corridors, and sunrise at the land's end.",
+      "airport": "IXM", "airportName": "Madurai", "rail": "Madurai Jn or Rameswaram",
+      "tickets": { "in": 200, "fx": 300 },
+      "plan": [
+        { "title": "Madurai to Rameswaram: the bridge, the sea bath and the temple", "stops": ["pamban-bridge", "agni-theertham", "ramanathaswamy-temple"], "night": "Rameswaram" },
+        { "title": "Dhanushkodi at sunrise, Kalam's house, back to Madurai", "stops": ["dhanushkodi", "kothandaramar-temple", "house-of-kalam"] }
+      ],
+      "ttdc": "TTDC's Rameswaram tour runs only for Aadi Amavasai: 3 days, ₹6,500."
+    },
+    {
+      "id": "chettinad-2", "days": 2, "title": "Chettinad mansions and kitchens", "ta": "செட்டிநாடு மாளிகைகளும் சமையலும்",
+      "summary": "Merchant palaces, hand-made Athangudi tiles, a Chettinad lunch, and 2,600-year-old Keeladi on the way back.",
+      "airport": "IXM", "airportName": "Madurai (or Trichy)", "rail": "Karaikudi Jn or Madurai Jn",
+      "tickets": { "in": 200, "fx": 400 },
+      "plan": [
+        { "title": "Pillayarpatti, a palace and a Chettinad lunch", "stops": ["pillayarpatti-karpaga-vinayagar-temple", "kanadukathan-chettinad-palace"], "night": "Karaikudi" },
+        { "title": "Tile makers, Kundrakudi and the Keeladi museum", "stops": ["athangudi-tiles", "kundrakudi-murugan-temple", "keeladi-museum"] }
+      ],
+      "ttdc": "TTDC has no Chettinad package; this fills that gap."
+    },
+    {
+      "id": "chola-3", "days": 3, "title": "The great Chola temples", "ta": "சோழப் பெருங்கோயில்கள்",
+      "summary": "Three UNESCO temples in three days: Thanjavur, Darasuram and Gangaikonda Cholapuram, with Srirangam and the Rockfort.",
+      "airport": "TRZ", "airportName": "Tiruchirappalli", "rail": "Tiruchirappalli Jn",
+      "tickets": { "in": 250, "fx": 600 },
+      "plan": [
+        { "title": "Srirangam, the Rockfort and the 2,000-year-old Kallanai dam", "stops": ["srirangam-ranganathaswamy-temple", "rockfort-ucchi-pillayar-temple", "kallanai-grand-anicut"], "night": "Thanjavur" },
+        { "title": "The Big Temple and the Maratha palace", "stops": ["brihadeeswarar-temple-thanjavur", "thanjavur-palace-saraswathi-mahal"], "night": "Kumbakonam" },
+        { "title": "Darasuram, Gangaikonda Cholapuram, back to Trichy", "stops": ["airavatesvara-temple-darasuram", "mahamaham-tank", "gangaikonda-cholapuram"] }
+      ],
+      "ttdc": "Nearest TTDC tour: 3-day Navagraha, from ₹5,750 in a shared van."
+    },
+    {
+      "id": "nilgiris-3", "days": 3, "title": "The Nilgiris by toy train", "ta": "மலை ரயிலில் நீலகிரி",
+      "summary": "The UNESCO mountain railway up the ghats, tea gardens, Doddabetta and the Pykara falls.",
+      "airport": "CJB", "airportName": "Coimbatore", "rail": "Coimbatore Jn or Mettupalayam",
+      "tickets": { "in": 700, "fx": 1000 },
+      "plan": [
+        { "title": "Toy train from Mettupalayam, Sim's Park in Coonoor", "stops": ["nilgiri-mountain-railway", "sims-park-coonoor"], "night": "Ooty" },
+        { "title": "Doddabetta, the garden, a tea factory and the lake", "stops": ["doddabetta-peak", "ooty-botanical-garden", "ooty-tea-factory", "ooty-lake"], "night": "Ooty" },
+        { "title": "Pykara falls, then down the ghats to Coimbatore", "stops": ["pykara-falls", "adiyogi-isha"] }
+      ],
+      "ttdc": "TTDC's 3-day Ooty tour: ₹4,500 – ₹7,300 in a shared vehicle."
+    },
+    {
+      "id": "south-tip-5", "days": 5, "title": "Madurai to Kanyakumari", "ta": "மதுரை முதல் கன்னியாகுமரி வரை",
+      "summary": "Madurai, Rameswaram and Dhanushkodi, then the southern tip, with a palace on the last morning.",
+      "airport": "IXM", "airportName": "Madurai in, Thiruvananthapuram (TRV) out", "rail": "Madurai Jn in, Nagercoil or Kanyakumari out",
+      "tickets": { "in": 450, "fx": 1300 },
+      "plan": [
+        { "title": "Madurai: temple, palace and food walk", "stops": ["meenakshi-amman-temple", "thirumalai-nayakkar-mahal", "famous-jigarthanda"], "night": "Madurai" },
+        { "title": "To Rameswaram over the Pamban bridge", "stops": ["pamban-bridge", "agni-theertham", "ramanathaswamy-temple"], "night": "Rameswaram" },
+        { "title": "Dhanushkodi at dawn, the coast road south", "stops": ["dhanushkodi", "house-of-kalam"], "night": "Kanyakumari" },
+        { "title": "The rock memorial, Thiruvalluvar and the Kumari temple", "stops": ["vivekananda-rock-memorial", "thiruvalluvar-statue", "kumari-amman-temple", "kanyakumari-sunrise-point"], "night": "Kanyakumari" },
+        { "title": "Suchindram and Padmanabhapuram palace, then drop", "stops": ["suchindram-thanumalayan-temple", "padmanabhapuram-palace"] }
+      ],
+      "ttdc": "TTDC lists a 5-day Madurai, Rameswaram, Kanyakumari tour (fare on its site)."
+    },
+    {
+      "id": "unesco-7", "days": 7, "title": "Four UNESCO sites in a week", "ta": "ஒரு வாரத்தில் நான்கு யுனெஸ்கோ தளங்கள்",
+      "summary": "Mamallapuram, the Chola temples, the Nilgiri railway and the Western Ghats: an unhurried week instead of a two-day stop.",
+      "airport": "MAA", "airportName": "Chennai in, Coimbatore (CJB) out", "rail": "Chennai Central in, Coimbatore Jn out",
+      "tickets": { "in": 1100, "fx": 2600 },
+      "plan": [
+        { "title": "Arrive Chennai: Mylapore and the Marina at dusk", "stops": ["kapaleeshwarar-temple-mylapore", "marina-beach"], "night": "Mamallapuram" },
+        { "title": "Mamallapuram's shore temple and rock carvings", "stops": ["mahabalipuram-shore-temple", "tiger-cave-saluvankuppam"], "night": "Mamallapuram" },
+        { "title": "Down the coast to Gangaikonda Cholapuram", "stops": ["gangaikonda-cholapuram", "mahamaham-tank"], "night": "Kumbakonam" },
+        { "title": "Darasuram and the Big Temple", "stops": ["airavatesvara-temple-darasuram", "brihadeeswarar-temple-thanjavur"], "night": "Thanjavur" },
+        { "title": "Across to the hills", "stops": ["kallanai-grand-anicut"], "night": "Coonoor" },
+        { "title": "Toy train and the Nilgiri hills", "stops": ["nilgiri-mountain-railway", "doddabetta-peak", "ooty-botanical-garden"], "night": "Ooty" },
+        { "title": "Tea gardens, then down to Coimbatore for the flight", "stops": ["ooty-tea-factory", "adiyogi-isha"] }
+      ],
+      "ttdc": "Nearest TTDC tour: 8-day Tamil Nadu tour, from ₹18,500 by coach."
+    },
+    {
+      "id": "homecoming-3", "days": 3, "diaspora": true, "title": "Homecoming: your village and Kuladeivam", "ta": "தாய்மண் வருகை: உங்கள் ஊரும் குலதெய்வமும்",
+      "summary": "For Tamil families abroad. Before you fly, we find your village and family temple; you spend a full day there with your Ooru Nanbar.",
+      "airport": "TRZ", "airportName": "Nearest to your village: Chennai, Trichy, Madurai or Coimbatore", "rail": "Nearest junction to your village",
+      "tickets": { "in": 150, "fx": 150 },
+      "roots": true,
+      "plan": [
+        { "title": "Airport pickup, rest at a hotel in your district town", "stops": [], "night": "Your district town" },
+        { "title": "Your ancestral village: pongal at the Kuladeivam temple, the old house, relatives and a village lunch", "stops": [], "night": "Your district town" },
+        { "title": "Family records at the temple, a heritage site nearby, then drop", "stops": [] }
+      ],
+      "ttdc": "TTDC and HR&CE have no diaspora roots package; this is new."
+    }
+  ]
+}

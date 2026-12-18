@@ -32,7 +32,34 @@ if (menu) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 }
 
+// Desktop groups: one open at a time; close after a choice, on Escape, or when clicking elsewhere.
+const groups = [...document.querySelectorAll('.nav-group')];
+for (const g of groups) {
+  g.addEventListener('toggle', () => { if (g.open) for (const o of groups) if (o !== g) o.open = false; });
+  g.addEventListener('click', (e) => { if (e.target.closest('a')) g.open = false; });
+}
+document.addEventListener('click', (e) => { for (const g of groups) if (g.open && !g.contains(e.target)) g.open = false; });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const g = groups.find((x) => x.open);
+  if (g) { g.open = false; g.querySelector('summary').focus(); }
+});
+
 // Pitch guide: a step-by-step bar for live demos. Start it with ?pitch=1 or #pitch; it follows across pages until closed.
 let pitching = null;
 try { pitching = sessionStorage.getItem('pitch'); } catch { /* storage unavailable */ }
 if (new URLSearchParams(location.search).has('pitch') || location.hash === '#pitch' || pitching !== null) import('./modules/pitch.js');
+
+// Line drawings (the gopuram marks on temple and trip cards) draw themselves when they scroll into view.
+// The class goes on <html> only when the browser can watch scrolling and the visitor allows motion,
+// so without JavaScript, or with reduced motion, every drawing is simply there.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const marks = document.querySelectorAll('.feature-mark');
+  if (marks.length) {
+    root.classList.add('js-draw');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -12% 0px' });
+    marks.forEach((m) => io.observe(m));
+  }
+}

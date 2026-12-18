@@ -64,6 +64,7 @@ function map(counts, mineCounts) {
   const max = Math.max(1, ...Object.values(counts));
   const root = svg('svg', { viewBox: `0 0 ${(lng1 - lng0) * s + 20} ${(lat1 - lat0) * s + 20}`, role: 'img',
     'aria-label': t('Map of homecoming requests by district', 'மாவட்ட வாரியான ஊர்வருகைக் கோரிக்கைகள் வரைபடம்') });
+  const placed = [];
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id]) => id);
   for (const d of [...cov].sort((a, b) => (counts[a.id] || 0) - (counts[b.id] || 0))) {
     const n = counts[d.id] || 0;
@@ -71,7 +72,19 @@ function map(counts, mineCounts) {
     const g = svg('g', { class: `dept-pt${n && !d.nanbars ? ' is-gap' : ''}${mineCounts[d.id] ? ' is-mine' : ''}${n ? '' : ' is-zero'}` },
       svg('title', {}, `${d.name}: ${n} ${t('requests', 'கோரிக்கைகள்')}${d.nanbars ? '' : t(' · no Ooru Nanbar yet', ' · ஊர் நண்பர் இல்லை')}`),
       svg('circle', { cx: x(d.lng).toFixed(1), cy: y(d.lat).toFixed(1), r: r.toFixed(1) }));
-    if (top.includes(d.id) || mineCounts[d.id]) g.append(svg('text', { x: (x(d.lng) + r + 3).toFixed(1), y: (y(d.lat) + 4).toFixed(1) }, d.name));
+    // Labels go right of the circle, or left on the east half so long names are not cut off;
+    // if that spot is taken, try the other side, then step down.
+    if (top.includes(d.id) || mineCounts[d.id]) {
+      const wide = d.name.length * 9, cx = x(d.lng);
+      const box = (left, ly) => left ? { x0: cx - r - 3 - wide, x1: cx - r - 3, y: ly, left } : { x0: cx + r + 3, x1: cx + r + 3 + wide, y: ly, left };
+      const hit = (q) => placed.some((p) => q.x0 < p.x1 && q.x1 > p.x0 && Math.abs(q.y - p.y) < 18);
+      const pref = cx > W / 2;
+      let q = box(pref, y(d.lat) + 5);
+      if (hit(q)) q = box(!pref, q.y);
+      while (hit(q)) q = box(q.left, q.y + 18);
+      placed.push(q);
+      g.append(svg('text', { x: (q.left ? q.x1 : q.x0).toFixed(1), y: q.y.toFixed(1), 'text-anchor': q.left ? 'end' : 'start' }, d.name));
+    }
     root.append(g);
   }
   $('#dept-map').replaceChildren(root);

@@ -8,7 +8,7 @@
 
 import { readFile, writeFile, mkdir, rm, cp, readdir, rename } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validate } from './validate.mjs';
@@ -116,28 +116,46 @@ function head({ title, description, path, base, image, imageAlt, type = 'website
 ${extra}`;
 }
 
-// [link, English label, Tamil label]. The Tamil label shows on pages that offer the language switch.
-const NAV = [
-  ['roots.html', 'Find your roots', 'வேர்களைத் தேடி'], ['extend.html', 'Stay longer', 'இன்னும் ஒரு நாள்'], ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்'], ['aatruppadai.html', 'Aatruppadai', 'ஆற்றுப்படை'], ['districts.html', 'Districts', 'மாவட்டங்கள்'], ['index.html#clock', '24 hours', '24 மணி நேரம்'], ['index.html#explore', 'Map', 'வரைபடம்'],
-  ['index.html#live', 'Live wait', 'காத்திருப்பு'], ['index.html#festivals', 'Festivals', 'திருவிழாக்கள்'], ['index.html#cabs', 'Cabs', 'வாடகை வண்டி'],
-  ['dept.html', 'For the department', 'துறைக்கு'], ['join.html', 'List your place', 'இடத்தைச் சேர்க்க']
+// The menu: "Find your roots" on its own, then three groups. Each link is [href, English, Tamil, one-line hint].
+const NAV_GROUPS = [
+  ['Plan a trip', 'பயணம் திட்டமிட', [
+    ['packages.html', 'Trip packages', 'பயணத் தொகுப்புகள்', '1 to 7 days, priced per person'],
+    ['extend.html#ttdc-tours', 'Official TTDC tours', 'அரசுச் சுற்றுலாக்கள் (TTDC)', 'Government tours, booked on ttdcbooking.com'],
+    ['extend.html', 'Stay longer', 'இன்னும் ஒரு நாள்', 'One more day near your temple'],
+    ['districts.html', 'Districts', 'மாவட்டங்கள்', 'Every city we cover']]],
+  ['Explore', 'சுற்றிப் பார்க்க', [
+    ['index.html#explore', 'Map', 'வரைபடம்', "What's open, and exactly where"],
+    ['index.html#clock', '24 hours', '24 மணி நேரம்', 'What to do at any hour'],
+    ['index.html#festivals', 'Festivals', 'திருவிழாக்கள்', 'In every season'],
+    ['index.html#live', 'Live wait', 'காத்திருப்பு', 'Temple queue times now']]],
+  ['On the ground', 'பயணத்தின்போது', [
+    ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்', 'A local friend in your village'],
+    ['aatruppadai.html', 'Aatruppadai', 'ஆற்றுப்படை', 'Ask the way: food, hours, routes'],
+    ['index.html#cabs', 'Cabs', 'வாடகை வண்டி', 'Fair fares and trusted drivers'],
+    ['health.html', 'Health &amp; safety', 'உடல்நலம் &amp; பாதுகாப்பு', 'Hospitals and emergency numbers']]]
 ];
+const PARTNERS = [['join.html', 'List your place', 'இடத்தைச் சேர்க்க'], ['dept.html', 'For the department', 'துறைக்கு'], ['index.html#how', 'How it works', 'இது எப்படி வேலை செய்கிறது']];
+const navLinks = (base, links) => links.map(([href, label, ta, hint]) => `<a href="${base}${href}"><b data-ta="${ta}">${label}</b><span>${esc(hint)}</span></a>`).join('');
 const header = (base) => `<header class="site-header">
   <div class="wrap">
     <a class="brand" href="${base}index.html" aria-label="${esc(config.name)} home"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots<small>of Tamil Nadu</small></span></a>
     <nav class="nav" aria-label="Primary">
-      ${NAV.map(([href, label, ta]) => `<a href="${base}${href}" data-ta="${ta}">${label}</a>`).join('\n      ')}
-      <a class="nav-cta" href="${base}index.html#explore" data-ta="இப்போது திறந்தவை">What's open now</a>
+      <a class="nav-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find your roots</a>
+      ${NAV_GROUPS.map(([label, ta, links]) => `<details class="nav-group">
+        <summary data-ta="${ta}">${label}</summary>
+        <div class="nav-panel">${navLinks(base, links)}</div>
+      </details>`).join('\n      ')}
+      <a class="nav-cta" href="${base}packages.html" data-ta="என் பயணத்தைத் திட்டமிடு">Plan my trip</a>
     </nav>
     <button class="lang-btn" id="lang-btn" type="button" hidden></button>
     <details class="nav-menu">
       <summary aria-label="Open menu"><span class="nav-burger" aria-hidden="true"></span><span data-ta="பட்டியல்">Menu</span></summary>
       <nav class="nav-drop" aria-label="Menu">
-        ${NAV.map(([href, label, ta]) => `<a href="${base}${href}" data-ta="${ta}">${label}</a>`).join('\n        ')}
-        <a href="${base}health.html" data-ta="உடல்நலம் &amp; பாதுகாப்பு">Health &amp; safety</a>
-        <a href="${base}index.html#how" data-ta="இது எப்படி வேலை செய்கிறது">How it works</a>
-        <a href="${base}extend.html#ttdc-tours" data-ta="அரசுச் சுற்றுலாக்கள் (TTDC)">Official TTDC tours</a>
-        <a class="nav-cta" href="${base}index.html#explore" data-ta="இப்போது திறந்தவை">What's open now</a>
+        <a class="nav-drop-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find your roots</a>
+        ${NAV_GROUPS.map(([label, ta, links]) => `<p class="nav-drop-h" data-ta="${ta}">${label}</p>${navLinks(base, links)}`).join('\n        ')}
+        <p class="nav-drop-h" data-ta="கூட்டாளிகளுக்கு">For partners</p>
+        <div class="nav-drop-small">${PARTNERS.map(([href, label, ta]) => `<a href="${base}${href}" data-ta="${ta}">${label}</a>`).join('')}</div>
+        <a class="nav-cta" href="${base}packages.html" data-ta="என் பயணத்தைத் திட்டமிடு">Plan my trip</a>
       </nav>
     </details>
   </div>
@@ -153,6 +171,7 @@ function footer(base) {
       <p>Opening hours come from public listings and shop signboards (last checked ${esc(config.dataCheckedOn)}). Hosts confirm their own details before launch; always check before you travel.</p>
       <p>No cookies, no ads, no trackers. "Near me" uses your location only on your device.</p>
       <p>Built by Team M2P Nexus, Madurai. <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a> · <a href="tel:${esc(config.contactPhone.replace(/\s/g, ''))}">${esc(config.contactPhone)}</a></p>
+      <p>For partners: ${PARTNERS.map(([href, label]) => `<a href="${base}${href}">${label}</a>`).join(' · ')}</p>
       <p>© ${new Date().getFullYear()} Roots of Tamil Nadu. <a href="${base}health.html">Health &amp; safety</a> · <a href="${base}credits.html">Photo credits</a></p>
     </div>
   </div>
@@ -161,7 +180,7 @@ function footer(base) {
 
 // Health & safety block: live map searches (around a point or the visitor), emergency numbers,
 // and Madurai's 24-hour hospital emergency departments when the point is near Madurai.
-function healthHtml(base, { lat, lng, label, showHospitals = true, heading = 'h3' } = {}) {
+function healthHtml(base, { lat, lng, label, showHospitals = true, heading = 'h3', page = false } = {}) {
   const ico = (id) => `<svg class="i" aria-hidden="true"><use href="${base}assets/img/icons.svg#${id}"/></svg>`;
   const here = lat != null ? { lat, lng } : null;
   // A place shows its own city's hospitals, nearest first; the health page shows every city.
@@ -176,6 +195,14 @@ function healthHtml(base, { lat, lng, label, showHospitals = true, heading = 'h3
   const hosp = !showHospitals ? ''
     : here ? (near.length ? `<div class="health-hosp"><p class="health-l">Nearest hospitals to ${esc(label || 'here')}</p><ul>${near.map(row).join('')}</ul></div>` : '')
       : areas.map((a) => `<div class="health-hosp"><p class="health-l">24-hour emergency in and around ${esc(a.name)}</p><ul>${a.list.map((h) => row({ h, km: null })).join('')}</ul></div>`).join('');
+  // The Health & safety page: numbers first, then a grid of hospitals for every city.
+  if (page) return `<div class="health health--page" id="health">
+            <div class="health-top"><p class="health-l">Emergency numbers</p>
+            <ul class="health-nums">${nums}</ul><div class="chips">${me}${btns}</div></div>
+            <h2 class="health-h">24-hour hospitals by city</h2>
+            <div class="health-grid">${hosp}</div>
+            <p class="note">${esc(PHARMACY_TIP)} Map searches open Google Maps around you.</p>
+          </div>`;
   return `<div class="health" id="health">
             <${heading}>${ico('health')}Health &amp; safety${label ? ` near ${esc(label)}` : ''}</${heading}>
             <div class="chips">${me}${btns}</div>
@@ -301,6 +328,47 @@ function homeSchema() {
   ];
 }
 
+// Temple line art for cards without a photo. pathLength="1" lets CSS draw the strokes in.
+const GOPURAM = '<svg class="feature-mark" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path pathLength="1" d="M14 158h92M22 158V128h76v30M50 158v-18a10 10 0 0 1 20 0v18M28 128l6-20h52l6 20M36 108l5-18h38l5 18M42 90l5-17h26l5 17M48 73l4-15h16l4 15M52 58l4-14h8l4 14M56 44c0-10 8-10 8-22 0 12 8 12 8 22z"/><path class="feature-mark-ledges" pathLength="1" d="M40 118h40M46 99h28M51 81h18"/></g></svg>';
+
+// Photo-led temple card: caption over the photo, the details folded away.
+function featureCard(p, base, { tag, why, facts, first }) {
+  const sizes = first ? '(max-width: 700px) 86vw, (max-width: 1100px) 100vw, 50vw' : '(max-width: 700px) 86vw, (max-width: 1100px) 50vw, 25vw';
+  const img = p.image ? picture(p, base, 960, sizes) : '';
+  const dl = facts.filter(Boolean).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  return `<article class="feature">
+      <div class="feature-photo${img ? '' : ' is-plain'}">
+        ${img || GOPURAM}
+        <p class="feature-live" data-live="${esc(p.id)}"></p>
+        <div class="feature-cap">
+          <p class="feature-tag">${esc(tag)}</p>
+          <h3><a class="feature-link" href="${base}places/${esc(p.id)}.html">${esc(p.name)}</a></h3>
+        </div>
+      </div>
+      <div class="feature-body">
+        <p>${esc(why)}</p>
+        <details class="feature-more"><summary>Where, festival and getting there</summary>
+          <dl class="feature-facts">${dl}</dl>
+        </details>
+      </div>
+    </article>`;
+}
+
+// Day-trip card: one photo (the first stop that has one), two stops, the rest folded.
+function tripCard(name, note, stops, base, meta) {
+  const withImg = stops.find((p) => p.image && p.image.local);
+  const img = withImg ? picture(withImg, base, 960, '(max-width: 700px) 86vw, (max-width: 1100px) 50vw, 33vw') : '';
+  const li = (p) => `<li><a href="${base}places/${esc(p.id)}.html"><span class="c-name">${esc(p.name)}</span><span class="c-meta">${meta(p)}</span></a></li>`;
+  const shown = stops.length > 3 ? 2 : stops.length;
+  const rest = stops.slice(shown);
+  return `<article class="circuit trip">
+      <div class="feature-photo trip-photo${img ? '' : ' is-plain'}">${img || GOPURAM}
+        <div class="feature-cap"><h3>${esc(name)}</h3><p class="trip-note">${esc(note)}</p></div>
+      </div>
+      <ul>${stops.slice(0, shown).map(li).join('')}</ul>${rest.length ? `<details class="circuit-more"><summary>${rest.length} more stops</summary><ul>${rest.map(li).join('')}</ul></details>` : ''}
+    </article>`;
+}
+
 const FEATURED = [
   { id: 'meenakshi-amman-temple', tag: 'The heart of the city', why: 'Fourteen gopurams, the Hall of a Thousand Pillars and the goddess who rules Madurai. The old city is laid out in squares around it.' },
   { id: 'thiruparankundram-murugan-temple', tag: 'First of Murugan’s six abodes', why: 'A temple cut into the rock of a sacred hill, where Murugan married Deivanai. Kanda Sashti here is unforgettable.' },
@@ -310,27 +378,14 @@ const FEATURED = [
 ];
 
 function featured(base) {
-  return FEATURED.map(({ id, tag, why }) => {
+  return FEATURED.map(({ id, tag, why }, i) => {
     const p = places.find((x) => x.id === id);
     if (!p) return '';
     const fest = festivals.seasons.flatMap((s) => s.festivals).find((f) => f.place === id && f.big) || festivals.seasons.flatMap((s) => s.festivals).find((f) => f.place === id);
     const plan = planFor(bus, id, 'PERIYAR BUS STAND');
     const uphill = id === 'pazhamudircholai-murugan-temple' ? places.find((x) => x.id === 'kallazhagar-temple-alagar-kovil') : null;
     const busLine = uphill && plan ? `${plan.legs[0].buses.slice(0, 4).join(', ')} from Periyar to Alagar Kovil, then up the hill road` : plan ? `${plan.legs[0].buses.slice(0, 4).join(', ')} from Periyar${plan.direct ? '' : `, change at ${niceStop(plan.legs[1].from)}`}` : 'Walk from Periyar Bus Stand';
-    return `<article class="feature">
-      <a class="feature-media" href="${base}places/${esc(id)}.html" tabindex="-1" aria-hidden="true">${picture(p, base, 480, '(max-width: 700px) 100vw, 25vw')}</a>
-      <div class="feature-body">
-        <p class="eyebrow">${esc(tag)}</p>
-        <h3><a href="${base}places/${esc(id)}.html">${esc(p.name)}</a></h3>
-        <p>${esc(why)}</p>
-        <dl class="feature-facts">
-          <dt>Where</dt><dd>${esc(p.area)}</dd>
-          ${fest ? `<dt>Festival</dt><dd>${esc(fest.name)} · ${esc(fest.month)}</dd>` : ''}
-          <dt>Bus</dt><dd>${esc(busLine)}</dd>
-        </dl>
-        <p class="feature-live" data-live="${esc(id)}"></p>
-      </div>
-    </article>`;
+    return featureCard(p, base, { tag, why, first: i === 0, facts: [['Where', p.area], fest && ['Festival', `${fest.name} · ${fest.month}`], ['Bus', busLine]] });
   }).join('\n');
 }
 
@@ -382,24 +437,23 @@ const CIRCUITS = [
 ];
 
 function tripsHtml(base) {
-  return CIRCUITS.map((c) => `<article class="circuit">
-      <h3>${esc(c.name)}</h3><p class="circuit-note">${esc(c.note)}</p>
-      <ul>${c.ids.map((id) => places.find((x) => x.id === id)).filter(Boolean).map((p) => `<li><a href="${base}places/${esc(p.id)}.html"><span class="c-name">${esc(p.name)}</span><span class="c-meta">${esc(p.area)} · ${esc(guide[p.id]?.hook || '')}</span></a></li>`).join('')}</ul>
-    </article>`).join('\n');
+  return CIRCUITS.map((c) => tripCard(c.name, c.note, c.ids.map((id) => places.find((x) => x.id === id)).filter(Boolean), base, (p) => `${esc(p.area)} · ${esc(guide[p.id]?.hook || '')}`)).join('\n');
 }
 
 // Beyond Madurai: the other cities on Roots, each with its places grouped by kind.
 function beyondHtml(base) {
   const KINDS = [['temple', 'Temples'], ['heritage', 'Heritage'], ['eat', 'Eat and drink'], ['market', 'Shops and crafts'], ['stay', 'Stay'], ['trips', 'Outdoors']];
   const madurai = { id: 'madurai', name: 'Madurai', ta: 'மதுரை', district: 'madurai', lat: MEENAKSHI.lat, lng: MEENAKSHI.lng, line: 'The temple city: Meenakshi, jasmine, jigarthanda and food through the night' };
-  return [madurai, ...cities].map((c) => {
+  return [madurai, ...cities].map((c, i) => {
     const here = allPlaces.filter((p) => (p.city || 'madurai') === c.id);
     const groups = KINDS.map(([key, label]) => [label, here.filter((p) => groupOf(p) === key)]).filter(([, list]) => list.length);
-    return `<article class="circuit city" id="beyond-${esc(c.id)}" data-other="${esc(c.id)}" data-count="${here.length}" data-lat="${c.lat}" data-lng="${c.lng}"${c.id === 'madurai' ? ' hidden' : ''}>
+    return `<article class="circuit city city--${i % 6}" id="beyond-${esc(c.id)}" data-other="${esc(c.id)}" data-count="${here.length}" data-lat="${c.lat}" data-lng="${c.lng}"${c.id === 'madurai' ? ' hidden' : ''}>
       <h3>${esc(c.name)} <span lang="ta">${esc(c.ta)}</span></h3><p class="circuit-note">${esc(c.line)}<span class="city-km"> · ${Math.round(distanceKm(c, MEENAKSHI) / 5) * 5} km from Madurai</span></p>
-      <a class="btn btn--sm" href="${base}index.html?city=${esc(c.id)}#clock">Show ${esc(c.name)} on the clock</a>
+      <p class="city-sum">${groups.map(([label, list]) => `<span><b>${list.length}</b> ${esc(label.toLowerCase())}</span>`).join('')}</p>
+      <div class="city-acts"><a class="btn btn--sm" href="${base}index.html?city=${esc(c.id)}#clock">Show ${esc(c.name)}</a><a class="btn btn--sm btn--ghost" href="${base}roots.html?district=${esc(c.district)}">Plan a homecoming</a></div>
+      <details class="city-more"><summary>See all ${here.length} places</summary>
       ${groups.map(([label, list]) => `<p class="city-kind">${esc(label)}</p><ul>${list.map((p) => `<li><a href="${base}places/${esc(p.id)}.html"><span class="c-name">${esc(p.short || p.name)}</span><span class="c-meta">${esc(p.area)}</span></a></li>`).join('')}</ul>`).join('\n      ')}
-      <a class="btn btn--sm btn--ghost" href="${base}roots.html?district=${esc(c.district)}">Plan a homecoming here</a>
+      </details>
     </article>`;
   }).join('\n');
 }
@@ -426,6 +480,7 @@ function districtsPage() {
   const cityOf = { madurai: 'madurai' };
   for (const c of cities) cityOf[c.district] ||= c.id;
   let total = 0;
+  const counts = {};
   const sections = districtData.districts.map((d) => {
     const g = districtGuide.districts[d.id] || {};
     const cats = districtGuide.categories.map(([key, label, icon]) => {
@@ -441,7 +496,7 @@ function districtsPage() {
           ? `https://www.google.com/search?q=${encodeURIComponent(`${n} ${d.name} dates`)}`
           : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n}, ${d.name} district, Tamil Nadu`)}`)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a><span>${esc(note)}</span></li>`)
       ];
-      total += items.length;
+      total += items.length; counts[d.id] = (counts[d.id] || 0) + items.length;
       return items.length ? `<div class="dg-cat" data-cat="${key}"><h3>${ico(icon)}${esc(label)}</h3><ul>${items.join('')}</ul></div>` : '';
     }).join('');
     const city = cityOf[d.id];
@@ -452,7 +507,8 @@ function districtsPage() {
     <div class="dg-cats">${cats}</div>
   </section>`;
   }).join('\n  ');
-  const index = districtData.districts.map((d) => `<a class="chip chip--sm" href="#${esc(d.id)}">${esc(d.name)}</a>`).join('');
+  const index = districtData.districts.map((d) => `<li><a href="#${esc(d.id)}" data-name="${esc(d.name.toLowerCase())}"><span>${esc(d.name)} <span lang="ta">${esc(d.ta)}</span></span><small>${counts[d.id] || 0}</small></a></li>`).join('');
+  const options = districtData.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join('');
   const jump = districtGuide.categories.map(([key, label, icon]) => `<label class="chip chip--sm"><input type="checkbox" name="cat" value="${key}" checked>${ico(icon)}${esc(label)}</label>`).join('');
   return `<!doctype html>
 <html lang="en-IN" data-sprite="assets/img/icons.svg">
@@ -464,12 +520,23 @@ ${head({ title: 'District guide: street food, restaurants, hotels, museums, beac
 ${header('')}
 <main id="main" class="wrap dg-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Roots of Tamil Nadu</a> › <span aria-current="page">District guide</span></nav>
+  <header class="page-head">
   <p class="eyebrow">All 38 districts · <span lang="ta">38 மாவட்டங்கள்</span> · ${total} places</p>
   <h1>District guide</h1>
   <p class="lead">What each district is famous for: festivals and events, street food, restaurants and messes, places to stay, museums, archaeology, beaches, dams and falls, markets and shopping streets. Places already on Roots open their own page with live hours; the rest open on the map.</p>
-  <form class="dg-filter" id="dg-filter" aria-label="Show only"><p class="dg-l">Show</p><div class="chips">${jump}</div></form>
-  <nav class="dg-index chips" aria-label="Districts">${index}</nav>
-  ${sections}
+  </header>
+  <div class="dg-layout">
+    <nav class="dg-list" aria-label="Districts">
+      <label class="dg-find"><span class="sr-only">Find a district</span><input type="search" id="dg-search" placeholder="Find a district" autocomplete="off"></label>
+      <ul id="dg-index">${index}</ul>
+      <label class="dg-pick field"><span>District</span><select id="dg-pick">${options}</select></label>
+    </nav>
+    <div class="dg-detail">
+      <form class="dg-filter" id="dg-filter" aria-label="Show only"><p class="dg-l">Show</p><div class="chips">${jump}</div></form>
+      ${sections}
+      <p class="dg-none note" id="dg-none" hidden>Nothing of that kind listed for this district yet. Tick more kinds above.</p>
+    </div>
+  </div>
   <p class="note">${esc(districtGuide.note)}</p>
 </main>
 ${footer('')}
@@ -507,23 +574,10 @@ const cityFests = (c) => cityHome[c].festivals.list;
 function altTemples(base) {
   return Object.entries(cityHome).map(([c, h]) => section('temples', '', c, `${sectionHead('temples', c, h.temples)}
       <div class="features">
-${h.temples.items.map(({ id, tag, why }) => {
+${h.temples.items.map(({ id, tag, why }, i) => {
     const p = mustPlace(c, id);
     const fest = cityFests(c).find((f) => f.place === id && f.big) || cityFests(c).find((f) => f.place === id);
-    return `<article class="feature">
-      <a class="feature-media" href="${base}places/${esc(id)}.html" tabindex="-1" aria-hidden="true">${picture(p, base, 480, '(max-width: 700px) 100vw, 25vw')}</a>
-      <div class="feature-body">
-        <p class="eyebrow">${esc(tag)}</p>
-        <h3><a href="${base}places/${esc(id)}.html">${esc(p.name)}</a></h3>
-        <p>${esc(why)}</p>
-        <dl class="feature-facts">
-          <dt>Where</dt><dd>${esc(p.area)}</dd>
-          ${fest ? `<dt>Festival</dt><dd>${esc(fest.name)} · ${esc(fest.month)}</dd>` : ''}
-          <dt>Hours</dt><dd>${esc(p.hours)}</dd>
-        </dl>
-        <p class="feature-live" data-live="${esc(id)}"></p>
-      </div>
-    </article>`;
+    return featureCard(p, base, { tag, why, first: i === 0, facts: [['Where', p.area], fest && ['Festival', `${fest.name} · ${fest.month}`], ['Hours', p.hours]] });
   }).join('\n')}
       </div>`)).join('\n\n');
 }
@@ -552,10 +606,7 @@ ${h.only.items.map((x) => {
 function altTrips(base) {
   return Object.entries(cityHome).map(([c, h]) => section('trips', '', c, `${sectionHead('trips', c, h.trips)}
       <div class="circuits">
-${h.trips.circuits.map((k) => `<article class="circuit">
-      <h3>${esc(k.name)}</h3><p class="circuit-note">${esc(k.note)}</p>
-      <ul>${k.ids.map((id) => mustPlace(c, id)).map((p) => `<li><a href="${base}places/${esc(p.id)}.html"><span class="c-name">${esc(p.name)}</span><span class="c-meta">${esc(p.area)}${guide[p.id]?.hook ? ` · ${esc(guide[p.id].hook)}` : ''}</span></a></li>`).join('')}</ul>
-    </article>`).join('\n')}
+${h.trips.circuits.map((k) => tripCard(k.name, k.note, k.ids.map((id) => mustPlace(c, id)), base, (p) => `${esc(p.area)}${guide[p.id]?.hook ? ` · ${esc(guide[p.id].hook)}` : ''}`)).join('\n')}
       </div>`)).join('\n\n');
 }
 
@@ -652,6 +703,7 @@ async function renderHome(base, path) {
     beyond: beyondHtml(base), beyondCount: String(allPlaces.length - places.length), cityCount: String(cities.length),
     templeCount: String(places.filter((p) => p.type === 'temple').length),
     postcards: postcards(base),
+    heroKolam: readFileSync(join(ROOT, 'src/templates/hero-kolam.svg'), 'utf8').trim(),
     featured: featured(base),
     highlights: highlightsHtml(base),
     trips: tripsHtml(base),
@@ -806,7 +858,7 @@ ${head({ title: 'Photo credits | Roots of Tamil Nadu', description: 'Photographe
 <body>
 ${header('')}
 <main id="main" class="wrap credits-page">
-  <h1>Photo credits</h1>
+  <header class="page-head"><h1>Photo credits</h1></header>
   <p class="note">Temple, heritage and nature photos are freely licensed on Wikimedia Commons; follow each link for the author and licence. Shop and hotel photos were gathered by the Roots team for this prototype and will be replaced with photos shared by each host.</p>
   <ul class="credits">
         ${items}
@@ -854,10 +906,12 @@ ${head({ title: 'Health & safety: 24-hour hospitals, clinics and pharmacies | Ro
 ${header('')}
 <main id="main" class="wrap health-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Roots of Tamil Nadu</a> › <span aria-current="page">Health &amp; safety</span></nav>
+  <header class="page-head">
   <p class="eyebrow">Travel with peace of mind</p>
   <h1>Health &amp; safety</h1>
   <p class="lead">In an emergency, call <a href="tel:108"><b>108</b></a> for a free ambulance anywhere in Tamil Nadu, or <a href="tel:112"><b>112</b></a>. For a hospital, clinic or pharmacy, tap a button below: it opens the map around your current location, with what is open now.</p>
-  ${healthHtml('', { heading: 'h2' })}
+  </header>
+  ${healthHtml('', { page: true })}
 </main>
 ${footer('')}
 </body>
@@ -890,6 +944,16 @@ ${footer('')}
     head: head({ title: 'Stay longer in Tamil Nadu: what is an hour from Madurai, Rameswaram, Tiruvannamalai, Velankanni and more | Roots of Tamil Nadu', description: 'Going to one temple or hill station? See what lies an hour away and why it is worth one more night: for visitors from abroad, from other states, and weekends for people in Tamil Nadu.', path: '/extend.html', base: '' }),
     header: header(''), footer: footer('')
   }));
+  // Trip packages: the prices are worked out in the browser from data/packages.json.
+  const pkData = JSON.parse(await readFile(join(SRC, 'data/packages.json'), 'utf8'));
+  for (const pk of pkData.packages) for (const id of pk.plan.flatMap((d) => d.stops))
+    if (!placeIds.has(id)) throw new Error(`packages.json: ${pk.id} names unknown place ${id}`);
+  const pkTpl = await readFile(join(SRC, 'templates/packages.html'), 'utf8');
+  await writeFile(join(DIST, 'packages.html'), fill(pkTpl, {
+    base: '',
+    head: head({ title: 'Trip packages: 1 to 7 days with stay, food, pickup and a travel companion | Roots of Tamil Nadu', description: 'Budget Tamil Nadu trips from one day to a week: hotel, three meals, cab with pickup and drop, entry tickets and a verified companion with you all the time. Separate prices for Indian visitors, international visitors and Tamil families abroad.', path: '/packages.html', base: '' }),
+    header: header(''), footer: footer(''), email: esc(config.contactEmail)
+  }));
   const deptTpl = await readFile(join(SRC, 'templates/dept.html'), 'utf8');
   await writeFile(join(DIST, 'dept.html'), fill(deptTpl, {
     base: '',
@@ -907,7 +971,7 @@ ${footer('')}
   }));
   for (const p of allPlaces) await writeFile(join(DIST, 'places', `${p.id}.html`), await renderPlace(p));
 
-  const urls = [{ loc: `${SITE}/`, pri: '1.0' }, { loc: `${SITE}/roots.html`, pri: '0.9' }, { loc: `${SITE}/aatruppadai.html`, pri: '0.8' }, { loc: `${SITE}/nanbar.html`, pri: '0.9' }, { loc: `${SITE}/health.html`, pri: '0.6' }, { loc: `${SITE}/districts.html`, pri: '0.8' }, { loc: `${SITE}/dept.html`, pri: '0.6' }, { loc: `${SITE}/extend.html`, pri: '0.9' }, { loc: `${SITE}/join.html`, pri: '0.8' }, ...allPlaces.map((p) => ({ loc: placeUrl(p), pri: p.featured ? '0.9' : '0.7', img: p.image && absImage(p) }))];
+  const urls = [{ loc: `${SITE}/`, pri: '1.0' }, { loc: `${SITE}/roots.html`, pri: '0.9' }, { loc: `${SITE}/aatruppadai.html`, pri: '0.8' }, { loc: `${SITE}/nanbar.html`, pri: '0.9' }, { loc: `${SITE}/health.html`, pri: '0.6' }, { loc: `${SITE}/districts.html`, pri: '0.8' }, { loc: `${SITE}/dept.html`, pri: '0.6' }, { loc: `${SITE}/extend.html`, pri: '0.9' }, { loc: `${SITE}/packages.html`, pri: '0.9' }, { loc: `${SITE}/join.html`, pri: '0.8' }, ...allPlaces.map((p) => ({ loc: placeUrl(p), pri: p.featured ? '0.9' : '0.7', img: p.image && absImage(p) }))];
   await writeFile(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${u.pri}</priority>${u.img ? `<image:image><image:loc>${esc(u.img)}</image:loc></image:image>` : ''}</url>`).join('\n')}
@@ -965,7 +1029,7 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmo
   const v = hash.digest('hex').slice(0, 10);
   await rename(join(DIST, 'assets/js'), join(DIST, `assets/js-${v}`));
   await rename(join(DIST, 'assets/css'), join(DIST, `assets/css-${v}`));
-  const htmlFiles = ['index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'dept.html', 'extend.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
+  const htmlFiles = ['index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'dept.html', 'extend.html', 'packages.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
   htmlFiles.push(join(ROOT, '.preview', 'index.html'));
   for (const f of htmlFiles) {
     if (!existsSync(f)) continue;

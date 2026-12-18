@@ -1,0 +1,14 @@
+{
+  "_note": "SAMPLE fares for the prototype only, not live prices. One-way economy, rupees, rough typical lows for a non-peak month. Replace with a live fare source (see src/assets/js/modules/fares.js).",
+  "origins": {
+    "Singapore": { "MAA": [9500, 0], "TRZ": [8800, 0], "IXM": [11200, 0], "CJB": [10800, 0], "TCR": [14500, 1], "TRV": [10400, 0] },
+    "Kuala Lumpur": { "MAA": [8200, 0], "TRZ": [7900, 0], "IXM": [12400, 1], "CJB": [11800, 1], "TCR": [14800, 1], "TRV": [9600, 0] },
+    "Colombo": { "MAA": [9800, 0], "TRZ": [10900, 0], "IXM": [11600, 0], "CJB": [13900, 1], "TCR": [14200, 1], "TRV": [10200, 0] },
+    "Dubai": { "MAA": [11500, 0], "TRZ": [12200, 0], "IXM": [13800, 0], "CJB": [13400, 1], "TCR": [16900, 1], "TRV": [10900, 0] },
+    "Doha": { "MAA": [13900, 0], "TRZ": [14600, 1], "IXM": [16200, 1], "CJB": [15800, 1], "TCR": [18400, 1], "TRV": [13200, 0] },
+    "London": { "MAA": [38500, 1], "TRZ": [44200, 1], "IXM": [46800, 1], "CJB": [42900, 1], "TCR": [51500, 2], "TRV": [41800, 1] },
+    "New York": { "MAA": [62000, 1], "TRZ": [69500, 2], "IXM": [71200, 2], "CJB": [67800, 1], "TCR": [76500, 2], "TRV": [66400, 1] },
+    "Toronto": { "MAA": [68500, 1], "TRZ": [74800, 2], "IXM": [76900, 2], "CJB": [73200, 1], "TCR": [81000, 2], "TRV": [72100, 1] },
+    "Sydney": { "MAA": [48500, 1], "TRZ": [47900, 1], "IXM": [53600, 1], "CJB": [52800, 1], "TCR": [58900, 2], "TRV": [51200, 1] }
+  }
+}
