@@ -1,3 +1,4 @@
+import { initPostcard } from './modules/postcard.js';
 import { timelineButton } from './modules/travel-book.js';
 // Find your roots: builds a homecoming trip for a diaspora family from their native district,
 // village and family temple, using Roots places near the district and each district's landmarks.
@@ -7,7 +8,7 @@ import { TIERS, CURRENCIES, RATES_AS_OF, currencyFor, estimate, split, money } f
 import { drawCard, shareCard, saveCard } from './modules/rootscard.js';
 import { memoryMap, welcome } from './modules/memory-map.js';
 import { initPaati } from './modules/paati.js';
-import { memoryMatches, soundKey } from './modules/villages.js';
+import { memoryMatches, villageDirectory } from './modules/villages.js';
 import { combo } from './modules/combo.js';
 import { COUNTRIES } from './modules/countries.js';
 import { journey } from './modules/journey.js';
@@ -356,6 +357,7 @@ function render(f, res) {
             // Pass just the district and duration in this tab. No village or family identifiers.
             try { sessionStorage.setItem('roots-guide-handoff',JSON.stringify({district:res.d.name,days:res.days})); } catch { /* open the guide normally */ }
           }}}, t('Explore this district with Aatruppadai','ஆற்றுப்படையுடன் மாவட்டத்தைச் சுற்றுங்கள்')),
+        openCard && el('button',{type:'button',class:'btn btn--ghost',id:'make-postcard',on:{click:()=>openCard(f.village||res.d.name)}},t('Make a family postcard','குடும்ப அட்டை உருவாக்கு')),
         el('a', { class: 'btn', href: '#live-requests' }, t('Request my Ooru Nanbar', 'ஊர் நண்பரை நாடுங்கள்')), mail, copy,
         mailHelp,
         el('p', { class: 'note' }, t(`Or email ${EMAIL}. A Roots team member replies within two working days.`, `மின்னஞ்சல் முகவரி ${EMAIL}. இரண்டு வேலை நாட்களில் பதில் கிடைக்கும்.`)))),
@@ -396,6 +398,8 @@ function render(f, res) {
 }
 
 // Load data once; the button works even if clicked before the data arrives.
+const openCard = initPostcard();
+if (location.hash==='#living-card') requestAnimationFrame(()=>$('#living-card').scrollIntoView());
 const ready = load();
 const form = $('#roots-form');
 
@@ -447,7 +451,9 @@ async function go() {
     const f = Object.fromEntries(new FormData(form));
     f.kids = $('#r-kids').checked; f.tamil = $('#r-tamil').checked;
     for (const k of ['taluk', 'village', 'temple', 'family', 'from']) f[k] = (f[k] || '').trim();
-    render(f, plan(f));
+    const result = plan(f);
+    render(f, result);
+    if (!qs.has('district')) rememberTrip(result.d,f.village,f.taluk,result.days,f);
   } catch (err) {
     const box = $('#roots-plan');
     box.replaceChildren(el('p', { class: 'note' }, 'Sorry, the plan could not load. Please refresh the page and try again.'));
@@ -520,7 +526,7 @@ ready.then(() => {
 }).catch(() => {});
 
 // Load the statewide index only after an explicit search. Keep family clues off the URL.
-let directory;
+import {currentTrip, rememberTrip} from './modules/homecoming.js';
 const finder = $('#village-finder');
 initPaati(finder);
 const clearWelcome = () => $('#welcome-home').replaceChildren();
@@ -539,11 +545,7 @@ $('#village-search').addEventListener('submit', async event => {
   output.textContent = t('Checking the directory…', 'தேடுகிறது…');
   try {
     await ready;
-    if (!directory) {
-      const raw = await fetch(new URL('../../data/village-directory.json', import.meta.url)).then(r => r.json());
-      directory = Object.entries(raw).flatMap(([district, areas]) => Object.entries(areas).flatMap(([taluk, names]) =>
-        names.map(name => ({ district, taluk, name, key: soundKey(name) }))));
-    }
+    const directory = await villageDirectory();
     if (id !== searchId) return;
     const matches = memoryMatches($('#village-clue').value, directory, $('#village-area').value, $('#village-near').value);
     output.replaceChildren(el('p', {class:'note'}, matches.length
@@ -551,6 +553,13 @@ $('#village-search').addEventListener('submit', async event => {
           `பொருத்தங்கள் · ${matches.length}. ஊரைத் தேர்ந்தெடுங்கள்.`)
       : t('No close match. Try another spelling, remove the district filter or enter the village manually below.',
           'வேறு பெயர் அல்லது மாவட்டத்தை முயலுங்கள். கீழே ஊரை எழுதலாம்.')));
+    const area = $('#village-area'), near = $('#village-near').value.trim();
+    const refine = district => {
+      area.value = district;
+      $('#village-search').requestSubmit();
+    };
+    if (area.value) output.append(el('button',{type:'button',class:'chip',on:{click:()=>refine('')}},
+      t('Search all districts','அனைத்து மாவட்டங்களிலும் தேடு')));
     if (matches.length) output.append(memoryMap(districts,matches,async (match,d) => {
       districtBox.set(d.name);
       await setDistrict(d);
@@ -560,10 +569,11 @@ $('#village-search').addEventListener('submit', async event => {
       finder.open = false;
       $('#ask-paati').open = false;
       showStep(0,false);
+      rememberTrip(d,match.name,match.taluk);
       welcome(match,d);
       origin.querySelector('h2').focus({preventScroll:true});
       $('#welcome-home').scrollIntoView({block:'start'});
-    }));
+    }, {area:area.value, near, refine:qs.has('pitch') ? null : refine}));
     if (!new URLSearchParams(location.search).has('pitch')) {
       output.tabIndex = -1;
       output.focus({preventScroll:true});
@@ -574,3 +584,31 @@ $('#village-search').addEventListener('submit', async event => {
     output.textContent = t('Directory unavailable. You can still fill the planner below.', 'பட்டியல் கிடைக்கவில்லை. கீழே விவரங்களை நிரப்பலாம்.');
   } finally { if (id === searchId) submit.disabled = false; }
 });
+
+// Resume only on explicit navigation. Never interpret a shared link as a saved trip.
+async function resumeTrip() {
+  if (location.hash !== '#resume' || pre) return;
+  const trip = currentTrip();
+  if (!trip) return;
+  await ready;
+  const d = districts.find(item => item.id === trip.district);
+  if (!d) return;
+  districtBox.set(d.name);
+  await setDistrict(d);
+  if (fDistrict.value !== d.id || location.hash !== '#resume') return;
+  talukBox.set(trip.taluk);
+  villageBox.set(trip.village);
+  if (trip.days) {
+    for (const field of ['kids','tamil']) {
+      if (typeof trip[field] === 'boolean') $('#r-'+field).checked = trip[field];
+    }
+    daysBox.set(String(trip.days));
+    await go();
+  } else {
+    showStep(0);
+    welcome({name:trip.village,taluk:trip.taluk},d);
+    $('#welcome-home').scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange',resumeTrip);
+resumeTrip();

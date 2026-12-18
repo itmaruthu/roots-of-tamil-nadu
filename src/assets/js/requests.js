@@ -1,13 +1,13 @@
 // Only the publishable key ships to browsers. Database policies enforce permissions.
 import { $, el, t } from './modules/dom.js';
 
+import {visitControls} from './modules/visits.js';
 import {hostDesk} from './modules/host-desk.js';
 import {renderDemand} from './modules/demand.js';
 import {listenTamil} from './modules/nanbar-card.js';
 
-const db = window.supabase.createClient('https://rlyjyditckruurnqhnwo.supabase.co', 'sb_publishable_bBkwk4MQCcLgatBvnOfoSA_YCXxQUY0', {
-  auth: { detectSessionInUrl: false }
-});
+import {connect} from './modules/online.js';
+const db=connect();
 const panel = $('#live-requests'), mode = panel.dataset.page;
 const account = $('#account'), data = $('#request-data'), sync = $('#sync-state');
 const notice = el('p', { role: 'status', class: 'note', hidden: true });
@@ -94,7 +94,7 @@ function showDesk(host,name) {
   management.replaceChildren(desk.heading,desk.editor);
 }
 function renderInbox(name,rows,host) {
-  const signature=JSON.stringify([host?.available,rows,tab]);
+  const signature=JSON.stringify([host?.available,rows,tab,rows.map(r=>Date.parse(r.roots_visits?.visit_at)<=Date.now())]);
   if (mode==='nanbar' && lastRows===signature && data.querySelector('.inbox-tabs')) return;
   if (host) {
     lastRows=signature;
@@ -133,6 +133,19 @@ function renderInbox(name,rows,host) {
           await refresh();
         }));
       card.append(listenTamil(title+' · '+r.days+' நாட்கள்'),confirm);
+    }
+    if (r.host_id) {
+      const visit = r.roots_visits;
+      card.append(visitControls(visit,!!host,button,async values=>{
+        const table=db.from('roots_visits');
+        const query=visit ? table.update(values).eq('request_id',r.id).eq('revision',visit.revision)
+          : table.insert({...values,request_id:r.id,district:r.district});
+        const result=await query.select('revision').maybeSingle();
+        if(result.error && !['23505','P0001'].includes(result.error.code)) throw result.error;
+        message(result.data ? t('Visit updated.','சந்திப்பு புதுப்பிக்கப்பட்டது.') :
+          t('Visit changed or time unavailable. Check the latest status.','நேரம் அல்லது நிலையை மீண்டும் சரிபார்க்கவும்.'));
+        await refresh();
+      }));
     }
     list.append(card);
   }
@@ -178,7 +191,7 @@ async function refresh() {
       const d = places.find(x => x.id === id);
       return d ? t(d.name, d.ta) : id;
     };
-    let query = db.from('roots_requests').select().order('created_at', { ascending: false });
+    let query = db.from('roots_requests').select('*,roots_visits(*)').order('created_at', { ascending: false });
     let host;
     if (mode === 'nanbar') {
       host = (await db.from('roots_hosts').select().maybeSingle().throwOnError()).data;
@@ -195,6 +208,11 @@ async function refresh() {
         showDesk(host,name(host.district));
         if (host.approved) return renderInbox(name,rows,host);
       } else {desk=null;management.replaceChildren();}
+    }
+    if (mode==='roots') {
+      const signature=JSON.stringify([rows,panel.plan,rows.map(r=>Date.parse(r.roots_visits?.visit_at)<=Date.now())]);
+      if (lastRows===signature && data.querySelector('.request-list')) return;
+      lastRows=signature;
     }
     if (mode === 'nanbar' && !host && data.contains(document.activeElement)) return;
     data.replaceChildren();

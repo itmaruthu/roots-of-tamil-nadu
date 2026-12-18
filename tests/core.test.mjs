@@ -127,3 +127,16 @@ test('District intelligence counts gaps only where travellers are waiting',()=>{
   assert.equal(stats.available,2);
   assert.deepEqual(stats.gaps.map(d=>d.district),['madurai']);
 });
+
+test('Companion balances requested interests and honours late starts', () => {
+  const { places } = JSON.parse(readFileSync('src/data/places.json'));
+  const pool = places.filter(p => !p.city);
+  const plan = tripIntent('2 days in Madurai temples food');
+  const easy = tripIntent('Grandma is joining',plan);
+  const rank = trainGuide(places)(easy.interests,pool);
+  const build = opts => itinerary(rank,{...opts,weekday:5,anchor:pool[0]}).flat();
+  assert.deepEqual(new Set(build(easy).map(stop=>stop.group)),new Set(['temple','eat']));
+  const late = tripIntent('காலை ஓய்வு',easy);
+  assert(build(late).length && build(late).every(stop=>stop.hour>=12));
+  assert.equal(tripIntent('include mornings',late).late,false);
+});

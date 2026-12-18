@@ -31,6 +31,15 @@ export function listenTamil(text) {
   return btn;
 }
 
+const walks = {
+  madurai:['We start by the temple. I’ll introduce you to an elder who remembers the old street names.',
+    ['Village shrine','Old streets','Farm stories']],
+  sivaganga:['Bring a street name. We’ll read the carved doorways together, then watch a tile maker pour the colours.',
+    ['Mansion facades','Tile workshop','Home kitchen']],
+  thanjavur:['Follow the sound of a morning raga from the riverbank to a maker’s workshop.',
+    ['Cauvery bank','Temple music','Veena workshop']]
+};
+
 export function sampleCard(p,d) {
   const [image,place,job,quote,topics]=local[p.district];
   const title=t(p.name,p.ta);
@@ -42,7 +51,8 @@ export function sampleCard(p,d) {
       el('div',{class:'nanbar-top'},el('span',{class:'nanbar-face','aria-hidden':'true'},p.ta[0]),
         el('div',{},el('h3',{},title,' · ',t(p.ta,p.name)),el('p',{class:'nanbar-where'},t(p.village,place)+' · '+t(d.name,d.ta)))),
       el('p',{class:'nanbar-work'},t(p.work,job)),
-      el('p',{lang:'ta',class:'local-quote'},quote),
+      el('blockquote',{class:'local-quote'},t(walks[p.district][0],quote)),
+      el('ol',{class:'story-walk'},...t(walks[p.district][1],topics).map(stop=>el('li',{},stop))),
       el('small',{},p.langs.join(' · ')),
       listenTamil([p.ta,place,job,quote,...topics].join('. ')),
       el('details',{},el('summary',{},t('Local knowledge & checks','ஊர் விவரங்களும் சரிபார்ப்பும்')),

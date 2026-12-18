@@ -40,8 +40,24 @@ For a fresh replay, keep the server running and run `npm run test:demo` in anoth
 
 “Notice what disappeared when we moved to the district view. No family name. No contact details. One request, one acceptance, zero waiting. In the connected app, Supabase handles authentication and real-time updates. Imagine another district with many requests waiting. That gives the tourism team a practical question to investigate. Do we need more trained hosts there, or are families asking for something our current hosts can’t offer?”
 
-## 9 · 4:30–5:00 · Pause on the family name
+## 9 · 4:30–5:00 · Leave the family postcard on screen
 
 “We’re asking for a pilot in Sivaganga with ten local hosts and thirty families. We’ll follow up with both sides, measure completed visits and ask how much spending stayed with local businesses. For the Raman family, success is simpler. Next time their children hear Kanadukathan, they’ll remember someone who welcomed them there.”
 
-Pause. Leave the family plan on screen for questions.
+Pause on the fictional postcard and read the child’s line aloud.
+
+“Paati used to draw this street in the air. Today I walked it holding her hand.”
+
+Leave the postcard on screen for questions. The judging view uses a fixed example. Keep personal notebooks locked and never use a real family’s photo or audio without their permission.
+
+## Phase 6D · optional live two-device interlude
+
+Use this in place of the simulated handoff when both devices have internet. Keep the nine-step replay open as backup. The handoff uses real Supabase Broadcast with fictional content. It writes no requests, accounts or spending.
+
+1. Open [the judging room](http://127.0.0.1:8080/nanbar.html?judge=1#live-requests) on the presenter laptop. On the other device open the portable Ooru-Nanbar-Live.html in a browser. Both devices can also use the portable file. Use the Tamil switch before joining.
+2. Start as traveller on the laptop. Enter its eight-character code on the other device and join as host. Wait for both devices to connect. Anyone with the room code can participate. Keep personal information out of the rehearsal.
+3. Request a walk on the laptop. Accept and propose Saturday on the host device. Confirm on the laptop. Tell the judges you are advancing past the fictional visit. Mark it visited on the host device and confirm the sample ₹1,200 on the laptop.
+4. Explain that the real flow requires an approved district host, a future time in India and completion from both participants. Spending is voluntary and self-reported. The judging room leaves live district figures unchanged.
+5. If one browser closes, rejoin using the other device’s code. If both close, start a new room. To return to the guided pitch, advance through the clearly labelled simulation or jump to the closing slide of the offline replay.
+
+Run `npm run judging` to rebuild the portable file in `.preview/`. The local server address works on the presenter computer only.

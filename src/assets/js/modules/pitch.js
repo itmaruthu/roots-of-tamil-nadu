@@ -10,7 +10,7 @@ const steps = [
   ['2:55', 'roots.html', 'Ask for a welcome', 'Request a host for the village visit in the simulation.', '#live-requests'],
   ['3:25', 'nanbar.html', 'Ooru Nanbar', 'Accept the visit as the local host.', '#live-requests'],
   ['3:55', 'dept.html', 'The district view', 'Track accepted visits without exposing family details.', '#live-requests'],
-  ['4:30', family, 'A pilot in Sivaganga', 'One district, ten hosts, thirty families. Measure completed visits and local spend.', '#roots-plan']
+  ['4:30', family, 'A memory for the next generation', 'Ask for a Sivaganga pilot. Ten hosts, thirty families, one journey home.', '#living-card']
 ];
 const index = Number(new URLSearchParams(location.search).get('pitch')) - 1;
 const at = steps[index] ? index : 0;
@@ -88,6 +88,7 @@ async function prepare() {
   }
   if (target === '#live-requests') await wait('#request-data[data-sample]');
   if (at === 2 || at === 8) await wait('.roots-days');
+  if (at === 8) await wait('#living-card[data-ready]');
   await document.fonts.ready;
   const focusTarget = at === 1 && innerWidth <= 800 ? '#village-results' : target;
   if (focusTarget) window.scrollTo({top: $(focusTarget).getBoundingClientRect().top + scrollY - 90, behavior:'instant'});

@@ -63,3 +63,14 @@ export function memoryMatches(text, entries, district, nearby = '') {
   }
   return matches.sort((a,b) => Number(b.nearby)-Number(a.nearby) || Number(!!b.exact)-Number(!!a.exact));
 }
+
+// Shared by the homepage and the full Memory Map. Fetch only on first search.
+let directory;
+export function villageDirectory() {
+  return directory ??= fetch(new URL('../../../data/village-directory.json', import.meta.url))
+    .then(response => response.json())
+    .then(raw => Object.entries(raw).flatMap(([district, areas]) =>
+      Object.entries(areas).flatMap(([taluk, names]) =>
+        names.map(name => ({ district, taluk, name, key: soundKey(name) })))))
+    .catch(error => { directory = undefined; throw error; });
+}

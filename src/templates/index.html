@@ -17,11 +17,29 @@
       <div class="hero-copy">
         <p class="heritage-label" lang="ta">யாதும் ஊரே · யாவரும் கேளிர்</p>
         <h1 id="hero-title"><span data-ta="தமிழ்நாட்டில்">Tamil Nadu,</span> <em data-ta="உங்கள் வேர்களைத் தேடி">a journey home.</em></h1>
-        <p class="lead" data-ta="உங்கள் குடும்பத்தின் ஊரைத் தேடுங்கள். தமிழ்நாட்டின் கோயில்கள், கைவினை, உணவு மரபுகளை அறியுங்கள்.">Trace your family’s village, walk through temple towns and discover the kitchens and crafts of Tamil Nadu.</p>
+        <form id="home-search" role="search" action="{{base}}roots.html">
+          <label for="home-clue" data-ta="உங்கள் ஊரின் பெயர் கொஞ்சம் நினைவிருக்கிறதா?">What do you remember of your village’s name?</label>
+          <div class="home-entry">
+            <input id="home-clue" maxlength="80" required autocomplete="off" placeholder="Tamil or English" data-ta-ph="ஊரின் பெயர்">
+            <button data-ta="தேடு">Search</button>
+          </div>
+          <div class="home-help">
+            <button type="button" id="home-example" data-ta="மாதிரி தேடல்">Try Kanadukathan</button>
+            <a href="{{base}}roots.html#family-story" data-ta="பாட்டியிடம் கேளுங்கள்">Ask Paati</a>
+          </div>
+          <div id="home-results" tabindex="-1" aria-live="polite"></div>
+        </form>
         <div class="hero-actions">
-          <a class="btn" href="{{base}}roots.html"><span data-ta="வேர்களைத் தேடி">Find my roots</span> <span aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="#explore"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#pin"/></svg><span data-ta="வரைபடம்">Explore the map</span></a>
+          <a href="{{base}}roots.html" data-ta="வேர்களைத் தேடி">Find my roots</a>
+          <a href="#explore" data-ta="வரைபடம்">Explore the map</a>
+          <button type="button" id="home-how" aria-controls="home-steps" aria-expanded="false" data-ta="வழிகாட்டி">How it works</button>
         </div>
+        <ol id="home-steps" hidden>
+          <li data-ta="ஊரின் பெயரை நினைவுள்ளபடி எழுதுங்கள்.">Enter the name as you remember it, even a fragment.</li>
+          <li data-ta="வட்டம், மாவட்டத்தை உறவினர்களுடன் சரிபாருங்கள்.">Check the taluk and district with your family.</li>
+          <li><a href="{{base}}roots.html#origin-step" data-ta="பயண நாட்களைத் தேர்வு செய்யுங்கள்.">Choose your travel days and build a plan.</a></li>
+        </ol>
+        <script type="module" src="{{base}}assets/js/home.js"></script>
       </div>
       <div class="vista-footer">
         <a class="vista-place" href="{{base}}places/dindigul-rock-fort.html" aria-live="polite">

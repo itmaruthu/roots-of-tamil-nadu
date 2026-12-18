@@ -59,15 +59,17 @@ export function trainGuide(places) {
 // proximity heuristics, never a guarantee of road time or step-free access.
 // Illustrative per-person outing allowances, not venue prices.
 export const allowances = {temple:100, market:100, heritage:200, eat:250, trips:350};
-export function itinerary(ranked, { days, weekday, easy, anchor, budget, avoid = [], excluded = [], freeSlots = [] }) {
+export function itinerary(ranked, { days, weekday, easy, late, interests = "", anchor, budget, avoid = [], excluded = [], freeSlots = [] }) {
   const daily = budget == null ? Infinity : Math.floor(budget / days);
+  const requested = Object.keys(categories).filter(group=>categories[group].test(interests.toLowerCase()) && !avoid.includes(group));
   const used = new Set();
   return Array.from({ length: days }, (_, i) => {
     const day = (weekday + i) % 7, stops = [], groups = new Set();
     let last = anchor, remaining = daily;
     for (const hour of easy ? [10, 16] : [9, 13, 17]) {
+      if (late && hour < 12) continue;
       if (freeSlots.includes(i + '-' + hour)) continue;
-      let best, utility = -Infinity;
+      let best, utility = -Infinity, fillsInterest = false;
       for (const item of ranked) {
         const { p, group, score } = item;
         if (avoid.includes(group) || excluded.includes(p.id) || (allowances[group] ?? 200) > remaining) continue;
@@ -76,14 +78,18 @@ export function itinerary(ranked, { days, weekday, easy, anchor, budget, avoid =
         if (stops.length && km > (easy ? 10 : 35)) continue;
         const value = score * 5 - Math.log1p(km) * (easy ? .13 : .065)
           + (hour === 13 && group === 'eat' ? .36 : 0) - (groups.has(group) ? .42 : 0);
-        if (value > utility) { best = item; utility = value; }
+        // Prefer an unrepresented requested interest among feasible stops.
+        const fills = requested.includes(group) && !groups.has(group);
+        if ((fills && !fillsInterest) || (fills === fillsInterest && value > utility)) {
+          best = item; utility = value; fillsInterest = fills;
+        }
       }
       if (!best) continue;
       used.add(best.p.id);
       groups.add(best.group);
       const cost = allowances[best.group] ?? 200;
       remaining -= cost;
-      stops.push({ place: best.p, hour, cost });
+      stops.push({ place: best.p, hour, cost, group:best.group, km:distanceKm(last,best.p) });
       last = best.p;
     }
     return stops;
@@ -109,12 +115,14 @@ export function tripIntent(text, previous) {
     ?? q.match(/(\d+)\s*(?:rupees|inr|ரூபாய்|ரூ\b)/)?.[1];
   const cheaper = /cheaper|lower (?:my |the )?(?:budget|cost)|spend less|செலவைக் குறை/.test(q);
   const unlimited = /remove (?:the )?budget|no budget limit|clear budget|வரம்பு வேண்டாம்/.test(q);
-  const slow = /slow|easy|relax|elder|parents|grandmother|grandfather|less walking|limited mobility|மெதுவ|பெற்றோர்/.test(q);
+  const slow = /slow|easy|relax|elder|parents|grandmother|grandfather|grandma|grandpa|paati|பாட்டி|தாத்தா|less walking|limited mobility|மெதுவ|பெற்றோர்/.test(q);
   const normal = /normal pace|standard|faster|speed up|வேகமாக|வழக்கமான/.test(q);
   const replacement = q.match(/^(?:replace|swap) (.+?) (?:for|with) (.+)$/);
   const remove = /\b(?:remove|avoid|skip|without|no|exclude|drop)\b|வேண்டாம்|நீக்கு/.test(q);
   const groups = Object.keys(categories).filter(g=>categories[g].test(q));
-  const revise = previous && (replacement || slow || normal || extend || shorten || cheaper || unlimited || amount ||
+  const lateStart = /keep mornings? free|late start|after lunch|skip mornings?|காலை ஓய்வு|மதியத்திற்கு பிறகு/.test(q);
+  const earlyStart = /include mornings?|restore mornings?|காலையும் சேர்/.test(q);
+  const revise = previous && (lateStart || earlyStart || replacement || slow || normal || extend || shorten || cheaper || unlimited || amount ||
     /instead|make it|more |less |add |change |tomorrow|மாற்ற|சேர்க்க|நாளை/.test(q) || (remove && groups.length));
   if (revise && /^(how|where|what|when|who)\b/.test(q) && !duration) return null;
   if (!duration && !revise && !amount && !/itinerary|plan (?:my |a |our )?(?:trip|visit|day)|சுற்றுலா திட்டம்|பயணத் திட்டம்/.test(q)) return null;
@@ -133,7 +141,7 @@ export function tripIntent(text, previous) {
   }
   const keep = !q.includes('instead') && previous?.interests || '';
   return {
-    days, budget, dailyLimit, freeSlots:previous?.freeSlots || [], avoid:[...avoid], excluded:previous?.excluded || [],
+    days, budget, dailyLimit, late:earlyStart ? false : lateStart || !!previous?.late, freeSlots:previous?.freeSlots || [], avoid:[...avoid], excluded:previous?.excluded || [],
     easy: normal ? false : slow || !!previous?.easy,
     interests: replacement ? replacement[2].slice(0,160) : (remove || (!groups.length && revise && !/add |instead|சேர்க்க/.test(q)) ? keep : (keep+' '+q).trim()).slice(-160)
   };

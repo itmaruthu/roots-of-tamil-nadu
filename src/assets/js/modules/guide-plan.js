@@ -1,3 +1,5 @@
+import { currentTrip } from './homecoming.js';
+import { comparison, explain } from './guide-comparison.js';
 import { timelineButton } from './travel-book.js';
 import { el, $, t } from './dom.js';
 import { itinerary, tripIntent } from './recommend.js';
@@ -17,13 +19,40 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
   start.min = start.value = today();
   for (const r of regions) city.append(el('option', { value: r.id }, t(r.name, r.ta || r.name)));
 
+  const starters = $('#guide-start');
+  const home = currentTrip();
+  function prompts() {
+    const pick = (label,request) => el('button',{class:'chip',type:'button',on:{click:async()=>{
+      await ready;
+      say('me',[label]);
+      if (request) edit(request);
+      else {
+        const sc = scope(home.label.toLowerCase());
+        if (sc.named) show({start:today(),days:Math.min(5,home.days||2),easy:true,interests:'heritage food'},sc);
+        else say('bot',[t('Choose a nearby town in the planner.','அருகிலுள்ள ஊரைத் தேர்ந்தெடுங்கள்.')]);
+      }
+      $('#cc-log').scrollIntoView({block:'nearest'});
+    }}},label);
+    starters.replaceChildren(...(home && home.label!==last?.sc.name ?
+      [pick(home.label+' · '+Math.min(5,home.days||2)+t(' days',' நாட்கள்'))] : []),
+      ...(last ? [
+        pick(last.late?t('Include mornings','காலையும் சேர்'):t('Keep mornings free','காலை ஓய்வு'),last.late?'include mornings':'keep mornings free'),
+        pick(t('More local food','உள்ளூர் உணவு'), 'add more food'),
+        pick(last.days<5?t('One more day','இன்னும் ஒரு நாள்'):t('One less day','ஒரு நாள் குறை'),last.days<5?'one more day':'one less day')
+      ] : [
+        pick(t('Madurai · temples & food','மதுரை · கோயில், உணவு'),'2 days in madurai temples food'),
+        pick(t('Chennai · museums','சென்னை · அருங்காட்சியகம்'),'2 days in chennai museums'),
+        pick(t('Thanjavur · gentle pace','தஞ்சாவூர் · மெதுவாக'),'1 day in thanjavur slow heritage')
+      ]));
+  }
+  prompts();
   function save() {
     if (demo) return;
     try {
       // Never serialize the scoped catalogue, coordinates or conversation.
       if (!last || last.sc.located || last.sc.anchor.me) sessionStorage.removeItem(key);
       else {
-        const {sc,ids,slots,...settings} = last;
+        const {sc,ids,slots,schedule,...settings} = last;
         sessionStorage.setItem(key,JSON.stringify({...settings,area:sc.name}));
       }
     } catch { /* memory-only browsing */ }
@@ -33,6 +62,8 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
     history.length = 0;
     save();
     panel.hidden = true;
+    $('#route-compare')?.remove();
+    prompts();
     form.reset();
     start.value = today();
     city.querySelector('[data-district]')?.remove();
@@ -41,6 +72,9 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
   }
   function tools() {
     panel.hidden = false;
+    prompts();
+    $('#route-compare')?.remove();
+    if (history.length) panel.append(comparison(history.at(-1),last,undo));
     $('#trip-context').textContent = last.sc.name + ' · ' + last.days + t(last.days===1?' day':' days',' நாட்கள்') +
       ' · ' + t('Estimated ','மதிப்பீடு ') + money(last.estimate) + (last.budget == null ? '' : ' / '+ money(last.budget));
     const button = (name,click) => el('button',{type:'button',class:'chip chip--sm',on:{click}},name);
@@ -83,7 +117,7 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
       history.push(prior);
       if (history.length > 10) history.shift();
     }
-    last = {...plan,sc,estimate,ids:stops.map(s=>s.place.id),
+    last = {...plan,sc,estimate,schedule:days,ids:stops.map(s=>s.place.id),
       slots:days.flatMap((day,i)=>day.map(s=>i+'-'+s.hour))};
     save();
     city.querySelector('[data-district]')?.remove();
@@ -98,6 +132,9 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
     const parts = [el('strong',{},sc.name,' · ',plan.easy?t('Easy pace','மெதுவாக'):t('Standard pace','வழக்கமான வேகம்'))];
     if (prior && prior.estimate !== estimate) parts.push(t('Estimated outings','சுற்றுலா மதிப்பீடு')+' · '+money(prior.estimate)+' → '+money(estimate));
     if (plan.start === today()) parts.push(t('Full-day outline for today. Skip any times already past.','இன்றைய முழுநாள் திட்டம். கடந்த நேரங்களைத் தவிர்க்கவும்.'));
+    if (plan.easy) parts.push(t('Up to two stops a day with a midday break. Step-free access is unverified.',
+      'நாளுக்கு இரண்டு இடங்கள் வரை. மதிய ஓய்வு உண்டு. படியில்லா அணுகலை உறுதி செய்யுங்கள்.'));
+    if (plan.late) parts.push(t('Mornings left free.','காலை நேரம் ஓய்வுக்கு.'));
     let number = 0;
     for (const day of days) {
       parts.push(el('b',{},date.toLocaleDateString(t('en-IN','ta-IN'),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})));
@@ -106,6 +143,7 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
         : t('Free day. No other open stops fit the limits.','பொருந்தும் இடங்கள் இல்லை. ஓய்வு நாள்.'));
       date.setUTCDate(date.getUTCDate()+1);
     }
+    if (stops.length && !demo) parts.push(explain(days));
     if (stops.length) parts.push(el('a',{href:page('packages.html?stops='+last.ids.join(',')+'#build')},
       t('Edit stops and estimate cost →','இடங்களை மாற்றி செலவு பார்க்க →')));
     if (stops.length && !demo) parts.push(timelineButton('Aatruppadai',days.map((day,i)=>({
@@ -125,6 +163,16 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
     $('#cc-log').scrollIntoView({block:'nearest'});
   });
   function edit(q) {
+    if (last && /^(compare( plans)?|what changed|ஒப்பிடு)\??$/.test(q)) {
+      const diff = $('#route-compare');
+      if (diff) {
+        diff.open = true;
+        diff.scrollIntoView({block:'nearest'});
+      }
+      say('bot',[diff ? t('I opened both plans above. You can restore the previous one.', 'இரு திட்டங்களும் மேலே உள்ளன.') :
+        t('Change the pace or budget first to compare plans.','முதலில் வேகம் அல்லது செலவை மாற்றுங்கள்.')]);
+      return true;
+    }
     if (last && /^(undo|undo last change|மீட்டமை)$/.test(q)) { undo(); return true; }
     if (last && /^(clear plan|start over|reset plan|திட்டத்தை அழி)$/.test(q)) { reset(); return true; }
     const swap = last && q.match(/^(?:swap|replace|remove|skip|drop) (?:the )?(?:stop )?(\d+|first|last|stops)(?: stop)?$/);
@@ -140,6 +188,7 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
       }
     }
     const sc = scope(q);
+    if (last && sc.named && sc.name!==last.sc.name) plan.excluded = [];
     if (last && (last.easy!==plan.easy || (sc.named && sc.name!==last.sc.name))) plan.freeSlots = [];
     const startDate = /tomorrow|நாளை/.test(q)?today(1):/today|இன்று/.test(q)?today():last?.start||today();
     show({...plan,start:startDate},sc.named?sc:last?.sc||sc);

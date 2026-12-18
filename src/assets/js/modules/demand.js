@@ -8,6 +8,7 @@ export function summary(rows) {
     gaps:rows.filter(r=>r.pending && !r.available_hosts).sort((a,b)=>b.pending-a.pending)};
 }
 
+const inr = value => '₹'+Number(value).toLocaleString('en-IN');
 let selected='',filter='active';
 export function renderDemand(data,rows,name) {
   const {pending,accepted,rate,gaps,available}=summary(rows);
@@ -21,9 +22,16 @@ export function renderDemand(data,rows,name) {
     el('option',{value:'gap'},t('Needs host coverage','நண்பர்கள் தேவை')),
     el('option',{value:'all'},t('All districts','அனைத்து மாவட்டங்கள்')));
   options.value=selected;view.value=filter;
+  const impact=el('div',{class:'visit-impact'});
   function draw() {
     const visible=rows.filter(r=>selected?r.district===selected:filter==='all'||(filter==='gap'?gaps.includes(r):r.pending+r.accepted+r.available_hosts>0))
       .sort((a,b)=>b.pending-a.pending||b.accepted-a.accepted);
+    const sum=key=>visible.reduce((n,row)=>n+Number(row[key]||0),0);
+    impact.replaceChildren(
+      tile('scheduled',t('Scheduled','உறுதியானவை'),sum('scheduled')),
+      tile('completed',t('Completed visits','முடிந்த பயணங்கள்'),sum('completed')),
+      tile('spend',t('Reported local spend','உள்ளூர் செலவு'),sum('spend_reports')?inr(sum('local_inr')):'—'),
+      tile('reports',t('Traveller reports','செலவு விவரங்கள்'),sum('spend_reports')));
     list.replaceChildren(...visible.map(r=>el('li',{'data-area':r.district},
       el('b',{},name(r.district)),
       el('span',{},t(`${r.pending} pending · ${r.accepted} accepted`,`காத்திருப்பு ${r.pending} · ஏற்பு ${r.accepted}`)),
@@ -41,7 +49,9 @@ export function renderDemand(data,rows,name) {
     el('p',{class:'coverage-tip'},gaps.length?t('Review host availability first in ','முதலில் நண்பர்களைச் சரிபார்க்கவும் · ')+name(gaps[0].district)+
       t(' · pending visits and no available hosts.',' · கோரிக்கைகள் உள்ளன. நண்பர்கள் இல்லை.'):
       t('No pending district currently lacks host coverage.','காத்திருப்பில் உள்ள மாவட்டங்களில் நண்பர் பற்றாக்குறை இல்லை.')),
-    el('div',{class:'district-tools'},options,view),list,
+    el('div',{class:'district-tools'},options,view),impact,
+    el('p',{class:'note'},t('Selected districts · Both sides confirm completion. Voluntary local spending reports are unverified and exclude visits without a report.',
+      'தேர்ந்தெடுத்த மாவட்டங்கள் · இருவரும் உறுதிசெய்த பயணங்கள். பயணிகள் பகிர்ந்த செலவு மட்டும். சரிபார்க்கப்படவில்லை.')),list,
     el('p',{class:'note'},t('Online requests only. Acceptance is not a completed visit. Sample and local figures below are separate.',
       'இணையக் கோரிக்கைகள் மட்டும். ஏற்றுக்கொண்ட பயணம் இன்னும் முடிவடைந்ததாகாது. கீழே தனி மாதிரிகள்.')));
 }

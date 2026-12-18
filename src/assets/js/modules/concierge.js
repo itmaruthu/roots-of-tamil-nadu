@@ -85,9 +85,14 @@ export function initConcierge(ctx) {
     input.value = '';
   });
 
+  if ($('#guide-start')) {
+    say('bot',[t('Vanakkam! Try “Two days in Madurai with temples and food”. We can adjust your plan as we go.',
+      'வணக்கம்! “மதுரையில் இரண்டு நாட்கள் கோயில்கள் உணவு” எனக் கேளுங்கள்.')],true);
+  } else {
   say('bot', [t('Vanakkam! I\'m Aatruppadai, your guide, like the Sangam bards who showed travellers the way. Ask me where to eat, what a town is famous for, what to see near you, how long the queue is, or how to plan a homecoming. I answer from what Roots knows, for this hour in Madurai.',
     'வணக்கம்! நான் ஆற்றுப்படை, உங்கள் வழிகாட்டி. பயணிகளுக்கு வழி காட்டிய சங்க காலப் பாணர்களைப் போல. எங்கே சாப்பிடலாம், ஓர் ஊர் எதற்குப் புகழ் பெற்றது, உங்கள் அருகில் என்ன பார்க்கலாம், வரிசை எவ்வளவு, ஊருக்கு எப்படி வருவது என்று கேளுங்கள். தமிழிலும் கேட்கலாம்; பதில்கள் இப்போதைக்கு ஆங்கிலத்தில் வரும்.')], true);
 
+  }
   let model;
   const rank = (query, pool) => (model ||= trainGuide(all))(query, pool);
   const plan = $('#guide-plan') && guidePlanner({ rank, regions, scope, say, ctx, ready, page: PAGE });

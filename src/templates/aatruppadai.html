@@ -12,24 +12,19 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{base}}index.html">Roots of Tamil Nadu</a> › <span aria-current="page">Aatruppadai</span></nav>
 
     <header class="aat-hero">
-      <img class="aat-poster" src="{{base}}assets/img/aatruppadai.webp" srcset="{{base}}assets/img/aatruppadai-768.webp 768w, {{base}}assets/img/aatruppadai.webp 1536w" sizes="(max-width: 1240px) 100vw, 1200px" width="1536" height="1024" fetchpriority="high" decoding="async"
-        alt="A Sangam bard with a yazh on his shoulder points a traveller down a road towards a town at sunrise. The poster reads: Aatruppadai, ask the way, the Sangam way. A guiding hand for a better tomorrow. Show the way, tell where you'll be welcomed, share what you know, help others reach their goal, make someone's journey better. Together, let's guide, support and uplift.">
       <div class="aat-intro">
-        <p class="eyebrow" data-ta="Roots வழிகாட்டி">The Roots guide</p>
+        <p class="eyebrow" data-ta="உங்கள் பயணத் துணை">Your travel companion</p>
         <h1><span lang="ta">ஆற்றுப்படை</span> Aatruppadai</h1>
-        <p class="lead" data-ta="சங்க கால வழியில் வழி கேளுங்கள். எங்கே சாப்பிடலாம், ஓர் ஊர் எதற்குப் புகழ் பெற்றது, உங்கள் அருகில் என்ன திறந்திருக்கிறது, வரிசை எவ்வளவு, ஊருக்கு எப்படி வருவது: எல்லாம் ஒரே இடத்தில்.">Ask the way, the Sangam way. One place to ask where to eat, what a town is famous for, what is open near you, how long the queue is and how to come home.</p>
-        <a class="btn" href="#ask" data-ta="ஆற்றுப்படையிடம் கேளுங்கள்">Ask Aatruppadai</a>
+        <p data-ta="உங்கள் நேரம், உங்கள் விருப்பம்.">Tell me where you’re going. We’ll shape the days around you.</p>
       </div>
+      <div class="guide-orbit" aria-hidden="true"></div>
     </header>
 
     <section class="aat-ask" id="ask" aria-labelledby="ask-title">
-      <div class="section-head">
-        <p class="eyebrow" data-ta="கேளுங்கள்">Ask</p>
-        <h2 id="ask-title" data-ta="உங்களுக்கு என்ன வேண்டும்?">What do you need?</h2>
-        <p class="lead" data-ta="ஒரு தேவையைத் தொடுங்கள் அல்லது உங்கள் கேள்வியை எழுதுங்கள். 'என் அருகில்' உங்கள் இருப்பிடத்தை இந்தக் கருவியில் மட்டுமே பயன்படுத்தும்.">Tap a need or type your own question. "Near me" uses your location only on this device.</p>
-      </div>
+      <h2 id="ask-title" class="sr-only" data-ta="ஆற்றுப்படையிடம் கேளுங்கள்">Ask Aatruppadai</h2>
+      <div id="guide-start" class="chips"></div>
       <details class="panel ai-tools" id="personalise">
-        <summary data-ta="ஆற்றுப்படை AI · பயணத்தைத் திட்டமிடுங்கள்">Aatruppadai AI · Plan a personalised trip</summary>
+        <summary data-ta="பயண விருப்பங்கள்">Set dates, pace and budget</summary>
         <p class="note" data-ta="உங்கள் விருப்பம், தூரம், திறக்கும் நேரம் ஆகியவற்றின் அடிப்படையில் இந்தக் கருவியில் பரிந்துரைக்கப்படும்.">An on-device model ranks places by your interests, distance and listed hours. Or ask below, “Plan two days in Chennai with museums and food”.</p>
         <form class="join-fields" id="guide-plan">
           <label class="field"><span data-ta="நகரம்">City</span><select id="guide-city" required></select></label>
@@ -42,30 +37,41 @@
         </form>
       </details>
       <div class="aat-ask-grid">
-        <div class="aat-needs" id="aat-needs" role="group" aria-label="Common needs"></div>
         <div class="panel concierge">
           <div class="companion" id="companion" hidden>
             <strong id="trip-context"></strong>
             <div class="chips" id="trip-actions"></div>
           </div>
           <div class="cc-log" id="cc-log" aria-live="polite"></div>
-          <div class="chips" id="cc-chips"></div>
-          <div class="cc-voice">
-            <button class="btn btn--sm btn--ghost" id="cc-mic" type="button" aria-pressed="false" hidden><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#mic"/></svg><span id="cc-mic-text"></span></button>
-            <button class="chip" id="cc-speak" type="button" aria-pressed="false" hidden data-ta="பதிலை உரக்கப் படி">Read answers aloud</button>
-            <p class="note" id="cc-voice-note" role="status" aria-live="polite"></p>
-          </div>
+
           <form class="cc-form" id="cc-form" autocomplete="off">
             <label class="sr-only" for="cc-input">Ask Aatruppadai</label>
             <input id="cc-input" name="q" type="text" maxlength="200" placeholder="Ask in English or Tamil…" data-ta-ph="தமிழிலோ ஆங்கிலத்திலோ கேளுங்கள்…">
             <button class="btn btn--sm" type="submit" data-ta="கேள்">Ask</button>
           </form>
+          <div class="cc-voice">
+            <button class="btn btn--sm btn--ghost" id="cc-mic" type="button" aria-pressed="false" hidden><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#mic"/></svg><span id="cc-mic-text"></span></button>
+            <button class="chip" id="cc-speak" type="button" aria-pressed="false" hidden data-ta="பதிலை உரக்கப் படி">Read answers aloud</button>
+            <p class="note" id="cc-voice-note" role="status" aria-live="polite"></p>
+          </div>
           <p class="note" role="status" id="offline-guide" data-ta="இந்தச் சாதனத்தில் வழிகாட்டி இயங்குகிறது.">Planning on this device.</p>
+        </div>
+        <div class="guide-side">
+          <h3 data-ta="உள்ளூர் வழிகாட்டி">Local guide</h3>
+          <p class="note" data-ta="அருகிலுள்ள இடங்களுக்கு மட்டும் இருப்பிடம் தேவை.">“Near me” uses your location on this device.</p>
+          <div class="aat-needs" id="aat-needs" role="group" aria-label="Common needs"></div>
+          <details class="guide-more">
+            <summary data-ta="மேலும் கேள்விகள்">More questions to try</summary>
+            <div class="chips" id="cc-chips"></div>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="aat-meaning" aria-labelledby="meaning-title">
+      <img class="aat-poster" src="{{base}}assets/img/aatruppadai.webp" srcset="{{base}}assets/img/aatruppadai-768.webp 768w, {{base}}assets/img/aatruppadai.webp 1536w" sizes="(max-width: 1240px) 100vw, 1200px" width="1536" height="1024" loading="lazy" decoding="async"
+        alt="A Sangam bard with a yazh on his shoulder points a traveller down a road towards a town at sunrise. The poster reads: Aatruppadai, ask the way, the Sangam way. A guiding hand for a better tomorrow. Show the way, tell where you'll be welcomed, share what you know, help others reach their goal, make someone's journey better. Together, let's guide, support and uplift.">
+
       <div class="section-head">
         <p class="eyebrow" data-ta="கருத்து">The idea</p>
         <h2 id="meaning-title" data-ta="வழி சொல்வதை விட மேலானது">More than giving directions</h2>

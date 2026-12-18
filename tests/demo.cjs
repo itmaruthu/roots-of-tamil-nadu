@@ -14,7 +14,7 @@ async function rehearse(browser, width) {
   await page.route('**/*', r => {
     const req = r.request();
     if (req.method() !== 'GET' || req.url().includes('supabase.co')) errors.push(req.url());
-    return new URL(req.url()).origin === new URL(base).origin ? r.continue() : r.abort();
+    return new URL(req.url()).origin === new URL(base).origin ? r.fallback() : r.abort();
   });
   await page.goto(base + '/?pitch=1');
   for (let i=1; i<=9; i++) {
@@ -30,6 +30,11 @@ async function rehearse(browser, width) {
       assert.match(await page.innerText('#request-data'), i===6 ? /Requested/ : /Accepted/);
     }
     if (i===8) assert.match(await page.innerText('#request-data'), /1 accepted/);
+    if (i===9) {
+      assert(await page.locator('#living-card[data-ready] .family-print').isVisible());
+      assert.equal(await page.locator('#family-book').count(),0);
+      await page.waitForTimeout(550);
+    }
     if (width===1440) {
       const shot = await page.screenshot({type:'jpeg',quality:87,clip:{x:0,y:0,width,height:Math.floor((await page.locator('.pitch').boundingBox()).y)}});
       fs.writeFileSync('.preview/step'+i+'.jpg', shot);

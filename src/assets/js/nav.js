@@ -80,3 +80,25 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     marks.forEach((m) => io.observe(m));
   }
 }
+
+import {renderTrip} from './modules/homecoming.js';
+renderTrip();
+window.addEventListener('pageshow',event => { if (event.persisted) renderTrip(); });
+
+const easy = document.getElementById('easy-read');
+if (easy && !new URLSearchParams(location.search).has('pitch')) {
+  const title = lang==='ta' ? 'எளிய வாசிப்பு' : 'Easy reading';
+  easy.title=title;
+  easy.setAttribute('aria-label','Aa · '+title);
+  function changeReading(enabled) {
+    root.classList.toggle('easy-reading',enabled);
+    easy.setAttribute('aria-pressed',String(enabled));
+    document.querySelector('#easy-links').hidden=!enabled;
+  }
+  try { changeReading(localStorage.getItem('roots-easy')==='1'); } catch {}
+  easy.onclick=()=>{
+    const enabled=!root.classList.contains('easy-reading');
+    changeReading(enabled);
+    try { localStorage.setItem('roots-easy',enabled?'1':'0'); } catch {}
+  };
+} else if(easy) easy.hidden=true;

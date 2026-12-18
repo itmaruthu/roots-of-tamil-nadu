@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs');
 const files=fs.readdirSync('dist').filter(f=>f.endsWith('.html'));
-files.push('places/meenakshi-amman-temple.html','index.html#explore','roots.html#ask-paati','extend.html?who=state&to=madurai','aatruppadai.html#personalise','?pitch=1');
+files.push('roots.html#living-card','roots.html?pitch=9','places/meenakshi-amman-temple.html','index.html#explore','roots.html#ask-paati','extend.html?who=state&to=madurai','aatruppadai.html#personalise','?pitch=1');
 (async()=>{
  const browser=await chromium.launch(), issues={};
  try {
@@ -14,6 +14,13 @@ files.push('places/meenakshi-amman-temple.html','index.html#explore','roots.html
   await p.goto(require('./site.cjs')+file);
   await p.waitForTimeout(300);
   if (file==='index.html') await p.locator(width===375?'.nav-menu summary':'.nav-group summary').first().click();
+  if(file==='roots.html#living-card'){
+    await p.click('#easy-read');
+    await p.click('#family-book > summary');
+    await p.click('.card-media summary');
+    await p.evaluate(()=>localStorage.removeItem('roots-easy'));
+  }
+  if(file==='roots.html?pitch=9')await p.waitForSelector('#living-card[data-ready]');
   if (file==='roots.html#ask-paati') {
     await p.fill('#memory-0','Kanadu');
     await p.click('#use-memory');

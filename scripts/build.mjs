@@ -71,6 +71,7 @@ const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self'",
+  "media-src 'self' blob:",
   "img-src 'self' data: https://tile.openstreetmap.org",
   "font-src 'self'",
   "connect-src 'self' https://rlyjyditckruurnqhnwo.supabase.co wss://rlyjyditckruurnqhnwo.supabase.co",
@@ -120,9 +121,8 @@ ${extra}`;
 
 // The menu: "Find your roots" on its own, then three groups. Each link is [href, English, Tamil, English hint, Tamil hint].
 const NAV_GROUPS = [
-  ['Tours & trips', 'சுற்றுலாக்கள்', [
+  ['Trips', 'சுற்றுலாக்கள்', [
     ['packages.html', 'Trip packages', 'பயணத் தொகுப்புகள்', '1 to 7 days, priced per person', 'ஒருவருக்கான கட்டணம், 1 முதல் 7 நாட்கள்'],
-    ['extend.html#my-journey', 'My Journey', 'என் பயணம்', 'Timeline and cultural passport', 'பயணமும் பண்பாட்டுக் கடவுச்சீட்டும்'],
     ['extend.html#ttdc-tours', 'Official TTDC tours', 'அரசுச் சுற்றுலாக்கள் (TTDC)', 'Government tours, booked on ttdcbooking.com', 'அரசுச் சுற்றுலாவை முன்பதிவு செய்யுங்கள்'],
     ['extend.html', 'Stay longer', 'இன்னும் ஒரு நாள்', 'One more day near your temple', 'கோயிலுக்கு அருகே இன்னொரு நாள்'],
     ['districts.html', 'Districts', 'மாவட்டங்கள்', 'Every city we cover', 'அனைத்து மாவட்டங்களும்']]],
@@ -131,7 +131,7 @@ const NAV_GROUPS = [
     ['index.html#clock', '24 hours', '24 மணி நேரம்', 'What to do at any hour', 'நேரத்திற்கேற்ற இடங்கள்'],
     ['index.html#festivals', 'Festivals', 'திருவிழாக்கள்', 'In every season', 'ஒவ்வொரு பருவத்திலும்'],
     ['index.html#live', 'Live wait', 'காத்திருப்பு', 'Temple queue times now', 'கோயில் வரிசை நேர மதிப்பீடு']]],
-  ['Local guide', 'பயணத்தின்போது', [
+  ['Guide', 'வழிகாட்டி', [
     ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்', 'A local friend in your village', 'உங்கள் ஊரில் ஒரு நண்பர்'],
     ['aatruppadai.html', 'Aatruppadai', 'ஆற்றுப்படை', 'Ask the way: food, hours, routes', 'உணவு, நேரம், வழிகள்'],
     ['index.html#cabs', 'Cabs', 'வாடகை வண்டி', 'Fair fares and trusted drivers', 'வண்டிகளும் கட்டணங்களும்'],
@@ -148,8 +148,9 @@ const header = (base) => `<header class="site-header">
         <summary data-ta="${ta}">${label}</summary>
         <div class="nav-panel">${navLinks(base, links)}</div>
       </details>`).join('\n      ')}
-      <a class="nav-cta" href="${base}packages.html" data-ta="என் பயணத்தைத் திட்டமிடு">Plan my trip</a>
+      <a class="nav-cta" href="${base}extend.html#my-journey" data-ta="என் பயணம்">My journey</a>
     </nav>
+    <button id="easy-read" type="button" aria-label="Aa · Easy reading" title="Easy reading" aria-pressed="false">Aa</button>
     <button class="lang-btn" id="lang-btn" type="button" hidden></button>
     <details class="nav-menu">
       <summary aria-label="Menu"><span class="nav-burger" aria-hidden="true"></span><span data-ta="பட்டியல்">Menu</span></summary>
@@ -158,12 +159,17 @@ const header = (base) => `<header class="site-header">
         ${NAV_GROUPS.map(([label, ta, links]) => `<p class="nav-drop-h" data-ta="${ta}">${label}</p>${navLinks(base, links)}`).join('\n        ')}
         <p class="nav-drop-h" data-ta="கூட்டாளிகளுக்கு">For partners</p>
         <div class="nav-drop-small">${PARTNERS.map(([href, label, ta]) => `<a href="${base}${href}" data-ta="${ta}">${label}</a>`).join('')}</div>
-        <a class="nav-cta" href="${base}packages.html" data-ta="என் பயணத்தைத் திட்டமிடு">Plan my trip</a>
+        <a class="nav-cta" href="${base}extend.html#my-journey" data-ta="என் பயணம்">My journey</a>
       </nav>
     </details>
   </div>
   <nav class="quick-nav" aria-label="Shortcuts">
     ${[['index.html','home','Home','முகப்பு'],['index.html#explore','pin','Map','வரைபடம்'],['roots.html','temple','Roots','வேர்கள்'],['packages.html','route','Trips','பயணம்'],['aatruppadai.html','mic','Guide','வழிகாட்டி']].map(([href,id,en,ta]) => `<a href="${base}${href}">${iconSvg(base,id)}<span data-ta="${ta}">${en}</span></a>`).join('')}
+  </nav>
+  <nav id="easy-links" hidden aria-label="Easy reading">
+    <a href="${base}roots.html#family-story" data-ta="பாட்டியிடம் கேள்">Ask Paati</a>
+    <a href="${base}roots.html#living-card" data-ta="குடும்ப அட்டை">Family postcard</a>
+    <a href="${base}aatruppadai.html#ask" data-ta="வழிகாட்டி">Ask the guide</a>
   </nav>
   <script type="module" src="${base}assets/js/nav.js"></script>
 </header>`;

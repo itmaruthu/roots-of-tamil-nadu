@@ -73,6 +73,31 @@ const base=require('./site.cjs');
     assert.equal(claims.filter(c=>c.endsWith('1')).length,1);
     assert.deepEqual(errors,[]);
     console.log('Concurrent claim passed. One winner, matched traveller profile and district totals updated.');
+    const winner=[first,other][claims.findIndex(c=>c.endsWith('1'))];
+    await winner.click('[data-tab=accepted]');
+    const controls=p=>target(p).locator('.visit-flow');
+    async function propose(offset){
+      const at=new Date(Date.now()+19800000+offset).toISOString().slice(0,16);
+      await controls(winner).locator('input').fill(at);
+      await controls(winner).locator('details button').first().click();
+      await traveller.waitForSelector('[data-visit=proposed]');
+    }
+    await propose(3600000);
+    await controls(traveller).getByText('Request another time').click();
+    await winner.waitForSelector('[data-visit=change]');
+    await propose(80000);
+    await controls(traveller).getByText('Confirm time').click();
+    await expectMetric('scheduled',1);
+    console.log('Time proposed, revised and confirmed.');
+    await controls(winner).locator(':scope > button').first().click({timeout:125000});
+    await traveller.waitForSelector('[data-visit=visited]');
+    await controls(traveller).locator('input').fill('1200');
+    await controls(traveller).getByText('Confirm completed visit').click();
+    await Promise.all([expectMetric('completed',1),expectMetric('scheduled',0),expectMetric('reports',1),winner.waitForSelector('[data-visit=completed]')]);
+    assert.equal(await dashboard.innerText('[data-metric=spend]'),'₹1,200');
+    for(const p of [winner,traveller,dashboard])assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.deepEqual(errors,[]);
+    console.log('Two-party completion and local spending passed.');
     await Promise.all([first,other,traveller].map(p=>p.click('#account .row-between button')));
     await Promise.all([first,other,traveller].map(p=>p.waitForSelector('#account input[type=email]')));
   } finally {await b.close();}

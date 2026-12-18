@@ -23,7 +23,13 @@
     "test:accessibility": "node tests/accessibility.cjs && DARK=1 node tests/accessibility.cjs",
     "test:webkit": "WEBKIT=1 node tests/browser.cjs",
     "check:release": "node scripts/check-release.mjs",
-    "release": "npm run validate && npm test && npm run build && npm run check:release"
+    "release": "npm run validate && npm test && npm run build && npm run check:release",
+    "test:homecoming": "node tests/homecoming.cjs",
+    "test:atlas": "node tests/atlas.cjs",
+    "test:guide-edits": "node tests/guide-edits.cjs",
+    "test:judging": "node tests/judging.cjs",
+    "judging": "npm run release && node scripts/judging.mjs",
+    "test:postcard": "node tests/postcard.cjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

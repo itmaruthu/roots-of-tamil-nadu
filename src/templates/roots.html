@@ -16,6 +16,7 @@
         <p class="eyebrow">Homecoming · <span lang="ta">வேர்களைத் தேடி</span></p>
         <h1 data-ta="உங்கள் வேர்களைத் தேடுங்கள்">Find your roots</h1>
         <p class="lead" data-ta="மாவட்டத்தைத் தேர்ந்தெடுங்கள். உங்கள் ஊரும் குலதெய்வமும் தெரிந்தால் சேர்க்கலாம்.">Start with a district. Add the village or family temple you remember, and we’ll build a day-by-day journey.</p>
+        <a class="card-link" href="#living-card" data-ta="குடும்ப நினைவு அட்டை →">Living Family Postcard →</a>
         <a href="#live-requests" data-ta="உள்நுழை · என் கோரிக்கைகள் →">Sign in or track requests →</a>
       </div>
       <img class="roots-photo" srcset="{{base}}assets/img/places/kanadukathan-chettinad-palace-480.webp 480w, {{base}}assets/img/places/kanadukathan-chettinad-palace.webp 1200w" sizes="(max-width:860px) 1px, 42vw" src="{{base}}assets/img/places/kanadukathan-chettinad-palace.webp" alt="Chettinad Palace at Kanadukathan" width="640" height="360">
@@ -24,15 +25,28 @@
     <section class="memory" aria-labelledby="memory-title">
       <div class="memory-head">
         <div>
-          <h2 id="memory-title" data-ta="நினைவுகளின் வரைபடம்">Memory Map</h2>
-          <p data-ta="ஊரின் பெயரில் சிறிது நினைவிருந்தாலும் போதும்.">Even part of a village name is a place to start.</p>
+          <h2 id="memory-title" data-ta="நினைவுகளின் வரைபடம்">Memory Atlas</h2>
+          <p data-ta="ஊரின் பெயரில் சிறிது நினைவிருந்தாலும் போதும்.">Start with a sound. Ask your family. Compare the places that fit.</p>
         </div>
         <a class="btn" href="#ask-paati"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#mic"/></svg><span data-ta="பாட்டியிடம் கேளுங்கள்">Ask Paati</span></a>
       </div>
       <details id="ask-paati" class="ai-tools">
         <summary lang="ta">பாட்டி, நம் ஊர் எது? <span lang="en">· Family memories</span></summary>
         <p class="note" data-ta="அனுமதி பெற்றுப் பேசுங்கள். உலாவி குரலை வெளிச் சேவையில் செயலாக்கலாம். இங்கே ஒலியைச் சேமிப்பதில்லை.">Ask permission before dictating. Your browser may process speech online. Roots does not store audio. Type instead to keep answers on this page.</p>
+        <div class="memory-actions atlas-tools">
+          <button type="button" class="btn btn--ghost" id="paati-guide" aria-controls="paati-fields" aria-pressed="false" data-ta="ஒன்றாகக் கேட்போம்">One question at a time</button>
+          <button type="button" class="btn btn--ghost" id="paati-read" hidden data-ta="கேள்வியைக் கேளுங்கள்">Hear question in Tamil</button>
+        </div>
+        <div id="paati-dialogue" hidden>
+          <small id="paati-count"></small>
+          <p id="paati-prompt" aria-live="polite"></p>
+          <div id="paati-trail"></div>
+        </div>
         <div id="paati-fields"></div>
+        <div id="paati-turns" hidden>
+          <button type="button" class="btn btn--ghost" id="paati-prev" data-ta="முந்தையது">Back</button>
+          <button type="button" class="btn" id="paati-next"></button>
+        </div>
         <p class="note" id="paati-status" role="status"></p>
         <div class="memory-actions">
           <button class="btn" id="use-memory" type="button" data-ta="ஊரைத் தேடு">Search with these clues</button>
@@ -127,6 +141,7 @@
 
     <section class="roots-plan" id="roots-plan" hidden aria-live="polite"></section>
 
+    <section id="living-card" hidden></section>
     <section class="nanbars" id="ooru-nanbar" aria-labelledby="nanbars-title">
       <div class="section-head">
         <p class="eyebrow">The heart of Roots · <span lang="ta">ஊர் நண்பர்</span></p>
