@@ -651,3 +651,9 @@ html.easy-reading { font-size:120%; scroll-behavior:auto; }
   #easy-read::after { content:"Read"; font:600 11px/1.25 var(--font-text); }
   #easy-read:lang(ta)::after { content:"வாசி"; }
 }
+
+.auth-help { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:8px; }
+.auth-help .btn { background:transparent; color:var(--accent); padding:6px 0; border:none; box-shadow:none; text-decoration:underline; text-underline-offset:4px; }
+#account :is(button,input) { min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+#account input { font-size:max(16px,1rem); }
+#account .request-auth + .row-between { margin-top:12px; }

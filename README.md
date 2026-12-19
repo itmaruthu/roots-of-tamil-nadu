@@ -250,3 +250,16 @@ Madurai is the gateway. Kanadukathan in Sivaganga is the proposed first site. Te
 * Days 61–90. Report invitations, accepted requests, mutually completed visits, unresolved concerns, participant feedback and verified costs separately. Stop unsupervised expansion if safeguarding or consent is unresolved.
 * Illustrative visit model only. ₹2,500 family price less ₹2,200 host payout, ₹50 payment handling, ₹100 coordination and ₹70 contingency leaves ₹80 before acquisition, taxes and fixed costs. Validate each assumption before charging.
 * Run `npm run build` then `node scripts/benchmark-villages.mjs`. 3,543 of 15,640 records share a name across districts. For 380 seeded synthetic one-letter deletions, the target appeared in the first three results 311 times without district context and 362 times with it. Try Mllur and then select Ariyalur. These results measure lookup on synthetic inputs. They establish neither demand nor family ancestry.
+
+### Email confirmation and password recovery
+
+In Supabase Authentication → URL Configuration, allow the exact URLs for both account screens.
+
+- https://itmaruthu.github.io/roots-of-tamil-nadu/roots.html
+- https://itmaruthu.github.io/roots-of-tamil-nadu/nanbar.html
+- http://127.0.0.1:8080/roots.html
+- http://127.0.0.1:8080/nanbar.html
+
+Use the standard Supabase confirmation and recovery email links. Configure custom SMTP for delivery to the public. Users should open the newest link in the browser and origin where they requested it so the SDK can verify the PKCE code. The optional village, trip details and rehearsal parameters are excluded from the redirect.
+
+Run `node tests/auth.cjs` with the local server running to check the bilingual forms and SDK callback using simulated email endpoints.

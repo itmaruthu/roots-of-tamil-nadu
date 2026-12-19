@@ -31,16 +31,54 @@ async function run(control, action) {
   message('');
   try { await action(); }
   catch (err) {
-    message(err.code === '23505' ? t('A matching request is already pending.', 'இந்தக் கோரிக்கை ஏற்கனவே உள்ளது.')
-      : err.code === 'invalid_credentials' ? t('Check your email and password.', 'மின்னஞ்சல், கடவுச்சொல்லைச் சரிபார்க்கவும்.')
-      : err.code === 'email_not_confirmed' ? t('Confirm your email before signing in.', 'மின்னஞ்சலை உறுதிப்படுத்தவும்.')
+    message(err.status === 429 ? t('Too many attempts. Wait a few minutes before trying again.', 'சிறிது நேரம் கழித்து மீண்டும் முயலவும்.')
+      : err.code === 'same_password' ? t('Choose a different password.', 'வேறு கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.')
+      : err.code === 'weak_password' ? t('Use a stronger password with at least 8 characters.', 'குறைந்தது 8 எழுத்துகளுடன் வலுவான கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.')
+      : ['email_address_not_authorized','email_address_invalid'].includes(err.code) ? t('Email delivery is unavailable for this address. Check the address or contact the project team.', 'இந்த முகவரிக்கு மின்னஞ்சல் அனுப்ப முடியவில்லை. முகவரியைச் சரிபார்க்கவும்.')
+      : err.code === '23505' ? t('A matching request is already pending.', 'இந்தக் கோரிக்கை ஏற்கனவே உள்ளது.')
+      : err.code === 'invalid_credentials' ? t('Check your email and password. New here? Create an account first, then confirm your email.', 'மின்னஞ்சல், கடவுச்சொல்லைச் சரிபார்க்கவும்.')
+      : err.code === 'email_not_confirmed' ? t('Confirm your email before signing in. Use Resend confirmation if your link expired.', 'மின்னஞ்சலை உறுதிப்படுத்தவும்.')
       : t('Could not complete this action. Check your connection and try again.', 'இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'));
   } finally { busy = false; control.disabled = false; }
 }
+let recoveryId;
+const redirectTo = location.origin + location.pathname;
+const expired = t('Link invalid or expired. Request a new link and open it in this same browser.', 'இணைப்பு செல்லாது. புதிய இணைப்பை இதே உலாவியில் திறக்கவும்.');
+const emailHelp = t('Check your inbox and spam folder. Open the newest link in this browser.', 'மின்னஞ்சல் மற்றும் தேவையற்ற அஞ்சல் பெட்டியைச் சரிபார்க்கவும். புதிய இணைப்பை இதே உலாவியில் திறக்கவும்.');
+
+function passwordForm() {
+  const field=()=>el('input',{type:'password',required:true,minlength:8,autocomplete:'new-password'});
+  const first=field(), repeat=field();
+  const submit=el('button',{type:'submit',class:'btn'},t('Save new password','புதிய கடவுச்சொல்லைச் சேமி'));
+  const form=el('form',{class:'request-auth'},
+    el('label',{class:'field'},t('New password · 8+ characters','புதிய கடவுச்சொல் · 8+ எழுத்துகள்'),first),
+    el('label',{class:'field'},t('Repeat password','மீண்டும் உள்ளிடவும்'),repeat),submit);
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(first.value!==repeat.value) {
+      message(t('Passwords do not match.', 'கடவுச்சொற்கள் பொருந்தவில்லை.'));
+      repeat.focus();
+      return;
+    }
+    run(submit,async()=>{
+      if(!recoveryId || user?.id!==recoveryId) return message(expired);
+      const {error}=await db.auth.updateUser({password:first.value});
+      if(error) throw error;
+      form.reset();
+      recoveryId=null;
+      renderAccount();
+      message(t('Password changed. You are signed in.', 'கடவுச்சொல் மாற்றப்பட்டது. உள்நுழைந்துள்ளீர்கள்.'));
+      await refresh();
+    });
+  };
+  return form;
+}
+
 function renderAccount() {
   account.replaceChildren();
   if (mode === 'dept') return;
   if (user) {
+    if(recoveryId) account.append(passwordForm());
     account.append(el('div', { class: 'row-between' }, el('span', {}, user.email),
       button(t('Sign out', 'வெளியேறு'), async () => {
         const { error } = await db.auth.signOut({ scope: 'local' });
@@ -49,26 +87,40 @@ function renderAccount() {
     return;
   }
   const email = el('input', { type: 'email', required: true, autocomplete: 'email' });
-  const password = el('input', { type: 'password', required: true, minlength: 8, autocomplete: 'current-password' });
+  const password = el('input', { type: 'password', required: true, autocomplete: 'current-password' });
   const signin = el('button', { type: 'submit', class: 'btn' }, t('Sign in', 'உள்நுழை'));
   const signup = el('button', { type: 'submit', class: 'btn btn--ghost' }, t('Create account', 'கணக்கை உருவாக்கு'));
   const form = el('form', { class: 'request-auth' },
     el('label', { class: 'field' }, t('Email','மின்னஞ்சல்'), email),
-    el('label', { class: 'field' }, t('Password · 8+ characters','கடவுச்சொல் · 8+ எழுத்துகள்'), password),
+    el('label', { class: 'field' }, t('Password','கடவுச்சொல்'), password),
     signin, signup);
   form.addEventListener('submit', e => {
     e.preventDefault();
     const create = e.submitter === signup;
     run(e.submitter || signin, async () => {
+      if(create && password.value.length<8) return message(t('New passwords need at least 8 characters.', 'புதிய கடவுச்சொல்லுக்கு குறைந்தது 8 எழுத்துகள் தேவை.'));
       const credentials = { email: email.value.trim(), password: password.value };
-      const result = await (create ? db.auth.signUp({ ...credentials, options: { emailRedirectTo: location.origin + location.pathname } })
+      const result = await (create ? db.auth.signUp({ ...credentials, options: { emailRedirectTo: redirectTo } })
         : db.auth.signInWithPassword(credentials));
       password.value = '';
       if (result.error) throw result.error;
-      if (!result.data.session) message(t('Check your inbox to confirm your email, then return here to sign in.', 'மின்னஞ்சலை உறுதிசெய்த பின் இங்கு உள்நுழையவும்.'));
+      if (!result.data.session) message(emailHelp);
     });
   });
-  account.append(form);
+  function emailAction(reset) {
+    return button(reset ? t('Forgot password?', 'கடவுச்சொல் மறந்துவிட்டதா?') : t('Resend confirmation','உறுதி மின்னஞ்சலை மீண்டும் அனுப்பு'),async()=>{
+      if(!email.reportValidity()) return;
+      const address=email.value.trim();
+      const {error}=reset
+        ? await db.auth.resetPasswordForEmail(address,{redirectTo})
+        : await db.auth.resend({type:'signup',email:address,options:{emailRedirectTo:redirectTo}});
+      if(error) throw error;
+      password.value='';
+      message((reset ? t('If your account exists, look for a password reset email. ', 'கணக்கு இருந்தால் கடவுச்சொல் மாற்ற மின்னஞ்சலைப் பார்க்கவும். ')
+        : t('If confirmation is pending, look for a confirmation email. ', 'உறுதி மின்னஞ்சலைப் பார்க்கவும். '))+emailHelp);
+    },true);
+  }
+  account.append(form,el('div',{class:'auth-help'},emailAction(true),emailAction(false)));
 }
 
 const management=el('div',{id:'host-management'});
@@ -180,6 +232,10 @@ function renderTraveller(name, rows) {
 
 async function refresh() {
   const seq = ++version;
+  if(recoveryId) {
+    sync.textContent=t('Choose a new password to continue.', 'தொடர புதிய கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.');
+    return;
+  }
   if (mode !== 'dept' && !user) {
     sync.textContent = mode === 'roots' ? t('Sign in to request a host or track your trips. Planning is available without an account.', 'கோரிக்கைகளைப் பார்க்க உள்நுழையுங்கள்.')
       : t('Sign in to apply or manage district requests.', 'ஊர் நண்பராக உள்நுழையுங்கள்.');
@@ -243,15 +299,38 @@ async function refresh() {
   }
 }
 
+// Exchange only a browser-bound PKCE code. Never adopt an unsolicited session from a fragment.
+async function emailCallback() {
+  if(mode==='dept') return;
+  const url=new URL(location.href);
+  const hash=new URLSearchParams(url.hash.slice(1));
+  const code=url.searchParams.get('code');
+  if(!code && !url.searchParams.has('error') && !hash.has('error') && !hash.has('access_token')) return;
+  history.replaceState(history.state,'',url.pathname+'#live-requests');
+  panel.scrollIntoView({block:'start'});
+  if(!code) return hash.get('type')==='signup' && hash.has('access_token')
+    ? t('Sign in with your confirmed email.', 'உறுதிசெய்த மின்னஞ்சலுடன் உள்நுழையவும்.') : expired;
+  try {
+    const {data,error}=await db.auth.exchangeCodeForSession(code);
+    if(error || !data?.session) return expired;
+    if(data.redirectType==='recovery') {
+      recoveryId=data.session.user.id;
+      return;
+    }
+    return t('Email confirmed. You are signed in.', 'மின்னஞ்சல் உறுதிசெய்யப்பட்டது. உள்நுழைந்துள்ளீர்கள்.');
+  } catch { return expired; }
+}
+const callbackMessage=await emailCallback();
 db.auth.onAuthStateChange((event, session) => {
   if (event !== 'INITIAL_SESSION' && user?.id === session?.user.id) return;
   if (user && user.id !== session?.user?.id) delete panel.plan;
   user = session?.user;
+  if(user?.id!==recoveryId) recoveryId=null;
   desk=null;tab='pending';lastRows=null;
   management.replaceChildren();
   delete panel.area;
   data.replaceChildren();
-  message('');
+  message(event==='INITIAL_SESSION' ? callbackMessage || '' : '');
   renderAccount();
   setTimeout(refresh, 0);
 });
