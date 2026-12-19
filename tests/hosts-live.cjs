@@ -66,10 +66,13 @@ const base=require('./site.cjs');
     });
     const timer=setTimeout(release,6000);
     await Promise.all([first,other].map(p=>target(p).locator('.claim button').click()));
+    await gate;
     clearTimeout(timer);
     assert.equal(count,2);
     await Promise.all([expectMetric('accepted',1),expectMetric('pending',0),target(traveller).locator('.host-preview').waitFor()]);
     assert.match(await target(traveller).innerText(),/QA profile/);
+    // The host performs a second, masked queue read after the participant query.
+    await Promise.any([first,other].map(p=>p.locator('[data-tab=accepted]').filter({hasText:/1$/}).waitFor()));
     const claims=await Promise.all([first,other].map(p=>p.locator('[data-tab=accepted]').innerText()));
     assert.equal(claims.filter(c=>c.endsWith('1')).length,1);
     assert.deepEqual(errors,[]);
