@@ -19,8 +19,8 @@ export function hostDesk({host,name,saveProfile,toggle}) {
     form.append(el('label',{class:'field'},el('span',{lang:'ta'},ta),el('small',{lang:'en'},en),input));
   }
   const submit=el('button',{type:'submit',class:'btn'},t('சேமி · Save profile','சேமி'));
-  form.append(el('p',{class:'note'},t('Future travellers see these details when you accept their visit. Leave out phone numbers and addresses.',
-    'கோரிக்கையை ஏற்கும்போது அந்தக் குடும்பத்திற்கு இந்த விவரங்கள் தெரியும். தொலைபேசி எண், முகவரி வேண்டாம்.')),preview,submit);
+  form.append(el('p',{class:'note'},t('Families see these details when M2P Nexus sends the reviewed response. Leave out phone numbers and addresses.',
+    'M2P Nexus பதில் அனுப்பும்போது அந்தக் குடும்பத்திற்கு இந்த விவரங்கள் தெரியும். தொலைபேசி எண், முகவரி வேண்டாம்.')),preview,submit);
   form.oninput=render;
   form.onsubmit=e=>{
     e.preventDefault();

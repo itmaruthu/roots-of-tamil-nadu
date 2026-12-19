@@ -695,3 +695,13 @@ html.easy-reading { font-size:120%; scroll-behavior:auto; }
   .site-header:has(.profile-menu) .brand img { display:block; width:34px; height:34px; }
   .site-header:has(.profile-menu) .brand span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
 }
+
+.case-desk,.case-desk article,.case-progress { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; overflow-wrap:anywhere; }
+.case-desk article { margin:0; }
+.case-desk :is(h3,p),.case-progress p { margin:0; white-space:pre-wrap; }
+.case-text,.case-progress { padding:14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--line); }
+.case-progress { flex-basis:100%; }
+.case-progress progress { width:100%; height:9px; accent-color:var(--accent); }
+.case-desk summary { padding-block:14px; cursor:pointer; }
+.request-panel :is(textarea,select) { display:block; min-width:0; width:100%; font-size:max(16px,1rem); }
+.case-desk button { justify-self:start; min-height:48px; white-space:normal; }

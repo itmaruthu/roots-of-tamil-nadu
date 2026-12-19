@@ -32,6 +32,9 @@ export function showAccount(db,user) {
     link('roots.html',t('My requests','என் கோரிக்கைகள்')),
     link('nanbar.html',t('Host inbox','ஊர் நண்பர் கோரிக்கைகள்')),logout,status));
   anchor.before(menu);
+  db.rpc('case_desk',{view_as:'role'}).then(({data})=>{
+    if(data===true) logout.before(link('roots.html?admin=1',t('M2P Nexus admin','M2P Nexus நிர்வாகம்')));
+  });
   menu.ontoggle=()=>{
     if(!menu.open || name.dataset.loaded) return;
     db.from('roots_hosts').select('display_name,district,approved').eq('user_id',user.id).maybeSingle()

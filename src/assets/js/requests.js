@@ -4,12 +4,15 @@ import { $, el, t } from './modules/dom.js';
 import {visitControls} from './modules/visits.js';
 import {hostDesk} from './modules/host-desk.js';
 import {renderDemand} from './modules/demand.js';
+import {progress,researchControls,adminDesk} from './modules/case-desk.js';
 import {listenTamil} from './modules/nanbar-card.js';
 
 import {connect,recoveryClient} from './modules/online.js';
 import {showAccount} from './modules/profile-menu.js';
 const db=connect();
 const panel = $('#live-requests'), mode = panel.dataset.page;
+const adminMode=mode==='roots' && new URLSearchParams(location.search).get('admin')==='1';
+if(adminMode) $('#request-heading').textContent=t('M2P Nexus · Admin desk','M2P Nexus · நிர்வாகம்');
 const account = $('#account'), data = $('#request-data'), sync = $('#sync-state');
 const notice = el('p', { role: 'status', class: 'note', hidden: true });
 account.after(notice);
@@ -160,20 +163,26 @@ function showDesk(host,name) {
   });
   management.replaceChildren(desk.heading,desk.editor);
 }
+async function act(r,action_name,chosen=null,body=null) {
+  const {data:ok,error}=await db.rpc('case_action',{ticket:r.id,action_name,chosen,body});
+  if(error) throw error;
+  message(ok?t('Request updated.','கோரிக்கை புதுப்பிக்கப்பட்டது.'):t('Unable to update. Check the current stage and permissions.','நிலையையும் அனுமதியையும் சரிபார்க்கவும்.'));
+  await refresh();
+}
 function renderInbox(name,rows,host) {
   const signature=JSON.stringify([host?.available,rows,tab,rows.map(r=>Date.parse(r.roots_visits?.visit_at)<=Date.now())]);
   if (mode==='nanbar' && lastRows===signature && data.querySelector('.inbox-tabs')) return;
   if (host) {
     lastRows=signature;
     const tabs=el('div',{class:'inbox-tabs'});
-    for (const [id,label] of [['pending',t('புதியவை · New','புதியவை')],['accepted',t('ஏற்றவை · Accepted','ஏற்றவை')]]) {
+    for (const [id,label] of [['pending',t('Assignments','ஒப்படைப்புகள்')],['accepted',t('Visits','சந்திப்புகள்')]]) {
       const group=rows.filter(r=>Boolean(r.host_id)===(id==='accepted'));
       tabs.append(el('button',{type:'button',class:'chip','data-tab':id,'aria-pressed':String(id===tab),
         on:{click:()=>{tab=id;renderInbox(name,rows,host);data.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});}}},label+' · '+group.length));
     }
     data.replaceChildren(tabs);
     rows=rows.filter(r=>Boolean(r.host_id)===(tab==='accepted'));
-    if (!host.available && tab==='pending') {
+    if (!host.available && tab==='pending' && !rows.length) {
       data.append(note(t('Paused. Accepted visits remain in your inbox.','இடைநிறுத்தப்பட்டது. ஏற்ற பயணங்கள் தொடரும்.')));
       return;
     }
@@ -183,26 +192,10 @@ function renderInbox(name,rows,host) {
     const title=r.village || name(r.district);
     const summary=[name(r.district),t(r.days+' days',r.days+' நாட்கள்'),new Date(r.created_at).toLocaleDateString('en-IN')].join(' · ');
     const card=el('li',{'data-request':r.id},el('div',{},el('b',{},title),note(summary)));
-    if (r.host_id) {
-      card.append(el('strong',{class:'visit-state'},t('Accepted','ஏற்கப்பட்டது')+(r.accepted_at?' · '+new Date(r.accepted_at).toLocaleDateString('en-IN'):'')));
-      if (!host && r.host_card) card.append(el('div',{class:'host-preview'},
-        el('b',{},r.host_card.name||t('Ooru Nanbar','ஊர் நண்பர்')),el('small',{},r.host_card.languages),el('p',{},r.host_card.introduction)));
-    } else if (!host) card.append(el('strong',{},t('Pending','காத்திருப்பு')),
-      note(t('Your request is saved. When a district host accepts, their profile will appear here. No need to send it again.',
-        'கோரிக்கை சேமிக்கப்பட்டது. மாவட்ட ஊர் நண்பர் ஏற்றதும் அவரது விவரங்கள் இங்கே தெரியும். மீண்டும் அனுப்ப வேண்டாம்.')));
-    else {
-      const confirm=el('details',{class:'claim'});
-      confirm.append(el('summary',{},t('ஏற்கவும் · Accept','ஏற்கவும்')),
-        note(t('Share your displayed profile with this traveller and accept this visit?','உங்கள் விவரங்களைப் பகிர்ந்து பயணத்தை ஏற்கிறீர்களா?')),
-        button(t('உறுதிசெய் · Confirm','உறுதிசெய்'),async()=>{
-          const {data:claim,error}=await db.rpc('claim_visit',{request:r.id});
-          if(error) throw error;
-          if(claim) tab='accepted';
-          message(claim?t('Request accepted.','கோரிக்கை ஏற்கப்பட்டது.'):t('Request no longer available.','இந்தக் கோரிக்கை இனி கிடைக்காது.'));
-          await refresh();
-        }));
-      card.append(listenTamil(title+' · '+r.days+' நாட்கள்'),confirm);
-    }
+    card.append(progress(r));
+    if(!r.host_id && host) card.append(listenTamil(title+' · '+r.days+' நாட்கள்'),researchControls(r,button,act));
+    if(!host && r.host_card) card.append(el('div',{class:'host-preview'},
+      el('b',{},r.host_card.name||t('Ooru Nanbar','ஊர் நண்பர்')),el('small',{},r.host_card.languages),el('p',{},r.host_card.introduction)));
     if (r.host_id) {
       const visit = r.roots_visits;
       card.append(visitControls(visit,!!host,button,async values=>{
@@ -219,7 +212,9 @@ function renderInbox(name,rows,host) {
     }
     list.append(card);
   }
-  data.append(rows.length?list:note(t('No requests here yet.','கோரிக்கைகள் இல்லை.')));
+  data.append(rows.length?list:note(host && tab==='pending'
+    ? t('No assignments yet. Only requests assigned to you by M2P Nexus appear here.', 'M2P Nexus உங்களுக்கு ஒப்படைக்கும் கோரிக்கைகள் இங்கே தெரியும்.')
+    : t('No requests here yet.','கோரிக்கைகள் இல்லை.')));
 }
 
 async function save(query, success) {
@@ -240,11 +235,13 @@ function renderTraveller(name, rows) {
     data.append(note(t('You already have a pending request for this destination.', 'இங்கு உங்கள் கோரிக்கை ஏற்கனவே உள்ளது.')));
     return;
   }
-  data.append(note(t('Approved hosts see district and duration. The accepting host can then see your village. Enter a village only. Leave out names and addresses.',
-    'மாவட்டமும் நாட்களும் முதலில் தெரியும். ஏற்ற நண்பருக்கு மட்டும் ஊர் தெரியும். பெயர், முகவரி சேர்க்காதீர்.')),
-    el('b', {}, [name(draft.district), draft.village, t(`${draft.days} days`, `${draft.days} நாட்கள்`)].filter(Boolean).join(' · ')),
-    button(t('Send to district hosts', 'கோரிக்கையை அனுப்பு'), () => save(db.from('roots_requests').insert(draft),
-      t('Request sent.', 'கோரிக்கை அனுப்பப்பட்டது.'))));
+  const question=el('textarea',{rows:3,maxlength:600,placeholder:t('Can you check the old street name near the village temple?','ஊர்க் கோயில் அருகே இருந்த தெருவின் பழைய பெயரைக் கண்டறிய முடியுமா?')});
+  data.append(note(t('M2P Nexus sees your account email and request. Only the assigned host receives the village, travel days and question. Leave out private names, addresses and phone numbers.',
+    'M2P Nexus குழுவிற்கு உங்கள் மின்னஞ்சலும் கோரிக்கையும் தெரியும். நியமித்த நண்பருக்கு ஊர், நாட்கள், கேள்வி தெரியும். தனிப்பட்ட தகவல்களைத் தவிர்க்கவும்.')),
+    el('b', {}, [name(draft.district), draft.village, t(draft.days+' days',draft.days+' நாட்கள்')].filter(Boolean).join(' · ')),
+    el('label',{class:'field'},t('What should we find out? · Optional','என்ன தெரிந்துகொள்ள வேண்டும்? · விருப்பம்'),question),
+    button(t('Send to M2P Nexus', 'M2P Nexus குழுவுக்கு அனுப்பு'), () => save(db.from('roots_requests').insert({...draft,question:question.value.trim()}),
+      t('Request received by M2P Nexus.', 'M2P Nexus கோரிக்கையைப் பெற்றது.'))));
 }
 
 async function refresh() {
@@ -253,6 +250,7 @@ async function refresh() {
     sync.textContent=t('Choose a new password to continue.', 'தொடர புதிய கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.');
     return;
   }
+  if(adminMode && !user){sync.textContent=t('Sign in with your M2P Nexus administrator account.','நிர்வாகக் கணக்கில் உள்நுழையவும்.');return;}
   if (mode !== 'dept' && !user) {
     sync.textContent = mode === 'roots' ? t('Sign in to request a host or track your trips. Planning is available without an account.', 'கோரிக்கைகளைப் பார்க்க உள்நுழையுங்கள்.')
       : t('Sign in to apply or manage district requests.', 'ஊர் நண்பராக உள்நுழையுங்கள்.');
@@ -265,6 +263,28 @@ async function refresh() {
       const d = places.find(x => x.id === id);
       return d ? t(d.name, d.ta) : id;
     };
+    if(adminMode) {
+      const result=await db.rpc('case_desk',{view_as:'admin'});
+      if(seq!==version)return;
+      if(result.error?.code==='42501'){
+        data.replaceChildren(note(t('M2P Nexus administrator access required.','நிர்வாக அனுமதி தேவை.')));
+        sync.textContent='';
+        return;
+      }
+      if(result.error)throw result.error;
+      sync.textContent=subscribed?t('Live updates connected','நேரடி இணைப்பு'):t('Checking every 6 seconds','6 விநாடிக்கு ஒருமுறை');
+      const signature=JSON.stringify(result.data);
+      if(lastRows!==signature || !data.querySelector('.case-desk')) {
+        const drafts=[...data.querySelectorAll('[data-ticket] textarea')].map(n=>[n.closest('[data-ticket]').dataset.ticket,n.value]);
+        data.replaceChildren(adminDesk(result.data,name,button,act));
+        for(const [id,value] of drafts){
+          const field=data.querySelector('[data-ticket="'+id+'"] textarea');
+          if(field)field.value=value;
+        }
+        lastRows=signature;
+      }
+      return;
+    }
     let query = db.from('roots_requests').select('*,roots_visits(*)').order('created_at', { ascending: false });
     let host;
     if (mode === 'nanbar') {
@@ -275,11 +295,12 @@ async function refresh() {
     else query = db.from('roots_demand').select().order('district');
     const rows = host || mode !== 'nanbar' ? (await query.throwOnError()).data : [];
     if (seq !== version) return;
-    if(host?.approved && host.available) {
-      const pending=(await db.rpc('host_queue').throwOnError()).data;
+    if(host?.approved) {
+      const pending=(await db.rpc('case_desk',{view_as:'host'}).throwOnError()).data;
+      if(seq!==version)return;
       rows.push(...pending);
     }
-    sync.textContent = subscribed ? t('Live updates connected', 'நேரடி இணைப்பு') : t('Checking for updates every 30 seconds', '30 விநாடிக்கு ஒருமுறை புதுப்பிக்கப்படும்');
+    sync.textContent = subscribed ? t('Live updates connected', 'நேரடி இணைப்பு') : t('Checking for updates every 6 seconds', '6 விநாடிக்கு ஒருமுறை புதுப்பிக்கப்படும்');
     if (mode==='dept') return renderDemand(data,rows,name);
     if (mode==='nanbar') {
       if (host) {
@@ -311,6 +332,7 @@ async function refresh() {
     renderInbox(name,rows,null);
   } catch {
     if (seq !== version) return;
+    lastRows=null;
     data.replaceChildren(button(t('Try again','மீண்டும் முயற்சி'), refresh));
     sync.textContent = t('Unable to load online requests.', 'கோரிக்கைகளை ஏற்ற முடியவில்லை.');
   }
@@ -378,7 +400,7 @@ db.channel('district-demand').on('postgres_changes', {
   subscribed = status === 'SUBSCRIBED';
   refresh();
 });
-setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+setInterval(() => { if (!document.hidden && (user || mode==='dept') && !busy) refresh(); }, 6000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 function safetyPanel(id) {
   const panel=el('details',{class:'visit-safety'});

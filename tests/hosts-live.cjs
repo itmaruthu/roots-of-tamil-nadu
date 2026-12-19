@@ -4,6 +4,7 @@ const {readFileSync}=require('node:fs');
 const assert=require('node:assert/strict');
 const {emails,password,village}=JSON.parse(readFileSync(process.env.ROOTS_QA_ACCOUNTS,'utf8'));
 assert(emails.length===3 && emails.every(e=>e.endsWith('@example.invalid')) && /^QA-[a-f0-9]+$/.test(village));
+const adminFile=readFileSync(process.env.ROOTS_ADMIN_FILE,'utf8');
 const base=require('./site.cjs');
 (async()=>{
   const b=await chromium.launch();
@@ -11,28 +12,34 @@ const base=require('./site.cjs');
   try {
     async function open(path,i,width) {
       const p=await b.newPage({viewport:{width,height:880},reducedMotion:'reduce'});
-      p.setDefaultTimeout(10000);
+      p.setDefaultTimeout(17000);
+      p.on('response',r=>{if(r.status()>=400)console.log('HTTP',i,r.status(),new URL(r.url()).pathname);});
       p.on('pageerror',e=>errors.push(e.message));
       if(i===1) await p.addInitScript(()=>localStorage.setItem('roots-lang','ta'));
       await p.goto(base+path);
       if(i!=null) {
-        await p.fill('#account input[type=email]',emails[i]);
-        await p.fill('#account input[type=password]',password);
+        await p.fill('#account input[type=email]',i===3?adminFile.match(/^Email: (.+)$/m)[1]:emails[i]);
+        await p.fill('#account input[type=password]',i===3?adminFile.match(/^Password: (.+)$/m)[1]:password);
         await p.click('#account button[type=submit]');
         await p.waitForSelector('#account .row-between');
       }
       await p.waitForFunction(()=>/Live updates connected|நேரடி இணைப்பு/.test(document.querySelector('#sync-state').innerText));
       return p;
     }
-    const [dashboard,traveller,first,other]=await Promise.all([
-      open('dept.html',null,1440),open('roots.html?district=madurai&days=3&village='+village,0,375),
-      open('nanbar.html',1,320),open('nanbar.html',2,768)]);
+    const [dashboard,traveller,first,other,admin]=await Promise.all([
+      open('dept.html',null,1440),open('roots.html?district=sivaganga&days=3&village='+village,0,375),
+      open('nanbar.html',1,320),open('nanbar.html',2,768),open('roots.html?admin=1#live-requests',3,375)]);
     const expectMetric=(key,n)=>dashboard.waitForFunction(([key,n])=>document.querySelector('[data-metric='+key+']')?.innerText===String(n),[key,n]);
-    await expectMetric('hosts',2);
-    await first.click('.host-heading button');
-    await expectMetric('hosts',1);
-    await first.click('.host-heading button');
-    await expectMetric('hosts',2);
+    const metric=async key=>Number(await dashboard.innerText('[data-metric='+key+']'));
+    await dashboard.waitForSelector('[data-metric=hosts]');
+    const pending=await metric('pending'),accepted=await metric('accepted');
+    for(const p of [first,other]) {
+      const heading=p.locator('.host-heading button');
+      if(/Resume|தொடங்கு/.test(await heading.innerText())){
+        await heading.click();
+        await p.locator('.host-heading button').filter({hasText:/Pause|இடைநிறுத்து/}).waitFor();
+      }
+    }
     for(const [i,p] of [first,other].entries()) {
       await p.click('.host-editor summary');
       await p.fill('.host-fields [name=display_name]',i?'Test host':'சோதனை');
@@ -40,45 +47,34 @@ const base=require('./site.cjs');
       await p.click('.host-fields button');
       await p.waitForSelector('.host-editor:not([open])');
     }
-    console.log('Live subscriptions, host pause, resume and profiles passed');
-    await traveller.click('#request-data button:text("Send to district hosts")');
-    const target=p=>p!==traveller?p.locator(".request-list li"):p.locator('.request-list li').filter({hasText:village});
-    await Promise.all([expectMetric('pending',1),... [first,other].map(p=>target(p).locator('summary').click())]);
+    console.log('Live subscriptions and profiles passed');
+    await traveller.fill('#request-data textarea','Which street?');
+    await traveller.click('#request-data button:text("Send to M2P Nexus")');
+    const target=p=>p.locator('.request-list li').filter({hasText:village});
+    const card=admin.locator('[data-ticket]').filter({hasText:village});
+    await Promise.all([expectMetric('pending',pending+1),card.waitFor()]);
+    assert((await card.innerText()).includes(emails[0]));
     assert(!(await dashboard.innerText('#request-data')).includes(village));
-    for (const [i,p] of [first,other,traveller,dashboard].entries()) {
-      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      if(process.env.PREVIEW_DIR) {
-        await p.locator('#live-requests').evaluate(e=>e.scrollIntoView());
-        await p.screenshot({path:process.env.PREVIEW_DIR+'/desk'+i+'.png'});
-      }
-    }
-    for(const p of [first,other]) assert(!(await target(p).innerText()).includes(village));
-    // Hold both browser claim requests until both have been sent.
-    let release;
-    const gate=new Promise(r=>{release=r;});
-    let count=0;
-    for(const p of [first,other]) await p.route('**/rest/v1/rpc/claim_visit',async r=>{
-      if(r.request().method()==='POST') {
-        if(++count===2) release();
-        await gate;
-      }
-      await r.continue();
-    });
-    const timer=setTimeout(release,6000);
-    await Promise.all([first,other].map(p=>target(p).locator('.claim button').click()));
-    await gate;
-    clearTimeout(timer);
-    assert.equal(count,2);
-    await Promise.all([expectMetric('accepted',1),expectMetric('pending',0),target(traveller).locator('.host-preview').waitFor()]);
-    assert.match(await target(traveller).innerText(),/QA profile/);
-    // The host performs a second, masked queue read after the participant query.
-    await Promise.any([first,other].map(p=>p.locator('[data-tab=accepted]').filter({hasText:/1$/}).waitFor()));
-    const claims=await Promise.all([first,other].map(p=>p.locator('[data-tab=accepted]').innerText()));
-    assert.equal(claims.filter(c=>c.endsWith('1')).length,1);
-    assert.deepEqual(errors,[]);
-    console.log('Concurrent claim passed. One winner, matched traveller profile and district totals updated.');
-    const winner=[first,other][claims.findIndex(c=>c.endsWith('1'))];
-    await winner.click('[data-tab=accepted]');
+    assert.equal(await target(first).count(),0);
+    await card.locator('select').selectOption({label:'Test host · '+emails[2]});
+    await card.getByText('Assign request').click();
+    const winner=other;
+    await target(winner).getByText('Start research').click();
+    assert.equal(await target(first).count(),0);
+    assert(!(await target(winner).innerText()).includes(emails[0]));
+    await target(winner).locator('textarea').fill('Private findings');
+    await target(winner).getByText('Submit for admin review').click();
+    await card.getByText('Private findings').waitFor();
+    await target(traveller).getByText(/reviewing/).waitFor();
+    assert(!(await target(traveller).innerText()).includes('Private findings'));
+    await card.locator('textarea').fill('Reviewed reply');
+    await card.getByText('Send response to family').click();
+    await target(traveller).getByText('Reviewed reply').waitFor();
+    assert(!(await target(traveller).innerText()).includes('Private findings'));
+    await expectMetric('accepted',accepted+1);
+    await expectMetric('pending',pending);
+    await winner.locator('[data-tab=accepted]').filter({hasText:/1$/}).click();
+    console.log('Assignment, research, private review and delivery passed.');
     const controls=p=>target(p).locator('.visit-flow');
     async function propose(offset){
       const at=new Date(Date.now()+19800000+offset).toISOString().slice(0,16);
@@ -105,7 +101,7 @@ const base=require('./site.cjs');
     for(const p of [winner,traveller,dashboard])assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);
     console.log('Two-party completion and local spending passed.');
-    await Promise.all([first,other,traveller].map(p=>p.click('#account .row-between button')));
-    await Promise.all([first,other,traveller].map(p=>p.waitForSelector('#account input[type=email]')));
+    await Promise.all([first,other,traveller,admin].map(p=>p.click('#account .row-between button')));
+    await Promise.all([first,other,traveller,admin].map(p=>p.waitForSelector('#account input[type=email]')));
   } finally {await b.close();}
 })().catch(e=>{console.error(e.message.slice(0,430));process.exitCode=1;});

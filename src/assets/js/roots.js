@@ -344,7 +344,7 @@ function render(f, res) {
   const nanbarPanel = mine ? el('div', { class: 'panel nanbar-match', id: 'your-nanbar' },
     el('h3', {}, t('Your Ooru Nanbar', 'உங்கள் ஊர் நண்பர்')),
     nanbarCard(mine),
-    el('p', { class: 'note' }, `Sample profile only. If a host accepts online, their chosen name, languages and introduction appear in your request.`)) : '';
+    el('p', { class: 'note' }, `Sample profile only. M2P Nexus assigns a host and reviews their findings before sending you a reply.`)) : '';
 
   box.replaceChildren(
     el('div', { class: 'roots-plan-head' },

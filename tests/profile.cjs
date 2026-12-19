@@ -16,11 +16,9 @@ assert(email.endsWith('@example.invalid'));
     await p.fill('#account input[type=password]',credentials.match(/^Password: (.+)$/m)[1]);
     await p.locator('#account button[type=submit]').first().click();
     await p.waitForSelector('.inbox-tabs');
-    await p.waitForSelector('.request-list li');
-    assert.equal(await p.locator('.request-list li').count(),1);
-    assert(await p.locator('.request-list .claim').count());
+    assert.equal(await p.locator('.request-list .claim').count(),0);
     await p.waitForFunction(()=>/Live updates connected/.test(document.querySelector('#sync-state').innerText));
-    console.log('One pending request, acceptance enabled, realtime connected');
+    console.log('Direct acceptance disabled, realtime connected');
     for(const [path,width] of [['',320],['index.html',375],['roots.html',1366],['extend.html',1440],['nanbar.html',768]]){
       await p.setViewportSize({width,height:760});
       if(path) await p.goto(site+path);
