@@ -7,3 +7,4 @@ dist/
 .preview/
 pilot/out/
 pilot/.astro/
+.review/
