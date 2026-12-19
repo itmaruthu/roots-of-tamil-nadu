@@ -189,9 +189,12 @@ export function initConcierge(ctx) {
     // What the district is known for: said only when the town asked about shares the district's name.
     const known = (kind) => (sc.district && (!sc.region || sc.region.name === sc.district.name) ? `${sc.district.name} is known for: ${sc.district[kind].join('; ')}.` : '');
     // The district guide's eating places, as names to ask for: not checked by Roots, and said so.
-    const guideFood = () => {
+    const guideFood = (words = []) => {
       const g = sc.district && kb.dguide[sc.district.id];
-      const rows = g ? [...(g.eat || []), ...(g.street || [])].slice(0, 4) : [];
+      let rows = g ? [...(g.eat || []), ...(g.street || [])] : [];
+      // Asked for one dish: only the guide's places for that dish.
+      if (words.length) rows = rows.filter(([n, x]) => words.some((w) => `${n} ${x}`.toLowerCase().includes(w)));
+      rows = rows.slice(0, 4);
       return rows.length ? el('div', {}, el('p', {}, `From the ${sc.district.name} district guide:`), el('ul', { class: 'cc-list' }, ...rows.map(([n, x]) => el('li', {}, el('b', {}, n), el('small', {}, x))))) : '';
     };
     const farNote = sc.far ? [`Roots has no places listed right ${sc.where} yet. The nearest are:`] : [];
@@ -322,7 +325,7 @@ export function initConcierge(ctx) {
       const local = where.filter((p) => sc.pool.includes(p));
       const pick = (local.length ? [...local, ...where.filter((p) => !local.includes(p))] : where);
       if (!local.length && sc.named) {
-        const g = guideFood();
+        const g = guideFood(dish[0]);
         return [`Roots hasn't checked a ${dish[1].toLowerCase()} place ${sc.where} yet, so I won't guess one.`, known('food'), g,
           'Elsewhere on Roots:', list(where, sc.anchor, 3, false)].filter(Boolean);
       }

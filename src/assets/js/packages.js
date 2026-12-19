@@ -265,7 +265,7 @@ function renderBuild() {
     el('div', { class: 'pb-detail' },
       el('div', {},
         el('h3', {}, 'Day by day'),
-        el('p', { class: 'note' }, `Pickup at ${gw(plan.start)}. Drop at ${gw(plan.end)}${plan.end.id === plan.start.id ? '' : ', the nearest to your last stop, so you do not drive back'}.`),
+        el('p', { class: 'note' }, same ? `Pickup and drop at ${gw(plan.start)}, as in the package.` : `Pickup at ${gw(plan.start)}. Drop at ${gw(plan.end)}${plan.end.id === plan.start.id ? '' : ', the nearest to your last stop, so you do not drive back'}.`),
         el('ol', { class: 'pk-plan pb-plan' }, ...(same ? pkgItems : plan.days).map((d, i) => d.pkg || el('li', {},
           el('b', {}, `Day ${i + 1}. ${dayTitle(d)}`),
           el('ul', { class: 'pk-stops' }, ...d.stops.map((s) => el('li', {},
