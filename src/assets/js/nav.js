@@ -102,3 +102,17 @@ if (easy && !new URLSearchParams(location.search).has('pitch')) {
     try { localStorage.setItem('roots-easy',enabled?'1':'0'); } catch {}
   };
 } else if(easy) easy.hidden=true;
+
+const accountParams=new URLSearchParams(location.search);
+if (!document.querySelector('#live-requests') && !accountParams.has('pitch') && !accountParams.has('judge')) {
+  let watching=false;
+  const startAccount=()=>{
+    try {
+      if(watching || !localStorage.getItem('sb-rlyjyditckruurnqhnwo-auth-token')) return;
+      watching=true;
+      import('./modules/profile-menu.js').then(m=>m.watchAccount());
+    } catch { /* storage disabled */ }
+  };
+  startAccount();
+  window.addEventListener('storage',startAccount);
+}

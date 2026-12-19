@@ -661,3 +661,37 @@ html.easy-reading { font-size:120%; scroll-behavior:auto; }
 #family-moment .family-print { display:block; max-height:calc(94svh - 172px); object-fit:contain; }
 .card-editor :is(input,textarea)::placeholder { color:var(--muted); opacity:1; }
 .card-editor textarea { min-height:8em; line-height:1.55; }
+
+.profile-menu { position:relative; flex:none; margin-left:auto; }
+.profile-menu summary {
+  display:flex; align-items:center; gap:8px; list-style:none; cursor:pointer;
+  color:var(--ink); font-size:.9rem; white-space:nowrap;
+}
+.profile-menu summary::-webkit-details-marker { display:none; }
+.profile-menu summary span {
+  display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+  background:#542034; color:#fff1cf; border:2px solid #c69955; font-size:1.12rem;
+}
+.profile-content {
+  display:grid; min-width:0; position:absolute; top:calc(100% + 10px); right:0;
+  padding:18px; width:300px; background:var(--surface); color:var(--ink);
+  border:1px solid var(--line-strong); border-radius:16px; box-shadow:var(--shadow-soft);
+  overflow-wrap:anywhere; max-height:calc(100dvh - 160px); overflow:auto; z-index:10;
+}
+.profile-content > span { margin-block:4px 12px; font-size:.92rem; }
+.profile-content a { display:flex; align-items:center; min-height:48px; border-top:1px solid var(--line); }
+.profile-content button { margin-top:10px; }
+.profile-menu + #easy-read { margin-left:0; }
+@media(max-width:1360px) {
+  .profile-menu summary b { display:none; }
+  .site-header:has(.profile-menu) .nav { display:none; }
+  .site-header:has(.profile-menu) .nav-menu { display:block; margin-left:0; }
+  .site-header:has(.profile-menu) .lang-btn { margin-left:0; }
+}
+@media(max-width:720px) {
+  .profile-content { position:fixed; top:68px; right:12px; width:min(300px,100vw - 24px); }
+}
+@media(max-width:480px) {
+  .site-header:has(.profile-menu) .brand img { display:block; width:34px; height:34px; }
+  .site-header:has(.profile-menu) .brand span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+}

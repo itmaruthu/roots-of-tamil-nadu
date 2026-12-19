@@ -7,6 +7,7 @@ import {renderDemand} from './modules/demand.js';
 import {listenTamil} from './modules/nanbar-card.js';
 
 import {connect,recoveryClient} from './modules/online.js';
+import {showAccount} from './modules/profile-menu.js';
 const db=connect();
 const panel = $('#live-requests'), mode = panel.dataset.page;
 const account = $('#account'), data = $('#request-data'), sync = $('#sync-state');
@@ -80,6 +81,7 @@ function passwordForm() {
 
 function renderAccount() {
   account.replaceChildren();
+  showAccount(db,resetSession || recoveryId ? null : user);
   if (mode === 'dept') return;
   if(resetSession) {
     account.append(el('h3',{},t('Reset your password','கடவுச்சொல்லை மாற்றவும்')),
