@@ -3,7 +3,7 @@
 // Here it plays out in seconds so a visitor can see the whole service. Requests are kept on this
 // device only, and the Tourism Department dashboard (dept.html) reads them from the same store.
 import { el, icon, t, store, prefersReducedMotion } from './dom.js';
-import { estimate, split, money } from './cost.js';
+import { estimate, split, money, currencyFor } from './cost.js';
 
 export const REQUESTS_KEY = 'roots-requests';
 const R = 6371, RAD = Math.PI / 180;
@@ -57,7 +57,7 @@ export function journey(o) {
   const digs = (g.archaeology || []).slice(0, 2);
   const nearPlaces = places.map((p) => ({ p, k: km(d, p) })).filter((x) => x.k < 60 && ['temple', 'heritage'].includes(x.p.type))
     .sort((a, b) => a.k - b.k).slice(0, 3);
-  const local = split(estimate({ days: res.days, people: o.people || (f.kids ? 4 : 2), tier: 'comfortable', kids: f.kids }))[0];
+  const local = split(estimate({ days: res.days, people: o.people || (f.kids ? 4 : 2), tier: 'comfortable', kids: f.kids, abroad: currencyFor(f.from) !== 'INR' }))[0];
 
   const STAGES = [
     { key: 'sent', en: 'Request received', ta: 'கோரிக்கை கிடைத்தது', who: ['Roots coordinator', 'Roots ஒருங்கிணைப்பாளர்'], when: ['Today', 'இன்று'] },

@@ -32,7 +32,7 @@ export const GATEWAYS = [
 ];
 
 // Towns to name the night's stop after.
-const TOWNS = [
+export const TOWNS = [
   ['Chennai', 13.08, 80.27], ['Mamallapuram', 12.62, 80.19], ['Kanchipuram', 12.83, 79.70], ['Trichy', 10.80, 78.69],
   ['Thanjavur', 10.787, 79.138], ['Kumbakonam', 10.96, 79.38], ['Madurai', 9.925, 78.12], ['Karaikudi', 10.07, 78.78],
   ['Rameswaram', 9.29, 79.31], ['Thoothukudi', 8.79, 78.13], ['Tirunelveli', 8.71, 77.76], ['Kanyakumari', 8.08, 77.54],

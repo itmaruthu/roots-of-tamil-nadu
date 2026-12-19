@@ -11,6 +11,8 @@ const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9�
  * @param {{ options: () => Array<string|{v:string, hint?:string, id?:string}>, onPick?: (o: object|null) => void,
  *           strict?: boolean, strictMessage?: string, empty?: string }} cfg
  *   strict: the value must be one of the options (e.g. a district). Otherwise typed text is kept as it is.
+ *   An option may carry `to`: the value written into the field when it is picked (an old name → today's name),
+ *   and `alias`: the name it stands for, so a name with several options asks the visitor to choose.
  */
 export function combo(input, cfg) {
   const id = `combo-${++seq}`;
@@ -40,7 +42,7 @@ export function combo(input, cfg) {
     active = -1;
     const rows = shown.map((o, i) => el('li', { class: 'combo-opt', role: 'option', id: `${id}-${i}`, 'aria-selected': 'false', dataset: { i: String(i) } },
       el('span', {}, o.v), o.hint ? el('small', {}, o.hint) : ''));
-    if (!found.length) rows.push(el('li', { class: 'combo-note', role: 'presentation' }, cfg.strict ? t('No match. Check the spelling.', 'பொருத்தம் இல்லை. எழுத்தைச் சரிபாருங்கள்.') : t(cfg.empty || 'Not on the list? Keep what you typed.', 'பட்டியலில் இல்லையா? நீங்கள் எழுதியதையே வைத்துக்கொள்ளலாம்.')));
+    if (!found.length) rows.push(el('li', { class: 'combo-note', role: 'presentation' }, cfg.strict ? t(cfg.strictEmpty || 'No match. Check the spelling.', 'பொருத்தம் இல்லை. எழுத்தைச் சரிபாருங்கள்.') : t(cfg.empty || 'Not on the list? Keep what you typed.', 'பட்டியலில் இல்லையா? நீங்கள் எழுதியதையே வைத்துக்கொள்ளலாம்.')));
     else if (found.length > MAX) rows.push(el('li', { class: 'combo-note', role: 'presentation' }, t(`${found.length - MAX} more. Keep typing to narrow the list.`, `இன்னும் ${found.length - MAX} உள்ளன. தொடர்ந்து எழுதுங்கள்.`)));
     list.replaceChildren(...rows);
     list.scrollTop = 0;
@@ -67,7 +69,7 @@ export function combo(input, cfg) {
     row.scrollIntoView({ block: 'nearest' });
   }
   function pick(o) {
-    input.value = o.v;
+    input.value = o.to || o.v;
     typed = false;
     input.setCustomValidity('');
     close();
@@ -76,12 +78,16 @@ export function combo(input, cfg) {
   /** Settle the field when the visitor leaves it: match what was typed to an option where possible. */
   function settle() {
     const text = input.value.trim();
-    const exact = text ? all().find((o) => norm(o.v) === norm(text)) : null;
+    const exact = text ? all().find((o) => norm(o.v) === norm(text) || (o.to && norm(o.to) === norm(text))) : null;
     if (exact) { if (typed || input.value !== exact.v) pick(exact); return; }
     if (cfg.strict) {
       const found = text ? matches() : [];
       if (found.length === 1) { pick(found[0]); return; }
-      input.setCustomValidity(text ? t(cfg.strictMessage || 'Choose one from the list', 'பட்டியலிலிருந்து ஒன்றைத் தேர்வு செய்யுங்கள்') : '');
+      // One old name, several of today's districts (Ramnad → Ramanathapuram, Sivaganga, Virudhunagar).
+      const split = found.length > 1 && found[0].alias && found.every((o) => o.alias === found[0].alias) ? found[0].alias : '';
+      input.setCustomValidity(!text ? '' : split
+        ? t(`${split} is now ${found.length} districts. Choose yours from the list, or press "Not sure of the district?".`, `${split} இப்போது ${found.length} மாவட்டங்கள். உங்களுடையதைத் தேர்வு செய்யுங்கள்.`)
+        : t(cfg.strictMessage || 'Choose one from the list', 'பட்டியலிலிருந்து ஒன்றைத் தேர்வு செய்யுங்கள்'));
       cfg.onPick?.(null);
     } else if (typed) {
       input.value = text;

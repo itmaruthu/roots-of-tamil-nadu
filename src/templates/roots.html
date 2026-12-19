@@ -30,7 +30,11 @@
         <div class="join-fields">
           <div class="field"><label for="r-district-name" data-ta="சொந்த மாவட்டம்">Native district</label>
             <div class="combo"><input id="r-district-name" required placeholder="Type or choose a district" data-ta-ph="மாவட்டத்தை எழுதுங்கள் அல்லது தேர்வு செய்யுங்கள்"></div>
-            <input type="hidden" id="r-district" name="district"><small data-ta="தமிழ்நாட்டின் 38 மாவட்டங்களும்">All 38 districts of Tamil Nadu</small></div>
+            <input type="hidden" id="r-district" name="district"><small id="r-district-hint" data-ta="தமிழ்நாட்டின் 38 மாவட்டங்களும்; பழைய பெயர்களும் ஊர்ப் பெயர்களும்">All 38 districts, old names like Tanjore or Ramnad, or a town like Karaikudi</small>
+            <button type="button" class="roots-unsure-btn" id="r-unsure" aria-expanded="false" aria-controls="r-unsure-box" data-ta="மாவட்டம் தெரியவில்லையா?">Not sure of the district?</button></div>
+          <div class="field roots-unsure" id="r-unsure-box" hidden><label for="r-clues" data-ta="குடும்பத்தில் என்ன நினைவில் இருக்கிறது?">What does the family remember?</label>
+            <textarea id="r-clues" name="clues" rows="4" maxlength="600" placeholder="A grandparent's name, the family temple, a nearby town or river, an old letter, a ship or estate record, the year they left…"></textarea>
+            <small data-ta="மாவட்டத்தை உங்களுடன் சேர்ந்து கண்டுபிடிப்போம்.">Leave the district empty. A Roots researcher works it out with you from old district maps, temple registers and community records, then plans the trip.</small></div>
           <div class="field"><label for="r-taluk" data-ta="வட்டம் (தாலுகா)">Taluk</label>
             <div class="combo"><input id="r-taluk" name="taluk" maxlength="60" placeholder="Choose a district first" disabled></div></div>
           <div class="field"><label for="r-village" data-ta="சொந்த ஊர் / கிராமம்">Native village or town</label>

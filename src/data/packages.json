@@ -1,17 +1,7 @@
 {
   "$comment": "Roots trip packages for the prototype. Prices are worked out in packages.js from the cost assumptions below, not quoted by any hotel or operator. tickets: approximate entry, darshan, ferry and train tickets per person for the whole trip, at Indian rates (in) and foreigner rates (fx). OCI card holders pay Indian rates at monuments.",
   "assumptions": {
-    "room": 2000,
-    "room_note": "TTDC Hotel Tamil Nadu or a checked budget hotel, twin share, AC where available",
-    "food": { "breakfast": 200, "lunch": 300, "dinner": 300, "extras": 200 },
-    "food_abroad": { "breakfast": 300, "lunch": 400, "dinner": 500, "extras": 300 },
-    "food_note": "Per person per day. Breakfast, a full meals lunch and dinner at clean messes and local restaurants, plus tea, coffee, bottled water and snacks. Visitors from abroad are priced for AC restaurants and more bottled water.",
-    "companion_day": 2500,
-    "companion_night": 1000,
-    "airport_transfer": 1500,
-    "sim": 400,
-    "roots_fee": 5000,
-    "temple_offering": 1500,
+    "$comment": "Room, food, Nanbar, airport, SIM, fee and temple prices live in src/assets/js/modules/cost.js, shared with the homecoming estimate.",
     "group_size": 10
   },
   "packages": [

@@ -2,6 +2,7 @@
 // Taluks and villages load per district from data/villages/<district>.json (2011 Census village directory).
 import { combo } from './combo.js';
 import { t } from './dom.js';
+import { districtOptions } from './oldnames.js';
 
 const DIST_URL = new URL('../../../data/districts.json', import.meta.url);
 const VILLAGE_URL = (id) => new URL(`../../../data/villages/${id}.json`, import.meta.url);
@@ -28,7 +29,8 @@ export async function locality({ district, taluk, village, start }) {
   }
 
   const districtBox = combo(district, { strict: true, strictMessage: 'Choose a district from the list',
-    options: () => districts.map((d) => ({ v: d.name, hint: d.ta, id: d.id })),
+    strictEmpty: 'No match. Try an old name (Tanjore) or a town (Karaikudi).',
+    options: () => districtOptions(districts),
     onPick: (o) => { const d = o && districts.find((x) => x.id === o.id); if ((d ? d.id : '') !== current) choose(d); } });
   const talukBox = combo(taluk, { empty: 'Not on the list? Newer taluks may be missing: keep what you typed.',
     options: () => Object.keys(taluks).map((t) => ({ v: t, hint: `${taluks[t].length} places` })),

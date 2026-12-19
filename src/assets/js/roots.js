@@ -5,6 +5,7 @@ import { EMERGENCY, SEARCHES, PHARMACY_TIP, mapSearch } from './modules/health.j
 import { TIERS, CURRENCIES, RATES_AS_OF, currencyFor, estimate, split, money } from './modules/cost.js';
 import { drawCard, shareCard, saveCard } from './modules/rootscard.js';
 import { combo } from './modules/combo.js';
+import { districtOptions, OLD_NAMES } from './modules/oldnames.js';
 import { COUNTRIES } from './modules/countries.js';
 import { journey } from './modules/journey.js';
 
@@ -62,14 +63,54 @@ function placeLink(p, extra = '') {
 // A day has four parts: what to see, where to eat, what to buy and where to sleep.
 // Entries are plain text or { p, x }: a Roots place (linked) with a short note.
 const nearMaduraiCheck = (d) => km(d, MADURAI) < 200;
+
+// Which district a Roots place is in: its address or area names the district, or one of the district's
+// towns (Karaikudi, Chettinad…); failing that, the nearest district centre. Centres alone mislead:
+// Madurai city is 40 km from Sivaganga town, and Kanadukathan is nearer Pudukkottai's centre.
+let placeDistrict = null;
+function districtOf(p) {
+  if (!placeDistrict) {
+    // A name that means one district (Kanadukathan, Madurai) outranks a region shared by two (Chettinad).
+    const named = (x, one) => [...(one ? [x.name] : []), ...OLD_NAMES.filter(([, ids]) => ids.includes(x.id) && (one ? ids.length === 1 : ids.length === 2)).map(([n]) => n)];
+    const strong = districts.map((x) => [x.id, named(x, true)]), weak = districts.map((x) => [x.id, named(x, false)]);
+    const hitsOf = (q, words) => {
+      const text = ` ${q.area || ''} ${q.address || ''} `.toLowerCase();
+      return words.filter(([, names]) => names.some((n) => new RegExp(`\\b${n.toLowerCase().replace(/[^a-z ]/g, '')}\\b`).test(text))).map(([id]) => id);
+    };
+    // First the places whose address names one district; the rest take the district of the nearest
+    // such place (among the region's districts, if the address names a region), else the nearest centre.
+    const sure = places.map((q) => [q, hitsOf(q, strong)]).filter(([, h]) => h.length === 1).map(([q, h]) => ({ q, id: h[0] }));
+    placeDistrict = new Map(places.map((q) => {
+      const own = hitsOf(q, strong);
+      if (own.length === 1) return [q.id, own[0]];
+      const region = own.length ? own : hitsOf(q, weak);
+      const ok = (id) => !region.length || region.includes(id);
+      const byPlace = sure.filter((x) => ok(x.id)).map((x) => ({ id: x.id, d: km(x.q, q) })).sort((a, b) => a.d - b.d)[0];
+      if (byPlace && byPlace.d < 25) return [q.id, byPlace.id];
+      return [q.id, districts.filter((x) => ok(x.id)).map((x) => ({ id: x.id, d: km(x, q) })).sort((a, b) => a.d - b.d)[0].id];
+    }));
+  }
+  return placeDistrict.get(p.id);
+}
+
 function plan(form) {
   const d = districts.find((x) => x.id === form.district);
   const village = form.village || `your village in ${d.name}`;
   const temple = form.temple || 'your kuladeivam temple';
   const days = Math.min(30, Math.max(1, Math.round(Number(form.days)) || 5));
-  const air = nearest(airports, d);
-  const near = places.map((p) => ({ ...p, d: km(d, p) })).filter((p) => p.d < 110).sort((a, b) => a.d - b.d);
-  const dist = (p) => (road(d, p) < 5 ? 'in town' : `${road(d, p)} km`);
+  // When the village is itself a Roots place (Kanadukathan), distances are measured from the village.
+  const vq = (form.village || '').trim().toLowerCase();
+  const at = (vq && places.find((p) => districtOf(p) === d.id && [p.name, p.area].some((x) => (x || '').toLowerCase().startsWith(vq)))) || d;
+  const air = nearest(airports, at);
+  // The family's own district first; places next door only for sights, and labelled with where they are.
+  const near = places.map((p) => ({ ...p, d: km(at, p), home: districtOf(p) === d.id })).filter((p) => p.home || p.d < 110)
+    .sort((a, b) => (b.home - a.home) || a.d - b.d);
+  const homeOnly = near.filter((p) => p.home);
+  const dname = (id) => districts.find((x) => x.id === id)?.name;
+  const from = at === d ? d.name : form.village;
+  const dist = (p) => `${road(at, p) < 5 ? (at === d ? 'in town' : 'in the village') : `${road(at, p)} km from ${from}`}${p.home ? '' : `, in ${dname(districtOf(p))}`}`;
+  const g = guide?.districts?.[d.id] || {};
+  const gText = (k, n) => (g[k] || []).slice(0, n).map(([a, b]) => `${a}: ${b}`);
   const used = new Set();
   const queue = (types, src = near) => (n) => {
     const got = src.filter((p) => types.includes(p.type) && !used.has(p.id)).slice(0, n);
@@ -77,28 +118,37 @@ function plan(form) {
     return got;
   };
   const see = queue(['temple', 'heritage', 'nature']);
-  const eat = queue(['meal', 'sweet', 'drink']);
-  const shop = queue(['dress', 'jewel', 'homeware', 'grocery', 'market', 'vegetable']);
+  // Food and shopping stay in the district: a Roots place there, else the district guide, never the city next door.
+  const eatQ = queue(['meal', 'sweet', 'drink'], homeOnly);
+  const shopQ = queue(['dress', 'jewel', 'homeware', 'grocery', 'market', 'vegetable'], homeOnly);
+  const guideEat = [...gText('eat', 3), ...gText('street', 2)], guideShop = [...gText('shopping', 3), ...gText('market', 2)];
+  let ge = 0, gs = 0;
+  const eat = (n) => { const got = eatQ(n); return got.length ? got : guideEat.slice(ge, ge += n); };
+  const shop = (n) => { const got = shopQ(n); return got.length ? got : guideShop.slice(gs, gs += n); };
   const madurai = places.map((p) => ({ ...p, d: km(MADURAI, p) })).filter((p) => p.d < 12).sort((a, b) => a.d - b.d);
   const mEat = queue(['meal', 'sweet', 'drink'], madurai);
   const mShop = queue(['dress', 'jewel', 'homeware'], madurai);
-  const stays = near.filter((p) => p.type === 'stay' && p.d < 60);
+  const stays = homeOnly.filter((p) => p.type === 'stay');
   const mStays = madurai.filter((p) => p.type === 'stay');
-  const abodes = ARUPADAI.map((x) => ({ ...x, d: km(d, x) })).sort((a, b) => a.d - b.d);
+  const abodes = ARUPADAI.map((x) => ({ ...x, d: km(at, x) })).sort((a, b) => a.d - b.d);
   const abode = abodes[0];
   const abode2 = nearMaduraiCheck(d) ? abodes[0] : abodes[1];
   const nearMadurai = km(d, MADURAI) < 200;
-  const local = (types) => near.filter((p) => types.includes(p.type) && p.d < 40).length;
-  const asLinks = (arr, note) => arr.map((p) => ({ p, x: note ? note(p) : '' }));
+  const local = (types) => homeOnly.filter((p) => types.includes(p.type)).length;
+  // Guide entries are text; Roots places are links.
+  const asLinks = (arr, note) => arr.map((p) => (typeof p === 'string' ? p : { p, x: note ? note(p) : '' }));
   const orText = (arr, text) => (arr.length ? arr : text);
+  const guideStays = gText('stay', 2);
   const stayTown = stays.length
     ? [...asLinks(stays.slice(0, 2), (p) => p.area), 'or a verified Roots homestay']
+    : guideStays.length ? [...guideStays, `or a verified homestay near ${village} arranged by your Ooru Nanbar`]
     : [`A hotel in ${d.name} town, or a verified homestay near ${village} arranged by your Ooru Nanbar`];
-  const stayVillage = [`A village homestay arranged by your Ooru Nanbar, or back to your hotel${stays[0] ? ` (${stays[0].short || stays[0].name})` : ''}`];
+  const firstStay = stays[0] ? stays[0].short || stays[0].name : (g.stay?.[0]?.[0] || '');
+  const stayVillage = [`A village homestay arranged by your Ooru Nanbar, or back to your hotel${firstStay ? ` (${firstStay})` : ''}`];
 
   const out = [];
   out.push({ t: `Arrive at ${air.name}`,
-    see: [`About ${road(air, d)} km to ${d.name}. Settle in, then an easy evening walk.`, ...asLinks(see(1), dist)],
+    see: [`About ${road(air, at)} km to ${at === d ? d.name : form.village}. Settle in, then an easy evening walk.`, ...asLinks(see(1), dist)],
     eat: orText(asLinks(eat(1), (p) => p.area), [`${d.food[0]} for your first dinner`]),
     shop: ['A local SIM card and a little cash for temples and bus fares'],
     stay: stayTown, gov: [GOV.stay, GOV.bus] });
@@ -118,14 +168,16 @@ function plan(form) {
     eat: orText(asLinks(eat(3), (p) => p.area), [d.food[1] || 'Street snacks and the sweet shop your Ooru Nanbar swears by', 'A home-cooked dinner with a local family']),
     shop: orText(asLinks(shop(3), (p) => p.area), [d.shop[1] || 'Handloom, brass and spices at the town bazaar', 'Bangles and flowers for the women of the family']),
     stay: stayTown, gov: ['Poompuhar and Co-optex: the state craft and handloom showrooms'] });
-  out.push(nearMadurai ? { t: 'Keeladi and Madurai by night',
+  // Madurai is a day trip from close by, and one night away from further off.
+  const mKm = road(at, MADURAI), maduraiTrip = nearMadurai && d.id !== 'madurai' && mKm <= 130;
+  out.push(nearMadurai ? { t: maduraiTrip ? `Day trip: Keeladi and Madurai (${mKm} km)` : d.id === 'madurai' ? 'Keeladi and Madurai by night' : `Keeladi and a night in Madurai (${mKm} km)`,
     see: ['Keeladi: a 2,600-year-old Tamil city by the Vaigai, with pots inscribed in Tamil-Brahmi.', ...asLinks([places.find((p) => p.id === KEELADI.id), places.find((p) => p.id === 'meenakshi-amman-temple')].filter((p) => p && !used.has(p.id)))],
     eat: ['Madurai never sleeps: the night food streets', ...asLinks(mEat(3), (p) => p.area)],
     shop: orText(asLinks(mShop(2), (p) => p.area), ['Sungudi sarees and temple jewellery']),
-    stay: mStays.length ? [...asLinks(mStays.slice(0, 2), (p) => p.area)] : ['A hotel near the Meenakshi temple'],
+    stay: maduraiTrip ? [`Back to ${d.name} for the night`, ...stayTown.slice(0, 1)] : mStays.length ? [...asLinks(mStays.slice(0, 2), (p) => p.area)] : ['A hotel near the Meenakshi temple'],
     gov: [GOV.darshan, 'Keeladi Museum and the Nayakkar Mahal sound and light show: tickets at the counter'] }
     : { t: 'Murugan\'s abode near you',
-    see: [`${abode.name}, one of Murugan's six abodes (Arupadai Veedu), ${road(d, abode)} km away. Collect your first Arupadai passport stamp.`, ...asLinks([places.find((p) => p.id === abode.id)].filter(Boolean))],
+    see: [`${abode.name}, one of Murugan's six abodes (Arupadai Veedu), ${road(at, abode)} km away. Collect your first Arupadai passport stamp.`, ...asLinks([places.find((p) => p.id === abode.id)].filter(Boolean))],
     eat: ['Temple prasadam and a pilgrim-town meal'],
     shop: ['Prayer beads, brass lamps and pictures from the temple stalls'],
     stay: stayTown, gov: [GOV.darshan] });
@@ -135,14 +187,14 @@ function plan(form) {
     shop: ['Tailors and silk: a family outfit for the next festival', ...asLinks(shop(1), (p) => p.area)],
     stay: stayTown });
   const finale = { t: 'Arupadai passport and goodbyes',
-    see: [`${abode2.name}, another of Murugan's six abodes (${road(d, abode2)} km): one more Arupadai passport stamp. Children collect all six over the years.`, ...asLinks([places.find((p) => p.id === abode2.id)].filter(Boolean))],
+    see: [`${abode2.name}, another of Murugan's six abodes (${road(at, abode2)} km): one more Arupadai passport stamp. Children collect all six over the years.`, ...asLinks([places.find((p) => p.id === abode2.id)].filter(Boolean))],
     eat: orText(asLinks(eat(1), (p) => p.area), [d.food[0]]),
     shop: [`Take-home gifts: ${d.shop[0]}`],
     stay: stayTown, gov: [GOV.darshan] };
 
   // Longer stays (8 to 30 days): day trips to the districts next door, slow days in the village,
   // and the rest of Murugan's six abodes, in turn.
-  const nextDoor = districts.filter((x) => x.id !== d.id).map((x) => ({ ...x, d: km(d, x) })).sort((a, b) => a.d - b.d);
+  const nextDoor = districts.filter((x) => x.id !== d.id && !(nearMadurai && x.id === 'madurai')).map((x) => ({ ...x, d: km(d, x) })).sort((a, b) => a.d - b.d);
   const moreAbodes = abodes.filter((a) => a.name !== abode2.name && (nearMadurai || a.name !== abode.name));
   const VILLAGE_DAYS = [
     { t: `A slow day in ${village}`, see: ['Walk the family land, the tank and the fields with the elders', 'Children spend the morning at the village school'], eat: ['Cook a grandmother\'s recipe with the family'], shop: ['Fresh vegetables and flowers from the weekly market'] },
@@ -245,7 +297,7 @@ function render(f, res) {
   const cost = { people: f.kids ? 4 : 2, tier: 'comfortable', cur: currencyFor(f.from) };
   const both = (inr) => (cost.cur === 'INR' ? money(inr) : `${money(inr)} (about ${money(inr, cost.cur)})`);
   const costText = () => {
-    const e = estimate({ days: res.days, people: cost.people, tier: cost.tier, kids: f.kids });
+    const e = estimate({ days: res.days, people: cost.people, tier: cost.tier, kids: f.kids, abroad: currencyFor(f.from) !== 'INR' });
     return [`Estimate (${TIERS[cost.tier].label}, ${cost.people} people, flights not included): ${both(e.total)}`,
       ...e.lines.map((l) => `  ${l.label}: ${money(l.amt)}`)].join('\n');
   };
@@ -254,7 +306,7 @@ function render(f, res) {
   // (and by browsers with none set up). The plan itself is one link away.
   const planLink = () => { const u = new URL(location.href); u.hash = 'journey'; return u.href; };
   const requestText = () => {
-    const e = estimate({ days: res.days, people: cost.people, tier: cost.tier, kids: f.kids });
+    const e = estimate({ days: res.days, people: cost.people, tier: cost.tier, kids: f.kids, abroad: currencyFor(f.from) !== 'INR' });
     return [`Family: ${f.family || '-'}`, `Village: ${f.village || '-'}`, `Taluk: ${f.taluk || '-'}`, `District: ${res.d.name}`,
       `Kuladeivam temple: ${f.temple || '-'}`, `Travelling from: ${f.from || '-'}`, `Days: ${res.days}`, `People: ${cost.people}${f.kids ? ' (with children)' : ''}`,
       `Tamil-English guide: ${f.tamil ? 'yes' : 'no'}`, `Estimate (${TIERS[cost.tier].label}, flights not included): ${both(e.total)}`,
@@ -296,13 +348,13 @@ function render(f, res) {
     options: () => Object.entries(CURRENCIES).map(([k, c]) => ({ v: k, hint: c.name })),
     onPick: (o) => { if (o) { cost.cur = o.v; update(); } else curBox.set(cost.cur); } });
   function update() {
-    const e = estimate({ days: res.days, people: cost.people, tier: cost.tier, kids: f.kids });
+    const e = estimate({ days: res.days, people: cost.people, tier: cost.tier, kids: f.kids, abroad: currencyFor(f.from) !== 'INR' });
     const abroad = cost.cur !== 'INR';
     out.replaceChildren(
       el('p', { class: 'cost-total' }, el('b', {}, abroad ? money(e.total, cost.cur) : money(e.total)),
         el('span', {}, abroad ? ` · ${money(e.total)}` : '', ` for ${pl(res.days, 'day')}`)),
       el('p', { class: 'cost-sub' }, `About ${abroad ? money(e.perPerson, cost.cur) : money(e.perPerson)} a person · ${abroad ? money(e.perDay, cost.cur) : money(e.perDay)} a day`),
-      el('p', { class: 'note' }, `${TIERS[cost.tier].label}: ${TIERS[cost.tier].note.toLowerCase()}.`),
+      el('p', { class: 'note' }, `${TIERS[cost.tier].label}: ${TIERS[cost.tier].note.charAt(0).toLowerCase()}${TIERS[cost.tier].note.slice(1)}.`),
       el('table', { class: 'cost-table' }, el('tbody', {}, ...e.lines.map((l) => el('tr', { class: l.k === 'fee' ? 'cost-fee' : null },
         el('th', { scope: 'row' }, l.label), el('td', {}, money(l.amt)), abroad ? el('td', {}, money(l.amt, cost.cur)) : null)))),
       el('div', { class: 'split' },
@@ -378,6 +430,42 @@ function render(f, res) {
   ($(location.hash === '#journey' ? '#journey' : '#roots-plan') || box).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// No district yet: the family sends what they remember, and Roots works out the district with them.
+function renderResearch(f) {
+  const box = $('#roots-plan');
+  const typed = iDistrict.value.trim();
+  const subject = `Roots research request: ${f.family ? `the ${f.family} family` : 'a family'}${f.from ? ` from ${f.from}` : ''}`;
+  const text = [`Family: ${f.family || '-'}`, `Name or place they remember: ${typed || '-'}`, `Family temple: ${f.temple || '-'}`,
+    `Travelling from: ${f.from || '-'}`, `Days: ${f.days || '-'}`, `With children: ${f.kids ? 'yes' : 'no'}`, `Tamil-English guide: ${f.tamil ? 'yes' : 'no'}`,
+    '', 'What the family remembers:', (f.clues || '').trim() || '-'].join('\n');
+  const mailHref = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  const copy = el('button', { class: 'btn btn--ghost', type: 'button', on: { click: async (e) => {
+    try { await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${subject}\n\n${text}`); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
+  } } }, 'Copy the request');
+  const steps = [
+    ['Send what you remember', 'Names, a temple, a nearby town or river, old letters, passports or ship and estate records. Photos of papers help.'],
+    ['We find the place', 'A Roots researcher matches it against old Madras Presidency district maps, temple registers and community records.'],
+    ['You confirm', 'We send the likely district and village, with how sure we are and why. Nothing is booked until you agree.'],
+    ['Then the trip is planned', 'Your homecoming plan, Ooru Nanbar and costs, the same as families who know their village.']];
+  box.replaceChildren(
+    el('div', { class: 'roots-plan-head' },
+      el('div', {}, el('p', { class: 'eyebrow' }, 'Roots research'),
+        el('h2', {}, `${f.family ? `The ${f.family} family` : 'Your family'}: let us find the place together`),
+        el('p', { class: 'lead' }, 'Many families only have a name, a temple or an old address. That is enough to start.')),
+      el('div', { class: 'roots-actions' },
+        el('a', { class: 'btn', href: mailHref }, 'Email the request'),
+        el('a', { class: 'btn btn--ghost', href: gmailHref, target: '_blank', rel: 'noopener noreferrer' }, 'Write it in Gmail'), copy,
+        el('p', { class: 'note' }, `Or email ${EMAIL}. A Roots researcher replies within five working days.`))),
+    el('div', { class: 'panel roots-research' },
+      el('h3', {}, 'How it works'),
+      el('ol', { class: 'roots-steps' }, ...steps.map(([h, p]) => el('li', {}, el('b', {}, h), el('span', {}, p)))),
+      el('h3', {}, 'Your request'),
+      el('pre', { class: 'roots-request' }, text)));
+  box.hidden = false;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 // Load data once; the button works even if clicked before the data arrives.
 const ready = load();
 const form = $('#roots-form');
@@ -400,9 +488,31 @@ async function setDistrict(d) {
   iVillage.placeholder = has ? t('Type or choose a village', 'ஊரை எழுதுங்கள் அல்லது தேர்வு செய்யுங்கள்') : t('Type the village or town', 'ஊரை எழுதுங்கள்');
 }
 
-const districtBox = combo(iDistrict, { strict: true, strictMessage: 'Choose a district from the list',
-  options: () => districts.map((d) => ({ v: d.name, hint: d.ta, id: d.id })),
-  onPick: (o) => { const d = o && districts.find((x) => x.id === o.id); if ((d ? d.id : '') !== fDistrict.value) setDistrict(d); } });
+const districtHint = $('#r-district-hint');
+const hintText = districtHint?.textContent || '';
+const districtBox = combo(iDistrict, { strict: true,
+  strictMessage: 'Choose a district from the list, or press "Not sure of the district?"',
+  strictEmpty: 'No match. Try an old name (Tanjore), a town (Karaikudi), or press "Not sure of the district?" below.',
+  options: () => districtOptions(districts),
+  onPick: (o) => {
+    const d = o && districts.find((x) => x.id === o.id);
+    // An old name or a town: say where it is today, and keep a town as the village.
+    if (districtHint) districtHint.textContent = d && o.alias ? t(`${o.alias} is in today's ${d.name} district.`, `${o.alias} இன்றைய ${d.ta} மாவட்டத்தில் உள்ளது.`) : hintText;
+    const pickTown = d && o.alias && /^(town|village) in/.test(o.hint || '') ? o.alias : '';
+    if ((d ? d.id : '') !== fDistrict.value) setDistrict(d).then(() => { if (pickTown && !iVillage.value.trim()) villageBox.set(pickTown); });
+    else if (pickTown && !iVillage.value.trim()) villageBox.set(pickTown);
+  } });
+
+// Not sure of the district: the family describes what they remember and Roots works it out with them.
+const unsureBtn = $('#r-unsure'), unsureBox = $('#r-unsure-box');
+unsureBtn?.addEventListener('click', () => {
+  const on = unsureBox.hidden;
+  unsureBox.hidden = !on;
+  unsureBtn.setAttribute('aria-expanded', String(on));
+  iDistrict.required = !on;
+  $('#r-clues').required = on;
+  if (on) { iDistrict.setCustomValidity(''); $('#r-clues').focus(); }
+});
 for (const i of [iTaluk, iVillage]) i.placeholder = t('Choose a district first', 'முதலில் மாவட்டத்தைத் தேர்வு செய்யுங்கள்');
 const talukBox = combo(iTaluk, { empty: 'Not on the list? Newer taluks may be missing: keep what you typed.',
   options: () => Object.keys(taluks).map((t) => ({ v: t, hint: `${taluks[t].length} villages` })),
@@ -428,6 +538,7 @@ async function go() {
     const f = Object.fromEntries(new FormData(form));
     f.kids = $('#r-kids').checked; f.tamil = $('#r-tamil').checked;
     for (const k of ['taluk', 'village', 'temple', 'family', 'from']) f[k] = (f[k] || '').trim();
+    if (!f.district) { renderResearch(f); return; }
     render(f, plan(f));
   } catch (err) {
     const box = $('#roots-plan');
@@ -441,6 +552,7 @@ async function go() {
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (unsureBox && !unsureBox.hidden && !fDistrict.value) iDistrict.setCustomValidity('');
   if (form.reportValidity()) go();
 });
 

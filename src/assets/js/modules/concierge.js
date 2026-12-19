@@ -10,6 +10,7 @@ import { distanceKm, formatKm, MEENAKSHI } from './geo.js';
 import { TYPES } from './catalog.js';
 import { EMERGENCY } from './health.js';
 import { estimate, money } from './cost.js';
+import { TOWNS } from './tripbuilder.js';
 
 const DATA = (name) => new URL(`../../../data/${name}.json`, import.meta.url);
 const PAGE = (path) => new URL(`../../../${path}`, import.meta.url).href;
@@ -33,8 +34,12 @@ const DISHES = [
   [['chandrakala', 'suryakala'], 'Chandrakala', ['bombay-sweets-thanjavur']],
   [['degree coffee', 'filter coffee', 'coffee', 'kaapi', 'காபி', 'காப்பி'], 'Degree coffee', ['sri-mangalambika-vilas-kumbakonam']],
   [['macaroon', 'macaron', 'மக்ரூன்'], 'Thoothukudi macaroon', ['ganesh-bakery-thoothukudi']],
-  [['ice cream', 'icecream'], 'Ice cream', ['michaels-ice-cream-trichy', 'famous-jigarthanda']]
+  [['ice cream', 'icecream'], 'Ice cream', ['michaels-ice-cream-trichy', 'famous-jigarthanda']],
+  [['biryani', 'biriyani', 'briyani', 'பிரியாணி'], 'Biryani', ['buhari-hotel-anna-salai', 'kannappa-trichy', 'sathars-thanjavur', 'anjappar-thoothukudi', 'haribhavanam-coimbatore']],
+  [['chettinad', 'செட்டிநாடு'], 'Chettinad food', ['kannappa-trichy', 'anjappar-thoothukudi', 'banana-leaf-trichy']]
 ];
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
 // Other names people use for the cities and districts.
 const ALIAS = { trichy: 'tiruchirappalli', tiruchi: 'tiruchirappalli', tiruchy: 'tiruchirappalli', srirangam: 'tiruchirappalli', tanjore: 'thanjavur', tanjavur: 'thanjavur',
@@ -55,7 +60,10 @@ const NICKNAMES = [[['big temple', 'periya kovil', 'peruvudaiyar', 'brihadeeswar
   [['nayak mahal', 'nayakkar mahal', 'thirumalai nayak'], 'thirumalai-nayakkar-mahal'], [['alagar kovil', 'azhagar kovil', 'alagar koil', 'kallazhagar'], 'kallazhagar-temple-alagar-kovil'],
   [['meenakshi'], 'meenakshi-amman-temple'], [['srirangam', 'ranganathaswamy'], 'srirangam-ranganathaswamy-temple'], [['darasuram', 'airavatesvara'], 'airavatesvara-temple-darasuram'],
   [['fort st george', 'fort st. george', 'fort saint george'], 'fort-st-george-museum'], [['egmore museum', 'government museum'], 'government-museum-egmore'], [['keeladi', 'keezhadi'], 'keeladi-museum']];
-const keywords = (p) => `${p.name} ${p.short || ''}`.toLowerCase().replace(/[(),.:']/g, ' ').split(/\s+/).filter((w) => w.length >= 4 && !GENERIC.has(w));
+// Town and district names are where a question is about, not which place it asks for ("biryani in Dindigul"
+// is not a question about Dindigul Rock Fort), so they never pick a place on their own.
+const TOWN_WORDS = new Set([...Object.keys(ALIAS), ...TOWNS.map(([n]) => n.toLowerCase())]);
+const keywords = (p) => `${p.name} ${p.short || ''}`.toLowerCase().replace(/[(),.:']/g, ' ').split(/\s+/).filter((w) => w.length >= 4 && !GENERIC.has(w) && !TOWN_WORDS.has(w));
 
 export function initConcierge(ctx) {
   const log = $('#cc-log');
@@ -66,11 +74,12 @@ export function initConcierge(ctx) {
   const all = ctx.allPlaces || ctx.places;
   const regions = [{ id: 'madurai', name: 'Madurai', ta: 'மதுரை', district: 'madurai', lat: MEENAKSHI.lat, lng: MEENAKSHI.lng }, ...(ctx.cities || [])];
   const regionOf = (p) => p.city || 'madurai';
-  const kb = { districts: [], airports: [], festivals: { seasons: [] }, guide: {} };
+  const kb = { districts: [], airports: [], festivals: { seasons: [] }, guide: {}, dguide: {} };
   const ready = Promise.all([
-    fetch(DATA('districts')).then((r) => r.json()).then((d) => { kb.districts = d.districts; kb.airports = d.airports; }),
+    fetch(DATA('districts')).then((r) => r.json()).then((d) => { kb.districts = d.districts; kb.airports = d.airports; d.districts.forEach((x) => x.name.toLowerCase().split(/\s+/).forEach((w) => TOWN_WORDS.add(w))); }),
     fetch(DATA('festivals')).then((r) => r.json()).then((d) => { kb.festivals = d; }),
-    fetch(DATA('guide')).then((r) => r.json()).then((d) => { kb.guide = d; })
+    fetch(DATA('guide')).then((r) => r.json()).then((d) => { kb.guide = d; }),
+    fetch(DATA('districtguide')).then((r) => r.json()).then((d) => { kb.dguide = d.districts || {}; })
   ].map((p) => p.catch(() => {})));
   let me = ctx.state.me || null;
 
@@ -179,6 +188,12 @@ export function initConcierge(ctx) {
     const eats = sc.pool.filter((p) => group(p) === 'eat' && (sc.region || distanceKm(sc.anchor, p) <= 15));
     // What the district is known for: said only when the town asked about shares the district's name.
     const known = (kind) => (sc.district && (!sc.region || sc.region.name === sc.district.name) ? `${sc.district.name} is known for: ${sc.district[kind].join('; ')}.` : '');
+    // The district guide's eating places, as names to ask for: not checked by Roots, and said so.
+    const guideFood = () => {
+      const g = sc.district && kb.dguide[sc.district.id];
+      const rows = g ? [...(g.eat || []), ...(g.street || [])].slice(0, 4) : [];
+      return rows.length ? el('div', {}, el('p', {}, `From the ${sc.district.name} district guide:`), el('ul', { class: 'cc-list' }, ...rows.map(([n, x]) => el('li', {}, el('b', {}, n), el('small', {}, x))))) : '';
+    };
     const farNote = sc.far ? [`Roots has no places listed right ${sc.where} yet. The nearest are:`] : [];
 
     // ---- help, safety ----
@@ -213,12 +228,64 @@ export function initConcierge(ctx) {
         : `Darshan wait at ${t.name} around ${formatHour(hour)}: about ${w} minutes (estimate).${tip}`];
     }
 
+    const foodWord = has('food', 'eat', 'restaurant', 'mess', 'lunch', 'dinner', 'breakfast', 'tiffin', 'snack', 'sweet', 'hungry', 'meal', 'dish', 'cuisine', 'taste', 'saapadu', 'sapadu', 'saappadu', 'biryani', 'biriyani', 'briyani', 'சாப்பா', 'சாப்பி', 'உணவு', 'பசி', 'டிபன்', 'இனிப்பு', 'ஹோட்டல்', 'மெஸ்', 'சாப்பிட', 'பிரியாணி');
+    const cabWord = has('cab', 'taxi', 'rental', 'rent a car', 'self drive', 'auto', 'transport', 'டாக்ஸி', 'வாடகை', 'ஆட்டோ', 'வண்டி');
+
+    // ---- safety ----
+    if (!cabWord && has('safe', 'safety', 'alone', 'solo', 'woman', 'women', 'harass', 'scam', 'cheat', 'theft', 'pickpocket', 'பாதுகாப்பு', 'தனியாக')) {
+      return ['Many women travel Tamil Nadu alone, and the temple towns stay busy and well lit into the evening. The usual care applies:',
+        el('ul', { class: 'cc-list' },
+          el('li', {}, el('b', {}, '1091'), ' women in distress, and ', el('b', {}, '112'), ' for any emergency. Both work from any phone, free.'),
+          el('li', {}, 'Kaaval Uthavi, the Tamil Nadu Police app, has an SOS button that sends your location to the police.'),
+          el('li', {}, 'Take prepaid taxis at airports and stations, or TTDC and TNSTC; share the cab number with someone.'),
+          el('li', {}, 'Late at night, stay where people are: temple streets, bus stands and the big food streets stay busy until about 11 pm.'),
+          el('li', {}, 'A Roots Payana Nanbar or Ooru Nanbar can travel with you: a verified local, checked in person.')),
+        more(PAGE('health.html'), 'Hospitals, pharmacies and emergency numbers')];
+    }
+
+    // ---- weather ----
+    if (has('weather', 'rain', 'monsoon', 'climate', 'temperature', 'humid', 'how hot', 'how cold', 'மழை', 'வானிலை', 'வெயில்', 'குளிர்')) {
+      const mi = MONTHS.findIndex((m) => has(m) || has(m.slice(0, 3)));
+      const m = mi >= 0 ? mi + 1 : new Date().getMonth() + 1;
+      const s = kb.festivals.seasons.find((x) => x.months.includes(m));
+      const hills = ['nilgiris', 'dindigul'].includes(sc.district?.id) && /ooty|kodai|coonoor|nilgiri|hill/.test(q);
+      return [`${MONTHS[m - 1].charAt(0).toUpperCase()}${MONTHS[m - 1].slice(1)}${s ? `, in Madurai and the plains (${s.name}): ${s.weather}` : '.'}`,
+        hills ? 'Ooty and Kodaikanal are cool all year: 10–20 °C by day, colder at night from December to February. Take a sweater.' : '',
+        m >= 10 ? 'October to December is the northeast monsoon: Chennai and the coast (Cuddalore, Nagapattinam) get most of their year\'s rain, with the odd cyclone. Keep a spare day in the plan.' : '',
+        m >= 3 && m <= 5 ? 'March to May is the hot season in the plains, often above 38 °C. See temples early and late, and rest at midday; the hills are at their best.' : '',
+        'Check the India Meteorological Department (mausam.imd.gov.in) a few days before you travel.'].filter(Boolean);
+    }
+
+    // ---- getting from one town to another ----
+    if (/\b(how (do|can|should) (i|we) (get|go|reach|travel)|how to (get|go|reach|travel)|reach|get to|route|way to|distance|(bus|train|cab|taxi)(es)? (to|from))\b|போவது|செல்வது|எப்படி போக/.test(q)) {
+      const spots = [...TOWNS.map(([name, lat, lng]) => ({ name, lat, lng, key: [name.toLowerCase()] })),
+        ...regions.map((r) => ({ name: r.name, lat: r.lat, lng: r.lng, key: [r.name.toLowerCase()] })),
+        ...kb.districts.map((d) => ({ name: d.name, lat: d.lat, lng: d.lng, key: [d.name.toLowerCase(), ...Object.keys(ALIAS).filter((a) => ALIAS[a] === d.id && !TOWNS.some(([n]) => n.toLowerCase() === a))] }))];
+      const found = [];
+      for (const x of spots) for (const k of x.key) { const i = q.indexOf(k); if (i >= 0 && !found.some((f) => f.name === x.name || Math.abs(f.i - i) < 3)) found.push({ ...x, i }); }
+      found.sort((a, b) => a.i - b.i);
+      const fromAt = q.indexOf('from ');
+      let to = found[0], from = found[1];
+      if (found.length >= 2 && fromAt >= 0 && found[0].i > fromAt) { from = found[0]; to = found[1]; }
+      if (!from && to) from = me ? { name: 'where you are', ...me } : null;
+      if (to && from) {
+        const km = Math.round(distanceKm(from, to) * 1.3 / 5) * 5, h = km / 45;
+        return [`${from.name} to ${to.name}: about ${km} km by road, ${h < 1 ? 'under an hour' : `about ${Math.round(h * 2) / 2} hours`} by car.`,
+          el('ul', { class: 'cc-list' },
+            el('li', {}, 'Train: check direct trains and book on IRCTC (irctc.co.in), the Indian Railways site.'),
+            el('li', {}, 'Bus: government TNSTC and SETC buses run between most towns; book at tnstc.in or board at the bus stand.'),
+            el('li', {}, 'Cab: a prepaid taxi or a TTDC car with driver; a sedan costs about ₹3,000 for a day of up to 250 km.')),
+          more(PAGE('packages.html#build'), `Plan a trip with ${to.name} in it`)];
+      }
+      if (to) return [`To reach ${to.name}, tell me where you are starting from: "how to reach ${to.name} from Madurai".`];
+    }
+
     // ---- getting around ----
     if (has('airport', 'flight', 'fly ')) {
       const a = kb.airports.map((x) => ({ x, km: distanceKm(sc.anchor, x) })).sort((p1, p2) => p1.km - p2.km)[0];
       return [a ? `The nearest airport to ${sc.name} is ${a.x.name} airport, about ${formatKm(a.km * 1.3)} by road. At Madurai airport, use the prepaid taxi counter in the arrivals hall: you pay a fixed fare first and the receipt names the driver.` : 'Use the prepaid taxi counter in the arrivals hall.'];
     }
-    if (has('cab', 'taxi', 'rental', 'rent a car', 'self drive', 'auto', 'bus', 'transport', 'டாக்ஸி', 'வாடகை', 'பேருந்து', 'பஸ்', 'ஆட்டோ', 'வண்டி')) {
+    if (cabWord || (!foodWord && has('bus', 'பேருந்து', 'பஸ்'))) {
       return ['Use government-approved rides: the prepaid taxi counter in the airport arrivals hall (fixed fare, receipt names the driver), TTDC tours and coaches (toll-free 1800 425 31111), or TNSTC city buses (every Madurai place page has a "Bus route from my location" button). For self-drive, rent only a car with a black plate and yellow letters; never a white-plate private car.',
         more(PAGE('index.html#cabs'), 'How to check a cab is legal')];
     }
@@ -231,6 +298,7 @@ export function initConcierge(ctx) {
     }
     if (has('roots', 'homecoming', 'home coming', 'native', 'ancestral', 'village', 'kuladeivam', 'kula deivam', 'ooru nanbar', 'nanbar', 'grandfather', 'grandmother', 'family temple', 'சொந்த ஊர்', 'குலதெய்வ', 'ஊர் நண்பர்', 'வேர்', 'பூர்வீக')) {
       return ['Roots brings Tamil families home. Tell us your native district, taluk and village and your kuladeivam, and you get a day-by-day trip. An Ooru Nanbar, a verified friend in your own village, meets you there, finds the old house and the family temple and introduces the elders.',
+        'Not sure of the district? Old names like Tanjore or Ramnad work, and the planner has a "Not sure of the district?" button: send what the family remembers and a Roots researcher works it out with you.',
         more(PAGE(`roots.html${sc.district && sc.district.id !== 'madurai' ? `?district=${sc.district.id}` : ''}`), 'Find your roots')];
     }
     if (has('list my', 'my shop', 'my hotel', 'my mess', 'join', 'register', 'become a host', 'i am a guide', 'சேர')) {
@@ -253,13 +321,17 @@ export function initConcierge(ctx) {
       const where = dish[2].map((id) => all.find((p) => p.id === id)).filter(Boolean);
       const local = where.filter((p) => sc.pool.includes(p));
       const pick = (local.length ? [...local, ...where.filter((p) => !local.includes(p))] : where);
+      if (!local.length && sc.named) {
+        const g = guideFood();
+        return [`Roots hasn't checked a ${dish[1].toLowerCase()} place ${sc.where} yet, so I won't guess one.`, known('food'), g,
+          'Elsewhere on Roots:', list(where, sc.anchor, 3, false)].filter(Boolean);
+      }
       return [`${dish[1]}: where Roots sends you.`, el('ul', { class: 'cc-list' }, ...pick.slice(0, 4).map((p) => el('li', {}, el('a', { href: ctx.placeUrl(p.id) }, p.short || p.name),
         ` · ${regions.find((r) => r.id === regionOf(p)).name} · ${status(p, day, hour).text}`, el('small', {}, p.story))))];
     }
 
     // ---- food ----
     const SHOP = [['saree', 'dress'], ['dress', 'dress'], ['cloth', 'dress'], ['sungudi', 'dress'], ['silk', 'dress'], ['jewel', 'jewel'], ['gold', 'jewel'], ['bangle', 'jewel'], ['grocer', 'grocery'], ['spice', 'grocery'], ['vegetable', 'vegetable'], ['veggies', 'vegetable'], ['vessel', 'homeware'], ['brass', 'homeware'], ['steel', 'homeware'], ['craft', 'homeware'], ['lamp', 'homeware'], ['veena', 'homeware'], ['painting', 'homeware'], ['doll', 'homeware'], ['flower', 'market'], ['malli', 'market'], ['jasmine', 'market']];
-    const foodWord = has('food', 'eat', 'restaurant', 'mess', 'lunch', 'dinner', 'breakfast', 'tiffin', 'snack', 'sweet', 'hungry', 'meal', 'dish', 'cuisine', 'taste', 'சாப்பா', 'சாப்பி', 'உணவு', 'பசி', 'டிபன்', 'இனிப்பு', 'ஹோட்டல்', 'மெஸ்', 'சாப்பிட');
     if (foodWord && has('famous', 'special', 'known for', 'must try', 'must-try', 'signature', 'traditional', 'local dish', 'what to eat', 'what should i eat', 'பிரபல', 'புகழ்', 'சிறப்பு', 'ஸ்பெஷல்', 'பேமஸ்')) {
       const lead = known('food') || `Famous food ${sc.where}:`;
       if (!eats.length) {
@@ -281,7 +353,10 @@ export function initConcierge(ctx) {
       if (has('late', 'night', 'midnight', 'இரவு')) { pool = pool.filter((p) => hoursFor(p, day).some(([, c]) => c >= 23)); label = `Serving until 11 pm or later ${sc.where}`; }
       if (has('breakfast', 'morning', 'காலை')) { pool = pool.filter((p) => isOpen(p, day, 8)); label = `Open for breakfast around 8 am ${sc.where}`; }
       if (has('sweet', 'snack', 'dessert')) { const s = pool.filter((p) => p.type === 'sweet'); if (s.length) { pool = s; label = `Sweets and snacks ${sc.where}`; } }
-      if (!pool.length) return [`Roots has no match for that ${sc.where}. ${known('food')}`.trim()];
+      if (!pool.length) {
+        return [`Roots hasn't checked ${veg ? 'a vegetarian place' : 'a place like that'} ${sc.where} yet, so I won't guess one.`, known('food'), guideFood(),
+          veg ? 'Ask for a "saiva" (vegetarian) mess: your Ooru Nanbar or the hotel will know the nearest.' : ''].filter(Boolean);
+      }
       const openCount = pool.filter(openNow).length;
       return [...farNote, `${label}, ${sc.located ? 'nearest first' : 'open ones first'}. ${openCount} of ${pool.length} are open at ${formatHour(hour)}.`, list(sc.located ? [...pool].sort(byDistance) : openFirst(pool), sc.anchor, 6)];
     }
@@ -358,8 +433,11 @@ export function initConcierge(ctx) {
     const tokens = q.replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w.length >= 4 && !STOP.has(w));
     if (tokens.length) {
       const text = (p) => `${p.name} ${p.area} ${p.story} ${(p.tips || []).join(' ')} ${kb.guide[p.id] ? `${kb.guide[p.id].hook} ${kb.guide[p.id].why} ${(kb.guide[p.id].see || []).join(' ')}` : ''}`.toLowerCase();
-      const hits = all.map((p) => ({ p, s: tokens.filter((t) => text(p).includes(t)).length })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || byDistance(a.p, b.p));
-      if (hits.length) return ['Here is what Roots has on that:', list(hits.map((x) => x.p), null, 5)];
+      // Only a place that matches every word asked, or names one of them, counts: a single word found
+      // somewhere in a long story ("December" in Dhanushkodi's) is not an answer.
+      const hits = all.map((p) => ({ p, s: tokens.filter((t) => text(p).includes(t)).length, n: tokens.some((t) => `${p.name} ${p.area}`.toLowerCase().includes(t)) }))
+        .filter((x) => x.n || x.s === tokens.length).sort((a, b) => b.n - a.n || b.s - a.s || byDistance(a.p, b.p));
+      if (hits.length) return ['This is the closest Roots has. If it is not what you meant, try asking another way:', list(hits.map((x) => x.p), null, 5)];
       const dh = kb.districts.filter((d) => tokens.some((t) => `${d.known.join(' ')} ${d.food.join(' ')} ${d.shop.join(' ')}`.toLowerCase().includes(t)));
       if (dh.length) return ['Roots knows it from these districts:', el('ul', { class: 'cc-list' }, ...dh.slice(0, 5).map((d) => el('li', {}, el('a', { href: PAGE(`roots.html?district=${d.id}`) }, d.name), el('small', {}, [...d.known, ...d.food, ...d.shop].join('; ')))))];
     }

@@ -2,7 +2,7 @@
 // who stays with the group the whole time. Prices are worked out here from the assumptions in packages.json,
 // and differ by who is travelling: from India, an international visitor, or a Tamil family abroad.
 import { el, $, $$ } from './modules/dom.js';
-import { cabFor, money, CURRENCIES, RATES_AS_OF } from './modules/cost.js';
+import { cabFor, money, CURRENCIES, RATES_AS_OF, ROOM, FOOD, NANBAR_DAY, COMPANION_NIGHT, AIRPORT_TRANSFER, SIM, COORDINATION_FEE, TEMPLE } from './modules/cost.js';
 import { getFares, sampleOrigins } from './modules/fares.js';
 import { planTrip, GATEWAYS, KM_PER_DAY } from './modules/tripbuilder.js';
 
@@ -30,14 +30,14 @@ function price(p, s, extraRootsDay = false) {
   const rooms = n === 1 ? 1 : Math.ceil(n / 2);
   const cab = cabFor(n);
   const abroad = s.who !== 'india';
-  const food = abroad ? A.food_abroad : A.food;
+  const food = FOOD[abroad ? 'abroad' : 'india'];
   const foodDay = food.breakfast + food.lunch + food.dinner + food.extras;
   const fxTickets = s.who === 'intl' || (s.who === 'diaspora' && !s.oci);
   const lines = [
-    { label: nights ? `Stay: ${pl(rooms, 'room')} × ${pl(nights, 'night')}, twin share` : 'Stay: none, back the same evening', amt: rooms * A.room * nights },
+    { label: nights ? `Stay: ${pl(rooms, 'room')} × ${pl(nights, 'night')}, twin share` : 'Stay: none, back the same evening', amt: rooms * ROOM * nights },
     { label: `Meals: ${n} × ${pl(days, 'day')} at ${money(foodDay)} a day (breakfast ${money(food.breakfast)}, lunch ${money(food.lunch)}, dinner ${money(food.dinner)}, tea, water and snacks ${money(food.extras)})`, amt: n * foodDay * days },
     { label: `${cab.kind} with driver, pickup to drop × ${pl(days, 'day')}`, amt: cab.day * days },
-    { label: `Payana Nanbar with you × ${pl(days, 'day')}${nights ? ', and their stay' : ''}`, amt: A.companion_day * days + A.companion_night * nights },
+    { label: `Payana Nanbar with you × ${pl(days, 'day')}${nights ? ', and their stay' : ''}`, amt: NANBAR_DAY * days + COMPANION_NIGHT * nights },
     { label: `Entry tickets, ${fxTickets ? 'foreigner' : 'Indian'} rates`, amt: n * (fxTickets ? p.tickets.fx : p.tickets.in) }
   ];
   if (p.km > KM_PER_DAY * days) {
@@ -46,12 +46,12 @@ function price(p, s, extraRootsDay = false) {
     lines.push({ label: `Extra driving: ${extra.toLocaleString('en-IN')} km beyond the ${KM_PER_DAY} km a day the cab hire covers`, amt: Math.round(extra * (cab.day / KM_PER_DAY) * 1.1) });
   }
   if (abroad) {
-    lines.push({ label: 'Airport meet-and-greet, arrival and departure', amt: A.airport_transfer * 2 });
-    lines.push({ label: `Indian SIM with data × ${n}`, amt: n * A.sim });
+    lines.push({ label: 'Airport meet-and-greet, arrival and departure', amt: AIRPORT_TRANSFER * 2 });
+    lines.push({ label: `Indian SIM with data × ${n}`, amt: n * SIM });
   }
   if (p.roots || extraRootsDay) {
-    lines.push({ label: 'Finding your village and temple before you fly (Roots fee)', amt: A.roots_fee });
-    lines.push({ label: 'Kuladeivam pongal or abhishekam, priest and flowers', amt: A.temple_offering });
+    lines.push({ label: 'Finding your village and temple before you fly (Roots fee)', amt: COORDINATION_FEE });
+    lines.push({ label: 'Kuladeivam pongal or abhishekam, priest and flowers', amt: TEMPLE });
   }
   const total = lines.reduce((t, l) => t + l.amt, 0);
   return { n, lines, total, per: total / n, days };
@@ -189,6 +189,9 @@ const MAX_PICKS = 15;
 const TYPE_LABEL = { temple: 'Temple', heritage: 'Heritage', nature: 'Nature', meal: 'Food', sweet: 'Sweets', drink: 'Drinks', dress: 'Textiles', jewel: 'Jewellery', homeware: 'Crafts', market: 'Market', grocery: 'Market', vegetable: 'Market' };
 let PLACES = [], CITY = new Map();
 const picks = [];
+// The package the builder was started from: until a place or the start changes, the trip is that package,
+// at the package's own days and price.
+let seed = null;
 const areaOf = (p) => p.city || 'madurai';
 const areaName = (p) => CITY.get(areaOf(p)) || 'Madurai';
 
@@ -220,9 +223,14 @@ function renderBuild() {
   const plan = planTrip(picks, $('#pb-start').value);
   if (!plan) { out.replaceChildren(); return; }
 
-  const days = plan.days.length;
+  const same = !!seed && $('#pb-start').value === seed.p.airport && picks.length === seed.ids.length && picks.every((x) => seed.ids.includes(x.id));
+  const days = same ? seed.p.days : plan.days.length;
   const fx = state.who === 'intl' || (state.who === 'diaspora' && !state.oci);
-  const pr = price({ days, km: plan.km, tickets: { in: plan.ticketsIn, fx: plan.ticketsFx } }, state);
+  const pr = same ? price(seed.p, state) : price({ days, km: plan.km, tickets: { in: plan.ticketsIn, fx: plan.ticketsFx } }, state);
+  const seedPer = seed && !same ? price(seed.p, state).per : 0;
+  const pkgItems = same ? seed.p.plan.map((d, i) => ({ pkg: el('li', {}, el('b', {}, `Day ${i + 1}. ${d.title}`),
+    el('ul', { class: 'pk-stops' }, ...d.stops.map((id) => el('li', {}, el('a', { href: PLACE(id) }, NAMES.get(id) || id)))),
+    d.night ? el('small', {}, `Night: ${d.night}`) : '') })) : [];
   const driveH = plan.days.reduce((s, d) => s + d.driveH, 0);
   const travelDays = plan.days.filter((d) => d.driveH >= 5).length;
   const dayTitle = (d) => {
@@ -231,7 +239,10 @@ function renderBuild() {
     return areas ? `${areas}${onRoad ? ', with a long drive' : ''}` : onRoad ? 'On the road' : 'Drop';
   };
   const spread = plan.longestLeg.km;
-  const verdict = spread > 300
+  const verdict = same
+    ? `This is the ${seed.p.title} package as it is, at its price. Add or remove a place, or change the start, and the trip is planned again.`
+    : seed ? `Started from ${seed.p.title}: ${pl(seed.p.days, 'day')}, ${money(Math.ceil(seedPer / 50) * 50)} per person. Your version: ${pl(days, 'day')}, ${money(Math.ceil(pr.per / 50) * 50)}. ${spread > 300 ? 'Your places are far apart, so the extra driving is in the price.' : 'Days follow the driving and visiting time your places need.'}`
+    : spread > 300
     ? `Your places are far apart. The longest drive, ${plan.longestLeg.from} to ${plan.longestLeg.to}, is about ${Math.round(spread / 10) * 10} km${travelDays ? `, and ${travelDays} of the ${days} days are mostly driving` : ''}. The extra days, hotel nights and fuel are in the price below.`
     : spread > 120
       ? `Your places are spread over one region. The longest drive is about ${Math.round(spread / 10) * 10} km, ${plan.longestLeg.from} to ${plan.longestLeg.to}.`
@@ -255,7 +266,7 @@ function renderBuild() {
       el('div', {},
         el('h3', {}, 'Day by day'),
         el('p', { class: 'note' }, `Pickup at ${gw(plan.start)}. Drop at ${gw(plan.end)}${plan.end.id === plan.start.id ? '' : ', the nearest to your last stop, so you do not drive back'}.`),
-        el('ol', { class: 'pk-plan pb-plan' }, ...plan.days.map((d, i) => el('li', {},
+        el('ol', { class: 'pk-plan pb-plan' }, ...(same ? pkgItems : plan.days).map((d, i) => d.pkg || el('li', {},
           el('b', {}, `Day ${i + 1}. ${dayTitle(d)}`),
           el('ul', { class: 'pk-stops' }, ...d.stops.map((s) => el('li', {},
             s.final ? `Drop at ${s.place.name}${state.who === 'india' ? '' : ' airport'}` : s.via ? `Drive towards ${s.place.name}` : el('a', { href: PLACE(s.place.id) }, s.place.name),
@@ -284,7 +295,7 @@ function initBuild(places) {
   $('#pb-q').addEventListener('input', renderResults);
   $('#pb-area').addEventListener('change', renderResults);
   $('#pb-start').addEventListener('change', renderBuild);
-  $('#pb-clear').addEventListener('click', () => { picks.length = 0; renderBuild(); $('#pb-q').focus(); });
+  $('#pb-clear').addEventListener('click', () => { picks.length = 0; seed = null; renderBuild(); $('#pb-q').focus(); });
   $('#build').addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]'), del = e.target.closest('[data-del]');
     if (add) { addPick(add.dataset.add); renderBuild(); $(`[data-del="${add.dataset.add}"]`, $('#pb-results'))?.focus(); }
@@ -304,6 +315,7 @@ function customise(id) {
   if (!p) return;
   picks.length = 0;
   p.plan.flatMap((d) => d.stops).forEach(addPick);
+  seed = { p, ids: picks.map((x) => x.id) };
   const start = GATEWAYS.find((g) => g.id === p.airport);
   $('#pb-start').value = start ? start.id : '';
   renderBuild();

@@ -543,6 +543,14 @@ address { font-style: normal; }
 .join-types label { display: flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 8px 12px; cursor: pointer; background: var(--surface); }
 .join-types label:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
 .join-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.roots-unsure { grid-column: 1 / -1; }
+.roots-unsure textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface, #fff); color: inherit; resize: vertical; }
+.roots-unsure-btn { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent, #9b2a1f); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.roots-research { display: grid; gap: 16px; }
+.roots-steps { margin: 0; padding-left: 24px; display: grid; gap: 12px; }
+.roots-steps li { display: grid; gap: 4px; }
+.roots-steps span { color: var(--muted); }
+.roots-request { margin: 0; padding: 16px; border-radius: 8px; background: var(--surface-2); white-space: pre-wrap; font: inherit; font-size: 0.875rem; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .join-fields { grid-template-columns: minmax(0, 1fr); } }
 .field { display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 1rem; }
 .field input, .field select, .field textarea { font: 400 1rem var(--font-text); padding: 8px 12px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }

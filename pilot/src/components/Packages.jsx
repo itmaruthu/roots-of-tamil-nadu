@@ -2,7 +2,7 @@
 // vanilla page uses (cost.js, tripbuilder.js), so both versions give the same numbers.
 // The server renders the packages with the default choices; the browser hydrates and takes over.
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { cabFor, money, CURRENCIES, RATES_AS_OF } from '../../../src/assets/js/modules/cost.js';
+import { cabFor, money, CURRENCIES, RATES_AS_OF, ROOM, FOOD, NANBAR_DAY, COMPANION_NIGHT, AIRPORT_TRANSFER, SIM, COORDINATION_FEE, TEMPLE } from '../../../src/assets/js/modules/cost.js';
 import { planTrip, GATEWAYS, KM_PER_DAY } from '../../../src/assets/js/modules/tripbuilder.js';
 
 // Language: English at build time (so hydration matches), then Tamil after hydration if the visitor chose it.
@@ -40,14 +40,14 @@ function price(A, p, s, extraRootsDay = false) {
   const rooms = n === 1 ? 1 : Math.ceil(n / 2);
   const cab = cabFor(n);
   const abroad = s.who !== 'india';
-  const food = abroad ? A.food_abroad : A.food;
+  const food = FOOD[abroad ? 'abroad' : 'india'];
   const foodDay = food.breakfast + food.lunch + food.dinner + food.extras;
   const fx = fxTickets(s);
   const lines = [
-    { label: nights ? `Stay: ${pl(rooms, 'room')} × ${pl(nights, 'night')}, twin share` : 'Stay: none, back the same evening', amt: rooms * A.room * nights },
+    { label: nights ? `Stay: ${pl(rooms, 'room')} × ${pl(nights, 'night')}, twin share` : 'Stay: none, back the same evening', amt: rooms * ROOM * nights },
     { label: `Meals: ${n} × ${pl(days, 'day')} at ${money(foodDay)} a day (breakfast ${money(food.breakfast)}, lunch ${money(food.lunch)}, dinner ${money(food.dinner)}, tea, water and snacks ${money(food.extras)})`, amt: n * foodDay * days },
     { label: `${cab.kind} with driver, pickup to drop × ${pl(days, 'day')}`, amt: cab.day * days },
-    { label: `Payana Nanbar with you × ${pl(days, 'day')}${nights ? ', and their stay' : ''}`, amt: A.companion_day * days + A.companion_night * nights },
+    { label: `Payana Nanbar with you × ${pl(days, 'day')}${nights ? ', and their stay' : ''}`, amt: NANBAR_DAY * days + COMPANION_NIGHT * nights },
     { label: `Entry tickets, ${fx ? 'foreigner' : 'Indian'} rates`, amt: n * (fx ? p.tickets.fx : p.tickets.in) }
   ];
   if (p.km > KM_PER_DAY * days) {
@@ -55,12 +55,12 @@ function price(A, p, s, extraRootsDay = false) {
     lines.push({ label: `Extra driving: ${extra.toLocaleString('en-IN')} km beyond the ${KM_PER_DAY} km a day the cab hire covers`, amt: Math.round(extra * (cab.day / KM_PER_DAY) * 1.1) });
   }
   if (abroad) {
-    lines.push({ label: 'Airport meet-and-greet, arrival and departure', amt: A.airport_transfer * 2 });
-    lines.push({ label: `Indian SIM with data × ${n}`, amt: n * A.sim });
+    lines.push({ label: 'Airport meet-and-greet, arrival and departure', amt: AIRPORT_TRANSFER * 2 });
+    lines.push({ label: `Indian SIM with data × ${n}`, amt: n * SIM });
   }
   if (p.roots || extraRootsDay) {
-    lines.push({ label: 'Finding your village and temple before you fly (Roots fee)', amt: A.roots_fee });
-    lines.push({ label: 'Kuladeivam pongal or abhishekam, priest and flowers', amt: A.temple_offering });
+    lines.push({ label: 'Finding your village and temple before you fly (Roots fee)', amt: COORDINATION_FEE });
+    lines.push({ label: 'Kuladeivam pongal or abhishekam, priest and flowers', amt: TEMPLE });
   }
   const total = lines.reduce((t, l) => t + l.amt, 0);
   return { n, lines, total, per: total / n, days };
