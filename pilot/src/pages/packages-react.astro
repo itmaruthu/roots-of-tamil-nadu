@@ -1,0 +1,51 @@
+---
+// The packages page, rendered to HTML at build time by React, then hydrated in the browser.
+// The site chrome (head, header, footer) comes from the main build's packages.html, so the
+// pilot shares the main site's CSS, menu and language switch. Run `npm run build` at the root first.
+import { readFileSync } from 'node:fs';
+import Packages from '../components/Packages.jsx';
+
+import { pathToFileURL } from 'node:url';
+const root = new URL('../', pathToFileURL(process.cwd() + '/')); // the repo root; the build runs in pilot/
+const shell = readFileSync(new URL('dist/packages.html', root), 'utf8');
+const pick = (re) => (shell.match(re) || [])[1] || '';
+const head = pick(/<head>([\s\S]*?)<\/head>/)
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>Trip packages (Astro + React pilot) | Roots of Tamil Nadu</title>')
+  .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://yaadhum-oore.netlify.app/packages.html">');
+const header = pick(/(<header class="site-header">[\s\S]*?<\/header>)/);
+const footer = pick(/(<footer[\s\S]*?<\/footer>)/);
+const tail = pick(/<\/footer>([\s\S]*?)<\/body>/).replace(/<script[^>]*packages\.js[^>]*><\/script>/, '');
+const email = pick(/packages\.js" data-email="([^"]*)"/);
+const intro = pick(/(<nav class="crumbs"[\s\S]*?<\/header>)\s*<form/);
+const foot = pick(/(<p class="note pk-foot">[\s\S]*?<\/p>)/);
+
+const data = JSON.parse(readFileSync(new URL('src/data/packages.json', root), 'utf8'));
+const places = JSON.parse(readFileSync(new URL('src/data/places.json', root), 'utf8'));
+const used = new Set(data.packages.flatMap((p) => p.plan.flatMap((d) => d.stops)));
+const names = Object.fromEntries(places.places.filter((p) => used.has(p.id)).map((p) => [p.id, p.name]));
+const props = { data, names, email };
+---
+<html lang="en-IN" data-langs="en ta" data-sprite="assets/img/icons.svg">
+<head><Fragment set:html={head} /></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<Fragment set:html={header} />
+<main id="main" class="pk-page">
+  <div class="wrap">
+    <Fragment set:html={intro} />
+    <div id="pk-app" data-lang-owner><Packages {...props} /></div>
+    <Fragment set:html={foot} />
+  </div>
+</main>
+<Fragment set:html={footer} />
+<script id="pk-props" type="application/json" set:html={JSON.stringify(props).replace(/</g, '\\u003c')}></script>
+<Fragment set:html={tail} />
+<script>
+  import { createElement } from 'react';
+  import { hydrateRoot } from 'react-dom/client';
+  import Packages from '../components/Packages.jsx';
+  const props = JSON.parse(document.getElementById('pk-props')!.textContent!);
+  hydrateRoot(document.getElementById('pk-app')!, createElement(Packages, props));
+</script>
+</body>
+</html>

@@ -8,8 +8,9 @@ root.dataset.lang = lang;
 function applyLang() {
   if (lang !== 'ta') return;
   root.lang = 'ta';
-  for (const n of document.querySelectorAll('[data-ta]')) { n.textContent = n.dataset.ta; if (!n.closest('[lang="en"]')) n.lang = 'ta'; }
-  for (const n of document.querySelectorAll('[data-ta-ph]')) n.placeholder = n.dataset.taPh;
+  for (const n of document.querySelectorAll('[data-ta]')) { if (n.closest('[data-lang-owner]')) continue; // a React tree draws its own Tamil
+    n.textContent = n.dataset.ta; if (!n.closest('[lang="en"]')) n.lang = 'ta'; }
+  for (const n of document.querySelectorAll('[data-ta-ph]')) if (!n.closest('[data-lang-owner]')) n.placeholder = n.dataset.taPh;
 }
 applyLang();
 const langBtn = document.querySelector('#lang-btn');

@@ -5,3 +5,5 @@ dist/
 .env
 .env.*
 .preview/
+pilot/out/
+pilot/.astro/
