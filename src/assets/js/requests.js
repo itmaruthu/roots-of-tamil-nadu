@@ -6,7 +6,7 @@ import {hostDesk} from './modules/host-desk.js';
 import {renderDemand} from './modules/demand.js';
 import {listenTamil} from './modules/nanbar-card.js';
 
-import {connect} from './modules/online.js';
+import {connect,recoveryClient} from './modules/online.js';
 const db=connect();
 const panel = $('#live-requests'), mode = panel.dataset.page;
 const account = $('#account'), data = $('#request-data'), sync = $('#sync-state');
@@ -41,9 +41,9 @@ async function run(control, action) {
       : t('Could not complete this action. Check your connection and try again.', 'இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'));
   } finally { busy = false; control.disabled = false; }
 }
-let recoveryId;
+let recoveryId, resetSession;
 const redirectTo = location.origin + location.pathname;
-const expired = t('Link invalid or expired. Request a new link and open it in this same browser.', 'இணைப்பு செல்லாது. புதிய இணைப்பை இதே உலாவியில் திறக்கவும்.');
+const expired = t('Link invalid or expired. Choose Forgot password? and open the newest email link once.', 'இணைப்பு செல்லாது. புதிய இணைப்பைக் கோரி ஒருமுறை திறக்கவும்.');
 const emailHelp = t('Check your inbox and spam folder. Open the newest link in this browser.', 'மின்னஞ்சல் மற்றும் தேவையற்ற அஞ்சல் பெட்டியைச் சரிபார்க்கவும். புதிய இணைப்பை இதே உலாவியில் திறக்கவும்.');
 
 function passwordForm() {
@@ -61,13 +61,17 @@ function passwordForm() {
       return;
     }
     run(submit,async()=>{
-      if(!recoveryId || user?.id!==recoveryId) return message(expired);
-      const {error}=await db.auth.updateUser({password:first.value});
+      if(!recoveryId || (!resetSession && user?.id!==recoveryId)) return message(expired);
+      const {error}=await (resetSession?.auth || db.auth).updateUser({password:first.value});
       if(error) throw error;
       form.reset();
+      const temporary=resetSession;
       recoveryId=null;
+      resetSession=null;
+      if(temporary) await temporary.auth.signOut({scope:'local'}).catch(()=>{});
       renderAccount();
-      message(t('Password changed. You are signed in.', 'கடவுச்சொல் மாற்றப்பட்டது. உள்நுழைந்துள்ளீர்கள்.'));
+      message(temporary ? t('Password saved. Use your new password next time you sign in.', 'கடவுச்சொல் சேமிக்கப்பட்டது. அடுத்த முறை புதிய கடவுச்சொல்லுடன் உள்நுழையவும்.')
+        : t('Password changed. You are signed in.', 'கடவுச்சொல் மாற்றப்பட்டது. உள்நுழைந்துள்ளீர்கள்.'));
       await refresh();
     });
   };
@@ -77,6 +81,11 @@ function passwordForm() {
 function renderAccount() {
   account.replaceChildren();
   if (mode === 'dept') return;
+  if(resetSession) {
+    account.append(el('h3',{},t('Reset your password','கடவுச்சொல்லை மாற்றவும்')),
+      note(resetSession.email),passwordForm());
+    return;
+  }
   if (user) {
     if(recoveryId) account.append(passwordForm());
     account.append(el('div', { class: 'row-between' }, el('span', {}, user.email),
@@ -112,12 +121,16 @@ function renderAccount() {
       if(!email.reportValidity()) return;
       const address=email.value.trim();
       const {error}=reset
-        ? await db.auth.resetPasswordForEmail(address,{redirectTo})
+        ? await recoveryClient().auth.resetPasswordForEmail(address,{redirectTo})
         : await db.auth.resend({type:'signup',email:address,options:{emailRedirectTo:redirectTo}});
       if(error) throw error;
       password.value='';
-      message((reset ? t('If your account exists, look for a password reset email. ', 'கணக்கு இருந்தால் கடவுச்சொல் மாற்ற மின்னஞ்சலைப் பார்க்கவும். ')
-        : t('If confirmation is pending, look for a confirmation email. ', 'உறுதி மின்னஞ்சலைப் பார்க்கவும். '))+emailHelp);
+      if(reset) {
+        account.replaceChildren(el('h3',{},t('Check your email','மின்னஞ்சலைப் பார்க்கவும்')),
+          note(t('If this account exists, open the newest reset email and select Reset Password. Your new password form opens there. Check spam too.',
+            'கணக்கு இருந்தால், சமீபத்திய மின்னஞ்சலில் Reset Password என்பதைத் தேர்ந்தெடுக்கவும். அங்கே புதிய கடவுச்சொல் படிவம் திறக்கும்.')),
+          button(t('Back to sign in','உள்நுழையத் திரும்பு'),()=>renderAccount(),true));
+      } else message(t('If confirmation is pending, look for a confirmation email. ', 'உறுதி மின்னஞ்சலைப் பார்க்கவும். ')+emailHelp);
     },true);
   }
   account.append(form,el('div',{class:'auth-help'},emailAction(true),emailAction(false)));
@@ -299,13 +312,28 @@ async function refresh() {
   }
 }
 
-// Exchange only a browser-bound PKCE code. Never adopt an unsolicited session from a fragment.
+// Keep the normal client on PKCE, including previously issued links.
 async function emailCallback() {
   if(mode==='dept') return;
   const url=new URL(location.href);
   const hash=new URLSearchParams(url.hash.slice(1));
   const code=url.searchParams.get('code');
   if(!code && !url.searchParams.has('error') && !hash.has('error') && !hash.has('access_token')) return;
+  if(hash.get('type')==='recovery' && hash.has('access_token') && !code) {
+    try {
+      const recovery=recoveryClient(true);
+      // The SDK validates the callback against Auth before exposing its user.
+      const {data:{session},error}=await recovery.auth.getSession();
+      if(error || !session?.user?.email) return expired;
+      recoveryId=session.user.id;
+      resetSession={auth:recovery.auth,email:session.user.email};
+      return;
+    } catch { return expired; }
+    finally {
+      history.replaceState(history.state,'',url.pathname+'#live-requests');
+      panel.scrollIntoView({block:'start'});
+    }
+  }
   history.replaceState(history.state,'',url.pathname+'#live-requests');
   panel.scrollIntoView({block:'start'});
   if(!code) return hash.get('type')==='signup' && hash.has('access_token')
@@ -325,7 +353,7 @@ db.auth.onAuthStateChange((event, session) => {
   if (event !== 'INITIAL_SESSION' && user?.id === session?.user.id) return;
   if (user && user.id !== session?.user?.id) delete panel.plan;
   user = session?.user;
-  if(user?.id!==recoveryId) recoveryId=null;
+  if(!resetSession && user?.id!==recoveryId) recoveryId=null;
   desk=null;tab='pending';lastRows=null;
   management.replaceChildren();
   delete panel.area;

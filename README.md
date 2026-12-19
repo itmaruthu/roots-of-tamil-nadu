@@ -260,6 +260,6 @@ In Supabase Authentication → URL Configuration, allow the exact URLs for both 
 - http://127.0.0.1:8080/roots.html
 - http://127.0.0.1:8080/nanbar.html
 
-Use the standard Supabase confirmation and recovery email links. Configure custom SMTP for delivery to the public. Users should open the newest link in the browser and origin where they requested it so the SDK can verify the PKCE code. The optional village, trip details and rehearsal parameters are excluded from the redirect.
+Use the standard Supabase confirmation and recovery email links. Configure custom SMTP for delivery to the public. Open signup links in the requesting browser for PKCE. Password resets use a separate, memory-only Supabase session so a mail app can open the newest reset link in a different browser. The optional village, trip details and rehearsal parameters are excluded from the redirect.
 
 Run `node tests/auth.cjs` with the local server running to check the bilingual forms and SDK callback using simulated email endpoints.
