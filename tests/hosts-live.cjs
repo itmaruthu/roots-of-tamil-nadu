@@ -17,9 +17,17 @@ const base=require('./site.cjs');
       p.on('pageerror',e=>errors.push(e.message));
       if(i===1) await p.addInitScript(()=>localStorage.setItem('roots-lang','ta'));
       await p.goto(base+path);
+      if(i===3) {
+        await p.fill('.team-login input[type=email]',adminFile.match(/^Email: (.+)$/m)[1]);
+        await p.fill('.team-login input[type=password]',adminFile.match(/^Password: (.+)$/m)[1]);
+        await p.click('.team-login button');
+        await p.waitForSelector('.team-tabs button');
+        p.on('dialog',d=>d.accept());
+        return p;
+      }
       if(i!=null) {
-        await p.fill('#account input[type=email]',i===3?adminFile.match(/^Email: (.+)$/m)[1]:emails[i]);
-        await p.fill('#account input[type=password]',i===3?adminFile.match(/^Password: (.+)$/m)[1]:password);
+        await p.fill('#account input[type=email]',emails[i]);
+        await p.fill('#account input[type=password]',password);
         await p.click('#account button[type=submit]');
         await p.waitForSelector('#account .row-between');
       }
@@ -28,11 +36,26 @@ const base=require('./site.cjs');
     }
     const [dashboard,traveller,first,other,admin]=await Promise.all([
       open('dept.html',null,1440),open('roots.html?district=sivaganga&days=3&village='+village,0,375),
-      open('nanbar.html',1,320),open('nanbar.html',2,768),open('roots.html?admin=1#live-requests',3,375)]);
+      open('nanbar.html',1,320),open('nanbar.html',2,768),open('admin-login.html',3,375)]);
     const expectMetric=(key,n)=>dashboard.waitForFunction(([key,n])=>document.querySelector('[data-metric='+key+']')?.innerText===String(n),[key,n]);
     const metric=async key=>Number(await dashboard.innerText('[data-metric='+key+']'));
     await dashboard.waitForSelector('[data-metric=hosts]');
     const pending=await metric('pending'),accepted=await metric('accepted');
+    await admin.locator('.team-tabs button').nth(2).click();
+    for(const address of emails.slice(1)){
+      const host=admin.locator('.team-results article').filter({hasText:address});
+      if(await host.getByText('Approve host').count())await host.getByText('Approve host').click();
+      await host.getByText('Suspend access').waitFor();
+    }
+    await admin.locator('.team-tabs button').nth(1).click();
+    const family=admin.locator('.team-results article').filter({hasText:emails[0]});
+    await family.locator('textarea').fill('QA follow-up');
+    await family.locator('input').check();
+    await Promise.all([admin.waitForResponse(r=>r.url().endsWith('/rpc/team_decision')),family.getByText('Save follow-up').click()]);
+    await admin.waitForFunction(()=>document.querySelector('#team-message').innerText.includes('Changes saved'));
+    await admin.waitForFunction(()=>document.querySelector('.team-results input:checked'));
+    await admin.locator('.team-tabs button').first().click();
+    console.log('Host approvals and family follow-up passed');
     for(const p of [first,other]) {
       const heading=p.locator('.host-heading button');
       if(/Resume|தொடங்கு/.test(await heading.innerText())){
@@ -101,7 +124,10 @@ const base=require('./site.cjs');
     for(const p of [winner,traveller,dashboard])assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);
     console.log('Two-party completion and local spending passed.');
-    await Promise.all([first,other,traveller,admin].map(p=>p.click('#account .row-between button')));
-    await Promise.all([first,other,traveller,admin].map(p=>p.waitForSelector('#account input[type=email]')));
+    await card.locator('summary').filter({hasText:/Completed/}).waitFor();
+    await admin.click('#exit-team');
+    await admin.waitForURL('**/admin-login.html');
+    await Promise.all([first,other,traveller].map(p=>p.click('#account .row-between button')));
+    await Promise.all([first,other,traveller].map(p=>p.waitForSelector('#account input[type=email]')));
   } finally {await b.close();}
 })().catch(e=>{console.error(e.message.slice(0,430));process.exitCode=1;});

@@ -104,7 +104,7 @@ if (easy && !new URLSearchParams(location.search).has('pitch')) {
 } else if(easy) easy.hidden=true;
 
 const accountParams=new URLSearchParams(location.search);
-if (!document.querySelector('#live-requests') && !accountParams.has('pitch') && !accountParams.has('judge')) {
+if (!document.body.classList.contains('team') && !document.querySelector('#live-requests') && !accountParams.has('pitch') && !accountParams.has('judge')) {
   let watching=false;
   const startAccount=()=>{
     try {

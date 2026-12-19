@@ -33,7 +33,7 @@ export function showAccount(db,user) {
     link('nanbar.html',t('Host inbox','ஊர் நண்பர் கோரிக்கைகள்')),logout,status));
   anchor.before(menu);
   db.rpc('case_desk',{view_as:'role'}).then(({data})=>{
-    if(data===true) logout.before(link('roots.html?admin=1',t('M2P Nexus admin','M2P Nexus நிர்வாகம்')));
+    if(data===true) logout.before(el('a',{href:new URL('../../../admin.html',import.meta.url).href},t('M2P Nexus admin','M2P Nexus நிர்வாகம்')));
   });
   menu.ontoggle=()=>{
     if(!menu.open || name.dataset.loaded) return;

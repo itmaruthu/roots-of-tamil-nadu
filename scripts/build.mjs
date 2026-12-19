@@ -183,6 +183,7 @@ function footer(base) {
       <p>Opening hours come from public listings and shop signboards (last checked ${esc(config.dataCheckedOn)}). Hosts confirm their own details before launch; always check before you travel.</p>
       <p>No cookies, no ads, no trackers. "Near me" uses your location only on your device.</p>
       <p>Built by Team M2P Nexus, Madurai. <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a> · <a href="tel:${esc(config.contactPhone.replace(/\s/g, ''))}">${esc(config.contactPhone)}</a></p>
+      <p><a href="${base}admin-login.html" data-ta="M2P Nexus நிர்வாக உள்நுழைவு">M2P Nexus team sign in</a></p>
       <p>For partners: ${PARTNERS.map(([href, label]) => `<a href="${base}${href}">${label}</a>`).join(' · ')}</p>
       <p>© ${new Date().getFullYear()} Roots of Tamil Nadu. <a href="${base}health.html">Health &amp; safety</a> · <a href="${base}credits.html">Photo credits</a></p>
     </div>
@@ -891,6 +892,11 @@ ${footer('')}
 </html>
 `);
   }
+  const teamTpl=await readFile(join(SRC,'templates/team.html'),'utf8');
+  for(const [file,title] of [['admin-login.html','Team sign in'],['admin.html','Homecoming dashboard']]) {
+    const meta=head({title:title+' | M2P Nexus',description:'Private homecoming operations for M2P Nexus.',path:'/'+file,base:''});
+    await writeFile(join(DIST,file),fill(teamTpl,{head:meta.replace('index, follow, max-image-preview:large','noindex, nofollow')}));
+  }
   const rootsTpl = await readFile(join(SRC, 'templates/roots.html'), 'utf8');
   await writeFile(join(DIST, 'roots.html'), fill(rootsTpl, {
     base: '',
@@ -1069,7 +1075,7 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmo
   const v = hash.digest('hex').slice(0, 10);
   await rename(join(DIST, 'assets/js'), join(DIST, `assets/js-${v}`));
   await rename(join(DIST, 'assets/css'), join(DIST, `assets/css-${v}`));
-  const htmlFiles = ['index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'dept.html', 'extend.html', 'packages.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
+  const htmlFiles = ['admin-login.html','admin.html','index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'dept.html', 'extend.html', 'packages.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
   htmlFiles.push(join(ROOT, '.preview', 'index.html'));
   for (const f of htmlFiles) {
     if (!existsSync(f)) continue;

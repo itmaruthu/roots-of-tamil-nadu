@@ -25,13 +25,11 @@ export function researchControls(r,button,act) {
   }
   return note(t('Submitted to M2P Nexus. The family will receive the reviewed response.','M2P Nexus குழுவுக்கு அனுப்பப்பட்டது. சரிபார்த்த பிறகு குடும்பத்திற்குப் பதில் செல்லும்.'));
 }
-export function adminDesk({requests,hosts},name,button,act) {
+export function adminDesk({requests,hosts},name,button,act,tracking) {
   const list=el('div',{class:'case-desk'});
   const hostInfo=h=>el('div',{class:'case-text'},el('b',{},h.display_name||t('Ooru Nanbar','ஊர் நண்பர்')),
     el('p',{},[h.email,name(h.district),h.languages].join(' · ')),note(h.introduction),
     note(!h.approved?t('Awaiting approval','அங்கீகாரம் தேவை'):h.available?t('Available','தயார்'):t('Paused','இடைநிறுத்தம்')));
-  list.append(note(t('Assign each request to a district host. Review the private report and write a separate family reply.', 'ஊர் நண்பரை நியமித்து அறிக்கையைச் சரிபார்த்த பின் குடும்பத்திற்குத் தனியாகப் பதில் எழுதவும்.')),el('details',{},el('summary',{},t('Host directory','ஊர் நண்பர்கள்')+' · '+hosts.length),...hosts.map(hostInfo)),
-    el('h3',{},t('Family requests','குடும்பக் கோரிக்கைகள்')+' · '+requests.length));
   for(const r of requests) {
     const card=el('article',{class:'panel','data-ticket':r.id},
       el('h3',{},[r.village,name(r.district)].filter(Boolean).join(' · ')),
@@ -53,6 +51,7 @@ export function adminDesk({requests,hosts},name,button,act) {
       card.append(label(t('Reply visible to the family','குடும்பத்துக்கான பதில்'),reply),
         button(t('Send response to family','குடும்பத்திற்கு அனுப்பு'),()=>reply.value.trim()?act(r,'release',null,reply.value):reply.focus()));
     }
+    card.append(tracking(r));
     list.append(card);
   }
   return list;

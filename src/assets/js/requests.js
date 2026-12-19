@@ -4,15 +4,13 @@ import { $, el, t } from './modules/dom.js';
 import {visitControls} from './modules/visits.js';
 import {hostDesk} from './modules/host-desk.js';
 import {renderDemand} from './modules/demand.js';
-import {progress,researchControls,adminDesk} from './modules/case-desk.js';
+import {progress,researchControls} from './modules/case-desk.js';
 import {listenTamil} from './modules/nanbar-card.js';
 
 import {connect,recoveryClient} from './modules/online.js';
 import {showAccount} from './modules/profile-menu.js';
 const db=connect();
 const panel = $('#live-requests'), mode = panel.dataset.page;
-const adminMode=mode==='roots' && new URLSearchParams(location.search).get('admin')==='1';
-if(adminMode) $('#request-heading').textContent=t('M2P Nexus · Admin desk','M2P Nexus · நிர்வாகம்');
 const account = $('#account'), data = $('#request-data'), sync = $('#sync-state');
 const notice = el('p', { role: 'status', class: 'note', hidden: true });
 account.after(notice);
@@ -250,7 +248,6 @@ async function refresh() {
     sync.textContent=t('Choose a new password to continue.', 'தொடர புதிய கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.');
     return;
   }
-  if(adminMode && !user){sync.textContent=t('Sign in with your M2P Nexus administrator account.','நிர்வாகக் கணக்கில் உள்நுழையவும்.');return;}
   if (mode !== 'dept' && !user) {
     sync.textContent = mode === 'roots' ? t('Sign in to request a host or track your trips. Planning is available without an account.', 'கோரிக்கைகளைப் பார்க்க உள்நுழையுங்கள்.')
       : t('Sign in to apply or manage district requests.', 'ஊர் நண்பராக உள்நுழையுங்கள்.');
@@ -263,28 +260,6 @@ async function refresh() {
       const d = places.find(x => x.id === id);
       return d ? t(d.name, d.ta) : id;
     };
-    if(adminMode) {
-      const result=await db.rpc('case_desk',{view_as:'admin'});
-      if(seq!==version)return;
-      if(result.error?.code==='42501'){
-        data.replaceChildren(note(t('M2P Nexus administrator access required.','நிர்வாக அனுமதி தேவை.')));
-        sync.textContent='';
-        return;
-      }
-      if(result.error)throw result.error;
-      sync.textContent=subscribed?t('Live updates connected','நேரடி இணைப்பு'):t('Checking every 6 seconds','6 விநாடிக்கு ஒருமுறை');
-      const signature=JSON.stringify(result.data);
-      if(lastRows!==signature || !data.querySelector('.case-desk')) {
-        const drafts=[...data.querySelectorAll('[data-ticket] textarea')].map(n=>[n.closest('[data-ticket]').dataset.ticket,n.value]);
-        data.replaceChildren(adminDesk(result.data,name,button,act));
-        for(const [id,value] of drafts){
-          const field=data.querySelector('[data-ticket="'+id+'"] textarea');
-          if(field)field.value=value;
-        }
-        lastRows=signature;
-      }
-      return;
-    }
     let query = db.from('roots_requests').select('*,roots_visits(*)').order('created_at', { ascending: false });
     let host;
     if (mode === 'nanbar') {
