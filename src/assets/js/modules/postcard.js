@@ -7,13 +7,22 @@ const sample={place:'Kanadukathan',family:'The Raman family',note:'“Paati used
 const btn=(id,label,click)=>el('button',{type:'button',id,class:'btn btn--ghost',on:{click}},label);
 const field=(label,input)=>el('label',{class:'field'},label,input);
 
-function paint(canvas,card,image) {
+function paint(canvas,card,image,illustration=false) {
+  // Fit family photos between the masthead and caption without clipping either edge.
+  const fullPhoto=image?.naturalWidth && !illustration;
+  const photoHeight=fullPhoto ? Math.max(360,Math.min(1320,Math.round(1152*image.naturalHeight/image.naturalWidth))) : 0;
+  const offset=fullPhoto ? photoHeight-229 : 0;
+  if(canvas.height!==940+offset) canvas.height=940+offset;
   const c=canvas.getContext('2d');
   const font='"Hind Madurai", sans-serif';
   const display='"Bodoni Moda", "Noto Serif Tamil", Georgia, serif';
-  c.fillStyle='#fff4d9';c.fillRect(0,0,1200,940);
-  c.fillStyle='#492031';c.fillRect(24,24,1152,505);
-  if(image?.naturalWidth) {
+  c.fillStyle='#fff4d9';c.fillRect(0,0,1200,canvas.height);
+  c.fillStyle='#492031';c.fillRect(24,24,1152,505+offset);
+  if(fullPhoto) {
+    const scale=Math.min(1152/image.naturalWidth,photoHeight/image.naturalHeight);
+    const width=image.naturalWidth*scale,height=image.naturalHeight*scale;
+    c.drawImage(image,600-width/2,100+(photoHeight-height)/2,width,height);
+  } else if(image?.naturalWidth) {
     const scale=Math.max(1152/image.width,505/image.height);
     const w=1152/scale,h=505/scale;
     c.drawImage(image,(image.width-w)/2,(image.height-h)/2,w,h,24,24,1152,505);
@@ -27,12 +36,14 @@ function paint(canvas,card,image) {
   }
   const shade=c.createLinearGradient(0,100,0,530);
   shade.addColorStop(0,'#21081033');shade.addColorStop(1,'#210810fa');
-  c.fillStyle=shade;c.fillRect(24,24,1152,505);
+  if(!fullPhoto) {c.fillStyle=shade;c.fillRect(24,24,1152,505);}
   c.fillStyle='#411321';c.fillRect(24,24,420,76);
   c.fillStyle='#ffdb91';c.font='600 28px '+font;c.fillText('ROOTS OF TAMIL NADU',60,73);
-  c.font='500 85px '+display;c.fillStyle='#fff6df';
-  c.fillText(card.place || t('Our village','நம் ஊர்'),66,396,1060);
-  c.font='500 40px '+font;c.fillText(card.family || t('Our family','நம் குடும்பம்'),70,480,1055);
+  c.save();
+  c.translate(0,offset);
+  c.font=(fullPhoto?'500 68px ':'500 85px ')+display;c.fillStyle='#fff6df';
+  c.fillText(card.place || t('Our village','நம் ஊர்'),66,fullPhoto?416:396,1060);
+  c.font='500 40px '+font;c.fillText(card.family || t('Our family','நம் குடும்பம்'),70,fullPhoto?484:480,1055);
   c.fillStyle='#521c2c';
   const text=card.note || t('A memory for the next generation','அடுத்த தலைமுறைக்கு ஒரு நினைவு');
   let lines=[],size=52;
@@ -52,7 +63,7 @@ function paint(canvas,card,image) {
   c.fillStyle='#b88945';c.fillRect(75,822,1050,2);
   c.font='500 32px '+font;c.fillStyle='#7a2a33';
   c.fillText('யாதும் ஊரே   ·   Every place is home',600,887);
-  c.textAlign='start';
+  c.restore();
   canvas.setAttribute('aria-label',[card.place,card.family,text].filter(Boolean).join(' · '));
 }
 
@@ -63,9 +74,12 @@ export function initPostcard() {
     if(params.get('pitch')==='9') finale(root);
     return;
   }
-  const place=el('input',{id:'card-place',maxlength:60,autocomplete:'off'});
-  const family=el('input',{id:'card-family',maxlength:60,autocomplete:'off'});
-  const note=el('textarea',{id:'card-note',maxlength:160,rows:4,required:true,autocomplete:'off',spellcheck:'false'});
+  const place=el('input',{id:'card-place',placeholder:t('e.g. Kanadukathan','எ.கா. கானாடுகாத்தான்'),maxlength:60,autocomplete:'off'});
+  const family=el('input',{id:'card-family',placeholder:t('e.g. With love, Amma and Appa','எ.கா. அன்புடன், அம்மாவும் அப்பாவும்'),maxlength:60,autocomplete:'off'});
+  const note=el('textarea',{id:'card-note',
+    placeholder:t('Remember how Paati taught us to draw our first kolam on the doorstep before sunrise?',
+      'விடியும் முன் வாசலில் பாட்டி நமக்கு முதன்முதலாகக் கோலம் போடக் கற்றுத் தந்தது நினைவிருக்கிறதா?'),
+    maxlength:160,rows:4,required:true,autocomplete:'off',spellcheck:'false'});
   const photo=el('input',{type:'file',id:'card-photo',accept:'image/jpeg,image/png,image/webp'});
   const voice=el('input',{type:'file',id:'card-voice',accept:'audio/*'});
   const player=el('audio',{controls:true,hidden:true,preload:'metadata'});
@@ -173,7 +187,7 @@ async function finale(root){
   const photo=new Image();
   photo.src=palace.href;
   await Promise.all([photo.decode().catch(()=>{}),document.fonts.ready]);
-  paint(canvas,sample,photo);
+  paint(canvas,sample,photo,true);
   root.classList.add('family-ending');
   root.replaceChildren(canvas,el('div',{},
     el('span',{},'Singapore → Kanadukathan · A fictional family story'),

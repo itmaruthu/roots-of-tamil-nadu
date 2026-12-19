@@ -657,3 +657,7 @@ html.easy-reading { font-size:120%; scroll-behavior:auto; }
 #account :is(button,input) { min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
 #account input { font-size:max(16px,1rem); }
 #account .request-auth + .row-between { margin-top:12px; }
+
+#family-moment .family-print { display:block; max-height:calc(94svh - 172px); object-fit:contain; }
+.card-editor :is(input,textarea)::placeholder { color:var(--muted); opacity:1; }
+.card-editor textarea { min-height:8em; line-height:1.55; }

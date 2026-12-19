@@ -185,7 +185,9 @@ function renderInbox(name,rows,host) {
       card.append(el('strong',{class:'visit-state'},t('Accepted','ஏற்கப்பட்டது')+(r.accepted_at?' · '+new Date(r.accepted_at).toLocaleDateString('en-IN'):'')));
       if (!host && r.host_card) card.append(el('div',{class:'host-preview'},
         el('b',{},r.host_card.name||t('Ooru Nanbar','ஊர் நண்பர்')),el('small',{},r.host_card.languages),el('p',{},r.host_card.introduction)));
-    } else if (!host) card.append(el('strong',{},t('Pending','காத்திருப்பு')));
+    } else if (!host) card.append(el('strong',{},t('Pending','காத்திருப்பு')),
+      note(t('Your request is saved. When a district host accepts, their profile will appear here. No need to send it again.',
+        'கோரிக்கை சேமிக்கப்பட்டது. மாவட்ட ஊர் நண்பர் ஏற்றதும் அவரது விவரங்கள் இங்கே தெரியும். மீண்டும் அனுப்ப வேண்டாம்.')));
     else {
       const confirm=el('details',{class:'claim'});
       confirm.append(el('summary',{},t('ஏற்கவும் · Accept','ஏற்கவும்')),

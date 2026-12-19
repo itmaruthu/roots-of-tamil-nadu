@@ -19,6 +19,10 @@ const base=require('./site.cjs');
     await fits();
     await p.click('#easy-read');
     await fits();
+    for(const id of ['card-place','card-family','card-note']){
+      const hint=await p.getAttribute('#'+id,'placeholder');
+      assert(hint && /[஀-௿]/.test(hint)===[320,768].includes(width));
+    }
     await p.fill('#card-place','Kanadukathan');
     await p.fill('#card-note',secret);
     await p.click('.card-media summary');
@@ -32,6 +36,29 @@ const base=require('./site.cjs');
     const before=await p.locator('.family-print').evaluate(c=>c.toDataURL().length);
     await p.setInputFiles('#card-photo','dist/assets/img/brand/icon-192.png');
     await p.waitForFunction(n=>document.querySelector('.family-print').toDataURL().length!==n,before);
+    // Four colour markers must survive both tall and panoramic uploads.
+    for(const [w,h] of [[120,360],[480,90]]) {
+      const png=await p.evaluate(([w,h])=>{
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        const ctx=c.getContext('2d');
+        ['red','lime','blue','magenta'].forEach((color,i)=>{
+          ctx.fillStyle=color;
+          ctx.fillRect(i%2*(w-16),i>1?h-16:0,16,16);
+        });
+        return c.toDataURL().split(',')[1];
+      },[w,h]);
+      await p.setInputFiles('#card-photo',{name:'edges.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+      await p.waitForFunction(()=> {
+        const canvas=document.querySelector('.family-print');
+        const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+        const found=new Set();
+        for(let i=0;i<pixels.length;i+=4*13) {
+          const rgb=pixels[i]*65536+pixels[i+1]*256+pixels[i+2];
+          if([0xff0000,0xff00,0xff,0xff00ff].includes(rgb))found.add(rgb);
+        }
+        return found.size===4;
+      });
+    }
     await p.click('#show-moment');
     await p.waitForSelector('#family-moment[open] canvas');
     await p.waitForSelector('#family-moment audio');
