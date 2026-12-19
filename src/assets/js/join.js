@@ -12,8 +12,8 @@ const waNumber = (script?.dataset.whatsapp || '').replace(/\D/g, '');
 const LABELS_TA = { type: 'வகை', place: 'இடம்', owner: 'பெயர்', phone: 'கைபேசி', district: 'மாவட்டம்', taluk: 'வட்டம்', town: 'ஊர்', area: 'பகுதி', hours: 'நேரம்', diet: 'உணவு', story: 'சிறப்பு', tokens: 'டோக்கன் வசதி', voice: 'தமிழில் அழைப்பு' };
 const LABELS = { type: 'Type', place: 'Place', owner: 'Name', phone: 'Mobile', district: 'District', taluk: 'Taluk', town: 'Town or village', area: 'Area', hours: 'Hours', diet: 'Food', story: 'Special', tokens: 'Live wait tokens', voice: 'Call in Tamil' };
 
-// District, taluk and town: type or pick. The pilot is in Madurai, so that is chosen to begin with.
-if (form) initHostVoice(locality({ district: $('#j-district'), taluk: $('#j-taluk'), village: $('#j-town'), start: new URLSearchParams(location.search).get('district') || 'madurai' }));
+// District, taluk and town: type or pick. Default to the proposed pilot district.
+if (form) initHostVoice(locality({ district: $('#j-district'), taluk: $('#j-taluk'), village: $('#j-town'), start: new URLSearchParams(location.search).get('district') || 'sivaganga' }));
 
 function waLink(text) { return `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`; }
 

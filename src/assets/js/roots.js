@@ -97,8 +97,8 @@ function plan(form) {
   const asLinks = (arr, note) => arr.map((p) => ({ p, x: note ? note(p) : '' }));
   const orText = (arr, text) => (arr.length ? arr : text);
   const stayTown = stays.length
-    ? [...asLinks(stays.slice(0, 2), (p) => p.area), 'or a verified Roots homestay']
-    : [`A hotel in ${d.name} town, or a verified homestay near ${village} arranged by your Ooru Nanbar`];
+    ? [...asLinks(stays.slice(0, 2), (p) => p.area), 'or check local homestay availability']
+    : [`A hotel in ${d.name} town, or a homestay near ${village} if independently confirmed`];
   const stayVillage = [`A village homestay arranged by your Ooru Nanbar, or back to your hotel${stays[0] ? ` (${stays[0].short || stays[0].name})` : ''}`];
 
   const out = [];
@@ -108,7 +108,7 @@ function plan(form) {
     shop: ['A local SIM card and a little cash for temples and bus fares'],
     stay: stayTown, gov: [GOV.stay, GOV.bus] });
   out.push({ t: `Come home to ${village}`,
-    see: ['Your Ooru Nanbar, a verified local friend, meets you in the village.', `${temple.charAt(0).toUpperCase()}${temple.slice(1)}: pongal or an abhishekam arranged with the temple.`,
+    see: ['If confirmed, meet your Ooru Nanbar in a public place.', `${temple.charAt(0).toUpperCase()}${temple.slice(1)}: pongal or an abhishekam arranged with the temple.`,
       'Find the family street or house and meet the elders who remember the family.', ...(form.kids ? ['For the children: their names in Tamil on a family-tree card.'] : [])],
     eat: ['Lunch on a banana leaf in a village home', 'Evening tea and snacks with relatives'],
     shop: ['Flowers, coconuts and a new veshti or saree for the temple offering'],
@@ -344,7 +344,7 @@ function render(f, res) {
   const nanbarPanel = mine ? el('div', { class: 'panel nanbar-match', id: 'your-nanbar' },
     el('h3', {}, t('Your Ooru Nanbar', 'உங்கள் ஊர் நண்பர்')),
     nanbarCard(mine),
-    el('p', { class: 'note' }, `A sample profile. After your request, Roots matches a verified Ooru Nanbar from ${f.village || res.d.name} and sends you their name, photo and phone number.`)) : '';
+    el('p', { class: 'note' }, `Sample profile only. If a host accepts online, their chosen name, languages and introduction appear in your request.`)) : '';
 
   box.replaceChildren(
     el('div', { class: 'roots-plan-head' },

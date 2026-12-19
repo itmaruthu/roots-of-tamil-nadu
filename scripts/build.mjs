@@ -179,7 +179,7 @@ function footer(base) {
   <div class="wrap">
     <div class="footer-note">
       <a class="brand" href="${base}index.html"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots <small>of Tamil Nadu</small></span></a>
-      <p>Bringing the Tamil world home: homecoming trips, heritage and food for every Tamil family. Madurai first, every district next. Built for the Tamil Nadu Tourism Innovation Challenge 2026.</p>
+      <p>Bringing the Tamil world home: homecoming trips, heritage and food for every Tamil family. Madurai gateway · Proposed pilot in Kanadukathan, Sivaganga. Built for the Tamil Nadu Tourism Innovation Challenge 2026.</p>
       <p>Opening hours come from public listings and shop signboards (last checked ${esc(config.dataCheckedOn)}). Hosts confirm their own details before launch; always check before you travel.</p>
       <p>No cookies, no ads, no trackers. "Near me" uses your location only on your device.</p>
       <p>Built by Team M2P Nexus, Madurai. <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a> · <a href="tel:${esc(config.contactPhone.replace(/\s/g, ''))}">${esc(config.contactPhone)}</a></p>
@@ -894,7 +894,7 @@ ${footer('')}
   const rootsTpl = await readFile(join(SRC, 'templates/roots.html'), 'utf8');
   await writeFile(join(DIST, 'roots.html'), fill(rootsTpl, {
     base: '',
-    head: head({ title: 'Find your roots: plan a homecoming to your native village | Roots of Tamil Nadu', description: 'Tamil families abroad: tell us your native district, village and kuladeivam temple and get a homecoming trip with a verified local friend, the Ooru Nanbar.', path: '/roots.html', base: '' }),
+    head: head({ title: 'Find your roots: plan a homecoming to your native village | Roots of Tamil Nadu', description: 'Tamil families abroad: tell us your native district, village and kuladeivam temple and get a homecoming trip with a prospective local host, the Ooru Nanbar.', path: '/roots.html', base: '' }),
     header: header(''), footer: footer(''),
     email: esc(config.contactEmail),
     districtOptions: districtData.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join('')
@@ -902,7 +902,7 @@ ${footer('')}
   const nbTpl = await readFile(join(SRC, 'templates/nanbar.html'), 'utf8');
   await writeFile(join(DIST, 'nanbar.html'), fill(nbTpl, {
     base: '',
-    head: head({ title: 'Ooru Nanbar: a friend in your own village | Roots of Tamil Nadu', description: 'An Ooru Nanbar is a verified friend in your native village who finds the family temple and the old house, welcomes you home and looks after things between visits. How it works, the five checks, and how villagers can join.', path: '/nanbar.html', base: '' }),
+    head: head({ title: 'Ooru Nanbar: a friend in your own village | Roots of Tamil Nadu', description: 'An Ooru Nanbar is a potential host in your native village who finds the family temple and the old house, welcomes you home and looks after things between visits. How it works, the five checks, and how villagers can join.', path: '/nanbar.html', base: '' }),
     header: header(''), footer: footer(''), email: esc(config.contactEmail)
   }));
   // The owner's answer page for a family table request. Opened from a WhatsApp link; not listed in the menu or sitemap.
@@ -976,7 +976,7 @@ ${footer('')}
   const pkTpl = await readFile(join(SRC, 'templates/packages.html'), 'utf8');
   await writeFile(join(DIST, 'packages.html'), fill(pkTpl, {
     base: '',
-    head: head({ title: 'Trip packages: 1 to 7 days with stay, food, pickup and a travel companion | Roots of Tamil Nadu', description: 'Budget Tamil Nadu trips from one day to a week: hotel, three meals, cab with pickup and drop, entry tickets and a verified companion with you all the time. Separate prices for Indian visitors, international visitors and Tamil families abroad.', path: '/packages.html', base: '' }),
+    head: head({ title: 'Trip packages: 1 to 7 days with stay, food, pickup and a travel companion | Roots of Tamil Nadu', description: 'Budget Tamil Nadu trips from one day to a week: hotel, three meals, cab with pickup and drop, entry tickets and a proposed companion with you all the time. Separate prices for Indian visitors, international visitors and Tamil families abroad.', path: '/packages.html', base: '' }),
     header: header(''), footer: footer(''), email: esc(config.contactEmail)
   }));
   const deptTpl = await readFile(join(SRC, 'templates/dept.html'), 'utf8');

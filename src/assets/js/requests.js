@@ -126,7 +126,7 @@ function renderInbox(name,rows,host) {
       confirm.append(el('summary',{},t('ஏற்கவும் · Accept','ஏற்கவும்')),
         note(t('Share your displayed profile with this traveller and accept this visit?','உங்கள் விவரங்களைப் பகிர்ந்து பயணத்தை ஏற்கிறீர்களா?')),
         button(t('உறுதிசெய் · Confirm','உறுதிசெய்'),async()=>{
-          const {data:claim,error}=await db.from('roots_requests').update({host_id:user.id}).eq('id',r.id).is('host_id',null).select('id').maybeSingle();
+          const {data:claim,error}=await db.rpc('claim_visit',{request:r.id});
           if(error) throw error;
           if(claim) tab='accepted';
           message(claim?t('Request accepted.','கோரிக்கை ஏற்கப்பட்டது.'):t('Request no longer available.','இந்தக் கோரிக்கை இனி கிடைக்காது.'));
@@ -146,6 +146,7 @@ function renderInbox(name,rows,host) {
           t('Visit changed or time unavailable. Check the latest status.','நேரம் அல்லது நிலையை மீண்டும் சரிபார்க்கவும்.'));
         await refresh();
       }));
+      card.append(safetyPanel(r.id));
     }
     list.append(card);
   }
@@ -170,8 +171,8 @@ function renderTraveller(name, rows) {
     data.append(note(t('You already have a pending request for this destination.', 'இங்கு உங்கள் கோரிக்கை ஏற்கனவே உள்ளது.')));
     return;
   }
-  data.append(note(t('Approved hosts in this district can see the village and trip length. Your family name, temple and email stay private.',
-    'அங்கீகரிக்கப்பட்ட ஊர் நண்பர்களுக்கு ஊரும் பயண நாட்களும் தெரியும்.')),
+  data.append(note(t('Approved hosts see district and duration. The accepting host can then see your village. Enter a village only. Leave out names and addresses.',
+    'மாவட்டமும் நாட்களும் முதலில் தெரியும். ஏற்ற நண்பருக்கு மட்டும் ஊர் தெரியும். பெயர், முகவரி சேர்க்காதீர்.')),
     el('b', {}, [name(draft.district), draft.village, t(`${draft.days} days`, `${draft.days} நாட்கள்`)].filter(Boolean).join(' · ')),
     button(t('Send to district hosts', 'கோரிக்கையை அனுப்பு'), () => save(db.from('roots_requests').insert(draft),
       t('Request sent.', 'கோரிக்கை அனுப்பப்பட்டது.'))));
@@ -201,6 +202,10 @@ async function refresh() {
     else query = db.from('roots_demand').select().order('district');
     const rows = host || mode !== 'nanbar' ? (await query.throwOnError()).data : [];
     if (seq !== version) return;
+    if(host?.approved && host.available) {
+      const pending=(await db.rpc('host_queue').throwOnError()).data;
+      rows.push(...pending);
+    }
     sync.textContent = subscribed ? t('Live updates connected', 'நேரடி இணைப்பு') : t('Checking for updates every 30 seconds', '30 விநாடிக்கு ஒருமுறை புதுப்பிக்கப்படும்');
     if (mode==='dept') return renderDemand(data,rows,name);
     if (mode==='nanbar') {
@@ -220,7 +225,7 @@ async function refresh() {
     else if (!host) {
       const select = el('select', {}, ...places.map(d => el('option', { value: d.id }, name(d.id))));
       const requested = new URLSearchParams(location.search).get('district');
-      select.value = panel.area || (places.some(d => d.id === requested) ? requested : 'madurai');
+      select.value = panel.area || (places.some(d => d.id === requested) ? requested : 'sivaganga');
       select.onchange = () => { panel.area = select.value; };
       data.append(note(t('An operator must verify your application before you can receive requests.', 'ஒப்புதலுக்குப் பிறகு கோரிக்கைகளைப் பார்க்கலாம்.')),
         el('label', { class: 'field' }, t('Your district','மாவட்டம்'), select),
@@ -264,3 +269,30 @@ db.channel('district-demand').on('postgres_changes', {
 });
 setInterval(() => { if (!document.hidden) refresh(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+function safetyPanel(id) {
+  const panel=el('details',{class:'visit-safety'});
+  const choice=el('select',{},...[
+    ['conduct',t('Unsafe behaviour','பாதுகாப்பற்ற நடத்தை')],
+    ['money',t('Payment pressure','பணம் கேட்டு வற்புறுத்தல்')],
+    ['privacy',t('Privacy concern','தனியுரிமை சிக்கல்')],
+    ['other',t('Other concern','பிற சிக்கல்')]
+  ].map(([value,name])=>el('option',{value},name)));
+  const status=el('p',{role:'status'});
+  const send=button(t('Submit private report','தனிப்பட்ட புகார் அனுப்பு'),async()=>{
+    const {error}=await db.from('roots_safety_reports').insert({request_id:id,category:choice.value});
+    if(error && error.code!=='23505') {
+      status.textContent=t('Report failed. Try again.','மீண்டும் முயலவும்.');
+      return;
+    }
+    status.textContent=error?t('Already reported.','ஏற்கனவே பதிவாகியது.'):t('Saved for manual review.','ஆய்வுக்காக சேமிக்கப்பட்டது.');
+    send.hidden=true;
+    choice.disabled=true;
+  },true);
+  panel.append(el('summary',{},t('Meet in public · Report a concern','பொது இடத்தில் சந்திக்கவும் · புகார்')),
+    note(t('Bring a companion. Never send advance payments. Ask permission before recording. Leave if uncomfortable.',
+      'துணையுடன் செல்லுங்கள். முன்பணம் அனுப்பாதீர். பதிவு செய்ய அனுமதி கேளுங்கள். அச்சமாக இருந்தால் வெளியேறுங்கள்.')),
+    note(t('One report per person per visit. Operators receive your account ID, visit and category for manual review. For immediate danger contact local emergency services.',
+      'ஒருவருக்கு ஒரு சந்திப்புக்கு ஒரு புகார். கணக்கு எண், சந்திப்பு, புகார் வகை நிர்வாகிகளுக்குத் தெரியும். ஆபத்தில் உள்ளூர் அவசர உதவியை அழைக்கவும்.')),
+    el('label',{class:'field'},t('Concern','புகார் வகை'),choice),send,status);
+  return panel;
+}

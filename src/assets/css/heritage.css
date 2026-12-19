@@ -634,3 +634,20 @@ html.easy-reading { font-size:120%; scroll-behavior:auto; }
 @media(prefers-reduced-motion:no-preference) {
   #family-moment[open] .family-print { animation:letter-arrives .7s ease-out both; }
 }
+
+.visit-safety { margin-top:1rem; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+.visit-safety summary { padding-block:14px; font-weight:600; cursor:pointer; }
+.visit-safety select { width:100%; min-height:48px; font-size:1rem; }
+.visit-safety [role=status]:empty { display:none; }
+@media (max-width: 760px) {
+  html { scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom)); }
+  .vista-controls button, #home-results button, .request-list button { min-height:48px; }
+  .request-list :is(button,select,summary) { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+  .request-list :is(input,select) { font-size:max(16px,1rem); }
+  body:has(#home-results:not(:empty)):has(.hero:focus-within) .quick-nav { display:none; }
+  .hero:has(#home-results:not(:empty)) .hero-actions { border-top:1px solid #ffedcb36; margin-top:10px; padding-top:4px; }
+  .vista-footer { scroll-margin-bottom:90px; }
+  #easy-read { display:grid; place-content:center; line-height:1; border-radius:12px; }
+  #easy-read::after { content:"Read"; font:600 11px/1.25 var(--font-text); }
+  #easy-read:lang(ta)::after { content:"வாசி"; }
+}

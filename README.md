@@ -13,7 +13,7 @@ Tamil Nadu draws huge numbers of visitors, but most trips are short and little o
 Roots scales that to every family, for the whole state, starting in Madurai:
 
 1. **Find your roots**: a family enters their native district, village and kuladeivam temple.
-2. **Ooru Nanbar**: a verified local friend welcomes them, finds the old house and the temple, and introduces the elders.
+2. **Ooru Nanbar**: a prospective local host welcomes them, finds the old house and the temple, and introduces the elders.
 3. **Homecoming trip**: village, family temple, heritage and the food of the district, day by day.
 4. **Live layer for every traveller**: what is open right now on a 24-hour clock, small messes and village hosts, city bus routes, festivals in every season, and **Aatruppadai**, a Tamil–English guide named after the Sangam poems that show travellers the way.
 
@@ -230,3 +230,23 @@ Apply the host management migration after homecoming on a fresh database. Operat
 The dashboard receives district totals from roots_demand. The accepted share is accepted divided by pending plus accepted. A coverage gap means at least one pending request and zero approved hosts marked available. Neither acceptance nor availability proves that a visit occurred. A Realtime event prompts an authorised re-read. Visible pages also recheck every 30 seconds.
 
 The SQL test in supabase/tests/homecoming.sql runs in a rollback transaction. The optional tests/hosts-live.cjs integration test writes records and requires an isolated test project with no requests, three dedicated example.invalid test accounts, and two approved available Madurai hosts. ROOTS_QA_ACCOUNTS points to a private JSON fixture with emails (traveller first), password and a unique QA- village suffix in lowercase hexadecimal. Remove synthetic requests before deleting those test accounts. Never run this fixture against real travellers.
+
+## Phase 7 · Supervised pilot proposal
+
+Madurai is the gateway. Kanadukathan in Sivaganga is the proposed first site. Ten hosts and 30 families over 90 days are recruitment targets. The 38 district guides describe content coverage. No interviews, revenue, government endorsement or operating host network are claimed here.
+
+### Operator checklist
+
+1. Before recruitment, agree on a public venue, named bilingual safeguarding lead, staffed review hours, retention and deletion rules and an escalation contact. Confirm consent, references, identity, training and local authority requirements offline. Keep documents out of profile text. Set approved only after review. Never use real personal details in judging mode.
+2. An approved, available district host sees a request reference, district, duration and submission time through host_queue. Only the accepting host can then read the traveller’s village and account identifier. Travellers receive a snapshot of the host profile. Pausing availability preserves existing assignments. Suspended hosts lose access to assigned requests. Do not include addresses or contact details in free text.
+3. Before every visit check both participants still consent. Arrange a public, accompanied meeting through the supervisor. Cancel if either person feels unsafe. No automatic GPS monitoring, payment processing or emergency dispatch is provided.
+4. During staffed hours and before each meeting, a restricted operator must review roots_safety_reports in the Supabase dashboard. There are no alerts. Each participant can file one category per accepted request. Triage privately, pause affected visits, set roots_hosts.approved to false for suspected unsafe hosts, contact participants separately and record the resolution in a restricted case log. Escalate immediate danger to emergency services. Resolve reports before deleting requests because related reports cascade.
+5. After the seventh day of each month, a privileged operator may run `select roots_private.publish_spend();` after checking for test activity. Only completed visits with amounts from at least five distinct traveller accounts per district and closed calendar month in India qualify. Released months are frozen. The dashboard sums these snapshots. Counts of requests and completions still refresh live. Hosts see individual amounts for their visits. Small groups and recent reports remain unpublished. This threshold reduces disclosure risk without guaranteeing anonymity.
+
+### Evidence to collect
+
+* Days 1–30. Validate the directory with families and local speakers. Ask what clue they started with, which alternatives looked plausible and what independently confirmed or ruled out a match. Record corrections with consent, omitting names and addresses.
+* Days 31–60. Test supervised introductions. Ask hosts about preparation, travel, safety, hours and minimum fair pay. Ask families what they would pay and whether they extended a stay. Track refusals and cancellations too.
+* Days 61–90. Report invitations, accepted requests, mutually completed visits, unresolved concerns, participant feedback and verified costs separately. Stop unsupervised expansion if safeguarding or consent is unresolved.
+* Illustrative visit model only. ₹2,500 family price less ₹2,200 host payout, ₹50 payment handling, ₹100 coordination and ₹70 contingency leaves ₹80 before acquisition, taxes and fixed costs. Validate each assumption before charging.
+* Run `npm run build` then `node scripts/benchmark-villages.mjs`. 3,543 of 15,640 records share a name across districts. For 380 seeded synthetic one-letter deletions, the target appeared in the first three results 311 times without district context and 362 times with it. Try Mllur and then select Ariyalur. These results measure lookup on synthetic inputs. They establish neither demand nor family ancestry.

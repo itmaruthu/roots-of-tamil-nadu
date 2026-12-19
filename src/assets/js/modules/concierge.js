@@ -242,7 +242,7 @@ export function initConcierge(ctx) {
         more(PAGE(`roots.html${sc.district ? `?district=${sc.district.id}` : ''}`), 'Plan and price my homecoming')];
     }
     if (has('roots', 'homecoming', 'home coming', 'native', 'ancestral', 'village', 'kuladeivam', 'kula deivam', 'ooru nanbar', 'nanbar', 'grandfather', 'grandmother', 'family temple', 'சொந்த ஊர்', 'குலதெய்வ', 'ஊர் நண்பர்', 'வேர்', 'பூர்வீக')) {
-      return [more(PAGE('roots.html#village-finder'), t('Search for a village by sound', 'ஊரின் பெயரைத் தேடுங்கள்')), 'Roots brings Tamil families home. Tell us your native district, taluk and village and your kuladeivam, and you get a day-by-day trip. An Ooru Nanbar, a verified friend in your own village, meets you there, finds the old house and the family temple and introduces the elders.',
+      return [more(PAGE('roots.html#village-finder'), t('Search for a village by sound', 'ஊரின் பெயரைத் தேடுங்கள்')), 'Roots brings Tamil families home. Tell us your native district, taluk and village and your kuladeivam, and you get a day-by-day trip. An Ooru Nanbar, a potential local host, may help you explore with permission.',
         more(PAGE(`roots.html${sc.district && sc.district.id !== 'madurai' ? `?district=${sc.district.id}` : ''}`), 'Find your roots')];
     }
     if (has('list my', 'my shop', 'my hotel', 'my mess', 'join', 'register', 'become a host', 'i am a guide', 'சேர')) {
@@ -309,7 +309,7 @@ export function initConcierge(ctx) {
     }
     if (has('stay', 'room', 'lodge', 'resort', 'sleep', 'where to stay', 'accommodation', 'தங்க', 'அறை', 'லாட்ஜ்', 'விடுதி')) {
       const s = sc.pool.filter((p) => p.type === 'stay').sort(byDistance);
-      return s.length ? [`Places to stay ${sc.where}, all with 24-hour reception. Roots also arranges verified village homestays through your Ooru Nanbar.`, list(s, sc.anchor)]
+      return s.length ? [`Places to stay ${sc.where}, all with 24-hour reception. Confirm availability directly before travelling.`, list(s, sc.anchor)]
         : [`Roots has no stays listed ${sc.where} yet. TTDC runs Hotel Tamil Nadu in most towns, and your Ooru Nanbar can arrange a village homestay.`];
     }
 

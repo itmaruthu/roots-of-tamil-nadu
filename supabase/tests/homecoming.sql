@@ -24,12 +24,11 @@ set local request.jwt.claim.sub = '00000000-0000-4000-a000-000000000002';
 do $$
 begin
   update public.roots_hosts set display_name='மீனாள்',available=false where user_id=auth.uid();
-  if exists(select from public.roots_requests where village='Test village') then raise exception 'Paused host sees pending'; end if;
+  if exists(select from public.host_queue()) then raise exception 'Paused host sees pending'; end if;
   if (select count(*) from public.roots_hosts)<>1 then raise exception 'Host profiles leaked'; end if;
   update public.roots_hosts set available=true where user_id=auth.uid();
-  update public.roots_requests set host_id = auth.uid()
-    where traveller_id = '00000000-0000-4000-a000-000000000001' and host_id is null;
-  if not found then raise exception 'Approved host could not accept'; end if;
+  if exists(select from public.roots_requests where village='Test village') then raise exception 'Pending village leaked'; end if;
+  if not public.claim_visit((select id from public.host_queue() limit 1)) then raise exception 'Claim failed'; end if;
 end $$;
 set local request.jwt.claim.sub = '00000000-0000-4000-a000-000000000001';
 do $$

@@ -69,7 +69,7 @@ export function journey(o) {
 
   function body(key, req) {
     if (key === 'sent') return [
-      el('p', {}, t(`Reference ${req.id}. The ${d.name} coordinator has your village, taluk and kuladeivam.`, `குறிப்பு எண் ${req.id}. ${d.name} ஒருங்கிணைப்பாளரிடம் உங்கள் ஊர், வட்டம், குலதெய்வம் விவரங்கள் உள்ளன.`)),
+      el('p', {}, t(`Demo reference ${req.id}. No details were sent by this simulation.`, `மாதிரி எண் ${req.id}. இந்த மாதிரியில் விவரங்கள் அனுப்பப்படவில்லை.`)),
       el('ul', { class: 'journey-facts' },
         el('li', {}, el('b', {}, t('Village', 'ஊர்')), `${where}${f.taluk ? `, ${f.taluk} taluk` : ''}, ${d.name} · ${d.ta}`),
         el('li', {}, el('b', {}, t('Kuladeivam', 'குலதெய்வம்')), f.temple || t('Not known yet: the Nanbar will ask the elders', 'இன்னும் தெரியவில்லை: பெரியவர்களிடம் கேட்போம்')),
@@ -80,9 +80,9 @@ export function journey(o) {
         el('span', { class: 'nanbar-face', 'aria-hidden': 'true' }, nb.name.charAt(0)),
         el('div', {}, el('p', { class: 'journey-nb-name' }, nb.name, ' ', el('span', { lang: 'ta' }, nb.ta), ' ', el('span', { class: 'nanbar-tag' }, t('Sample', 'மாதிரி'))),
           el('p', { class: 'note' }, `${nb.village}, ${nbDist ? nbDist.name : ''} · ${nb.work} · ${t('speaks', 'பேசும் மொழிகள்')} ${nb.langs.join(', ')}`))),
-      el('ul', { class: 'journey-checks', 'aria-label': t('Five checks passed', 'ஐந்து சரிபார்ப்புகள்') }, ...CHECKS.map(([en, ta]) => el('li', {}, t(en, ta)))),
+      el('ul', { class: 'journey-checks', 'aria-label': t('Five proposed checks', 'ஐந்து சரிபார்ப்புகள்') }, ...CHECKS.map(([en, ta]) => el('li', {}, t(en, ta)))),
       el('p', { class: 'note' }, sameDistrict
-        ? t(`Matched by village first, then taluk, then district. In the pilot the Nanbar is from ${where} itself.`, `முதலில் ஊர், பிறகு வட்டம், பிறகு மாவட்டம் என்று இணைக்கிறோம்.`)
+        ? t('Sample from this district. Village coverage needs confirmation.', 'மாவட்ட மாதிரி. ஊருக்கான சேவை உறுதியாகவில்லை.')
         : t(`No Nanbar in ${d.name} yet, so the nearest one is shown. This gap goes straight onto the Tourism Department dashboard as "recruit here next".`, `${d.name}-இல் இன்னும் ஊர் நண்பர் இல்லை; அருகிலுள்ளவர் காட்டப்படுகிறார். இந்த இடைவெளி சுற்றுலாத் துறை அட்டவணையில் "அடுத்து இங்கே சேர்க்கவும்" என்று தெரியும்.`))
     ] : [el('p', {}, t('No Nanbar profile loaded.', 'ஊர் நண்பர் விவரம் இல்லை.'))];
     if (key === 'visit') return [
@@ -91,14 +91,14 @@ export function journey(o) {
         el('li', {}, f.temple ? t(`Meets the priest or trustee of ${f.temple} and asks the festival days`, `${f.temple} கோயில் பூசாரி அல்லது அறங்காவலரைச் சந்தித்து திருவிழா நாட்களைக் கேட்பார்`) : t('Asks the elders which kuladeivam the family belongs to', 'குடும்பத்தின் குலதெய்வம் எது என்று பெரியவர்களிடம் கேட்பார்')),
         el('li', {}, t('Records a short voice message from an elder who remembers the family', 'குடும்பத்தை நினைவில் வைத்திருக்கும் பெரியவரின் குரல் செய்தியைப் பதிவு செய்வார்')),
         el('li', {}, t('Checks the road, a clean toilet, drinking water and the nearest hospital', 'சாலை, சுத்தமான கழிவறை, குடிநீர், அருகிலுள்ள மருத்துவமனையைச் சரிபார்ப்பார்'))),
-      el('p', { class: 'note' }, t('Every visit is logged with time and place on the Nanbar\'s phone, so the coordinator can follow it.', 'ஒவ்வொரு வருகையும் நேரம், இடத்துடன் பதிவாகும்; ஒருங்கிணைப்பாளர் பின்தொடரலாம்.'))
+      el('p', { class: 'note' }, t('Ask permission before recording. This demo does not track visits by GPS.', 'பதிவு செய்ய அனுமதி பெறவும். இந்த மாதிரி இருப்பிடத்தைக் கண்காணிக்காது.'))
     ];
     if (key === 'report') return [reportCard()];
     return [
       el('ul', { class: 'journey-facts' },
         el('li', {}, el('b', {}, t('Day 1', 'நாள் 1')), t(`${nb ? nb.name : 'Your Ooru Nanbar'} meets you at ${res.air.name} or your hotel and takes you to ${where}`, `${nb ? nb.name : 'உங்கள் ஊர் நண்பர்'} உங்களை ${res.air.name} அல்லது விடுதியில் சந்தித்து ${where}-க்கு அழைத்துச் செல்வார்`)),
-        el('li', {}, el('b', {}, t('Payment', 'கட்டணம்')), t('You pay Roots; the Nanbar, cooks and hosts are paid after the visit, never cash in hand.', 'நீங்கள் Roots-க்குச் செலுத்துகிறீர்கள்; வருகைக்குப் பின் ஊர் நண்பருக்கும் சமையலருக்கும் பணம்.')),
-        el('li', {}, el('b', {}, t('Safety', 'பாதுகாப்பு')), t('Live location shared with the coordinator on village days; 112 and the coordinator on one tap.', 'ஊர் நாட்களில் ஒருங்கிணைப்பாளருடன் நேரடி இருப்பிடப் பகிர்வு; 112 ஒரே தொடுதலில்.')),
+        el('li', {}, el('b', {}, t('Payment', 'கட்டணம்')), t('Illustrative prices only. Never send advances.', 'மாதிரிக் கட்டணங்கள். முன்பணம் அனுப்பாதீர்.')),
+        el('li', {}, el('b', {}, t('Safety', 'பாதுகாப்பு')), t('Meet in public and tell a trusted person your plan.', 'பொது இடத்தில் சந்திக்கவும். திட்டத்தை நம்பிக்கைக்குரியவரிடம் சொல்லவும்.')),
         el('li', {}, el('b', {}, t('Stays in the village', 'ஊருக்குக் கிடைப்பது')), t(`About ${money(local.amt)} (${local.pct}%) of this trip goes to local people: the Nanbar, cooks, drivers, hotels and the temple.`, `இந்தப் பயணத்தில் சுமார் ${money(local.amt)} (${local.pct}%) உள்ளூர் மக்களுக்குச் செல்கிறது.`))),
       el('p', { class: 'note' }, t('After the trip the Nanbar can do a pooja in your name and send a video, so the link to the village stays.', 'பயணத்துக்குப் பின் உங்கள் பெயரில் பூஜை செய்து வீடியோ அனுப்பலாம்; ஊருடனான உறவு தொடரும்.'))
     ];

@@ -30,8 +30,8 @@ export function renderDemand(data,rows,name) {
     impact.replaceChildren(
       tile('scheduled',t('Scheduled','உறுதியானவை'),sum('scheduled')),
       tile('completed',t('Completed visits','முடிந்த பயணங்கள்'),sum('completed')),
-      tile('spend',t('Reported local spend','உள்ளூர் செலவு'),sum('spend_reports')?inr(sum('local_inr')):'—'),
-      tile('reports',t('Traveller reports','செலவு விவரங்கள்'),sum('spend_reports')));
+      tile('spend',t('Published local spend','உள்ளூர் செலவு'),sum('spend_reports')?inr(sum('local_inr')):'—'),
+      tile('reports',t('Published reports','செலவு விவரங்கள்'),sum('spend_reports')));
     list.replaceChildren(...visible.map(r=>el('li',{'data-area':r.district},
       el('b',{},name(r.district)),
       el('span',{},t(`${r.pending} pending · ${r.accepted} accepted`,`காத்திருப்பு ${r.pending} · ஏற்பு ${r.accepted}`)),
@@ -50,8 +50,8 @@ export function renderDemand(data,rows,name) {
       t(' · pending visits and no available hosts.',' · கோரிக்கைகள் உள்ளன. நண்பர்கள் இல்லை.'):
       t('No pending district currently lacks host coverage.','காத்திருப்பில் உள்ள மாவட்டங்களில் நண்பர் பற்றாக்குறை இல்லை.')),
     el('div',{class:'district-tools'},options,view),impact,
-    el('p',{class:'note'},t('Selected districts · Both sides confirm completion. Voluntary local spending reports are unverified and exclude visits without a report.',
-      'தேர்ந்தெடுத்த மாவட்டங்கள் · இருவரும் உறுதிசெய்த பயணங்கள். பயணிகள் பகிர்ந்த செலவு மட்டும். சரிபார்க்கப்படவில்லை.')),list,
+    el('p',{class:'note'},t('Selected districts · Both sides confirm completion. Optional, unverified spend is published manually after month end for groups of 5+ traveller accounts per district. A dash means no published data.',
+      'தேர்ந்தெடுத்த மாவட்டங்கள் · இருவரும் உறுதிசெய்த பயணங்கள். மாதம் முடிந்தபின் மாவட்டத்தில் குறைந்தது 5 கணக்குகள் பகிர்ந்தால் மட்டுமே செலவு வெளியாகும். சரிபார்க்கப்படவில்லை.')),list,
     el('p',{class:'note'},t('Online requests only. Acceptance is not a completed visit. Sample and local figures below are separate.',
       'இணையக் கோரிக்கைகள் மட்டும். ஏற்றுக்கொண்ட பயணம் இன்னும் முடிவடைந்ததாகாது. கீழே தனி மாதிரிகள்.')));
 }

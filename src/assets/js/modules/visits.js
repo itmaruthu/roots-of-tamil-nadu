@@ -39,8 +39,8 @@ export function visitControls(visit,host,button,commit) {
   if (!host && state==='visited') {
     const spend=el('input',{type:'number',min:0,max:1000000,step:1,inputmode:'numeric'});
     box.append(el('label',{class:'field'},t('Local purchases · ₹ (optional)','உள்ளூர் செலவு · ₹ (விருப்பம்)'),spend),
-      el('small',{},t('Include only local food, crafts, guides and transport for this visit. Your host sees this amount and it adds to public district totals. Leave blank for privacy. Final once submitted.',
-        'உணவு, கைவினை, வழிகாட்டி, போக்குவரத்து செலவு மட்டும். நண்பருக்கும் மாவட்ட மொத்தத்திலும் தெரியும். வேண்டாவிட்டால் காலியாக விடுங்கள். பின்னர் மாற்ற முடியாது.')));
+      el('small',{},t('Include only local food, crafts, guides and transport for this visit. Your host sees this amount. Public totals require five accounts in a district month. Leave blank for privacy. Final once submitted.',
+        'உணவு, கைவினை, வழிகாட்டி, போக்குவரத்து செலவு மட்டும். நண்பருக்குத் தெரியும். மாவட்ட மாத மொத்தத்திற்கு ஐந்து கணக்குகள் தேவை. வேண்டாவிட்டால் காலியாக விடுங்கள். பின்னர் மாற்ற முடியாது.')));
     add(t('Confirm completed visit','பயண நிறைவை உறுதிசெய்'),()=>{
       if(spend.reportValidity()) return commit({state:'completed',local_inr:spend.value===''?null:spend.valueAsNumber});
     });

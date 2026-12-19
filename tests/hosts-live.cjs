@@ -42,7 +42,7 @@ const base=require('./site.cjs');
     }
     console.log('Live subscriptions, host pause, resume and profiles passed');
     await traveller.click('#request-data button:text("Send to district hosts")');
-    const target=p=>p.locator('.request-list li').filter({hasText:village});
+    const target=p=>p!==traveller?p.locator(".request-list li"):p.locator('.request-list li').filter({hasText:village});
     await Promise.all([expectMetric('pending',1),... [first,other].map(p=>target(p).locator('summary').click())]);
     assert(!(await dashboard.innerText('#request-data')).includes(village));
     for (const [i,p] of [first,other,traveller,dashboard].entries()) {
@@ -52,12 +52,13 @@ const base=require('./site.cjs');
         await p.screenshot({path:process.env.PREVIEW_DIR+'/desk'+i+'.png'});
       }
     }
-    // Hold both browser PATCH requests until both have been sent.
+    for(const p of [first,other]) assert(!(await target(p).innerText()).includes(village));
+    // Hold both browser claim requests until both have been sent.
     let release;
     const gate=new Promise(r=>{release=r;});
     let count=0;
-    for(const p of [first,other]) await p.route('**/rest/v1/roots_requests?*',async r=>{
-      if(r.request().method()==='PATCH') {
+    for(const p of [first,other]) await p.route('**/rest/v1/rpc/claim_visit',async r=>{
+      if(r.request().method()==='POST') {
         if(++count===2) release();
         await gate;
       }
@@ -93,8 +94,11 @@ const base=require('./site.cjs');
     await traveller.waitForSelector('[data-visit=visited]');
     await controls(traveller).locator('input').fill('1200');
     await controls(traveller).getByText('Confirm completed visit').click();
-    await Promise.all([expectMetric('completed',1),expectMetric('scheduled',0),expectMetric('reports',1),winner.waitForSelector('[data-visit=completed]')]);
-    assert.equal(await dashboard.innerText('[data-metric=spend]'),'₹1,200');
+    await Promise.all([expectMetric('completed',1),expectMetric('scheduled',0),expectMetric('reports',0),winner.waitForSelector('[data-visit=completed]')]);
+    assert.equal(await dashboard.innerText('[data-metric=spend]'),'—');
+    await target(traveller).locator('.visit-safety summary').click();
+    await target(traveller).locator('.visit-safety button').click();
+    await target(traveller).getByText('Saved for manual review.').waitFor();
     for(const p of [winner,traveller,dashboard])assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);
     console.log('Two-party completion and local spending passed.');
