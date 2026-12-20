@@ -28,7 +28,7 @@ if (langBtn && offersTamil) {
 const shortcuts = document.querySelectorAll('.quick-nav a');
 function markCurrent() {
   const page = location.pathname.replace(/\/$/, '/index.html');
-  const onMap = location.hash === '#explore';
+  const shortcutHash = ['#explore','#my-journey'].includes(location.hash) ? location.hash : '';
   for (const link of document.querySelectorAll('.nav a, .nav-drop a')) {
     const url = new URL(link.href);
     const exact = url.hash === location.hash;
@@ -38,7 +38,7 @@ function markCurrent() {
   }
   for (const link of shortcuts) {
     const url = new URL(link.href);
-    if (url.pathname === page && Boolean(url.hash) === onMap) link.setAttribute('aria-current', 'page');
+    if (url.pathname === page && url.hash === shortcutHash) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
 }
@@ -104,7 +104,7 @@ if (easy && !new URLSearchParams(location.search).has('pitch')) {
 } else if(easy) easy.hidden=true;
 
 const accountParams=new URLSearchParams(location.search);
-if (!document.body.classList.contains('team') && !document.querySelector('#live-requests') && !accountParams.has('pitch') && !accountParams.has('judge')) {
+if (!location.pathname.endsWith('/demo.html') && !document.body.classList.contains('team') && !document.querySelector('#live-requests') && !accountParams.has('pitch') && !accountParams.has('judge')) {
   let watching=false;
   const startAccount=()=>{
     try {

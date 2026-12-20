@@ -1,6 +1,7 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs');
 const files=fs.readdirSync('dist').filter(f=>f.endsWith('.html'));
+files.push(...fs.readdirSync('dist/guides').map(f=>'guides/'+f));
 files.push('roots.html#living-card','roots.html?pitch=9','places/meenakshi-amman-temple.html','index.html#explore','roots.html#ask-paati','extend.html?who=state&to=madurai','aatruppadai.html#personalise','?pitch=1');
 (async()=>{
  const browser=await chromium.launch(), issues={};

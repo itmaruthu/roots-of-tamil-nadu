@@ -9,13 +9,14 @@
 
 <main id="main" data-place-id="{{id}}" data-group="{{group}}">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{base}}index.html{{cityHash}}">{{cityName}}</a> › <a href="{{base}}index.html{{groupHash}}">{{groupLabel}}</a> › <span aria-current="page">{{name}}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{base}}districts.html{{cityHash}}">{{cityName}}</a> › <a href="{{base}}index.html{{groupHash}}">{{groupLabel}}</a> › <span aria-current="page">{{name}}</span></nav>
 
     <article>
       <header class="place-hero">
         <div class="place-facts">
           <p class="eyebrow">{{kind}} · {{area}}{{since}}</p>
           <h1>{{name}}</h1>
+          {{routeLinks}}
           {{hook}}
           <p class="lead">{{story}}</p>
           <p class="live status--closed" id="live" aria-live="polite">{{hoursText}}</p>

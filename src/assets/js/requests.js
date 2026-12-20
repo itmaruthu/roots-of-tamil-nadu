@@ -1,3 +1,5 @@
+import {loadBookings,bookingPanel} from './modules/bookings.js';
+import {intake,loadServices,villageReport} from './modules/family-service.js';
 // Only the publishable key ships to browsers. Database policies enforce permissions.
 import { $, el, t } from './modules/dom.js';
 
@@ -82,6 +84,12 @@ function passwordForm() {
 
 function renderAccount() {
   account.replaceChildren();
+  const start=$('#service-start');
+  if(start) {
+    start.replaceChildren();
+    if(user&&!recoveryId&&!resetSession)start.append(intake(db,refresh));
+  }
+
   showAccount(db,resetSession || recoveryId ? null : user);
   if (mode === 'dept') return;
   if(resetSession) {
@@ -188,13 +196,14 @@ function renderInbox(name,rows,host) {
   const list=el('ul',{class:'request-list'});
   for (const r of rows) {
     const title=r.village || name(r.district);
-    const summary=[name(r.district),t(r.days+' days',r.days+' நாட்கள்'),new Date(r.created_at).toLocaleDateString('en-IN')].join(' · ');
+    const summary=[name(r.district),r.premium?.service==='report'?t('Report only','அறிக்கை மட்டும்'):t(r.days+' days',r.days+' நாட்கள்'),new Date(r.created_at).toLocaleDateString('en-IN')].join(' · ');
     const card=el('li',{'data-request':r.id},el('div',{},el('b',{},title),note(summary)));
     card.append(progress(r));
     if(!r.host_id && host) card.append(listenTamil(title+' · '+r.days+' நாட்கள்'),researchControls(r,button,act));
     if(!host && r.host_card) card.append(el('div',{class:'host-preview'},
       el('b',{},r.host_card.name||t('Ooru Nanbar','ஊர் நண்பர்')),el('small',{},r.host_card.languages),el('p',{},r.host_card.introduction)));
-    if (r.host_id) {
+    if(r.premium?.report && !host)card.append(villageReport(r));
+    if (r.host_id && r.premium?.service!=='report') {
       const visit = r.roots_visits;
       card.append(visitControls(visit,!!host,button,async values=>{
         const table=db.from('roots_visits');
@@ -206,6 +215,8 @@ function renderInbox(name,rows,host) {
           t('Visit changed or time unavailable. Check the latest status.','நேரம் அல்லது நிலையை மீண்டும் சரிபார்க்கவும்.'));
         await refresh();
       }));
+      const booking=bookingPanel(r,{db,role:host?'partner':'buyer',refresh});
+      if(booking)card.append(booking);
       card.append(safetyPanel(r.id));
     }
     list.append(card);
@@ -249,7 +260,7 @@ async function refresh() {
     return;
   }
   if (mode !== 'dept' && !user) {
-    sync.textContent = mode === 'roots' ? t('Sign in to request a host or track your trips. Planning is available without an account.', 'கோரிக்கைகளைப் பார்க்க உள்நுழையுங்கள்.')
+    sync.textContent = market ? t('Sign in to request an experience or track enquiries.','அனுபவத்தைக் கோர உள்நுழையவும்.') : mode === 'roots' ? t('Sign in to request a host or track your trips. Planning is available without an account.', 'கோரிக்கைகளைப் பார்க்க உள்நுழையுங்கள்.')
       : t('Sign in to apply or manage district requests.', 'ஊர் நண்பராக உள்நுழையுங்கள்.');
     return;
   }
@@ -275,6 +286,11 @@ async function refresh() {
       if(seq!==version)return;
       rows.push(...pending);
     }
+    if(mode!=='dept') {
+      await loadServices(db,rows);
+      await loadBookings(db,rows);
+      if(seq!==version)return;
+    }
     sync.textContent = subscribed ? t('Live updates connected', 'நேரடி இணைப்பு') : t('Checking for updates every 6 seconds', '6 விநாடிக்கு ஒருமுறை புதுப்பிக்கப்படும்');
     if (mode==='dept') return renderDemand(data,rows,name);
     if (mode==='nanbar') {
@@ -290,7 +306,7 @@ async function refresh() {
     }
     if (mode === 'nanbar' && !host && data.contains(document.activeElement)) return;
     data.replaceChildren();
-    if (mode === 'roots') renderTraveller(name, rows);
+    if (mode === 'roots') { if(!market) renderTraveller(name, rows); }
     else if (!host) {
       const select = el('select', {}, ...places.map(d => el('option', { value: d.id }, name(d.id))));
       const requested = new URLSearchParams(location.search).get('district');
@@ -350,9 +366,11 @@ async function emailCallback() {
   } catch { return expired; }
 }
 const callbackMessage=await emailCallback();
+const market=$('#market') ? (await import('./modules/market.js')).marketplace(db,()=>!!user&&!recoveryId&&!resetSession,refresh) : null;
 db.auth.onAuthStateChange((event, session) => {
   if (event !== 'INITIAL_SESSION' && user?.id === session?.user.id) return;
   if (user && user.id !== session?.user?.id) delete panel.plan;
+  if(user && user.id!==session?.user?.id)market?.();
   user = session?.user;
   if(!resetSession && user?.id!==recoveryId) recoveryId=null;
   desk=null;tab='pending';lastRows=null;

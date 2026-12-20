@@ -1,8 +1,12 @@
-# Roots of Tamil Nadu — Bring the Tamil world home
+# Roots of Tamil Nadu — Tamil Nadu, beyond the map
 
 **யாதும் ஊரே · Every town is our town** · by Team M2P Nexus, Madurai · *வேரிலிருந்து வெற்றிவரை — From Roots to Success*
 
-Our entry for the **Tamil Nadu Tourism Innovation Challenge 2026** (stage: POC / prototype).
+The public homepage supports first-time visitors, local explorers and Tamil families. Run `npm start` and open [the visitor site](http://127.0.0.1:8080/). Run `node tests/product.cjs` against the running server to check destination search, district links, the international planner and rehearsal separation.
+
+The [hackathon rehearsal](http://127.0.0.1:8080/demo.html) is a separate, unlisted page. See [DEMO.md](DEMO.md) for the guided presentation and offline replay. Rehearsal links are public and should only use fictional details.
+
+Place records use `city` for the departure hub. District guides and search use the explicit mappings in `scripts/localities.mjs`, then the address district, then the hub district. Add a mapping for each cross-district excursion whose address lacks its district.
 
 **Live prototype:** https://itmaruthu.github.io/roots-of-tamil-nadu/
 
@@ -263,3 +267,62 @@ In Supabase Authentication → URL Configuration, allow the exact URLs for both 
 Use the standard Supabase confirmation and recovery email links. Configure custom SMTP for delivery to the public. Open signup links in the requesting browser for PKCE. Password resets use a separate, memory-only Supabase session so a mail app can open the newest reset link in a different browser. The optional village, trip details and rehearsal parameters are excluded from the redirect.
 
 Run `node tests/auth.cjs` with the local server running to check the bilingual forms and SDK callback using simulated email endpoints.
+
+## Destination guides
+
+Add editorial routes to `scripts/destinations.mjs`. Use catalogue place IDs, an official reference and the actual district. Label stops on multi-day routes with “Day 1” or “Day 2” so saved journeys retain their grouping. The build generates `guides.html`, the seven destination pages and links from the district guide, search and places. Run `npm run release` to validate metadata and links, then `node tests/guides.cjs` with the local server running.
+
+The default canonical origin is GitHub Pages. Set `SITE_URL` to the full public base URL on another primary host. After publishing, submit the deployed `sitemap.xml` in Search Console for the verified property. Inspect a guide URL and compare impressions and clicks for destination queries. Sitemap submission and structured data do not guarantee search rankings or citations.
+
+## Local experiences
+
+Open [Local experiences](http://127.0.0.1:8080/experiences.html) after starting the local server. Apply the local_experiences migration after the team workspace migration on a new Supabase project. No partner or listing is seeded.
+
+1. In the M2P Nexus team dashboard, open **Ooru Nanbars**. Review the partner’s identity, references and training before approval. The partner must also be available. Test accounts are excluded.
+2. Under the approved partner, open **Add verified experience**. Confirm the actual service, capacity, permitted dates, price, safety arrangements, languages and permission to publish with the partner. Enter only public information. Leave private addresses and contact details out of the listing.
+3. Publish and verify the public listing. Unpublish before replacing a price or activity. Pausing or suspending the partner hides their listings. Reactivating the partner restores published listings. Unpublishing stops new enquiries and leaves prior requests in the team queue.
+4. Travellers sign in and request a date in India. The team reviews each enquiry and assigns it to the listed provider. The partner submits availability privately. The team reviews and sends the response. Use the existing visit controls to agree a time. A request does not reserve a slot or collect payment.
+
+Run `node tests/market.cjs` and `node tests/market-team.cjs` against the local server for browser fixtures. The SQL integration test in `tests/marketplace.sql` uses synthetic accounts inside a transaction. Run the entire file including the rollback in a test environment.
+
+## Family homecoming service
+
+Open [Ancestral research and assisted visits](http://127.0.0.1:8080/roots.html#heritage-service). For a new database, apply the family_homecoming_service migration after local_experiences. Use the updated family, host and admin pages together. Older clients cannot submit plain-text findings or release a plain-text reply for a premium case.
+
+1. Families sign in under **My homecoming requests** and open **Start a private research enquiry**. Choose a report or assisted journey. Enter a likely district, a village or nearest town, public clues and a question. The copy button uses only the district and village from the existing planner. Assisted journeys also request a month, group size and one to seven days.
+2. M2P Nexus confirms local coverage, scope, any fees and family agreement before assigning an available, approved district host. No payment or reservation occurs on submission. Use public meeting points. Do not ask for private addresses, identity records or information about living people.
+3. The assigned Ooru Nanbar records findings, sources with dates and unresolved clues. The operator checks the evidence and writes a separate family summary. Mark weak or conflicting evidence as possible or unresolved. The outcome describes a village match, never proof of ancestry.
+4. For an assisted visit, write a plan for every requested day and note access requirements and rest stops. Release the report after reviewing it for personal information. The family can read or download the report from the signed-in inbox. Only assisted cases use the follow-up visit scheduler. Report-only cases do not reserve a visit.
+
+Run `node tests/family-service.cjs` with the built site running for simulated multi-role browser checks. Run the full `tests/family-service.sql` transaction including its rollback in a test database to check authorization, evidence requirements, report privacy and itinerary completeness.
+
+### P6 · Razorpay sandbox bookings
+
+Apply the booking_ledger and scoped_sandbox_booking migrations after the family service migration. Deploy the booking-payment function with gateway JWT verification disabled for webhook delivery. Its handler checks the caller against Supabase Auth for app operations and verifies the raw request signature for Razorpay events. Keep the service role key server-side.
+
+1. In [Supabase function secrets](https://supabase.com/dashboard/project/rlyjyditckruurnqhnwo/functions/secrets), set RAZORPAY_TEST_KEY_ID and RAZORPAY_TEST_KEY_SECRET from Razorpay Test Mode. The function accepts only an rzp_test_ key ID. Never add credentials to site configuration, Git or browser storage.
+2. Set RAZORPAY_TEST_WEBHOOK_SECRET to a separate secret matching a Razorpay Test Mode webhook at `https://rlyjyditckruurnqhnwo.supabase.co/functions/v1/booking-payment`. Subscribe to payment_link.paid, payment_link.cancelled, payment_link.expired, refund.processed and refund.failed. Without webhooks, use **Check payment status** after checkout, cancellation and refund. A visit cancellation alone does not contact Razorpay.
+3. Release an assigned case and confirm a future visit with an approved partner. A scoped test host can participate only on its authorised case. In the admin request list choose **Create test booking**. Verify the group price and enter the agreed percentage retained by M2P Nexus. Experience prices use the published rate times party size. Other visits require an explicit total. The ledger uses paise and basis points. It allows one quote per request. Rescheduling voids the quote and a replacement requires a new request.
+4. In the traveller inbox use **Pay with Razorpay · Test** more than 16 minutes before the visit. Complete hosted checkout using sandbox details. Return to the inbox and check payment status. The application checks provider records before issuing the downloadable HTML test invoice. Partner earnings accrue only after verified payment and visit completion.
+5. Cancel through the visit controls. Check status to close any unpaid link. A late capture or cancellation of a paid booking requires a full refund. The operator selects **Process full test refund** and checks status until processed. A verified refund enables a credit note. If a link cannot be located or a refund fails, review the booking reference in the Razorpay test dashboard before further action. Do not issue duplicate refunds.
+
+Run `npm test` for mocked gateway checks and `node tests/bookings.cjs` with the local build served for simulated browser flows. Run the entire tests/booking-ledger.sql transaction including rollback for database permission and lifecycle checks. A hosted sandbox transaction with real test credentials remains a separate acceptance test.
+
+This release does not move money, settle partner payouts, issue tax invoices or handle partial refunds. Existing free visits remain available. Keep sandbox records separate from any future production ledger.
+
+#### Rehearse bookings without Razorpay credentials
+
+Run `npm run demo:payments` and open [the local simulation](http://127.0.0.1:8096/). Send the sample quote and simulate a decline or success. Download the invoice, then cancel the visit and process the refund for a credit note. Start again and complete a paid visit to check partner earnings. This loopback-only page uses fictional data in memory. It cannot update Supabase or contact a payment gateway. It is excluded from the public build.
+
+The commented placeholders in `supabase/razorpay.env.example` are intentionally disabled. Leave them unchanged. Configure actual sandbox secrets in Supabase only when ready.
+
+### P7 · Admin bookings and revenue
+
+Sign in at [M2P Nexus admin](http://127.0.0.1:8080/admin-login.html) and select **Bookings & revenue**.
+
+- **Supabase · Test mode** shows the signed-in operator's booking records. The tab count always refers to this source. Use **Open request** for the family, host and visit history. Create a quote from a confirmed visit under Requests. Existing test payment checks and refunds still require the Razorpay sandbox configuration.
+- **Fictional examples** loads eight sample bookings in memory. Choose **Open refunds**, simulate a refund and simulate confirmation. Select **Refund confirmed** to find its credit note. Reload to reset. Sample actions never call the payment function or write to the database.
+- Search by partner, family email, district, request, booking, payment or refund reference. Select a status and original visit month in India time. All totals and partner breakdowns use only the visible selection. These are visit-based summaries, not statements grouped by transaction date.
+- Payments received includes captured bookings even after reversal. After all refunds subtracts both confirmed and outstanding refunds. A pending cancellation with no verified payment is excluded. Only completed paid visits contribute earned platform fees and partner earnings. Awaiting completion shows partner share on paid visits still awaiting completion. No money is disbursed.
+
+Run `npm test` for calculation checks and `node tests/bookings.cjs` with the local build served for mobile and desktop dashboard tests with a simulated backend.

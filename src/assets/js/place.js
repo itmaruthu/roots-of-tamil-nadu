@@ -40,17 +40,16 @@ for (const img of document.querySelectorAll('img')) {
 async function init() {
   const res = await fetch(DATA_URL, { credentials: 'same-origin' });
   if (!res.ok) return;
-  const { places, cities = [] } = await res.json();
+  const { places } = await res.json();
   const place = places.find((p) => p.id === id);
   if (!place) return;
-  const cityName = cities.find((c) => c.id === place.city)?.name || 'Madurai';
 
   const tick = () => {
     const { day, hour } = nowInMadurai();
     const st = status(place, day, hour);
     const live = $('#live');
     live.className = `live status--${st.state}`;
-    live.textContent = `Now in ${cityName}: ${st.text}`;
+    live.textContent = `Local time (IST) · ${st.text}`;
     document.querySelector(`#hours tr[data-day="${day}"]`)?.classList.add('is-today');
     const pill = document.querySelector('.closed-pill');
     if (pill) pill.classList.toggle('is-today', pill.dataset.closed.split(' ').includes(String(day)));

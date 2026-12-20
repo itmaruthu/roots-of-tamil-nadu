@@ -5,7 +5,7 @@ import { appendDays, initBook, readBook } from './modules/travel-book.js';
 import { rankDays } from './modules/extra-day.js';
 import { initTours } from './modules/tour-compare.js';
 import { el, $, $$, icon, store, t } from './modules/dom.js';
-import { TIERS, money } from './modules/cost.js';
+import { money } from './modules/cost.js';
 
 const EXT_URL = new URL('../../data/extend.json', import.meta.url);
 const PLACES_URL = new URL('../../data/places.json', import.meta.url);
@@ -72,10 +72,12 @@ function stop(s) {
     : el('li', {}, el('a', { href: maps(`${s}, Tamil Nadu`), target: '_blank', rel: 'noopener noreferrer' }, s));
 }
 
-// Local spend for one more day: rooms, a taxi with driver, meals, tickets and small purchases.
-function perDay(people) {
-  const t = TIERS.comfortable;
-  return Math.ceil(people / 2) * t.room + (people <= 4 ? 3000 : people <= 7 ? 4000 : 6000) + t.meal * people + 200 * people;
+const preferences=['interest','limit','hours','pace','tier','budget'];
+function filters() {
+  return Object.fromEntries(preferences.map(key=>[key,$('#ext-'+key).value]));
+}
+function recommendations(anchor) {
+  return rankDays(anchor,{...filters(),month:state.month,people:state.people});
 }
 
 function extCard(a, i, ui, onToggle, score, top) {
@@ -90,7 +92,13 @@ function extCard(a, i, ui, onToggle, score, top) {
     top && el('b',{class:'tour-match'},t('Top suggestion','முதல் பரிந்துரை')),
     el('h3', { lang: w.lang }, w.title),
     score.matches && el('small',{},t('Matches your interest','விருப்பம் பொருந்துகிறது')),
-    !score.within && el('small',{},t('Beyond your preferred distance','விரும்பிய தூரத்திற்கு அப்பால்')),
+    el('b',{class:'ext-estimate'},'≈ '+score.hours+' h · '+money(score.cost)+t(' per group',' குழுவிற்கு')),
+    el('details',{},el('summary',{},t('Cost breakdown','செலவு விவரம்')),
+      el('p',{},t('Rooms ','அறை ')+money(score.rooms)+t(' · Cab ',' · வண்டி ')+money(score.cab)+t(' · Meals ',' · உணவு ')+money(score.meals)+t(' · Extras ',' · இதர ')+money(score.extras))),
+    score.hours>12 && el('small',{},t('Long return trip. Consider splitting this route overnight.','நீண்ட பயணம். வழியில் ஓர் இரவு தங்கலாம்.')),
+    score.long && el('small',{},t('Needs more time','கூடுதல் நேரம் தேவை')),
+    score.over && el('small',{},t('Above daily budget','செலவு வரம்பை மீறுகிறது')),
+    score.far && el('small',{},t('Beyond your preferred distance','விரும்பிய தூரத்திற்கு அப்பால்')),
     el('p', { class: 'ext-why' }, el('b', {}, `${ui.why}: `), el('span', { lang: w.lang }, w.why)),
     el('ul', { class: 'ext-stops' }, ...x.stops.map(stop)),
     x.stay ? el('p', { class: 'ext-stay' }, el('b', {}, `${ui.stayAt}:`), x.stay.name,
@@ -101,12 +109,14 @@ function extCard(a, i, ui, onToggle, score, top) {
 
 function picks(a) { return a.ext.map((x, i) => i).filter((i) => state.picked.has(`${a.id}:${i}`)); }
 
-function planPanel(a, ui) {
+function planPanel(a, ui, ranked) {
   const chosen = picks(a);
-  const pd = perDay(state.people);
+  const selected=ranked.filter(r=>chosen.includes(r.i));
+  const cost=selected.reduce((sum,r)=>sum+r.cost,0);
+  const cheapest=Math.min(...ranked.map(r=>r.cost));
   const url = new URL(location.pathname, location.origin);
   url.search = new URLSearchParams({who:state.who,to:state.who==='tn'?state.home:a.id,days:state.days,
-    month:state.month,people:state.people,lang:state.lang,extra:chosen.join(',')});
+    ...filters(),month:state.month,people:state.people,lang:state.lang,extra:chosen.join(',')});
   if (state.who==='tn') url.searchParams.set('see',a.id);
   url.hash='ext-result';
   const lines = [`${a.name}: ${ui.dayN(1)}${state.days > 1 ? `–${state.days}` : ''} · ${a.usual}`,
@@ -117,7 +127,7 @@ function planPanel(a, ui) {
   const status = el('p', { class: 'note', 'aria-live': 'polite' });
   saveBtn.addEventListener('click', () => {
     const list = store.get(EXT_KEY, []) || [];
-    const record = JSON.stringify([a.id, state.month, state.people, state.days, chosen]);
+    const record = JSON.stringify([a.id, state.month, state.people, state.days, chosen, cost]);
     const existing = readBook().days;
     const base = existing.length ? [] : Array.from({length:state.days},(_,i)=>({
       id:'base:'+a.id+':'+i,source:'Stay longer',title:a.name,
@@ -131,7 +141,7 @@ function planPanel(a, ui) {
     const saved = appendDays([...base,...additions]);
     if (saved && !list.some(x=>x.record===record)) {
       list.unshift({record,at:Date.now(),anchor:a.id,who:state.who,lang:state.lang,month:state.month,people:state.people,
-        days:state.days,added:chosen.length,spend:pd*chosen.length,picks:chosen.map(i=>a.ext[i].title)});
+        days:state.days,added:chosen.length,spend:cost,picks:chosen.map(i=>a.ext[i].title)});
       store.set(EXT_KEY,list.slice(0,50));
     }
     status.replaceChildren(saved ? ui.saved+' · ' : t('This page only · ','இந்தப் பக்கத்தில் மட்டும் · '),
@@ -140,7 +150,8 @@ function planPanel(a, ui) {
   return el('div', { class: 'panel ext-plan', id: 'ext-plan' },
     el('h3', {}, `${ui.plan}: ${state.days} → ${state.days + chosen.length}${state.lang === 'en' ? (state.days + chosen.length === 1 ? ' day' : ' days') : ''}`),
     chosen.length ? el('ol', {}, ...lines.map((l) => el('li', {}, l))) : el('p', { class: 'note' }, ui.planEmpty),
-    el('p',{class:'ext-money-big'},money(pd*Math.max(1,chosen.length))+' · '+t(chosen.length?'estimated extra cost':'estimated per extra day',chosen.length?'கூடுதல் மதிப்பீடு':'ஒரு நாளுக்கான மதிப்பீடு')),
+    el('p',{class:'ext-money-big'},(chosen.length ? money(cost) : t('From ','தொடக்கம் ')+money(cheapest))+' · '+t(chosen.length?'estimated extra cost':'estimated per extra day',chosen.length?'கூடுதல் மதிப்பீடு':'ஒரு நாளுக்கான மதிப்பீடு')),
+    selected.some(r=>!r.within) && el('p',{class:'note'},t('A selected outing exceeds your preferences. Review it before saving.','தேர்ந்தெடுத்த பயணம் வரம்பை மீறுகிறது.')),
     el('p',{class:'note'},t(`For ${state.people} travellers · rooms, taxi, meals, tickets and small purchases. Planning estimate only.`,`${state.people} பேருக்கு · அறை, வாகனம், உணவு, நுழைவுச் சீட்டு மற்றும் சிறு செலவுகள்.`)),
     readBook().days.length>0 && el('p',{class:'note'},t('Only extra days will be added to your existing timeline.','கூடுதல் நாட்கள் மட்டும் சேர்க்கப்படும்.')),
     el('div', { class: 'ext-plan-acts' },
@@ -152,7 +163,7 @@ function planPanel(a, ui) {
 
 function renderAnchor(a) {
   const ui = UI[state.lang];
-  const ranked=rankDays(a,{month:state.month,interest:$('#ext-interest').value,limit:Number($('#ext-limit').value)});
+  const ranked=recommendations(a);
   const total=state.days+picks(a).length;
   const toggle = (key) => {
     if (state.picked.has(key)) state.picked.delete(key); else state.picked.add(key);
@@ -163,9 +174,10 @@ function renderAnchor(a) {
       el('p', { class: 'eyebrow' }, a.name, ' · ', el('span', { lang: 'ta' }, a.ta), ' · ', monthName(state.month)),
       el('h2', {}, t(`${total} day${total===1?'':'s'} · ${picks(a).length} added`,`${total} நாட்கள் · ${picks(a).length} சேர்க்கப்பட்டது`)),
       el('p', { class: 'ext-usual' }, el('b', {}, `${ui.usual}: `), a.usual, ' ', el('span', { class: 'ext-core' }, ...a.core.map((c, i) => [i ? ', ' : '', places[c] ? el('a', { href: PLACE(c) }, places[c].short || places[c].name) : c])))),
-    !ranked[0].within && el('p',{class:'note'},t('All suggestions exceed your preferred distance. The nearest alternatives are shown below.','விரும்பிய தூரத்தில் இடங்கள் இல்லை. மாற்று இடங்கள் கீழே.')),
+    !ranked[0].within && el('p',{class:'note'},t('No return outing fits every limit. Review the alternatives or adjust time, budget or distance.','எல்லா வரம்புகளுக்கும் பொருத்தம் இல்லை. மாற்று இடங்கள் கீழே.')),
     el('ol', { class: 'ext-list' }, ...ranked.map((r,n) => extCard(a,r.i,ui,toggle,r,n===0 && r.within))),
-    planPanel(a, ui),
+    el('p',{class:'note'},t('Round-trip estimate at 35 km/h, 45 minutes per stop (75 at gentle pace) and one hour for breaks. Includes one night, two people per room, and ₹15/km beyond 250 km. Confirm fares, opening times and road conditions.','35 கிமீ/மணி, இடத்திற்கு 45 நிமிடம் (மெதுவாக 75), ஓய்வு ஒரு மணி மற்றும் ஓர் இரவு அறை அடங்கிய தோராய மதிப்பீடு. கட்டணத்தையும் நேரத்தையும் உறுதிசெய்யவும்.')),
+    planPanel(a, ui, ranked),
     el('ul', { class: 'ext-tips' }, ...(TIPS[state.who] || TIPS.state).map((t) => el('li', {}, t))));
 }
 
@@ -173,23 +185,25 @@ function renderHome(d) {
   const ui = UI[state.lang];
   const near = anchors.map((a) => ({ a, k: Math.round(km(d, a) * 1.3) })).filter((x) => x.k < 330).sort((x, y) => x.k - y.k);
   const anchorDistricts = new Set(anchors.map((a) => a.district));
-  const interest=$('#ext-interest').value;
   const limit=Number($('#ext-limit').value);
   for (const item of near) {
-    const ranked=rankDays(item.a,{interest,month:state.month,limit});
+    const ranked=recommendations(item.a);
     item.pick=ranked[0].i;
-    item.score=(ranked[0].matches?500:0)+(limit && item.k<=limit?1000:0)-item.k;
+    item.fit=ranked[0];
+    item.score=(item.fit.within?2000:0)+(ranked[0].matches?500:0)+(limit && item.k<=limit?1000:0)-item.k;
   }
   near.sort((a,b)=>b.score-a.score);
   const hidden = districts.filter((x) => x.id !== d.id && !anchorDistricts.has(x.id)).map((x) => ({ x, k: Math.round(km(d, x) * 1.3) }))
     .filter((y) => y.k < 200).sort((p, q) => p.k - q.k).slice(0, 6);
   return el('div', { class: 'ext-out' },
     el('div', { class: 'ext-head' }, el('p', { class: 'eyebrow' }, `${d.name} · `, el('span', { lang: 'ta' }, d.ta)), el('h2', {}, ui.weekend)),
-    el('ol', { class: 'ext-list' }, ...near.slice(0, 6).map(({ a, k, pick }) => el('li', { class: 'ext-card' },
+    el('ol', { class: 'ext-list' }, ...near.slice(0, 6).map(({ a, k, pick, fit }) => el('li', { class: 'ext-card' },
       el('p', { class: 'ext-plus' }, `${k} km · ${k < 120 ? 'a day trip' : k < 220 ? 'one night' : 'a long weekend'}`, seasonBadge(a.best, ui)),
       el('h3', {}, a.name),
+      el('small',{},t('Extra day from here','கூடுதல் நாள்')+' · ≈ '+fit.hours+' h · '+money(fit.cost)),
+      !fit.within && el('small',{},t('Outside your preferences','வரம்பிற்கு வெளியே')),
       el('p', { class: 'ext-why' }, el('b', {}, 'Go beyond the usual: '), el('span', { lang: words(a, pick).lang }, words(a, pick).title, '. ', words(a, pick).why)),
-      el('p', {}, el('a', { class: 'btn btn--sm btn--ghost', href: `?who=tn&to=${d.id}&see=${a.id}&days=2#ext-result` }, 'See all three extensions'))))),
+      el('p', {}, el('a', { class: 'btn btn--sm btn--ghost', href: '?'+new URLSearchParams({...filters(),who:'tn',to:d.id,see:a.id,days:2,people:state.people,month:state.month,lang:state.lang})+'#ext-result' }, 'See all three extensions'))))),
     el('h2', { class: 'ext-sub' }, ui.hidden),
     el('ul', { class: 'ext-hidden' }, ...hidden.map(({ x, k }) => el('li', {},
       el('a', { href: new URL(`../../districts.html#${x.id}`, import.meta.url).href }, el('b', {}, x.name), ' ', el('span', { lang: 'ta' }, x.ta)),
@@ -263,11 +277,15 @@ Promise.all([fetch(EXT_URL).then((r) => r.json()), fetch(PLACES_URL).then((r) =>
   mSel.addEventListener('change', () => { state.month = Number(mSel.value); if (!$('#ext-result').hidden) show(false); });
   $('#ext-where').addEventListener('change',()=>{weekendAnchor=null; $('#ext-result').hidden=true;});
   $('#ext-form').addEventListener('change',event=>{
-    if (['ext-interest','ext-limit','ext-days','ext-people'].includes(event.target.id) && !$('#ext-result').hidden) show(false);
+    if ([...preferences.map(key=>'ext-'+key),'ext-days','ext-people'].includes(event.target.id) && !$('#ext-result').hidden) show(false);
   });
   $('#ext-days').addEventListener('change', (ev) => { state.days = Number(ev.target.value); });
   $('#ext-people').addEventListener('change', (ev) => { state.people = Number(ev.target.value); });
   $('#ext-form').addEventListener('submit', (ev) => { ev.preventDefault(); state.days = Number($('#ext-days').value); state.people = Number($('#ext-people').value); show(true); });
+  for (const key of preferences) {
+    const select=$('#ext-'+key);
+    if ([...select.options].some(option=>option.value===qs.get(key))) select.value=qs.get(key);
+  }
   const who = ['roots', 'abroad', 'state', 'tn'].includes(qs.get('who')) ? qs.get('who') : saved.who && saved.who !== 'roots' ? saved.who : 'state';
   if (qs.get('to')) { if (who === 'tn' && districts.some((x) => x.id === qs.get('to'))) state.home = qs.get('to'); else state.anchor = qs.get('to'); }
   if (/^[123]$/.test(qs.get('days') || '')) { state.days = Number(qs.get('days')); $('#ext-days').value = qs.get('days'); }

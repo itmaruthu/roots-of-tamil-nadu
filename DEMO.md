@@ -1,5 +1,7 @@
 # Roots of Tamil Nadu · Five minutes to find home
 
+Open the [rehearsal hub](http://127.0.0.1:8080/demo.html) for the presentation, fictional two-device scenario, simulated queue and host tools. Public account pages still connect to Supabase. Stay within the presentation controls during a rehearsal.
+
 ## Before the judges arrive
 
 Run `npm start` from the project root. Open [the guided presentation](http://127.0.0.1:8080/?pitch=1) in a fresh Chrome window at 100% zoom. Open the offline HTML in a second tab. Use full screen, silence notifications and start a five-minute timer. The gold numbers are target start times. Advance with Next or →, go back with ←, exit with ×. Use the guide controls to stay in the simulation.

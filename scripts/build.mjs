@@ -43,7 +43,11 @@ const cities = data.cities || [];
 const cityOf = (p) => cities.find((c) => c.id === p.city);
 const cityName = (p) => cityOf(p)?.name || 'Madurai';
 const sameCity = (p) => allPlaces.filter((o) => (o.city || '') === (p.city || ''));
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
+import { destinations } from './destinations.mjs';
+import { guidePath, travelPage } from './travel-pages.mjs';
+const guidePages = [null, ...destinations];
+const guideLinks = (predicate, base='') => destinations.filter(predicate).map(g =>
+  `<a href="${base}${guidePath(g)}">${esc(g.name)} travel guide · ${g.duration} →</a>`).join(' · ');
 
 /* ---------- helpers ---------- */
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -82,7 +86,7 @@ const CSP = [
   'upgrade-insecure-requests'
 ].join('; ');
 
-function head({ title, description, path, base, image, imageAlt, type = 'website', extra = '' }) {
+function head({ geoName = 'Tamil Nadu', title, description, path, base, image, imageAlt, type = 'website', extra = '' }) {
   const url = `${SITE}${path}`;
   const og = image || `${SITE}/assets/img/brand/og-image.png`;
   return `<meta charset="utf-8">
@@ -93,7 +97,7 @@ function head({ title, description, path, base, image, imageAlt, type = 'website
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
 <link rel="alternate" hreflang="en-IN" href="${esc(url)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${['/demo.html','/dept.html','/table.html'].includes(path) ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}">
 <meta name="theme-color" content="#2A1416">
 <meta name="color-scheme" content="light dark">
 <meta property="og:site_name" content="${esc(config.name)}">
@@ -106,7 +110,7 @@ function head({ title, description, path, base, image, imageAlt, type = 'website
 <meta property="og:image:alt" content="${esc(imageAlt || config.name)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="IN-TN">
-<meta name="geo.placename" content="Madurai">
+<meta name="geo.placename" content="${esc(geoName)}">
 <link rel="icon" href="${base}assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${base}assets/img/brand/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="${base}assets/img/brand/icon-192.png">
@@ -119,52 +123,59 @@ function head({ title, description, path, base, image, imageAlt, type = 'website
 ${extra}`;
 }
 
-// The menu: "Find your roots" on its own, then three groups. Each link is [href, English, Tamil, English hint, Tamil hint].
+// The menu: "Find my roots" on its own, then three groups. Each link is [href, English, Tamil, English hint, Tamil hint].
 const NAV_GROUPS = [
-  ['Trips', 'சுற்றுலாக்கள்', [
-    ['packages.html', 'Trip packages', 'பயணத் தொகுப்புகள்', '1 to 7 days, priced per person', 'ஒருவருக்கான கட்டணம், 1 முதல் 7 நாட்கள்'],
-    ['extend.html#ttdc-tours', 'Official TTDC tours', 'அரசுச் சுற்றுலாக்கள் (TTDC)', 'Government tours, booked on ttdcbooking.com', 'அரசுச் சுற்றுலாவை முன்பதிவு செய்யுங்கள்'],
-    ['extend.html', 'Stay longer', 'இன்னும் ஒரு நாள்', 'One more day near your temple', 'கோயிலுக்கு அருகே இன்னொரு நாள்'],
-    ['districts.html', 'Districts', 'மாவட்டங்கள்', 'Every city we cover', 'அனைத்து மாவட்டங்களும்']]],
   ['Explore', 'சுற்றிப் பார்க்க', [
+    ['guides.html', 'Travel guides', 'பயண வழிகாட்டிகள்', 'One and two day itineraries', 'ஒன்று அல்லது இரண்டு நாள் பயணம்'],
+    ['index.html#first-visit', 'First visit', 'முதல் பயணம்', 'International visitor guide', 'வெளிநாட்டுப் பயணிகளுக்கு'],
+    ['districts.html', 'Districts', 'மாவட்டங்கள்', 'Explore all 38 districts', '38 மாவட்டங்கள்'],
     ['index.html#explore', 'Map', 'வரைபடம்', "What's open, and exactly where", 'திறந்திருக்கும் இடங்கள்'],
-    ['index.html#clock', '24 hours', '24 மணி நேரம்', 'What to do at any hour', 'நேரத்திற்கேற்ற இடங்கள்'],
-    ['index.html#festivals', 'Festivals', 'திருவிழாக்கள்', 'In every season', 'ஒவ்வொரு பருவத்திலும்'],
-    ['index.html#live', 'Live wait', 'காத்திருப்பு', 'Temple queue times now', 'கோயில் வரிசை நேர மதிப்பீடு']]],
-  ['Guide', 'வழிகாட்டி', [
-    ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்', 'A local friend in your village', 'உங்கள் ஊரில் ஒரு நண்பர்'],
-    ['aatruppadai.html', 'Aatruppadai', 'ஆற்றுப்படை', 'Ask the way: food, hours, routes', 'உணவு, நேரம், வழிகள்'],
+    ['index.html#nearby', 'Nearby outings', 'அருகில்', 'Fit a visit into your free time', 'நேரத்திற்கேற்ற இடங்கள்'],
+    ['index.html#clock', '24 hours', '24 மணி நேரம்', 'What to do at any hour', 'நேரத்திற்கேற்ற இடங்கள்']]],
+  ['Plan a trip', 'பயணம்', [
+    ['aatruppadai.html', 'Travel companion', 'ஆற்றுப்படை', 'Ask Aatruppadai', 'பயண ஆலோசனை'],
+    ['packages.html', 'Trip packages', 'பயணத் தொகுப்புகள்', '1 to 7 days, estimated prices', 'ஒருவருக்கான கட்டணம், 1 முதல் 7 நாட்கள்'],
+    ['extend.html#ttdc-tours', 'Official TTDC tours', 'அரசுச் சுற்றுலாக்கள் (TTDC)', 'Government tours, booked on ttdcbooking.com', 'அரசுச் சுற்றுலாவை முன்பதிவு செய்யுங்கள்'],
+    ['extend.html', 'One more day', 'இன்னும் ஒரு நாள்', 'Compare time and group costs', 'கோயிலுக்கு அருகே இன்னொரு நாள்'],
     ['index.html#cabs', 'Cabs', 'வாடகை வண்டி', 'Fair fares and trusted drivers', 'வண்டிகளும் கட்டணங்களும்'],
-    ['health.html', 'Health &amp; safety', 'உடல்நலம் &amp; பாதுகாப்பு', 'Hospitals and emergency numbers', 'மருத்துவமனைகள், அவசர எண்கள்']]]
+    ['health.html', 'Health &amp; safety', 'உடல்நலம் &amp; பாதுகாப்பு', 'Hospitals and emergency numbers', 'மருத்துவமனைகள், அவசர எண்கள்']]],
+  ['Experiences', 'அனுபவங்கள்', [
+    ['experiences.html', 'Local experiences', 'உள்ளூர் அனுபவங்கள்', 'Workshops, cooking and village visits', 'கைவினை, சமையல், கிராமம்'],
+    ['index.html#experiences', 'Local highlights', 'சிறப்புகள்', 'Heritage, crafts and nature', 'மரபு, கைவினை, இயற்கை'],
+    ['index.html#festivals', 'Festivals', 'திருவிழாக்கள்', 'In every season', 'ஒவ்வொரு பருவத்திலும்'],
+    ['roots.html#heritage-service', 'Family homecoming', 'குடும்ப ஊர் ஆய்வு', 'Village research and assisted visits', 'ஊர் அறிக்கை மற்றும் பயணம்'],
+    ['nanbar.html', 'Ooru Nanbar', 'ஊர் நண்பர்', 'A local friend in your village', 'உங்கள் ஊரில் ஒரு நண்பர்']]]
 ];
-const PARTNERS = [['join.html', 'List your place', 'இடத்தைச் சேர்க்க'], ['dept.html', 'For the department', 'துறைக்கு'], ['index.html#how', 'How it works', 'இது எப்படி வேலை செய்கிறது']];
+const PARTNERS = [['join.html', 'List your place', 'இடத்தைச் சேர்க்க'], ['index.html#first-visit', 'Visitor guide', 'வழிகாட்டி']];
 const navLinks = (base, links) => links.map(([href, label, ta, hint, taHint]) => `<a href="${base}${href}"><b data-ta="${ta}">${label}</b><span data-ta="${esc(taHint)}">${esc(hint)}</span></a>`).join('');
 const header = (base) => `<header class="site-header">
   <div class="wrap">
     <a class="brand" href="${base}index.html"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots <small>of Tamil Nadu</small></span></a>
     <nav class="nav" aria-label="Primary">
-      <a class="nav-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find your roots</a>
+
       ${NAV_GROUPS.map(([label, ta, links]) => `<details class="nav-group">
         <summary data-ta="${ta}">${label}</summary>
         <div class="nav-panel">${navLinks(base, links)}</div>
       </details>`).join('\n      ')}
-      <a class="nav-cta" href="${base}extend.html#my-journey" data-ta="என் பயணம்">My journey</a>
+      <a class="nav-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find my roots</a>
+      <a class="nav-cta" href="${base}extend.html#my-journey" data-ta="என் பயணம்">My trips</a>
     </nav>
     <button id="easy-read" type="button" aria-label="Aa · Easy reading" title="Easy reading" aria-pressed="false">Aa</button>
     <button class="lang-btn" id="lang-btn" type="button" hidden></button>
     <details class="nav-menu">
       <summary aria-label="Menu"><span class="nav-burger" aria-hidden="true"></span><span data-ta="பட்டியல்">Menu</span></summary>
       <nav class="nav-drop" aria-label="Menu">
-        <a class="nav-drop-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find your roots</a>
+        <a class="nav-drop-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find my roots</a>
         ${NAV_GROUPS.map(([label, ta, links]) => `<p class="nav-drop-h" data-ta="${ta}">${label}</p>${navLinks(base, links)}`).join('\n        ')}
         <p class="nav-drop-h" data-ta="கூட்டாளிகளுக்கு">For partners</p>
         <div class="nav-drop-small">${PARTNERS.map(([href, label, ta]) => `<a href="${base}${href}" data-ta="${ta}">${label}</a>`).join('')}</div>
-        <a class="nav-cta" href="${base}extend.html#my-journey" data-ta="என் பயணம்">My journey</a>
+        <a class="nav-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find my roots</a>
+      <a class="nav-cta" href="${base}extend.html#my-journey" data-ta="என் பயணம்">My trips</a>
       </nav>
     </details>
   </div>
   <nav class="quick-nav" aria-label="Shortcuts">
-    ${[['index.html','home','Home','முகப்பு'],['index.html#explore','pin','Map','வரைபடம்'],['roots.html','temple','Roots','வேர்கள்'],['packages.html','route','Trips','பயணம்'],['aatruppadai.html','mic','Guide','வழிகாட்டி']].map(([href,id,en,ta]) => `<a href="${base}${href}">${iconSvg(base,id)}<span data-ta="${ta}">${en}</span></a>`).join('')}
+    ${[['index.html','home','Home','முகப்பு'],['index.html#explore','pin','Explore','வரைபடம்'],['extend.html','route','Plan','திட்டம்'],['roots.html','temple','Roots','வேர்கள்'],['extend.html#my-journey','clock','My trips','பயணம்']].map(([href,id,en,ta]) => `<a href="${base}${href}">${iconSvg(base,id)}<span data-ta="${ta}">${en}</span></a>`).join('')}
   </nav>
   <nav id="easy-links" hidden aria-label="Easy reading">
     <a href="${base}roots.html#family-story" data-ta="பாட்டியிடம் கேள்">Ask Paati</a>
@@ -179,7 +190,7 @@ function footer(base) {
   <div class="wrap">
     <div class="footer-note">
       <a class="brand" href="${base}index.html"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots <small>of Tamil Nadu</small></span></a>
-      <p>Bringing the Tamil world home: homecoming trips, heritage and food for every Tamil family. Madurai gateway · Proposed pilot in Kanadukathan, Sivaganga. Built for the Tamil Nadu Tourism Innovation Challenge 2026.</p>
+      <p>Explore Tamil Nadu’s places, local traditions and family histories with M2P Nexus.</p>
       <p>Opening hours come from public listings and shop signboards (last checked ${esc(config.dataCheckedOn)}). Hosts confirm their own details before launch; always check before you travel.</p>
       <p>No cookies, no ads, no trackers. "Near me" uses your location only on your device.</p>
       <p>Built by Team M2P Nexus, Madurai. <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a> · <a href="tel:${esc(config.contactPhone.replace(/\s/g, ''))}">${esc(config.contactPhone)}</a></p>
@@ -265,14 +276,14 @@ function openingSpec(p) {
 }
 function address(p) {
   const pin = (p.address.match(/\b(6\d{5})\b/) || [])[1];
-  return { '@type': 'PostalAddress', streetAddress: p.address.replace(/,?\s*(Madurai\s*)?6\d{5}$/, '').trim(), addressLocality: cityName(p), addressRegion: 'Tamil Nadu', postalCode: pin, addressCountry: 'IN' };
+  return { '@type': 'PostalAddress', streetAddress: p.address.replace(/,?\s*(Madurai\s*)?6\d{5}$/, '').trim(), addressLocality: localities.get(p.id)?.town || undefined, addressRegion: 'Tamil Nadu', postalCode: pin, addressCountry: 'IN' };
 }
 function placeSchema(p) {
   const schemaType = { museum: 'Museum', beach: 'Beach' }[p.kind] || TYPES[p.type].schema;
   const obj = {
     '@context': 'https://schema.org', '@type': schemaType, '@id': `${placeUrl(p)}#place`, name: p.name, description: p.story,
     url: placeUrl(p), address: address(p), geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
-    hasMap: directionsUrl(p), containedInPlace: { '@type': 'City', name: cityName(p) }
+    hasMap: directionsUrl(p), containedInPlace: { '@type': 'AdministrativeArea', name: districtLabel(p) }
   };
   if (p.image) obj.image = absImage(p);
   if (!['TouristAttraction'].includes(schemaType)) obj.openingHoursSpecification = openingSpec(p);
@@ -292,7 +303,7 @@ function cityLocator(p) {
   const me = pts.find((q) => q.o.id === p.id);
   const dots = pts.filter((q) => q !== me).map((q) => `<circle cx="${at(q.x)}" cy="${at(q.y)}" r="4" fill="currentColor" opacity=".25"/>`).join('');
   const barKm = half > 30 ? 20 : half > 12 ? 10 : half > 5 ? 5 : 1;
-  return `<svg class="locator" viewBox="0 0 400 400" role="img" aria-label="${esc(`Location of ${p.name} among the Roots places in ${c.name}`)}">${dots}<rect x="194" y="194" width="12" height="12" rx="2" class="ref"/><text x="210" y="192" class="map-label">${esc(c.name)} centre</text><circle cx="${at(me.x)}" cy="${at(me.y)}" r="11" class="here"/><line x1="20" y1="380" x2="${(20 + (barKm / half) * 180).toFixed(1)}" y2="380" class="map-scale"/><text x="20" y="372" class="map-label">${barKm} km</text><text x="380" y="30" class="map-label" text-anchor="end">N ↑</text></svg>`;
+  return `<svg class="locator" viewBox="0 0 400 400" role="img" aria-label="${esc(`Location of ${p.name} in ${districtLabel(p)}, relative to ${c.name}`)}">${dots}<rect x="194" y="194" width="12" height="12" rx="2" class="ref"/><text x="210" y="192" class="map-label">${esc(c.name)} centre</text><circle cx="${at(me.x)}" cy="${at(me.y)}" r="11" class="here"/><line x1="20" y1="380" x2="${(20 + (barKm / half) * 180).toFixed(1)}" y2="380" class="map-scale"/><text x="20" y="372" class="map-label">${barKm} km</text><text x="380" y="30" class="map-label" text-anchor="end">N ↑</text></svg>`;
 }
 
 function locator(p) {
@@ -306,7 +317,7 @@ function locator(p) {
   const others = places.filter((o) => o.id !== p.id).map((o) => { const [x, y] = project(o.lat, o.lng); return x > 0 && x < 400 && y > 0 && y < 400 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="currentColor" opacity=".25"/>` : ''; }).join('');
   const [x, y] = project(p.lat, p.lng);
   const ref = p.id === 'meenakshi-amman-temple' ? '' : `<rect x="${(cx - 6).toFixed(1)}" y="${(cy - 6).toFixed(1)}" width="12" height="12" rx="2" class="ref"/><text x="${(cx + 10).toFixed(1)}" y="${(cy - 8).toFixed(1)}" class="map-label">Meenakshi</text>`;
-  return `<svg class="locator" viewBox="0 0 400 400" role="img" aria-label="${esc(`Location of ${p.name} in Madurai`)}"><polyline points="${river}" class="map-river"/>${rings}${others}${ref}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" class="here"/></svg>`;
+  return `<svg class="locator" viewBox="0 0 400 400" role="img" aria-label="${esc(`Location of ${p.name} in ${districtLabel(p)}`)}"><polyline points="${river}" class="map-river"/>${rings}${others}${ref}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" class="here"/></svg>`;
 }
 
 /* ---------- pages ---------- */
@@ -336,7 +347,7 @@ function homeSchema() {
     { '@context': 'https://schema.org', '@type': 'WebSite', name: config.name, url: `${SITE}/`, inLanguage: 'en-IN', description: config.description },
     { '@context': 'https://schema.org', '@type': 'TouristDestination', name: 'Madurai', description: 'The temple city of Tamil Nadu, known for the Meenakshi Amman Temple and its round-the-clock food culture.',
       geo: { '@type': 'GeoCoordinates', latitude: MEENAKSHI.lat, longitude: MEENAKSHI.lng }, touristType: ['Culinary tourism', 'Heritage tourism', 'Pilgrimage'] },
-    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Places on Roots in Madurai',
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Places in and around Madurai',
       itemListElement: places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: placeUrl(p), name: p.name })) }
   ];
 }
@@ -472,10 +483,14 @@ function beyondHtml(base) {
 }
 
 // District guide. Roots places join their district's lists as page links; the rest open a map search.
-const GUIDE_CAT = { streetfood: 'street', meal: 'eat', sweet: 'eat', drink: 'eat', stay: 'stay', museum: 'museum', archaeology: 'archaeology',
+const GUIDE_CAT = { heritage: "heritage", temple: "temple", nature: "nature", streetfood: 'street', meal: 'eat', sweet: 'eat', drink: 'eat', stay: 'stay', museum: 'museum', archaeology: 'archaeology',
   beach: 'beach', dam: 'dam', vegetable: 'market', market: 'market', grocery: 'market', shopstreet: 'shopping', dress: 'shopping', jewel: 'shopping', homeware: 'shopping' };
-const DISTRICT_ALIAS = { kanchipuram: 'kancheepuram', villupuram: 'viluppuram', kanyakumari: 'kanniyakumari', trichy: 'tiruchirappalli', tuticorin: 'thoothukudi', tiruchirapalli: 'tiruchirappalli' };
+import { localities } from './localities.mjs';
+const DISTRICT_ALIAS = { thiruvallur:'tiruvallur', kanchipuram: 'kancheepuram', villupuram: 'viluppuram', kanyakumari: 'kanniyakumari', trichy: 'tiruchirappalli', tuticorin: 'thoothukudi', tiruchirapalli: 'tiruchirappalli' };
+const districtFor = p => districtData.districts.find(d => d.id === districtOf(p));
+const districtLabel = p => districtFor(p).name + ' district';
 function districtOf(p) {
+  if (localities.has(p.id)) return localities.get(p.id).district;
   const m = /([A-Za-z]+) district/i.exec(p.address || '');
   if (m) { const k = m[1].toLowerCase(); const id = DISTRICT_ALIAS[k] || k; if (districtData.districts.some((d) => d.id === id)) return id; }
   const c = cities.find((x) => x.id === p.city);
@@ -517,6 +532,7 @@ function districtsPage() {
     <h2 id="dg-${esc(d.id)}">${esc(d.name)} <span lang="ta">${esc(d.ta)}</span></h2>
     <p class="dg-known">${esc(d.known.join(' · '))}</p>
     <p class="dg-links">${city ? `<a class="btn btn--sm" href="index.html?city=${esc(city)}#explore">What's open now on the live map</a>` : ''}<a class="btn btn--sm btn--ghost" href="roots.html?district=${esc(d.id)}">Plan a homecoming here</a></p>
+    <div class="dg-links">${guideLinks(g => g.district === d.id)}</div>
     <div class="dg-cats">${cats}</div>
   </section>`;
   }).join('\n  ');
@@ -695,15 +711,25 @@ ${Object.entries(GROUPS).map(([key, g]) => {
 }
 
 async function renderHome(base, path) {
-  const tpl = await readFile(join(SRC, 'templates/index.html'), 'utf8');
+  let tpl = await readFile(join(SRC, 'templates/index.html'), 'utf8');
+  const demo = path === '/demo.html';
+  if (demo) tpl = tpl.replace('<main id="main">', `<main id="main">
+    <aside class="wrap arrival-guide"><h2>Hackathon rehearsal</h2>
+      <p>Use fictional details. Simulated queues and sample host listings are for demonstration only. Normal account pages use live services.</p>
+      <div class="travel-paths"><a href="index.html?pitch=1">Five-minute tour</a>
+      <a href="nanbar.html?judge=1#live-requests">Two-device simulation</a>
+      <a href="#how">Concept</a><a href="#live">Queue simulation</a>
+      <a href="#hosts">Host simulation</a><a href="dept.html?pitch=8">Department dashboard</a>
+      <a href="index.html">Exit demo</a></div></aside>`);
+  else tpl = tpl.replace(/<!-- demo:start -->[\s\S]*?<!-- demo:end -->/g, '');
   return fill(tpl, {
     districtOptions: districtData.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join(''),
     base,
     site: esc(`${SITE}/`),
     head: head({
-      title: 'Roots of Tamil Nadu · Come home to your village, temple and food',
-      description: `Live opening hours and real locations for ${places.length} temples, heritage sites, eateries and stays in Madurai — from 4 am halwa to 1 am parotta.`,
-      path, base, imageAlt: 'Roots of Tamil Nadu: Madurai Never Sleeps',
+      title: demo ? 'Hackathon rehearsal | Roots of Tamil Nadu' : 'Roots of Tamil Nadu · Travel guides, experiences and family journeys',
+      description: `Explore 38 districts, plan a first visit to Tamil Nadu, discover crafts and food or trace your family village.`,
+      path, base, imageAlt: 'Roots of Tamil Nadu',
       extra: [`<link rel="preload" as="image" href="${esc(base + credits[hero.file].local)}" imagesrcset="${esc(base + credits[hero.file].thumb)} 480w, ${esc(base + credits[hero.file].local)} 1200w" imagesizes="(max-width: 720px) 100vw, 74vw">`, ...homeSchema().map(jsonld)].join('\n')
     }),
     header: header(base),
@@ -757,18 +783,19 @@ async function renderPlace(p) {
   const near = nearest(p, sameCity(p), 6).map(({ place: o, km }) =>
     `<li><a href="${o.id}.html" data-group="${groupOf(o)}"><span class="tile">${iconSvg(base, o.type)}</span><span><b>${esc(o.name)}</b><small>${esc(labelOf(o))} · ${formatKm(km)} away</small></span></a></li>`).join('');
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: cityName(p), item: `${SITE}/${p.city ? '#beyond' : ''}` },
+    { '@type': 'ListItem', position: 1, name: districtLabel(p), item: `${SITE}/districts.html#${districtOf(p)}` },
     { '@type': 'ListItem', position: 2, name: GROUPS[t.group].label, item: `${SITE}/#explore` },
     { '@type': 'ListItem', position: 3, name: p.name, item: placeUrl(p) }] };
   const kind = p.kind ? KINDS[p.kind].one : { meal: 'Restaurant', sweet: 'Sweets & snacks', drink: 'Drinks', temple: 'Temple', heritage: 'Heritage site', market: 'Market', stay: 'Hotel', nature: 'Nature & falls' }[p.type] || `Shopping · ${TYPES[p.type].label}`;
   const gd = guide[p.id];
-  const description = (gd ? `${gd.hook}. ${gd.why}` : `${p.name}, ${p.area}, ${cityName(p)}: ${p.story} Hours: ${p.hours}.`).slice(0, 300);
+  const description = (gd ? `${gd.hook}. ${gd.why}` : `${p.name}, ${p.area}, ${districtLabel(p)}: ${p.story} Hours: ${p.hours}.`).slice(0, 300);
   return fill(tpl, {
     why: whyHtml(p, base),
     hook: guide[p.id] ? `<p class="hook">${esc(guide[p.id].hook)}</p>` : '',
     base,
     head: head({
-      title: `${p.name}${p.name.includes(cityName(p)) ? '' : `, ${cityName(p)}`} — hours, location & story | Roots of Tamil Nadu`,
+      geoName: districtLabel(p),
+      title: `${p.name}, ${districtLabel(p)} — hours, location & story | Roots of Tamil Nadu`,
       description, path: `/places/${p.id}.html`, base, type: 'place',
       image: p.image ? absImage(p) : null, imageAlt: p.image?.alt,
       extra: [jsonld(placeSchema(p)), jsonld(crumbs),
@@ -777,11 +804,12 @@ async function renderPlace(p) {
     header: header(base),
     footer: footer(base),
     id: esc(p.id),
+    routeLinks: guideLinks(g => g.stops.some(([,id]) => id === p.id), base),
     group: groupOf(p),
     name: esc(p.name),
     groupLabel: esc(p.city && t.group === 'trips' ? 'Nature' : GROUPS[t.group].label),
-    mapHash: `?city=${p.city || 'madurai'}#explore`, mapLabel: p.city ? `More places in ${esc(cityName(p))}` : 'See it on the live map',
-    cityName: esc(cityName(p)), cityHash: `?city=${p.city || 'madurai'}#clock`, groupHash: `?city=${p.city || 'madurai'}#explore`,
+    mapHash: `?city=${p.city || 'madurai'}#explore`, mapLabel: p.city ? `Explore from ${esc(cityName(p))}` : 'See it on the live map',
+    cityName: esc(districtLabel(p)), cityHash: `#${districtOf(p)}`, groupHash: `?city=${p.city || 'madurai'}#explore`,
     kind: esc(kind.charAt(0).toUpperCase() + kind.slice(1)),
     area: esc(p.area),
     since: p.since ? ` · since ${esc(p.since)}` : '',
@@ -868,6 +896,20 @@ async function build() {
     await writeFile(nf, (await readFile(nf, 'utf8')).replace(/(href|src)="\/(?!\/)/g, `$1="${BASE_PATH}/`));
   }
 
+  await mkdir(join(DIST,'guides'), {recursive:true});
+  const {anchors} = JSON.parse(await readFile(join(SRC,'data/extend.json'),'utf8'));
+  for (const g of guidePages) {
+    await writeFile(join(DIST,guidePath(g)), travelPage(g, {
+      head,header,footer,esc,jsonld,allPlaces,districtData,districtOf,SITE,anchors
+    }));
+  }
+  await writeFile(join(DIST, 'demo.html'), await renderHome('', '/demo.html'));
+  const search = allPlaces.map(p => {
+    const d = districtFor(p);
+    return [p.id, p.name, d.name, [p.area, p.kind, p.type, d.ta, localities.get(p.id)?.town].join(' ')];
+  });
+  const districts = districtData.districts.map(d => [d.id, d.name, d.ta]);
+  await writeFile(join(DIST, 'data/discover.json'), JSON.stringify({search, districts, routes:destinations.map(g=>[g.id,g.name,g.ta,g.theme])}));
   await writeFile(join(DIST, 'index.html'), await renderHome('', '/'));
   {
     const seen = new Set();
@@ -897,10 +939,18 @@ ${footer('')}
     const meta=head({title:title+' | M2P Nexus',description:'Private homecoming operations for M2P Nexus.',path:'/'+file,base:''});
     await writeFile(join(DIST,file),fill(teamTpl,{head:meta.replace('index, follow, max-image-preview:large','noindex, nofollow')}));
   }
+  await writeFile(join(DIST,'experiences.html'),fill(await readFile(join(SRC,'templates/experiences.html'),'utf8'),{
+    head:head({title:'Local experiences in Tamil Nadu | Roots of Tamil Nadu',
+      description:'Explore artisan workshops, cooking sessions, village visits and cultural activities. Request dates through M2P Nexus.',
+      base:'',path:'/experiences.html'}),
+    header:header(''),footer:footer(''),
+    districtOptions:districtData.districts.map(d=>`<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join(''),
+    partyOptions:Array.from({length:30},(_,i)=>`<option>${i+1}</option>`).join('')
+  }));
   const rootsTpl = await readFile(join(SRC, 'templates/roots.html'), 'utf8');
   await writeFile(join(DIST, 'roots.html'), fill(rootsTpl, {
     base: '',
-    head: head({ title: 'Find your roots: plan a homecoming to your native village | Roots of Tamil Nadu', description: 'Tamil families abroad: tell us your native district, village and kuladeivam temple and get a homecoming trip with a prospective local host, the Ooru Nanbar.', path: '/roots.html', base: '' }),
+    head: head({ title: 'Find my roots: plan a homecoming to your native village | Roots of Tamil Nadu', description: 'Tamil families abroad: tell us your native district, village and kuladeivam temple and get a homecoming trip with a prospective local host, the Ooru Nanbar.', path: '/roots.html', base: '' }),
     header: header(''), footer: footer(''),
     email: esc(config.contactEmail),
     districtOptions: districtData.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join('')
@@ -1002,10 +1052,10 @@ ${footer('')}
   }));
   for (const p of allPlaces) await writeFile(join(DIST, 'places', `${p.id}.html`), await renderPlace(p));
 
-  const urls = [{ loc: `${SITE}/`, pri: '1.0' }, { loc: `${SITE}/roots.html`, pri: '0.9' }, { loc: `${SITE}/aatruppadai.html`, pri: '0.8' }, { loc: `${SITE}/nanbar.html`, pri: '0.9' }, { loc: `${SITE}/health.html`, pri: '0.6' }, { loc: `${SITE}/districts.html`, pri: '0.8' }, { loc: `${SITE}/dept.html`, pri: '0.6' }, { loc: `${SITE}/extend.html`, pri: '0.9' }, { loc: `${SITE}/packages.html`, pri: '0.9' }, { loc: `${SITE}/join.html`, pri: '0.8' }, ...allPlaces.map((p) => ({ loc: placeUrl(p), pri: p.featured ? '0.9' : '0.7', img: p.image && absImage(p) }))];
+  const urls = [{loc:SITE+'/experiences.html',pri:'0.9'},...guidePages.map(g=>({loc:SITE+'/'+guidePath(g),pri:'0.9'})), { loc: `${SITE}/`, pri: '1.0' }, { loc: `${SITE}/roots.html`, pri: '0.9' }, { loc: `${SITE}/aatruppadai.html`, pri: '0.8' }, { loc: `${SITE}/nanbar.html`, pri: '0.9' }, { loc: `${SITE}/health.html`, pri: '0.6' }, { loc: `${SITE}/districts.html`, pri: '0.8' }, { loc: `${SITE}/extend.html`, pri: '0.9' }, { loc: `${SITE}/packages.html`, pri: '0.9' }, { loc: `${SITE}/join.html`, pri: '0.8' }, ...allPlaces.map((p) => ({ loc: placeUrl(p), pri: p.featured ? '0.9' : '0.7', img: p.image && absImage(p) }))];
   await writeFile(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${u.pri}</priority>${u.img ? `<image:image><image:loc>${esc(u.img)}</image:loc></image:image>` : ''}</url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><priority>${u.pri}</priority>${u.img ? `<image:image><image:loc>${esc(u.img)}</image:loc></image:image>` : ''}</url>`).join('\n')}
 </urlset>
 `);
   await writeFile(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
@@ -1075,7 +1125,7 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${BUILD_DATE}</lastmo
   const v = hash.digest('hex').slice(0, 10);
   await rename(join(DIST, 'assets/js'), join(DIST, `assets/js-${v}`));
   await rename(join(DIST, 'assets/css'), join(DIST, `assets/css-${v}`));
-  const htmlFiles = ['admin-login.html','admin.html','index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'dept.html', 'extend.html', 'packages.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
+  const htmlFiles = ['experiences.html',...guidePages.map(guidePath),'demo.html','admin-login.html','admin.html','index.html', 'join.html', 'roots.html', 'aatruppadai.html', 'nanbar.html', 'table.html', 'health.html', 'districts.html', 'dept.html', 'extend.html', 'packages.html', 'credits.html', '404.html', ...(await readdir(join(DIST, 'places'))).map((f) => `places/${f}`)].map((f) => join(DIST, f));
   htmlFiles.push(join(ROOT, '.preview', 'index.html'));
   for (const f of htmlFiles) {
     if (!existsSync(f)) continue;

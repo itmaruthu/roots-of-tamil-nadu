@@ -22,7 +22,7 @@
           <a class="btn btn--ghost" href="#report" data-ta="என் ஊரைக் கண்டுபிடி">Find my village</a>
           <a class="btn btn--ghost" href="{{base}}join.html?type=ooru-nanbar" data-ta="ஊர் நண்பர் ஆகுங்கள்">Become an Ooru Nanbar</a>
         </div>
-        <p class="note" data-ta="முன்மாதிரி · மதுரை வழியாக சிவகங்கை மாவட்டம் கானாடுகாத்தானில் 10 ஊர் நண்பர்கள், 30 குடும்பங்களுடன் 90 நாள் சோதனைத் திட்டத்தை முன்மொழிகிறோம். விவரங்களும் கட்டணங்களும் மாதிரிகள்.">Prototype · Madurai is the gateway. We propose a 90-day pilot in Kanadukathan, Sivaganga, with 10 hosts and 30 families. Profiles and rates are examples.</p>
+        <p class="note" data-ta="விவரங்களும் கட்டணங்களும் மாதிரிகள். உங்கள் கோரிக்கையை M2P Nexus குழு பரிசீலிக்கும்.">Profiles and prices are examples. M2P Nexus reviews each request before assigning a local host.</p>
       </div>
       <ul class="nb-does">
         <li><b data-ta="நீங்கள் வருவதற்கு முன்">Before you come</b><span data-ta="உங்கள் ஊரையும் குலதெய்வக் கோயிலையும் பழைய வீட்டையும் கண்டுபிடித்து, புகைப்படங்களையும் ஒரு பெரியவரின் குரலையும் அனுப்புவார்.">Finds your village, the family temple and the old house, and sends you photos and an elder's voice.</span></li>
@@ -36,17 +36,20 @@
       <p class="note" id="sync-state" role="status" data-ta="இணைக்கிறது…">Connecting…</p>
       <div id="account"></div>
       <div id="request-data" aria-live="polite"></div>
-      <a id="room-link" href="nanbar.html?judge=1#live-requests" data-ta="இரு சாதனங்களில் மாதிரி முயற்சி">Try a two-device demo →</a>
+      <a id="room-link" hidden href="nanbar.html#live-requests"></a>
     </section>
 
     <section id="report" aria-labelledby="report-title">
       <div class="section-head">
         <p class="eyebrow" data-ta="பயணத்துக்கு முன்">Before any trip</p>
-        <h2 id="report-title" data-ta="உங்கள் ஊரைக் கண்டுபிடித்தோம்">We found your village</h2>
-        <p class="lead" data-ta="பல குடும்பங்களுக்குத் தெரிந்தது ஊரின் பெயரும் தாத்தாவின் பெயரும் மட்டுமே. உங்களுக்கு நினைவில் உள்ளதைச் சொல்லுங்கள். ஓர் ஊர் நண்பர் அங்கே சென்று கண்டதை அனுப்புவார்; நீங்கள் பயணம் செய்தாலும் செய்யாவிட்டாலும்.">Many families know only a village name and a grandfather's name. Tell us what you remember. An Ooru Nanbar goes there and sends back what they find, whether or not you ever travel.</p>
+        <h2 id="report-title" data-ta="உங்கள் ஊரைத் தேடுங்கள்">Investigate a village clue</h2>
+        <p class="lead" data-ta="உங்கள் குறிப்புகளை M2P Nexus ஆய்வு செய்து ஊர் நண்பரிடம் ஒப்படைக்கும். அறிக்கையை உங்கள் கணக்கில் படிக்கலாம்.">M2P Nexus reviews your enquiry and assigns a local researcher. Sign in on the family page to follow progress and receive a reviewed village report.</p>
+        <a class="btn" href="roots.html#heritage-service" data-ta="குடும்ப ஊர் ஆய்வு →">Explore family research services →</a>
       </div>
       <div class="join-grid">
-        <form class="panel join-form" id="nb-form" autocomplete="on">
+        <form class="panel join-form" id="nb-form" autocomplete="off">
+          <h3 data-ta="மின்னஞ்சல் மாற்று வழி">Prefer to email the team?</h3>
+          <p class="note" data-ta="இந்த வரைவு உங்கள் கணக்கில் சேராது. தனிப்பட்ட முகவரி, தொலைபேசி அல்லது ஆவணங்களைச் சேர்க்க வேண்டாம்.">This draft stays outside your account. Avoid private addresses, contact details and identity documents.</p>
           <div class="join-fields">
             <div class="field"><label for="nb-district" data-ta="சொந்த மாவட்டம்">Native district</label>
               <div class="combo"><input id="nb-district" name="district" required maxlength="40" placeholder="Type or choose a district" data-ta-ph="மாவட்டத்தை எழுதுங்கள் அல்லது தேர்வு செய்யுங்கள்"></div></div>
@@ -59,20 +62,19 @@
             <label class="field" for="nb-temple"><span data-ta="குலதெய்வம்">Kuladeivam (family temple)</span><input id="nb-temple" name="temple" maxlength="80" placeholder="e.g. Ayyanar, Karuppasamy, Mariamman" data-ta-ph="எ.கா. அய்யனார், கருப்பசாமி, மாரியம்மன்"></label>
           </div>
           <label class="field" for="nb-more"><span data-ta="நினைவில் உள்ள வேறு எதுவும்">Anything else you remember</span><textarea id="nb-more" name="more" rows="3" maxlength="400" placeholder="A street, a tank, a school, a relative's name…" data-ta-ph="ஒரு தெரு, குளம், பள்ளி, உறவினர் பெயர்…"></textarea></label>
-          <button class="btn" type="submit" data-ta="என் ஊர் அறிக்கையைக் கேள்">Ask for my village report</button>
+          <button class="btn" type="submit" data-ta="மின்னஞ்சல் வரைவு">Prepare email draft</button>
           <div class="nb-sent" id="nb-sent" hidden aria-live="polite"></div>
         </form>
         <aside class="join-side">
           <div class="panel">
             <h3 data-ta="அறிக்கையில் என்ன இருக்கும்">What the report holds</h3>
             <ul class="tips">
-              <li data-ta="குலதெய்வக் கோயில், தெரு, பழைய வீடு (இன்னும் இருந்தால்) ஆகியவற்றின் புகைப்படங்கள்">Photos of the family temple, the street and the old house, if it still stands</li>
-              <li data-ta="குடும்பத்தை நினைவில் வைத்திருக்கும் ஒரு பெரியவரின் குரல் செய்தி">A voice note from an elder who remembers the family</li>
-              <li data-ta="வரைபடத்தில் சரியான இடம்">The exact spot on a map</li>
-              <li data-ta="கோயில் திருவிழா நாட்கள், வருவதற்கு ஏற்ற நாட்கள்">The temple's festival days, and the best dates to come</li>
-              <li data-ta="எதுவும் கிடைக்கவில்லை என்றால் அதை நேரடியாகச் சொல்வோம்">A plain answer if nothing could be found</li>
+              <li data-ta="சரிபார்த்த ஆதாரங்களும் தேதிகளும்">Sources consulted and dates checked</li>
+              <li data-ta="பொருந்தும் அடையாளங்களும் முரண்பாடுகளும்">Matching landmarks and conflicting clues</li>
+              <li data-ta="உறுதியாகாத தகவல்களும் அடுத்த படியும்">What remains uncertain and how to proceed</li>
+              <li data-ta="கோரியிருந்தால் தினசரிப் பயணத் திட்டம்">A daily itinerary for assisted journeys</li>
             </ul>
-            <p class="note" data-ta="முன்னோட்டத் திட்டத்தில் சுமார் ₹999 எனத் திட்டமிடப்பட்டுள்ளது. இன்னும் விற்பனைக்கு இல்லை.">Planned for the pilot at about ₹999. Not on sale yet.</p>
+            <p class="note" data-ta="சேவைக் கட்டணத்தை குழுவுடன் உறுதிப்படுத்துங்கள்.">Confirm the scope and any fees with the team before proceeding.</p>
           </div>
         </aside>
       </div>
@@ -101,7 +103,7 @@
         <li><h3 data-ta="முன்பணம் வேண்டாம்">No advance payments</h3><p data-ta="இங்கு பணம் வசூலிக்கப்படாது. பணம் கேட்டு வற்புறுத்தினால் புகார் கொடுங்கள்.">Roots collects no money here. Report anyone pressuring you to pay.</p></li>
         <li><h3 data-ta="பொது இடத்தில் சந்திக்கவும்">Meet in public</h3><p data-ta="நம்பிக்கைக்குரியவரிடம் திட்டத்தைப் பகிரவும். இருப்பிடம் தானாகப் பகிரப்படாது.">Share your plan with someone you trust. There is no automatic location sharing.</p></li>
         <li><h3 data-ta="உங்கள் சாதியை நாங்கள் கேட்பதில்லை">We never ask your caste</h3><p data-ta="நீங்கள் ஊரையும் கோயிலையும் சொல்கிறீர்கள். பொருத்தம் இடத்தைப் பொறுத்தது.">You name your village and your temple. The match follows the place.</p></li>
-        <li><h3 data-ta="ஆங்கிலம் பேசும் ஒருங்கிணைப்பாளர்">A coordinator who speaks English</h3><p data-ta="சோதனைத் திட்டத்தில் சந்திப்புகளைக் கண்காணிக்க இருமொழி ஒருங்கிணைப்பாளர் தேவை.">The pilot would need a bilingual coordinator to supervise visits and help families translate.</p></li>
+        <li><h3 data-ta="மொழி உதவி">Language support</h3><p data-ta="உங்களுக்குத் தேவையான மொழியைக் குறிப்பிடுங்கள். பயணத்திற்கு முன் உதவி கிடைப்பதை உறுதிப்படுத்தவும்.">Include your preferred language in your request and confirm translation support before travelling.</p></li>
       </ul>
     </section>
 
@@ -118,7 +120,7 @@
           <label class="field" for="nb-tasks"><span data-ta="மாதந்தோறும் சிறு பணிகள்">Small tasks each month</span><input id="nb-tasks" type="range" min="0" max="12" step="1" value="2"><output id="nb-tasks-out" for="nb-tasks"></output></label>
           <p class="nb-total" aria-live="polite"><span data-ta="ஓர் ஆண்டில்">In a year</span> <b id="nb-total"></b></p>
           <p class="note" id="nb-split"></p>
-          <p class="note" data-ta="முன்னோட்டத் திட்டக் கட்டணங்கள் (உறுதி செய்யப்படவில்லை): ஒரு குடும்பத்துடன் ஒரு நாள் ₹2,200, ஓர் ஊர் அறிக்கை ₹700, ஒரு பூஜை அல்லது பெரியவரைப் பார்த்தல் ₹400.">Planned pilot rates, still to be confirmed: ₹2,200 for a day with a family, ₹700 for a village report, ₹400 for a pooja or a visit to an elder.</p>
+        <p class="note" data-ta="மாதிரி கட்டணங்கள் மட்டும். பணியை ஏற்கும் முன் கட்டணத்தை உறுதிப்படுத்துங்கள்.">Illustrative rates only. A family day could pay ₹2,200, a village report ₹700 and an elder visit or pooja ₹400. Confirm the agreed amount before accepting work.</p>
         </div>
         <aside class="join-side">
           <div class="panel">

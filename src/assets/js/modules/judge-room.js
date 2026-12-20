@@ -5,6 +5,7 @@ import {connect} from './online.js';
 const output=$('#request-data'), sync=$('#sync-state');
 $('#request-heading').textContent=t('Live rehearsal · Two devices','நேரடி ஒத்திகை · இரு சாதனங்கள்');
 const link=$('#room-link');
+link.hidden=false;
 link.href='nanbar.html#live-requests';
 link.textContent=t('Exit to host inbox','நண்பர் பக்கத்திற்குத் திரும்பு');
 const prompt=t('Open this same demo on the second device and enter the room code. Use the other device for each highlighted action.',

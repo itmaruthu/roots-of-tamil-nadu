@@ -1,3 +1,7 @@
+import {bookingFilters,commerceDesk} from './modules/commerce-desk.js';
+import {loadBookings,bookingPanel} from './modules/bookings.js';
+import {loadServices} from './modules/family-service.js';
+import {hostOffers} from './modules/market.js';
 import {$,el,t} from './modules/dom.js';
 import {teamClient} from './modules/online.js';
 import {adminDesk} from './modules/case-desk.js';
@@ -69,7 +73,7 @@ const stages={
   confirmed:t('Scheduled','திட்டமிடப்பட்டது'),visited:t('Visit awaiting confirmation','உறுதி தேவை'),
   completed:t('Completed','முடிந்தது'),cancelled:t('Cancelled','ரத்தானது')
 };
-const tabs={requests:t('Requests','கோரிக்கைகள்'),families:t('Tamil families','தமிழ்க் குடும்பங்கள்'),hosts:t('Ooru Nanbars','ஊர் நண்பர்கள்')};
+const tabs={requests:t('Requests','கோரிக்கைகள்'),families:t('Tamil families','தமிழ்க் குடும்பங்கள்'),hosts:t('Ooru Nanbars','ஊர் நண்பர்கள்'),bookings:t('Bookings & revenue','முன்பதிவு மற்றும் வருவாய்')};
 let view='requests';
 const metrics=el('div',{class:'team-metrics'}),nav=el('nav',{'aria-label':t('Workspace','நிர்வாகம்'),class:'team-tabs'});
 const heading=el('h2',{class:'team-heading'});
@@ -81,7 +85,11 @@ function switchTo(section,stage='',query=''){
   view=section;
   dirty=false;
   search.value=query;
-  const options=view==='requests'?stages:view==='hosts'?{
+  finance.hidden=view!=='bookings';
+  source.value='ledger';
+  month.value='';
+  search.placeholder=view==='bookings'?t('Partner, place, booking or refund ID','பங்காளி, ஊர் அல்லது எண்'):usualHint;
+  const options=view==='bookings'?bookingFilters():view==='requests'?stages:view==='hosts'?{
     pending:t('Awaiting approval','அனுமதி தேவை'),approved:t('Approved','அங்கீகரிக்கப்பட்டது'),paused:t('Paused','இடைநிறுத்தம்')
   }:{followup:t('Follow-up due','தொடர்பு தேவை')};
   filter.replaceChildren(el('option',{value:''},t('All','அனைத்தும்')),
@@ -89,6 +97,14 @@ function switchTo(section,stage='',query=''){
   filter.value=stage;
   render();
 }
+const usualHint=search.placeholder;
+const source=el('select',{},el('option',{value:'ledger'},t('Supabase · Test mode','Supabase · சோதனை')),
+  el('option',{value:'sample'},t('Fictional examples','மாதிரித் தரவு')));
+const month=el('select',{});
+const finance=el('div',{class:'team-filters',hidden:true},field(t('Booking source','முன்பதிவு மூலம்'),source),
+  field(t('Visit month · IST','பயண மாதம்'),month));
+source.onchange=()=>{month.value=search.value=filter.value='';render();};
+month.onchange=()=>render();
 const controls=el('div',{class:'team-filters'},field(t('Search','தேடல்'),search),field(t('Status','நிலை'),filter),
   button(t('Refresh','புதுப்பி'),()=>{if(discard()){dirty=false;load(true);}},true));
 search.oninput=filter.onchange=()=>{if(discard()){dirty=false;render();}else{search.value=search.defaultValue;filter.value=filter.dataset.last;}};
@@ -125,7 +141,9 @@ function timeline(r){
   if(['assigned','research'].includes(r.stage))panel.append(button(t('Return to assignment queue','மீண்டும் ஒப்படைக்க'),()=>{
     if(confirm(t('Remove the current host and return this request to the queue?','தற்போதைய நண்பரை நீக்கவா?')))decide(r.id,'unassign');
   },true));
-  return panel;
+  if(!r.booking?.id&&model.hosts.some(h=>h.user_id===r.researcher&&((h.scope&&h.scope!==r.id)||!h.approved)))return panel;
+  const booking=bookingPanel(r,{db,role:'admin',perform,refresh:()=>load(true)});
+  return booking?el('div',{class:'booking-admin'},panel,booking):panel;
 }
 function linked(requests,email){
   return button(t('View requests','கோரிக்கைகள்')+' · '+requests.length,()=>switchTo('requests','',email),true);
@@ -150,7 +168,7 @@ function hostCard(h){
       const warning=h.approved?t('Suspend this host? Review active assignments for reassignment.','அனுமதியை நிறுத்தவா?'):
         t('Confirm you have checked identity, references and training before approving this host.','அடையாளம், பரிந்துரை மற்றும் பயிற்சியைச் சரிபார்த்தீர்களா?');
       if(confirm(h.email+'\n'+warning))decide(h.user_id,h.approved?'suspend':'approve');
-    },h.approved));
+    },h.approved),hostOffers(h,model.offers,perform));
 }
 function render(){
   const {requests,hosts,families,tracking}=model;
@@ -158,7 +176,7 @@ function render(){
   search.defaultValue=search.value;filter.dataset.last=stage;
   const match=(...parts)=>parts.join(' ').toLowerCase().includes(q);
   heading.textContent=tabs[view];
-  const counts={requests:requests.length,hosts:hosts.length,families:families.length};
+  const counts={bookings:requests.filter(r=>r.booking?.id).length,requests:requests.length,hosts:hosts.length,families:families.length};
   nav.replaceChildren(...Object.entries(tabs).map(([key,label])=>{
     const item=button(label+' · '+counts[key],()=>switchTo(key),true);
     item.setAttribute('aria-pressed',String(key===view));return item;
@@ -169,13 +187,17 @@ function render(){
     kpi(hosts.filter(h=>!h.approved).length,t('Host applications','விண்ணப்பங்கள்'),'hosts','pending'),
     kpi(families.filter(f=>f.needs_call).length,t('Family follow-ups','தொடர்பு தேவை'),'families','followup'));
   let cards;
-  if(view==='requests'){
+  if(view==='bookings'){
+    const preview=source.value==='sample';
+    cards=[commerceDesk({model,db,match,stage,preview,month,refresh:preview?render:()=>load(true),
+      open:id=>{switchTo('requests','',id);search.focus();}})];
+  }else if(view==='requests'){
     const rows=requests.filter(r=>{
       const host=hosts.find(h=>h.user_id===r.researcher);
       return (!stage||r.stage===stage||tracking[r.id]?.visit_state===stage) &&
-        match(r.id,r.village,r.family,r.district,host?.email,host?.display_name);
+        match(r.id,r.booking?.state,r.village,r.family,r.district,r.premium?.service,host?.email,host?.display_name);
     });
-    cards=rows.length?[adminDesk({requests:rows,hosts},name,button,action,timeline)]:[];
+    cards=rows.length?[adminDesk({requests:rows,hosts,partners:model.partners},name,button,action,timeline)]:[];
   }else if(view==='hosts'){
     cards=hosts.filter(h=>match(h.email,h.display_name,h.district,h.languages) &&
       (!stage|| (stage==='pending'?!h.approved:stage==='paused'?h.approved&&!h.available:h.approved))).map(hostCard);
@@ -186,9 +208,12 @@ async function load(force=false){
   if(stopped || (!force && busy))return;
   const id=++revision;
   try{
-    const response=await db.rpc('team_workspace').throwOnError();
+    const response=await db.rpc('market_workspace').throwOnError();
     if(id!==revision||stopped)return;
     if(!response.data)throw Error('No data');
+    await loadServices(db,response.data.requests);
+    await loadBookings(db,response.data.requests);
+    if(id!==revision||stopped)return;
     updated.textContent=t('Checked at ','சரிபார்த்த நேரம் ')+date(Date.now())+' IST';
     if(!model){model=response.data;switchTo('requests');}
     else if(force || JSON.stringify(model)!==JSON.stringify(response.data)){
@@ -209,7 +234,7 @@ async function start(){
   if(role.data!==true)return leave();
   exit.hidden=false;
   root.replaceChildren(el('div',{class:'team-intro'},el('div',{},el('span',{class:'eyebrow'},'M2P Nexus'),
-    title(t('Homecoming desk','தாயகப் பயண நிர்வாகம்')),note(session.user.email)),updated),metrics,nav,heading,controls,results);
+    title(t('Homecoming desk','தாயகப் பயண நிர்வாகம்')),note(session.user.email)),updated),metrics,nav,heading,finance,controls,results);
   db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')leave();});
   await load();
   if(stopped)return;

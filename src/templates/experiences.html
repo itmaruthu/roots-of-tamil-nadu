@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-IN" data-langs="en ta" data-sprite="assets/img/icons.svg">
+<head>
+{{head}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{header}}
+<main id="main" class="wrap route-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span aria-current="page">Experiences</span></nav>
+  <header class="route-banner">
+    <div><p lang="ta">உள்ளூர் அனுபவங்கள்</p>
+    <h1 data-ta="மக்களுடன் தமிழ்நாட்டை அறியுங்கள்">Meet the people behind the craft</h1>
+    <p data-ta="M2P Nexus சரிபார்த்த உள்ளூர் பங்காளிகளிடம் அனுபவத்தைக் கோருங்கள். நேரம் உறுதியான பின் பயணிக்கவும்.">Find workshops, cooking sessions and village visits from partners reviewed by M2P Nexus. Request a date and wait for confirmation before travelling.</p></div>
+    <img src="assets/img/places/athangudi-tiles.webp" alt="Athangudi tiles" fetchpriority="high">
+  </header>
+  <section id="market" aria-labelledby="market-heading">
+    <h2 id="market-heading" data-ta="உள்ளூர் அனுபவங்கள்">Local experiences</h2>
+    <form class="panel market-filters" id="market-filters">
+      <label class="field"><span data-ta="அனுபவம்">Experience</span><select id="market-type">
+        <option value="" data-ta="அனைத்தும்">All experiences</option>
+        <option value="artisan" data-ta="கைவினை">Artisan workshops</option>
+        <option value="cooking" data-ta="பாரம்பரிய சமையல்">Traditional cooking</option>
+        <option value="village" data-ta="கிராம அனுபவங்கள்">Village experiences</option>
+        <option value="culture" data-ta="கலை மற்றும் பண்பாடு">Cultural activities</option>
+      </select></label>
+      <label class="field"><span data-ta="மாவட்டம்">District</span><select id="market-region"><option value="" data-ta="அனைத்து மாவட்டங்களும்">All districts</option>{{districtOptions}}</select></label>
+      <label class="field"><span data-ta="குழு அளவு">Guests</span><select id="market-party">{{partyOptions}}</select></label>
+      <label class="field"><span data-ta="ஒருவருக்கான விலை">Price per guest</span><select id="market-price"><option value="" data-ta="அனைத்தும்">Any price</option><option value="500">≤ ₹500</option><option value="1000">≤ ₹1,000</option><option value="2500">≤ ₹2,500</option></select></label>
+      <button class="btn btn--ghost" type="reset" data-ta="மீட்டமை">Clear filters</button>
+    </form>
+    <p id="market-status" role="status" data-ta="பட்டியலைச் சரிபார்க்கிறோம்…">Checking verified listings…</p>
+    <div id="market-results" class="route-grid"></div>
+    <button id="market-refresh" class="chip" type="button" data-ta="புதுப்பி">Refresh listings</button>
+    <a href="#live-requests" data-ta="கோரிக்கைகள்">Sign in or track requests →</a>
+  </section>
+  <section id="experience-ideas" aria-labelledby="ideas-heading">
+    <h2 id="ideas-heading" data-ta="பயண யோசனைகள்">Explore the traditions</h2>
+    <p data-ta="இவை பயண யோசனைகள் மட்டுமே. முன்பதிவு செய்ய இயலாது.">These ideas are examples only. They have no confirmed provider or dates.</p>
+    <div class="postcard-grid">
+      <a href="guides/chettinad.html" data-idea="artisan"><img src="assets/img/places/athangudi-tiles-480.webp" loading="lazy" width="480" height="320" alt=""><small data-ta="கைவினை">Artisan workshop</small><strong data-ta="ஆத்தங்குடி ஓடுகள்">Pattern an Athangudi tile</strong></a>
+      <a href="guides/madurai.html" data-idea="cooking"><img src="assets/img/places/murugan-idli-shop-480.webp" loading="lazy" width="480" height="320" alt=""><small data-ta="பாரம்பரிய சமையல்">Traditional cooking</small><strong data-ta="இட்லி மற்றும் சட்னி">Steam idlis and grind chutney</strong></a>
+      <a href="guides/chettinad.html" data-idea="village"><img src="assets/img/places/kanadukathan-chettinad-palace-480.webp" loading="lazy" width="480" height="320" alt=""><small data-ta="கிராம அனுபவம்">Village experience</small><strong data-ta="கானாடுகாத்தான் நடைப்பயணம்">Walk Kanadukathan’s streets</strong></a>
+      <a href="guides/madurai.html" data-idea="culture"><img src="assets/img/places/mattuthavani-flower-market-480.webp" loading="lazy" width="480" height="320" alt=""><small data-ta="பண்பாடு">Cultural activity</small><strong data-ta="மதுரை மல்லிகை">String a jasmine garland</strong></a>
+    </div>
+    <p><a href="join.html?type=ooru-nanbar" data-ta="பங்காளியாக விண்ணப்பிக்க">Offer an experience · Apply as a local partner →</a></p>
+  </section>
+  <section id="live-requests" class="panel request-panel" data-page="roots" aria-labelledby="request-heading">
+    <h2 id="request-heading" data-ta="என் கோரிக்கைகள்">My requests</h2>
+    <p class="note" id="sync-state" role="status">Connecting…</p>
+    <div id="account"></div>
+    <div id="request-data" aria-live="polite"></div>
+  </section>
+</main>
+{{footer}}
+<script defer src="assets/js/vendor/supabase.js"></script>
+<script type="module" src="assets/js/request-entry.js"></script>
+</body>
+</html>

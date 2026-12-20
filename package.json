@@ -13,7 +13,7 @@
     "serve": "node scripts/serve.mjs",
     "start": "npm run build && npm run serve",
     "images": "node scripts/fetch-images.mjs",
-    "test": "node --test tests/core.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/booking-payment.test.mjs tests/commerce.test.mjs",
     "test:browser": "node tests/browser.cjs",
     "test:phase3": "node tests/phase3.cjs",
     "test:demo": "node tests/demo.cjs",
@@ -29,7 +29,8 @@
     "test:guide-edits": "node tests/guide-edits.cjs",
     "test:judging": "node tests/judging.cjs",
     "judging": "npm run release && node scripts/judging.mjs",
-    "test:postcard": "node tests/postcard.cjs"
+    "test:postcard": "node tests/postcard.cjs",
+    "demo:payments": "node scripts/payment-demo.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

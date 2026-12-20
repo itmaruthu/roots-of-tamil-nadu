@@ -245,7 +245,7 @@ function render(f, res) {
   const fullText = () => `${lines.join('\n')}\n\n${costText()}`;
   // The email carries the request, not the whole plan: long mailto links are ignored by many mail apps
   // (and by browsers with none set up). The plan itself is one link away.
-  const planLink = () => { const u = new URL(location.href); u.hash = 'journey'; return u.href; };
+  const planLink = () => { const u = new URL(location.href); u.hash = 'roots-plan'; return u.href; };
   const requestText = () => {
     const e = estimate({ days: res.days, people: cost.people, tier: cost.tier, kids: f.kids });
     return [`Family: ${f.family || '-'}`, `Village: ${f.village || '-'}`, `Taluk: ${f.taluk || '-'}`, `District: ${res.d.name}`,
@@ -366,8 +366,10 @@ function render(f, res) {
       title:res.d.name+' · '+t('Day ','நாள் ')+(i+1),
       detail:day.see?.filter(e=>e.p).map(e=>e.p.name).join(' · ') || t('Family visit','குடும்ப சந்திப்பு')
     }))),
-    el('a', { href: '#journey' }, t('Preview the five steps in demo mode', 'மாதிரிப் பயணத்தைப் பார்க்கவும்')),
-    journey({ f, res, nanbars, districts, places, guide, people: cost.people }),
+    ...(qs.has('pitch') ? [
+      el('a', { href: '#journey' }, t('Preview the five steps in demo mode', 'மாதிரிப் பயணத்தைப் பார்க்கவும்')),
+      journey({ f, res, nanbars, districts, places, guide, people: cost.people }),
+    ] : []),
     el('div', { class: 'roots-extras', id: 'roots-extras' }, el('div', { class: 'roots-stack' }, cardPanel, nanbarPanel), costPanel),
     el('div', { class: 'panel roots-next' },
       el('h3', {}, 'Now see the rest of the state'),

@@ -1,3 +1,4 @@
+import { initNearby } from './modules/nearby.js';
 // Home page: 24-hour clock, filters, live list, real-coordinate map, day planner and host demo.
 import { el, icon, $, $$, store, t, prefersReducedMotion, spriteUrl } from './modules/dom.js';
 import { DAYS, DAYS_SHORT, nowInMadurai, isOpen, status, hoursFor, is24h, formatHour, closedLabel, closedDays } from './modules/hours.js';
@@ -36,7 +37,7 @@ init().catch((err) => {
 
 async function init() {
   fixBrokenImages(document);
-  initHostDemo();
+  if ($('#hosts')) initHostDemo();
   initSky($('#stars'));
   let res = await fetch(DATA_URL).catch(() => null);
   if (!res?.ok) res = await fetch(new URL('../../data/places.json', import.meta.url));
@@ -55,9 +56,10 @@ async function init() {
   // A position found in the last half hour is reused, so distances survive the reload when the city changes.
   const seen = store.get('roots-me', null);
   if (seen && Date.now() - seen.at < 30 * 60_000) state.me = { lat: seen.lat, lng: seen.lng };
+  initNearby(regions,city,state.places);
   showCity();
   buildControls();
-  liveWait = initLiveWait({ state, places: state.places, placeUrl: PLACE_URL, shops: setup.shops });
+  if ($('#live-wait')) liveWait = initLiveWait({ state, places: state.places, placeUrl: PLACE_URL, shops: setup.shops });
   renderFeatured();
   render();
   if (!new URLSearchParams(location.search).has('pitch')) autoLocate();
@@ -96,7 +98,7 @@ function showCity() {
     c.querySelector('.city-km').textContent = ` · ${Math.round(km / 5) * 5} km from ${city.name}`;
   }
   if (others) { $('#beyond-count').textContent = String(total); $('#beyond-cities').textContent = String(others); }
-  $('#map-svg').setAttribute('aria-label', `Map of ${city.name} with places marked at their real locations`);
+  $('#map-svg').setAttribute('aria-label', `Places in and around ${city.name}`);
   const note = $('#map-note');
   note.textContent = `Every place stands at its real coordinates. The street map is Leaflet on OpenStreetMap (no API key): click it once to zoom with the wheel. In 3D, drag to turn the map, pinch or press + and − to zoom, and move the clock to see the city by day and night. Tower heights and hills are drawn for effect, not to scale. ${setup.note}`;
   const why = new URLSearchParams(location.search).get('why');

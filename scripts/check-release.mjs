@@ -34,3 +34,34 @@ const precache=JSON.parse(read('guide-worker.js').match(/const FILES = (\[.+\]);
 assert(precache.includes('aatruppadai.html') && precache.every(f=>files.includes(f)));
 assert(!precache.some(f=>/supabase|requests\.js|^roots\.html|^dept\.html|^nanbar\.html/.test(f)));
 console.log('Checked',pages.length,'pages,',files.length,'files and',precache.length,'offline assets');
+
+// Verify the static output crawlers see, including deployments below a base path.
+const sitemap=read('sitemap.xml');
+const site=read('index.html').match(/rel="canonical" href="([^"]+)\/"/)[1];
+assert(read('robots.txt').includes('Sitemap: '+site+'/sitemap.xml'));
+const titles=new Set(), descriptions=new Set();
+for (const file of pages.filter(f=>f.startsWith('guides/') || f==='guides.html')) {
+  const html=read(file), url=site+'/'+file;
+  assert(html.includes('rel="canonical" href="'+url+'"'),file);
+  assert(html.includes('property="og:url" content="'+url+'"'),file);
+  assert(sitemap.includes('<loc>'+url+'</loc>'),file);
+  assert(!html.includes('noindex'),file);
+  const title=html.match(/<title>(.+)<\/title>/)[1];
+  const description=html.match(/name="description" content="([^"]+)"/)[1];
+  assert(!titles.has(title) && !descriptions.has(description),file);
+  titles.add(title); descriptions.add(description);
+  const structured=[...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  const page=structured.find(x=>x.url===url);
+  assert.equal(structured.find(x=>x['@type']==='BreadcrumbList').itemListElement.at(-1).item,url);
+  assert(page.mainEntity.itemListElement.length>=3,file);
+  for (const item of page.mainEntity.itemListElement) {
+    const target=item.url.slice(site.length+1);
+    assert(html.includes('href="'+(file==='guides.html'?'':'../')+target+'"'),file);
+    if(file!=='guides.html') assert(read(target).includes('href="../'+file+'"'),target);
+  }
+}
+for (const file of ['demo.html','admin.html','admin-login.html','dept.html','table.html']) {
+  assert(read(file).includes('name="robots" content="noindex'),file);
+  assert(!sitemap.includes('/'+file+'</loc>'),file);
+}
+console.log('Verified',titles.size,'guide pages and public search boundaries');

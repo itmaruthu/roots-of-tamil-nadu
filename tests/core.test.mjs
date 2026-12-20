@@ -140,3 +140,40 @@ test('Companion balances requested interests and honours late starts', () => {
   assert(build(late).length && build(late).every(stop=>stop.hour>=12));
   assert.equal(tripIntent('include mornings',late).late,false);
 });
+
+import {nearbyOptions} from '../src/assets/js/modules/time-fit.js';
+import {estimateDay} from '../src/assets/js/modules/extra-day.js';
+
+test('Nearby visits respect split shifts, closed days and return buffers',()=>{
+  const p={lat:10,lng:78,type:'heritage',h:[[9,12],[13,17]],days:{'1':[]}};
+  const run=opts=>nearbyOptions([p],{origin:p,start:660,day:0,mode:'walk',minutes:75,...opts});
+  assert.equal(run({})[0].total,75);
+  assert.equal(run({minutes:74}).length,0);
+  assert.equal(run({start:661}).length,0);
+  assert.equal(run({day:1}).length,0);
+  assert.equal(run({gentle:true}).length,0);
+  p.h=[[20,25]];
+  assert.equal(run({start:1410}).length,1);
+  assert.equal(run({start:0,day:1}).length,1);
+  assert.equal(run({start:1,day:1}).length,0);
+});
+
+test('Interests rank feasible outings, without including distant matches',()=>{
+  const origin={lat:10,lng:78}, cafe={...origin,h:[[0,24]],type:'meal'};
+  const shrine={...cafe,type:'temple',lat:10.005};
+  const far={...shrine,lat:10.5};
+  const list=nearbyOptions([cafe,shrine,far],{origin,day:0,start:600,minutes:180,interest:'spiritual',mode:'walk'});
+  assert.deepEqual(list.map(x=>x.place),[shrine,cafe]);
+  assert.equal(list[0].total,2*list[0].leg+60+15);
+});
+
+test('Extra day ranking prioritises time and group budget before interest',()=>{
+  const ext=[{km:170,title:'Weaving village',stops:['craft']},{km:10,title:'Palace',stops:['fort']}];
+  const first=estimateDay(ext[0],{people:2});
+  assert(first.hours>10);
+  assert(first.cost>estimateDay(ext[1],{people:2}).cost);
+  assert(first.hours<estimateDay(ext[0],{pace:'gentle'}).hours);
+  const result=rankDays({ext},{interest:'culture',hours:6,budget:8000,people:2});
+  assert.equal(result[0].i,1);
+  assert(result[0].within && result[1].long && result[1].over);
+});

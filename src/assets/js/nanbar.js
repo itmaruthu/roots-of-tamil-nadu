@@ -1,4 +1,4 @@
-// The Ooru Nanbar page: a request for a "We found your village" report, an earnings calculator for villagers,
+// The Ooru Nanbar page: a request for a "Village research" report, an earnings calculator for villagers,
 // and the sample profiles. Nothing is sent by this page itself: the request opens the visitor's own email.
 import { el, $, t } from './modules/dom.js';
 import { locality } from './modules/locality.js';
@@ -30,8 +30,8 @@ form.addEventListener('submit', (e) => {
   const box = $('#nb-sent');
   box.replaceChildren(
     el('p', { class: 'nb-sent-h' }, t(`Your request for ${f.village} is ready.`, `${f.village} ஊருக்கான உங்கள் கோரிக்கை தயார்.`)),
-    el('p', { class: 'note' }, t(`One last step: send it to ${EMAIL}. A Roots coordinator replies once we have found the village details, or within 10 days.`,
-      `கடைசி படி: இதை ${EMAIL} முகவரிக்கு அனுப்புங்கள். ஊர் விவரங்களைக் கண்டறிந்தவுடன், அல்லது 10 நாட்களுக்குள், Roots ஒருங்கிணைப்பாளர் பதிலளிப்பார்.`)),
+    el('p', { class: 'note' }, t(`Check the draft before sending it to ${EMAIL}. No request has been submitted yet.`,
+      `அனுப்புவதற்கு முன் சரிபார்க்கவும். இன்னும் கோரிக்கை அனுப்பப்படவில்லை. ${EMAIL}`)),
     el('pre', { class: 'nb-sent-text' }, text),
     el('div', { class: 'chips' }, el('a', { class: 'btn btn--sm', href: mail }, t('Send by email', 'மின்னஞ்சலில் அனுப்பு')), copy));
   box.hidden = false;

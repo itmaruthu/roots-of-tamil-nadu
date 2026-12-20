@@ -1,6 +1,9 @@
 {
   "note": "Compiled from public guides, district tourism pages and food listings. Names are the ones travellers and locals give most; hours, prices and whether a place is still running change, so check on the map before you go.",
   "categories": [
+    ["heritage", "Heritage and crafts", "heritage"],
+    ["temple", "Temples", "temple"],
+    ["nature", "Nature", "nature"],
     ["festivals", "Festivals and events", "star"],
     ["street", "Street food", "streetfood"],
     ["eat", "Restaurants and messes", "meal"],

@@ -47,3 +47,18 @@
   .team-login { margin:0 auto; }
 }
 .team-heading { font-size:1.65rem; margin:24px 0 0; }
+.team-filters[hidden] { display:none; }
+.commerce { grid-column:1/-1; min-width:0; display:grid; gap:14px; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+.commerce :is(h3,h4,p) { margin:0; }
+.commerce h3 { margin-top:14px; }
+.commerce-mode { border-inline-start:4px solid var(--zari); background:var(--surface-2); padding:14px; }
+.commerce-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.commerce-grid > div,.commission-line { border:1px solid var(--line-strong); border-radius:14px; padding:16px; background:var(--surface); }
+.commerce-grid strong { display:block; margin-top:6px; font-size:clamp(1.05rem,2vw,1.5rem); font-variant-numeric:tabular-nums; }
+.commerce-grid > div:nth-child(5) { background:#542034; color:#fff1cf; }
+.commission-line { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+@media(max-width:760px){
+  .commerce-grid,.commission-line { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .commerce-grid > div,.commission-line { padding:12px; }
+}
+@media(max-width:365px){ .commerce-grid,.commission-line { grid-template-columns:minmax(0,1fr); } }
