@@ -368,3 +368,15 @@ Each destination guide and place page includes **Show my driver** with a Tamil r
 Download the standalone HTML files for Madurai, Chettinad, Chennai, Thanjavur, Kumbakonam, Ooty and Rameswaram before travelling. Open a saved file in the device browser. Each pack contains a three-stop itinerary, driver cards, etiquette, language reminders and the phrasebook. These static copies contain no accounts, private data, scripts, navigation maps or live information. Recheck hours and access before leaving and download a fresh copy after itinerary updates.
 
 Run `node tests/visitor.cjs` with the local build served. It tests Chromium and WebKit, simulated speech availability, all downloads and opening them with networking and JavaScript disabled. The release checks also enforce standalone pack boundaries.
+
+### P13 · Aatruppadai concierge
+
+Create a timed plan on Aatruppadai. **Partner times** checks approved sessions for the selected district and India date. Choose the party size and activity, then check again. Suggestions flag schedule overlaps and estimated allowance overruns. The marketplace checks the selected session again before a request. Availability is never a seat hold.
+
+**Fix my day** rebuilds the route after delays or closures. Compare and undo in the current tab. Changes do not modify bookings. **Human help** prepares an editable email to M2P Nexus. Travellers send it themselves.
+
+### P14 · Release checks
+
+Run `BASE_PATH=/roots-of-tamil-nadu FORMS_BACKEND="" npm run release`. A push to main publishes the build via Pages. Confirm the deployed asset version before running browser checks. Set `ROOTS_TEST_URL=https://itmaruthu.github.io/roots-of-tamil-nadu/` and run individual suites with `node tests/<name>.cjs`. Start with personalisation, calendar, heritage, visitor and trip-desk. Run suites sequentially and pause on HTTP 429. Check the local simulator separately with `npm run demo:payments` and `node tests/payment-demo.cjs`.
+
+Calendar, heritage, trip-desk and booking browser tests use simulated inventory or accounts. Run the transactional database checks separately with rollback. Keep credentials outside the repository and use the opt-in profile and team checks for live sign-in. Do not use the hosts-live script with real customer requests.

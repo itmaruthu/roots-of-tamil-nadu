@@ -84,18 +84,15 @@ function passwordForm() {
   return form;
 }
 
-let packageChoice;
 function choosePackage(){
+  const packageChoice=$('#service-start')?.dataset.choice;
   const select=$('.service-intake select[name=kind]');
   if(!packageChoice||!select)return;
   select.value=packageChoice;
   select.dispatchEvent(new Event('change'));
   select.closest('details').open=true;
 }
-for(const link of document.querySelectorAll('[data-package]'))link.onclick=()=>{
-  packageChoice=link.dataset.package;
-  choosePackage();
-};
+for(const link of document.querySelectorAll('[data-package]'))link.addEventListener('click',choosePackage);
 function renderAccount() {
   account.replaceChildren();
   const start=$('#service-start');

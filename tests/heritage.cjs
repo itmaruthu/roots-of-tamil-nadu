@@ -34,10 +34,18 @@ async function test(browser,width,lang){
     }
     return ok({});
   });
-  await p.goto(site+'roots.html#heritage-service');
+  // Make package selection race the lazy account bundle on a slow connection.
+  let resume;
+  const loading=new Promise(resolve=>{resume=resolve;});
+  if(owner && width===320)await p.route('**/requests.js',async route=>{
+    await loading;
+    await route.fallback();
+  });
+  await p.goto(site+'roots.html#heritage-service',{waitUntil:'domcontentloaded'});
   assert.equal(await p.locator('.sample-report').count(),2);
   await p.locator('.sample-report summary').first().click();
   await p.click('[data-package=assisted]');
+  resume();
   await p.fill('#account [type=email]',role+'@example.invalid');
   await p.fill('#account [type=password]','test-password');
   await p.locator('#account button[type=submit]').first().click();
