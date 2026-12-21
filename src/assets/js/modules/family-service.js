@@ -15,7 +15,7 @@ const option=(value,label)=>el('option',{value},label);
 const check=(name,label)=>el('label',{class:'service-check'},el('input',{type:'checkbox',name,required:true}),label);
 const area=(name,max,placeholder='')=>el('textarea',{name,rows:3,minlength:5,maxlength:max,required:true,placeholder});
 const count=(name,max)=>el('select',{name},...Array.from({length:max},(_,i)=>option(String(i+1),String(i+1))));
-const kinds=()=>({report:t('Village report','ஊர் அறிக்கை'),assisted:t('Report + assisted journey','அறிக்கை மற்றும் பயண உதவி')});
+const kinds=()=>({report:t('Village report','ஊர் அறிக்கை')+' · ₹2,499',assisted:t('Report + assisted journey','அறிக்கை மற்றும் பயண உதவி')+' · ₹14,999'});
 const outcomes=()=>({supported:t('Village match supported','ஆதாரமுள்ள ஊர் பொருத்தம்'),possible:t('Possible match','சாத்தியமான பொருத்தம்'),unresolved:t('Unresolved','உறுதியாகவில்லை')});
 
 export function intake(db,refresh) {
@@ -46,7 +46,7 @@ export function intake(db,refresh) {
   };
   const send=el('button',{class:'btn',type:'submit'},t('Send research enquiry','ஆய்வுக் கோரிக்கை அனுப்பு'));
   const form=el('form',{class:'service-form',autocomplete:'off'},
-    field(t('Service','சேவை'),kind),copy,
+    field(t('Service','சேவை'),kind),note(t('Proposed package price only. Confirm fees and scope before research. No charge today.','முன்மொழியப்பட்ட விலை. ஆய்வுக்கு முன் கட்டணத்தை உறுதி செய்யவும். இப்போது கட்டணம் இல்லை.')),copy,
     field(t('Likely district','மாவட்டம்'),region),field(t('Village or nearest known town','ஊர் அல்லது அருகிலுள்ள நகரம்'),hint),
     field(t('What do you remember?','நினைவில் உள்ள விவரங்கள்'),area('clues',240,t('A temple near a tank, an old street name or a festival month…','குளம் அருகே கோயில், தெருப் பெயர், திருவிழா மாதம்…'))),
     field(t('What should we check?','எதை ஆராய வேண்டும்?'),area('goal',160,t('Check whether the school still exists and suggest a gentle walking route.','பள்ளி இன்னும் உள்ளதா? மெதுவாக நடக்க வழி உள்ளதா?'))),

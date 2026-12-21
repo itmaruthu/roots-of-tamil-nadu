@@ -177,3 +177,45 @@ test('Extra day ranking prioritises time and group budget before interest',()=>{
   assert.equal(result[0].i,1);
   assert(result[0].within && result[1].long && result[1].over);
 });
+
+import {intent} from '../src/assets/js/modules/search-intent.js';
+const catalogue={
+  cities:[['madurai','Madurai','மதுரை'],['chennai','Chennai','சென்னை']],
+  routes:[['chettinad','Chettinad','செட்டிநாடு']],
+  anchors:[['chennai',['state','abroad']],['palani',['state']]]
+};
+test('Outing search recognises Tamil digits, time words, accessibility and aliases',()=>{
+  assert.equal(intent('மதுரையில் ௩ மணி நேரம்',catalogue).duration,180);
+  const option=intent('four hours in Madras with wheelchair access',catalogue);
+  assert.equal(option.city,'chennai');
+  assert.equal(option.duration,240);
+  assert.ok(option.gentle&&option.access);
+});
+test('Experience and family searches identify the appropriate services',()=>{
+  assert.equal(intent('cooking class in Chettinad',catalogue).district,'sivaganga');
+  assert.equal(intent('cooking class in Chettinad',catalogue).category,'cooking');
+  assert.ok(intent('my grandfather came from Karaikudi',catalogue).family);
+  assert.ok(intent('பாட்டியின் ஊர்',catalogue).family);
+});
+test('Visitor type respects planner coverage and length',()=>{
+  assert.equal(intent('first visit to Palani',catalogue).anchor,undefined);
+  assert.equal(intent('weekend in Palani',catalogue).anchor,'palani');
+  assert.equal(intent('two days in Chennai',catalogue).days,'2');
+  assert.equal(intent('12 days in Chennai',catalogue).days,null);
+});
+
+import { openings } from '../src/assets/js/modules/trip-desk.js';
+
+test('Concierge checks India dates, district, party, available seats and itinerary conflicts',()=>{
+  const plan={start:'2027-01-02',sc:{district:{id:'madurai'}},schedule:[[{hour:9,cost:200}]],days:1,budget:600,interests:'craft'};
+  const slot={starts_at:'2027-01-02T03:30Z',remaining:3};
+  const base={district:'madurai',scheduled:true,reviewed_at:'2026-12-10',category:'artisan',capacity:4,price:300,minutes:90,sessions:[slot]};
+  const offers=[{...base,id:'busy'},{...base,id:'best',sessions:[{...slot,starts_at:'2027-01-01T23:30Z'}]},
+    {...base,id:'extra',price:500},{...base,id:'wrong',district:'chennai'},{...base,id:'pending',reviewed_at:null}];
+  const matches=openings(offers,plan,0,3,'artisan',Date.parse('2027-01-01T20:00Z'));
+  assert.deepEqual(matches.map(m=>m.x.id),['best','busy','extra']);
+  assert(matches[1].overlap && matches[2].over && matches[0].match);
+  for(const [n,type,now] of [[4,'',0],[2,'cooking',0],[1,'',Date.parse('2027-01-02T04:00Z')]]){
+    assert.deepEqual(openings(offers,plan,0,n,type,now),[]);
+  }
+});

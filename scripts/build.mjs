@@ -5,6 +5,7 @@
 //  - sitemap.xml, robots.txt, security headers for Netlify / Cloudflare Pages / Vercel
 //  - .preview/ variant for single-page hosts (Claude artifact preview); never deployed
 // Requires Node 22+ and the locked build dependencies.
+import { driverCard,pack } from './visitor-tools.mjs';
 import { transform } from 'esbuild';
 
 import { readFile, writeFile, mkdir, rm, cp, readdir, rename } from 'node:fs/promises';
@@ -127,6 +128,7 @@ ${extra}`;
 const NAV_GROUPS = [
   ['Explore', 'சுற்றிப் பார்க்க', [
     ['guides.html', 'Travel guides', 'பயண வழிகாட்டிகள்', 'One and two day itineraries', 'ஒன்று அல்லது இரண்டு நாள் பயணம்'],
+    ['guides.html#visitor-tools','Visitor tools','பயணி உதவி','Tamil phrases, etiquette and offline packs','தமிழ் சொற்றொடர்கள், வழக்கங்கள், இணையமில்லா வழிகாட்டிகள்'],
     ['index.html#first-visit', 'First visit', 'முதல் பயணம்', 'International visitor guide', 'வெளிநாட்டுப் பயணிகளுக்கு'],
     ['districts.html', 'Districts', 'மாவட்டங்கள்', 'Explore all 38 districts', '38 மாவட்டங்கள்'],
     ['index.html#explore', 'Map', 'வரைபடம்', "What's open, and exactly where", 'திறந்திருக்கும் இடங்கள்'],
@@ -165,8 +167,9 @@ const header = (base) => `<header class="site-header">
     <details class="nav-menu">
       <summary aria-label="Menu"><span class="nav-burger" aria-hidden="true"></span><span data-ta="பட்டியல்">Menu</span></summary>
       <nav class="nav-drop" aria-label="Menu">
-        <a class="nav-drop-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find my roots</a>
-        ${NAV_GROUPS.map(([label, ta, links]) => `<p class="nav-drop-h" data-ta="${ta}">${label}</p>${navLinks(base, links)}`).join('\n        ')}
+        <a class="nav-drop-top" href="${base}index.html#journeys" data-ta="பயணம் திட்டமிட">Plan my journey</a>
+        <a class="nav-drop-top" href="${base}experiences.html" data-ta="உள்ளூர் அனுபவங்கள்">Local experiences</a>
+        ${NAV_GROUPS.map(([label, ta, links]) => `<details class="nav-fold"><summary data-ta="${ta}">${label}</summary>${navLinks(base, links.filter(([href])=>href!=='experiences.html'))}</details>`).join('\n        ')}
         <p class="nav-drop-h" data-ta="கூட்டாளிகளுக்கு">For partners</p>
         <div class="nav-drop-small">${PARTNERS.map(([href, label, ta]) => `<a href="${base}${href}" data-ta="${ta}">${label}</a>`).join('')}</div>
         <a class="nav-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find my roots</a>
@@ -175,7 +178,7 @@ const header = (base) => `<header class="site-header">
     </details>
   </div>
   <nav class="quick-nav" aria-label="Shortcuts">
-    ${[['index.html','home','Home','முகப்பு'],['index.html#explore','pin','Explore','வரைபடம்'],['extend.html','route','Plan','திட்டம்'],['roots.html','temple','Roots','வேர்கள்'],['extend.html#my-journey','clock','My trips','பயணம்']].map(([href,id,en,ta]) => `<a href="${base}${href}">${iconSvg(base,id)}<span data-ta="${ta}">${en}</span></a>`).join('')}
+    ${[['index.html','home','Home','முகப்பு'],['index.html#explore','pin','Explore','வரைபடம்'],['index.html#journeys','route','Plan','திட்டம்'],['roots.html','temple','Roots','வேர்கள்'],['extend.html#my-journey','clock','My trips','பயணம்']].map(([href,id,en,ta]) => `<a href="${base}${href}">${iconSvg(base,id)}<span data-ta="${ta}">${en}</span></a>`).join('')}
   </nav>
   <nav id="easy-links" hidden aria-label="Easy reading">
     <a href="${base}roots.html#family-story" data-ta="பாட்டியிடம் கேள்">Ask Paati</a>
@@ -710,6 +713,32 @@ ${Object.entries(GROUPS).map(([key, g]) => {
       </div>`).join('\n');
 }
 
+function starter(who) {
+  const international=who==='abroad';
+  return `<form class="trip-starter panel" action="extend.html#ext-result">
+    <input type="hidden" name="who" value="${who}">
+    <label class="field"><span data-ta="செல்லும் இடம்">Destination</span><select name="to">
+      <option value="madurai" data-ta="மதுரை">Madurai</option>
+      <option value="chennai" data-ta="சென்னை">Chennai</option>
+      <option value="ooty" data-ta="உதகமண்டலம்">Ooty</option>
+      <option value="rameswaram" data-ta="இராமேஸ்வரம்">Rameswaram</option>
+      <option value="kanyakumari" data-ta="கன்னியாகுமரி">Kanyakumari</option>
+      <option value="kanchipuram" data-ta="காஞ்சிபுரம்">Kanchipuram</option>
+    </select></label>
+    <label class="field"><span data-ta="திட்டமிட்ட நாட்கள்">Days planned</span><select name="days"><option>1</option><option selected>2</option><option>3</option></select></label>
+    <label class="field"><span data-ta="பயணிகள்">Travellers</span><select name="people">${[1,2,3,4,5,6,8,10].map(n=>`<option${n===(international?2:4)?' selected':''}>${n}</option>`).join('')}</select></label>
+    <label class="field"><span data-ta="விருப்பம்">Interest</span><select name="interest">
+      <option value="" data-ta="எல்லாம்">Any interest</option>
+      <option value="heritage" data-ta="மரபு" ${international?'selected':''}>Heritage</option>
+      <option value="nature" data-ta="இயற்கை">Nature</option>
+      <option value="culture" data-ta="உணவு, கைவினை">Food &amp; crafts</option>
+      <option value="spiritual" data-ta="ஆன்மிகம்">Spirituality</option>
+    </select></label>
+    <label class="field"><span data-ta="வேகம்">Pace</span><select name="pace"><option value="standard" data-ta="இயல்பு">Standard</option><option value="gentle" data-ta="மெதுவாக">Gentle</option></select></label>
+    <button class="btn" data-ta="கூடுதல் நாளை ஒப்பிடு">Compare an extra day</button>
+  </form>`;
+}
+
 async function renderHome(base, path) {
   let tpl = await readFile(join(SRC, 'templates/index.html'), 'utf8');
   const demo = path === '/demo.html';
@@ -723,6 +752,7 @@ async function renderHome(base, path) {
       <a href="index.html">Exit demo</a></div></aside>`);
   else tpl = tpl.replace(/<!-- demo:start -->[\s\S]*?<!-- demo:end -->/g, '');
   return fill(tpl, {
+    domesticPlan: starter('state'), internationalPlan: starter('abroad'),
     districtOptions: districtData.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join(''),
     base,
     site: esc(`${SITE}/`),
@@ -790,6 +820,7 @@ async function renderPlace(p) {
   const gd = guide[p.id];
   const description = (gd ? `${gd.hook}. ${gd.why}` : `${p.name}, ${p.area}, ${districtLabel(p)}: ${p.story} Hours: ${p.hours}.`).slice(0, 300);
   return fill(tpl, {
+    driverCard: driverCard(p,districtFor(p),esc),
     why: whyHtml(p, base),
     hook: guide[p.id] ? `<p class="hook">${esc(guide[p.id].hook)}</p>` : '',
     base,
@@ -898,7 +929,9 @@ async function build() {
 
   await mkdir(join(DIST,'guides'), {recursive:true});
   const {anchors} = JSON.parse(await readFile(join(SRC,'data/extend.json'),'utf8'));
+  await mkdir(join(DIST,'packs'),{recursive:true});
   for (const g of guidePages) {
+    if(g)await writeFile(join(DIST,'packs',g.id+'.html'),pack(g,allPlaces,districtData.districts.find(d=>d.id===g.district),esc));
     await writeFile(join(DIST,guidePath(g)), travelPage(g, {
       head,header,footer,esc,jsonld,allPlaces,districtData,districtOf,SITE,anchors
     }));
@@ -909,7 +942,9 @@ async function build() {
     return [p.id, p.name, d.name, [p.area, p.kind, p.type, d.ta, localities.get(p.id)?.town].join(' ')];
   });
   const districts = districtData.districts.map(d => [d.id, d.name, d.ta]);
-  await writeFile(join(DIST, 'data/discover.json'), JSON.stringify({search, districts, routes:destinations.map(g=>[g.id,g.name,g.ta,g.theme])}));
+  await writeFile(join(DIST, 'data/discover.json'), JSON.stringify({search, districts,
+    cities:[['madurai','Madurai','மதுரை'],...data.cities.map(c=>[c.id,c.name,c.ta])],
+    anchors:anchors.map(a=>[a.id,a.who]),routes:destinations.map(g=>[g.id,g.name,g.ta,g.theme])}));
   await writeFile(join(DIST, 'index.html'), await renderHome('', '/'));
   {
     const seen = new Set();
@@ -1158,7 +1193,7 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><priority>${u.pri}</priority>$
     `const VERSION = '${digest.digest('hex')}';\nconst FILES = ${JSON.stringify([...guideFiles])};\n` + worker);
 
   const pages = htmlFiles.length - 1;
-  console.log(`Built ${pages} pages for ${SITE} → dist/`);
+  console.log(`Built ${pages} pages and ${destinations.length} offline packs for ${SITE} → dist/`);
 }
 
 await build();

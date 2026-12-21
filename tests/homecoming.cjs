@@ -14,6 +14,7 @@ const base = require('./site.cjs');
         await p.addInitScript(lang=>localStorage.setItem('roots-lang',lang),lang);
         const fits = async () => assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         await p.goto(base);
+        await p.click('.arrivals a[href="#family"]');
         await p.click('#home-how');
         await p.waitForSelector('#home-steps');
         await fits();

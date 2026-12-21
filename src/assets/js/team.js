@@ -1,3 +1,4 @@
+import {inventory} from './modules/calendar.js';
 import {bookingFilters,commerceDesk} from './modules/commerce-desk.js';
 import {loadBookings,bookingPanel} from './modules/bookings.js';
 import {loadServices} from './modules/family-service.js';
@@ -73,7 +74,7 @@ const stages={
   confirmed:t('Scheduled','திட்டமிடப்பட்டது'),visited:t('Visit awaiting confirmation','உறுதி தேவை'),
   completed:t('Completed','முடிந்தது'),cancelled:t('Cancelled','ரத்தானது')
 };
-const tabs={requests:t('Requests','கோரிக்கைகள்'),families:t('Tamil families','தமிழ்க் குடும்பங்கள்'),hosts:t('Ooru Nanbars','ஊர் நண்பர்கள்'),bookings:t('Bookings & revenue','முன்பதிவு மற்றும் வருவாய்')};
+const tabs={requests:t('Requests','கோரிக்கைகள்'),families:t('Tamil families','தமிழ்க் குடும்பங்கள்'),hosts:t('Ooru Nanbars','ஊர் நண்பர்கள்'),inventory:t('Inventory','இருப்பு'),bookings:t('Bookings & revenue','முன்பதிவு மற்றும் வருவாய்')};
 let view='requests';
 const metrics=el('div',{class:'team-metrics'}),nav=el('nav',{'aria-label':t('Workspace','நிர்வாகம்'),class:'team-tabs'});
 const heading=el('h2',{class:'team-heading'});
@@ -85,6 +86,7 @@ function switchTo(section,stage='',query=''){
   view=section;
   dirty=false;
   search.value=query;
+  controls.hidden=view==='inventory';
   finance.hidden=view!=='bookings';
   source.value='ledger';
   month.value='';
@@ -108,7 +110,7 @@ month.onchange=()=>render();
 const controls=el('div',{class:'team-filters'},field(t('Search','தேடல்'),search),field(t('Status','நிலை'),filter),
   button(t('Refresh','புதுப்பி'),()=>{if(discard()){dirty=false;load(true);}},true));
 search.oninput=filter.onchange=()=>{if(discard()){dirty=false;render();}else{search.value=search.defaultValue;filter.value=filter.dataset.last;}};
-results.oninput=()=>{dirty=true;};
+results.oninput=()=>{if(view!=='inventory')dirty=true;};
 window.addEventListener('beforeunload',e=>{if(dirty&&!stopped){e.preventDefault();e.returnValue='';}});
 async function perform(method,args){
   if(busy || stopped)return;
@@ -176,7 +178,7 @@ function render(){
   search.defaultValue=search.value;filter.dataset.last=stage;
   const match=(...parts)=>parts.join(' ').toLowerCase().includes(q);
   heading.textContent=tabs[view];
-  const counts={bookings:requests.filter(r=>r.booking?.id).length,requests:requests.length,hosts:hosts.length,families:families.length};
+  const counts={inventory:model.offers?.length||0,bookings:requests.filter(r=>r.booking?.id).length,requests:requests.length,hosts:hosts.length,families:families.length};
   nav.replaceChildren(...Object.entries(tabs).map(([key,label])=>{
     const item=button(label+' · '+counts[key],()=>switchTo(key),true);
     item.setAttribute('aria-pressed',String(key===view));return item;
@@ -187,7 +189,9 @@ function render(){
     kpi(hosts.filter(h=>!h.approved).length,t('Host applications','விண்ணப்பங்கள்'),'hosts','pending'),
     kpi(families.filter(f=>f.needs_call).length,t('Family follow-ups','தொடர்பு தேவை'),'families','followup'));
   let cards;
-  if(view==='bookings'){
+  if(view==='inventory'){
+    cards=[inventory(db)];
+  }else if(view==='bookings'){
     const preview=source.value==='sample';
     cards=[commerceDesk({model,db,match,stage,preview,month,refresh:preview?render:()=>load(true),
       open:id=>{switchTo('requests','',id);search.focus();}})];
@@ -218,7 +222,8 @@ async function load(force=false){
     if(!model){model=response.data;switchTo('requests');}
     else if(force || JSON.stringify(model)!==JSON.stringify(response.data)){
       if(dirty&&!force)return;
-      model=response.data;render();
+      model=response.data;
+      if(view!=='inventory'||force)render();
     }
   }catch(e){
     if(stopped||id!==revision)return;

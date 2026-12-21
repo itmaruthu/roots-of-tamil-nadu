@@ -250,6 +250,7 @@ function show(scroll, keepFocus) {
 function setWho(who) {
   if (who !== 'tn') weekendAnchor=null;
   state.who = who;
+  $('#visitor-link').hidden=who!=='abroad';
   for (const b of $$('.ext-who button')) b.setAttribute('aria-pressed', String(b.dataset.who === who));
   $('#ext-roots').hidden = who !== 'roots';
   $('#ext-form').hidden = who === 'roots';

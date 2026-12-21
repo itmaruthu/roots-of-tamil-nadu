@@ -1,4 +1,16 @@
-const client = auth => window.supabase.createClient('https://rlyjyditckruurnqhnwo.supabase.co', 'sb_publishable_bBkwk4MQCcLgatBvnOfoSA_YCXxQUY0', {
+const [endpoint, publicKey] = ['https://rlyjyditckruurnqhnwo.supabase.co', 'sb_publishable_bBkwk4MQCcLgatBvnOfoSA_YCXxQUY0'];
+
+// Public inventory only. Never forward the guide's conversation, location or auth session.
+export async function publicSessions(signal) {
+  const response = await fetch(endpoint+'/rest/v1/rpc/market_list', {
+    method:'POST', headers:{apikey:publicKey,'Content-Type':'application/json'},
+    body:'{}', credentials:'omit', cache:'no-store', signal
+  });
+  if (!response.ok) throw new Error('Inventory unavailable');
+  return response.json();
+}
+
+const client = auth => window.supabase.createClient(endpoint, publicKey, {
   auth
 });
 

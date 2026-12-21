@@ -1,3 +1,5 @@
+import {familyRoom,joinRooms,milestones} from './modules/heritage.js';
+import {partnerCalendar} from './modules/calendar.js';
 import {loadBookings,bookingPanel} from './modules/bookings.js';
 import {intake,loadServices,villageReport} from './modules/family-service.js';
 // Only the publishable key ships to browsers. Database policies enforce permissions.
@@ -82,12 +84,30 @@ function passwordForm() {
   return form;
 }
 
+let packageChoice;
+function choosePackage(){
+  const select=$('.service-intake select[name=kind]');
+  if(!packageChoice||!select)return;
+  select.value=packageChoice;
+  select.dispatchEvent(new Event('change'));
+  select.closest('details').open=true;
+}
+for(const link of document.querySelectorAll('[data-package]'))link.onclick=()=>{
+  packageChoice=link.dataset.package;
+  choosePackage();
+};
 function renderAccount() {
   account.replaceChildren();
   const start=$('#service-start');
   if(start) {
     start.replaceChildren();
-    if(user&&!recoveryId&&!resetSession)start.append(intake(db,refresh));
+    const shared=$('#family-collaboration');
+    shared.replaceChildren();
+    if(user&&!recoveryId&&!resetSession){
+      start.append(intake(db,refresh));
+      shared.append(joinRooms(db));
+      choosePackage();
+    }
   }
 
   showAccount(db,resetSession || recoveryId ? null : user);
@@ -167,7 +187,7 @@ function showDesk(host,name) {
       ()=>save(update({available:!row.available}).eq('available',row.available),
         row.available?t('New requests paused.','புதிய கோரிக்கைகள் நிறுத்தப்பட்டன.'):t('Available for requests.','கோரிக்கைகள் தொடங்கின.')),true)
   });
-  management.replaceChildren(desk.heading,desk.editor);
+  management.replaceChildren(desk.heading,desk.editor,partnerCalendar(db));
 }
 async function act(r,action_name,chosen=null,body=null) {
   const {data:ok,error}=await db.rpc('case_action',{ticket:r.id,action_name,chosen,body});
@@ -202,6 +222,7 @@ function renderInbox(name,rows,host) {
     if(!r.host_id && host) card.append(listenTamil(title+' · '+r.days+' நாட்கள்'),researchControls(r,button,act));
     if(!host && r.host_card) card.append(el('div',{class:'host-preview'},
       el('b',{},r.host_card.name||t('Ooru Nanbar','ஊர் நண்பர்')),el('small',{},r.host_card.languages),el('p',{},r.host_card.introduction)));
+    if(r.premium&&!host&&$('#family-collaboration'))card.append(milestones(r),familyRoom(db,r.id,r));
     if(r.premium?.report && !host)card.append(villageReport(r));
     if (r.host_id && r.premium?.service!=='report') {
       const visit = r.roots_visits;
@@ -214,7 +235,7 @@ function renderInbox(name,rows,host) {
         message(result.data ? t('Visit updated.','சந்திப்பு புதுப்பிக்கப்பட்டது.') :
           t('Visit changed or time unavailable. Check the latest status.','நேரம் அல்லது நிலையை மீண்டும் சரிபார்க்கவும்.'));
         await refresh();
-      }));
+      },r.calendar));
       const booking=bookingPanel(r,{db,role:host?'partner':'buyer',refresh});
       if(booking)card.append(booking);
       card.append(safetyPanel(r.id));
@@ -284,6 +305,11 @@ async function refresh() {
     if(host?.approved) {
       const pending=(await db.rpc('case_desk',{view_as:'host'}).throwOnError()).data;
       if(seq!==version)return;
+      if(rows.length){
+        const times=await db.rpc('partner_times');
+        if(seq!==version)return;
+        for(const r of rows)r.calendar=times.data?.[r.id];
+      }
       rows.push(...pending);
     }
     if(mode!=='dept') {

@@ -26,6 +26,7 @@
             <a class="btn" href="{{directions}}" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#route"/></svg>Directions</a>
             <a class="btn btn--ghost" href="{{base}}index.html{{mapHash}}"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#pin"/></svg>{{mapLabel}}</a>
           </div>
+          {{driverCard}}
         </div>
         <figure class="place-photo">
           {{photo}}
@@ -83,6 +84,7 @@
 </main>
 
 {{footer}}
+<script type="module" src="{{base}}assets/js/visitor.js"></script>
 <script type="module" src="{{base}}assets/js/place.js"></script>
 </body>
 </html>

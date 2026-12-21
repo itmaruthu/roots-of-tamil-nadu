@@ -17,18 +17,19 @@
       <div class="hero-copy">
         <p class="heritage-label" lang="ta">யாதும் ஊரே · யாவரும் கேளிர்</p>
         <h1 id="hero-title"><span data-ta="தமிழ்நாடு">Tamil Nadu,</span> <em data-ta="வரைபடம் தாண்டி">beyond the map.</em></h1>
+        <p class="hero-promise" data-ta="உங்கள் நேரத்திற்கேற்ற பயணம், உள்ளூர் அனுபவங்கள் மற்றும் குடும்ப ஊர் தேடல்.">Plan around your time, meet local makers or trace your family’s village.</p>
         <form id="destination" role="search" action="districts.html">
-          <label for="where" data-ta="ஊர், மாவட்டம் அல்லது அனுபவத்தைத் தேடுங்கள்">Find a place, district or experience</label>
+          <label for="where" data-ta="ஊர், மாவட்டம் அல்லது அனுபவத்தைத் தேடுங்கள்">Where would you like to go?</label>
           <div class="home-entry">
-            <input id="where" type="search" autocomplete="off" maxlength="90" placeholder="Try Chettinad, silk or temples" data-ta-ph="செட்டிநாடு, பட்டு, கோயில்" aria-controls="matches">
+            <input id="where" type="search" autocomplete="off" maxlength="90" placeholder="Try “3 hours in Madurai”" data-ta-ph="மதுரையில் 3 மணி நேரம்" aria-controls="matches">
             <button type="submit" data-ta="தேடு">Search</button>
           </div>
           <div id="matches" aria-live="polite"></div>
         </form>
         <div class="hero-actions">
-          <a class="trip-start" href="extend.html" data-ta="பயணம் திட்டமிட">Plan my trip</a>
+          <a class="trip-start" href="#journeys" data-ta="பயணம் திட்டமிட">Plan my trip</a>
           <a href="#explore" data-ta="வரைபடம்">Explore the map</a>
-          <a href="#family" data-ta="வேர்களைத் தேடி">Find my roots</a>
+          <a href="experiences.html" data-ta="அனுபவங்கள்">Experiences</a>
         </div>
       </div>
       <div class="vista-footer">
@@ -46,14 +47,66 @@
     </div>
   </section>
 
-  <nav class="arrivals wrap" aria-label="Choose your journey">
-    <a href="#first-visit"><small data-ta="முதல் பயணம்">First time here?</small><strong data-ta="வெளிநாட்டுப் பயணி வழிகாட்டி">International visitor guide ↗</strong></a>
-    <a href="#nearby"><small data-ta="சில மணி நேரம் உள்ளதா?">A few hours to spare?</small><strong data-ta="நேரத்திற்கேற்ற இடங்கள்">Find a nearby outing ↗</strong></a>
-    <a href="#family"><small data-ta="குடும்ப நினைவுகள்">Remember a village?</small><strong data-ta="குடும்ப ஊரைத் தேடுங்கள்">Trace your family roots ↗</strong></a>
+  <nav id="journeys" class="arrivals wrap" aria-label="Choose your journey">
+    <a href="#domestic"><small data-ta="இந்தியாவிலிருந்து">Travelling within India</small><strong data-ta="விடுமுறைத் திட்டம்">Plan a getaway</strong></a>
+    <a href="#first-visit"><small data-ta="வெளிநாட்டிலிருந்து">Visiting from abroad</small><strong data-ta="முதல் பயண வழிகாட்டி">Plan a first visit</strong></a>
+    <a href="#family"><small data-ta="தமிழ்க் குடும்பங்கள்">Tamil families</small><strong data-ta="குடும்ப ஊரைத் தேடுங்கள்">Trace my roots</strong></a>
   </nav>
+  <section id="domestic" class="wrap arrival-guide journey-panel" aria-labelledby="domestic-title">
+    <h2 id="domestic-title" data-ta="உங்கள் விடுமுறைப் பயணம்">Make the most of your break</h2>
+    <p data-ta="குழுவின் நேரம், விருப்பம் மற்றும் வேகத்திற்கேற்ப கூடுதல் நாளைத் திட்டமிடுங்கள்.">Compare an extra day by group cost, pace and travel time.</p>
+    {{domesticPlan}}
+    <p class="path-links"><a href="#nearby" data-ta="சில மணிநேரப் பயணம்">A few hours before your train?</a><a href="extend.html?who=tn" data-ta="என் மாவட்டத்திலிருந்து">Start from my home district</a></p>
+  </section>
+  <section id="first-visit" class="wrap arrival-guide" aria-labelledby="first-title">
+    <p class="eyebrow" lang="ta">வணக்கம் · Vanakkam</p>
+    <h2 id="first-title" data-ta="தமிழ்நாட்டிற்கு முதல் பயணமா?">First time in Tamil Nadu?</h2>
+    <div class="path-links">
+      <a href="guides.html#phrasebook" data-ta="தமிழில் பேச">Speak Tamil</a>
+      <a href="guides.html#etiquette" data-ta="உள்ளூர் வழக்கங்கள்">Local etiquette</a>
+      <a href="guides.html#offline-packs" data-ta="இணையமில்லா வழிகாட்டிகள்">Offline packs</a>
+    </div>
+    {{internationalPlan}}
+    <p><a href="guides.html" data-ta="பயண வழிகாட்டிகள்">Compare one and two day travel guides →</a></p>
+    <div class="arrival-grid">
+      <article><h3 data-ta="பயணத்தைத் தொடங்க">Choose a starting point</h3>
+        <p data-ta="சென்னையின் கடற்கரை, மதுரையின் கோயில்கள் அல்லது செட்டிநாட்டின் கைவினைகளைத் தேர்ந்தெடுங்கள்.">Start with Chennai’s coast, Madurai’s temple streets or Chettinad’s tile workshops. Allow time for transfers between towns.</p>
+        <a href="extend.html?who=abroad" data-ta="அனைத்து இடங்கள்">Browse all international itineraries →</a></article>
+      <article><h3 data-ta="உள்ளூர் வழக்கங்கள்">Visiting respectfully</h3>
+        <p data-ta="கோயிலில் நுழையும் முன் உடை, காலணி, புகைப்பட விதிகளைக் கேளுங்கள். நன்றி என்று சொல்லுங்கள்.">Ask at each temple about entry, footwear, dress and photography. Try “Vanakkam” for hello and “Nandri” for thank you.</p>
+        <a href="aatruppadai.html" data-ta="ஆற்றுப்படையிடம் கேளுங்கள்">Ask the travel companion →</a></article>
+      <article><h3 data-ta="வழியும் செலவும்">Getting around</h3>
+        <p data-ta="கட்டணங்கள் இந்திய ரூபாயில் (₹). பயணத்திற்கு முன் மொத்த வாடகையையும் பணம் செலுத்தும் முறையையும் உறுதிசெய்யுங்கள்.">Prices are in Indian rupees (₹). Confirm the full fare and payment method before setting off. Save the destination pin for your driver.</p>
+        <a href="#cabs" data-ta="வண்டிக் கட்டணங்கள்">Transport &amp; fares →</a> · <a href="health.html" data-ta="உடல்நலம்">Health &amp; safety →</a></article>
+    </div>
+  </section>
+  <section id="family" class="family-search" aria-label="Family village search">
+    <div class="wrap">
+        <h2 data-ta="உங்கள் குடும்பக் கதை எங்கே தொடங்கியது?">Where did your family story begin?</h2>
+        <p class="path-links"><a href="roots.html#origin-step" data-ta="ஊர் தெரியும்">I know my village</a><a href="roots.html#heritage-service" data-ta="ஆய்வு உதவி">Request local research</a></p>
+        <form id="home-search" role="search" action="{{base}}roots.html">
+          <label for="home-clue" data-ta="உங்கள் ஊரின் பெயர் கொஞ்சம் நினைவிருக்கிறதா?">What do you remember of your village’s name?</label>
+          <div class="home-entry">
+            <input id="home-clue" maxlength="80" required autocomplete="off" placeholder="Tamil or English" data-ta-ph="ஊரின் பெயர்">
+            <button data-ta="தேடு">Search</button>
+          </div>
+          <div class="home-help">
+            <button type="button" id="home-example" data-ta="மாதிரி தேடல்">Try Kanadukathan</button>
+            <a href="{{base}}roots.html#family-story" data-ta="பாட்டியிடம் கேளுங்கள்">Ask Paati</a>
+          </div>
+          <div id="home-results" tabindex="-1" aria-live="polite"></div>
+        </form>
+          <button type="button" id="home-how" aria-controls="home-steps" aria-expanded="false" data-ta="வழிகாட்டி">How it works</button>
+        <ol id="home-steps" hidden>
+          <li data-ta="ஊரின் பெயரை நினைவுள்ளபடி எழுதுங்கள்.">Enter the name as you remember it, even a fragment.</li>
+          <li data-ta="வட்டம், மாவட்டத்தை உறவினர்களுடன் சரிபாருங்கள்.">Check the taluk and district with your family.</li>
+          <li><a href="{{base}}roots.html#origin-step" data-ta="பயண நாட்களைத் தேர்வு செய்யுங்கள்.">Choose your travel days and build a plan.</a></li>
+        </ol>
+    </div>
+  </section>
   <script type="module" src="{{base}}assets/js/home.js"></script>
   <nav class="journey-links wrap" aria-label="Discover Tamil Nadu">
-    <a href="#clock"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#clock"/></svg><span data-ta="24 மணி நேரம்">24-hour guide</span></a>
+    <a href="#nearby"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#clock"/></svg><span data-ta="அருகில்">Nearby outings</span></a>
     <a href="{{base}}districts.html"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#heritage"/></svg><span data-ta="38 மாவட்டங்கள்">38 districts</span></a>
     <a href="{{base}}aatruppadai.html"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#mic"/></svg><span data-ta="ஆற்றுப்படை">Ask Aatruppadai</span></a>
     <a href="guides.html"><span data-ta="பயண வழிகாட்டிகள்">Travel guides</span></a>
@@ -81,6 +134,7 @@
       <button id="near-now" type="button" class="btn btn--ghost" data-ta="இப்போது செல்ல">Leave now</button>
     </form>
     <p class="note" data-ta="நேரம் தோராயமானது. நேரடி போக்குவரத்து, வரிசைகள் சேர்க்கப்படவில்லை. பாதை மற்றும் திறப்பு நேரத்தை உறுதிப்படுத்தவும்.">Distances are straight-line. Round-trip estimates allow for detours and a return buffer. Check the actual route and entry hours before leaving. Traffic and queues can add time.</p>
+    <p id="access-note" class="note" hidden data-ta="மெதுவான பயணம் கூடுதல் நேரம் தரும். சக்கர நாற்காலி வசதியை இடத்துடன் உறுதி செய்யவும்.">Gentle pace allows more time. Step-free routes and wheelchair access are unverified. Confirm with each venue.</p>
     <div id="near-out" tabindex="-1" aria-live="polite"></div>
   </section>
 
@@ -108,54 +162,9 @@
       </a>
     </div>
     <p><a class="btn" href="experiences.html" data-ta="உள்ளூர் அனுபவங்கள்">Explore local experiences →</a></p>
-    <div class="travel-paths">
-      <b data-ta="உங்கள் பயணம்">Plan your visit</b>
-      <a href="{{base}}roots.html" data-ta="புலம்பெயர் குடும்பம்">Tamil family abroad</a>
-      <a href="{{base}}extend.html?who=abroad" data-ta="வெளிநாட்டுப் பயணி">International visitor</a>
-      <a href="{{base}}extend.html?who=state" data-ta="பிற மாநிலப் பயணி">From another state</a>
-      <a href="{{base}}extend.html?who=tn" data-ta="தமிழ்நாட்டில் வசிப்பவர்">Tamil Nadu resident</a>
-    </div>
   </section>
 
 
-  <section id="first-visit" class="wrap arrival-guide" aria-labelledby="first-title">
-    <p class="eyebrow" lang="ta">வணக்கம் · Vanakkam</p>
-    <h2 id="first-title" data-ta="தமிழ்நாட்டிற்கு முதல் பயணமா?">First time in Tamil Nadu?</h2>
-    <p><a href="guides.html" data-ta="பயண வழிகாட்டிகள்">Compare one and two day travel guides →</a></p>
-    <div class="arrival-grid">
-      <article><h3 data-ta="பயணத்தைத் தொடங்க">Choose a starting point</h3>
-        <p data-ta="சென்னையின் கடற்கரை, மதுரையின் கோயில்கள் அல்லது செட்டிநாட்டின் கைவினைகளைத் தேர்ந்தெடுங்கள்.">Start with Chennai’s coast, Madurai’s temple streets or Chettinad’s tile workshops. Allow time for transfers between towns.</p>
-        <a href="extend.html?who=abroad" data-ta="பயணத்தைத் திட்டமிடுங்கள்">Plan an international visit →</a></article>
-      <article><h3 data-ta="உள்ளூர் வழக்கங்கள்">Visiting respectfully</h3>
-        <p data-ta="கோயிலில் நுழையும் முன் உடை, காலணி, புகைப்பட விதிகளைக் கேளுங்கள். நன்றி என்று சொல்லுங்கள்.">Ask at each temple about entry, footwear, dress and photography. Try “Vanakkam” for hello and “Nandri” for thank you.</p>
-        <a href="aatruppadai.html" data-ta="ஆற்றுப்படையிடம் கேளுங்கள்">Ask the travel companion →</a></article>
-      <article><h3 data-ta="வழியும் செலவும்">Getting around</h3>
-        <p data-ta="கட்டணங்கள் இந்திய ரூபாயில் (₹). பயணத்திற்கு முன் மொத்த வாடகையையும் பணம் செலுத்தும் முறையையும் உறுதிசெய்யுங்கள்.">Prices are in Indian rupees (₹). Confirm the full fare and payment method before setting off. Save the destination pin for your driver.</p>
-        <a href="#cabs" data-ta="வண்டிக் கட்டணங்கள்">Transport &amp; fares →</a> · <a href="health.html" data-ta="உடல்நலம்">Health &amp; safety →</a></article>
-    </div>
-  </section>
-  <section id="family" class="family-search" aria-label="Family village search">
-    <div class="wrap">
-        <form id="home-search" role="search" action="{{base}}roots.html">
-          <label for="home-clue" data-ta="உங்கள் ஊரின் பெயர் கொஞ்சம் நினைவிருக்கிறதா?">What do you remember of your village’s name?</label>
-          <div class="home-entry">
-            <input id="home-clue" maxlength="80" required autocomplete="off" placeholder="Tamil or English" data-ta-ph="ஊரின் பெயர்">
-            <button data-ta="தேடு">Search</button>
-          </div>
-          <div class="home-help">
-            <button type="button" id="home-example" data-ta="மாதிரி தேடல்">Try Kanadukathan</button>
-            <a href="{{base}}roots.html#family-story" data-ta="பாட்டியிடம் கேளுங்கள்">Ask Paati</a>
-          </div>
-          <div id="home-results" tabindex="-1" aria-live="polite"></div>
-        </form>
-          <button type="button" id="home-how" aria-controls="home-steps" aria-expanded="false" data-ta="வழிகாட்டி">How it works</button>
-        <ol id="home-steps" hidden>
-          <li data-ta="ஊரின் பெயரை நினைவுள்ளபடி எழுதுங்கள்.">Enter the name as you remember it, even a fragment.</li>
-          <li data-ta="வட்டம், மாவட்டத்தை உறவினர்களுடன் சரிபாருங்கள்.">Check the taluk and district with your family.</li>
-          <li><a href="{{base}}roots.html#origin-step" data-ta="பயண நாட்களைத் தேர்வு செய்யுங்கள்.">Choose your travel days and build a plan.</a></li>
-        </ol>
-    </div>
-  </section>
 <!-- demo:start -->
   <section id="how" class="section how" aria-labelledby="how-title">
     <div class="wrap">

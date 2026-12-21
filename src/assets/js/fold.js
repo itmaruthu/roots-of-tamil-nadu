@@ -7,7 +7,7 @@
 // Links to a section, or to anything inside one, open its tab or fold.
 const TABS = [['temples', 'Temples'], ['only', 'Only here'], ['chithirai', 'Big festival'], ['pongal', 'Pongal'], ['festivals', 'Festival calendar'], ['postcards', 'Heritage walk']];
 const FOLD = new Set(['hosts']);
-const MENU = new Set(['clock', 'explore', 'live', 'cabs', 'how']);
+const MENU = new Set(['clock', 'explore', 'live', 'cabs', 'how','nearby','first','family','domestic']);
 const keyOf = (s) => s.dataset.sec || s.id.split('-')[0];
 const main = document.querySelector('main');
 const sections = [...main.querySelectorAll(':scope > section')];
@@ -92,7 +92,12 @@ function showMenu(s) {
 
 // ----- Links into a section, tab or fold -----
 function openHash() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ''; }
+  for (const link of document.querySelectorAll('.arrivals a')) {
+    if(link.hash==='#'+id)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
   const t = id && document.getElementById(id);
   if (!t) { showMenu(null); return; }
   const s = t.closest('main > section');

@@ -1,3 +1,4 @@
+import {intent} from './modules/search-intent.js';
 import { $, el, t } from './modules/dom.js';
 import { rememberTrip } from './modules/homecoming.js';
 import { memoryMatches, villageDirectory } from './modules/villages.js';
@@ -51,8 +52,85 @@ form.onsubmit = async event => {
 
 // Keep search local. Only download the compact catalogue on first use.
 const where = $('#where'), matches = $('#matches');
-let catalogue;
+function suggestions(query,data){
+  const x=intent(query,data);
+  const links=[];
+  const add=(href,title,detail,click)=>links.push(el('a',{href,...(click?{on:{click}}:{})},
+    el('strong',{},title+' →'),detail&&el('small',{},detail)));
+  if(x.family){
+    add('#family',t('Search family memories','குடும்ப நினைவுகளைத் தேடுங்கள்'),t('Start with a village name','ஊர் பெயரிலிருந்து தொடங்குங்கள்'));
+    add('roots.html#heritage-service',t('Request ancestral research','ஊர் ஆய்வு உதவி'));
+    return links;
+  }
+  if(x.duration>480)links.push(el('p',{},t('Nearby outings cover up to 8 hours. Choose a shorter visit or see a full guide.','அருகிலுள்ள பயணங்களுக்கு அதிகபட்சம் 8 மணி நேரம். குறைந்த நேரத்தைத் தேர்ந்தெடுக்கவும்.')));
+  if(x.outing&&(!x.plan||x.duration||x.access)){
+    const origin=data.cities.find(c=>c[0]===x.city);
+    const label=origin?t(origin[1],origin[2]):t('Choose a starting point','தொடக்க இடத்தைத் தேர்ந்தெடுக்கவும்');
+    if(!origin&&(x.district||x.guide))links.push(el('p',{},t('No city centre here yet. Choose a supported start or use your location.','இந்த ஊர் இன்னும் இல்லை. தொடக்க இடத்தைத் தேர்ந்தெடுக்கவும்.')));
+    add('#nearby',t('Find a nearby outing','அருகில் தேடுங்கள்'),
+      [label,x.duration&&x.duration<=480?x.duration/60+' h':'',x.gentle?t('Gentle pace','மெதுவாக'):''].filter(Boolean).join(' · '),()=>{
+        const form=$('#near-form');
+        // The city catalogue in app.js may still be loading on slow connections.
+        if(form.dataset.ready)form.dispatchEvent(new CustomEvent('outing',{detail:x}));
+        else form.addEventListener('ready',()=>form.dispatchEvent(new CustomEvent('outing',{detail:x})),{once:true});
+      });
+    if(x.access)links.push(el('p',{},$('#access-note').textContent));
+  }
+  if(x.category){
+    const params=new URLSearchParams({category:x.category});
+    if(x.district)params.set('district',x.district);
+    const labels={artisan:t('Artisan workshops','கைவினை'),cooking:t('Traditional cooking','சமையல்'),
+      village:t('Village experiences','கிராம அனுபவங்கள்'),culture:t('Cultural activities','கலை நிகழ்வுகள்')};
+    const district=data.districts.find(row=>row[0]===x.district);
+    add('experiences.html?'+params,labels[x.category],district?t(district[1],district[2]):t('Check availability','கிடைக்கும் தேதிகள்'));
+  }
+  if(!x.category&&/experiences?|அனுபவம்/.test(query))
+    add('experiences.html'+(x.district?'?district='+x.district:''),t('Local experiences','உள்ளூர் அனுபவங்கள்'));
+  const target=x.abroad?'#first-visit':'#domestic';
+  const starter=$(target+' .trip-starter');
+  const namedPlace=x.guide||x.district||x.city||x.anchor;
+  const canPrefill=!namedPlace||[...starter.elements.namedItem('to').options].some(o=>o.value===x.anchor);
+  if((x.abroad||x.plan)&&canPrefill){
+    add(target,x.abroad?t('First visit to Tamil Nadu','தமிழ்நாட்டிற்கு முதல் பயணம்'):t('Plan a getaway','விடுமுறைத் திட்டம்'),null,()=>{
+      const set=(key,value)=>{
+        const select=starter.elements.namedItem(key);
+        if([...select.options].some(o=>o.value===value))select.value=value;
+      };
+      set('to',x.anchor);
+      set('days',x.days);
+      set('interest',x.interest||(x.abroad?'heritage':''));
+      set('pace',x.gentle?'gentle':'standard');
+      starter.dispatchEvent(new Event('change'));
+    });
+  }
+  if(x.guide&&(x.plan||x.abroad||x.outing||x.category)){
+    const route=data.routes.find(row=>row[0]===x.guide);
+    add('guides/'+x.guide+'.html',t(route[1]+' travel guide',route[2]+' பயண வழிகாட்டி'));
+  }
+  if(x.plan||x.abroad){
+    const params=new URLSearchParams({who:x.who});
+    if(x.anchor)params.set('to',x.anchor);
+    if(x.days)params.set('days',x.days);
+    if(x.gentle)params.set('pace','gentle');
+    if(x.interest)params.set('interest',x.interest);
+    if(x.anchor||!namedPlace)add('extend.html?'+params+(x.anchor?'#ext-result':''),t('Compare an extra day','கூடுதல் நாளை ஒப்பிடு'));
+  }
+  if(!canPrefill&&x.district&&!x.guide&&(x.plan||x.abroad)){
+    const row=data.districts.find(d=>d[0]===x.district);
+    if(row)add('districts.html#'+x.district,t(row[1]+' district',row[2]+' மாவட்டம்'));
+  }
+  if(/offline|driver card|இணையமில்லா/.test(query))add((x.guide?'guides/'+x.guide:'guides')+'.html#offline-packs',t('Offline guides and driver cards','இணையமில்லா வழிகாட்டிகள்'));
+  if(/etiquette|dress code|temple rules|வழக்கங்கள்/.test(query))add('guides.html#etiquette',t('Cultural etiquette','உள்ளூர் வழக்கங்கள்'));
+  if(/phrase|speak tamil|translation|தமிழில் பேச/.test(query))add('guides.html#phrasebook',t('Tamil phrasebook','தமிழ் சொற்றொடர்கள்'));
+  if(/my trips|saved|passport|என் பயணம்/.test(query))add('extend.html#my-journey',t('My trips','என் பயணம்'));
+  if(/booking|refund|my request|முன்பதிவு/.test(query))add('roots.html#live-requests',t('Track my requests','என் கோரிக்கைகள்'));
+  if(/cab|taxi|வாடகை வண்டி/.test(query))add('#cabs',t('Transport and fares','வண்டிக் கட்டணங்கள்'));
+  if(/festival|திருவிழா/.test(query))add('#festivals',t('Festival calendar','திருவிழாக்கள்'));
+  return links;
+}
+let catalogue, searchVersion=0;
 async function discover() {
+  const version=++searchVersion;
   const query = where.value.trim().toLowerCase();
   matches.replaceChildren();
   if (!query) return;
@@ -62,7 +140,9 @@ async function discover() {
       if (!r.ok) throw new Error('Catalogue unavailable');
       return r.json();
     });
-    const {search: rows, districts, routes = []} = await catalogue;
+    const data=await catalogue;
+    if(version!==searchVersion)return;
+    const {search: rows, districts, routes = []}=data;
     if (where.value.trim().toLowerCase() !== query) return;
     const terms = query.replace(/temples/g,'temple').split(/\s+/);
     const found = rows.filter(row => {
@@ -88,20 +168,55 @@ async function discover() {
       if (terms.every(word=>[key,en,ta,extra].join(' ').toLowerCase().includes(word)))
         links.unshift(el('a',{href:'experiences.html?category='+key},t(en,ta)+' →'));
     }
-    matches.replaceChildren(...links, directory);
-    if (!links.length) matches.prepend(el('p',{},t('No matching places. Try a district.','இடங்கள் இல்லை. மாவட்டத்தைத் தேடுங்கள்.')));
+    const smart=suggestions(query,data);
+    const combined=[...smart,...links.filter(a=>!smart.some(b=>b.href===a.href))];
+    if(!combined.length)combined.push(el('a',{href:'aatruppadai.html'},t('Ask the travel companion →','ஆற்றுப்படையிடம் கேளுங்கள் →')));
+    matches.replaceChildren(...combined,directory);
+    if (!links.length&&!smart.length) matches.prepend(el('p',{},t('No matching places. Try a district.','இடங்கள் இல்லை. மாவட்டத்தைத் தேடுங்கள்.')));
   } catch {
     catalogue = undefined;
-    if (where.value.trim().toLowerCase() === query) matches.replaceChildren(directory);
+    if (version===searchVersion) matches.replaceChildren(directory);
   }
 }
 where.addEventListener('input',discover);
 $('#destination').onsubmit = async event => {
   event.preventDefault();
   if (!where.value.trim()) return location.assign('districts.html');
-  await discover();
-  matches.querySelector('a')?.focus();
+  const pending=discover(),current=searchVersion;
+  await pending;
+  if(current===searchVersion)matches.querySelector('a')?.focus();
 };
 $('#destination').onkeydown = event => {
-  if (event.key === 'Escape') { matches.replaceChildren(); where.focus(); }
+  if (event.key === 'Escape') { searchVersion++; matches.replaceChildren(); where.focus(); }
 };
+
+// Use the actual choices, without inferring nationality or storing the visitor's profile.
+for(const starter of document.querySelectorAll('.trip-starter')){
+  const hint=el('div',{class:'starter-hint','aria-live':'polite'});
+  starter.after(hint);
+  function recommend(){
+    const {to,pace,interest,who}=Object.fromEntries(new FormData(starter));
+    const name=starter.elements.namedItem('to').selectedOptions[0].textContent;
+    const guides=['madurai','chennai','ooty','rameswaram'];
+    const tips={
+      madurai:t('Agree on one temple tower as a meeting point. The outer streets and palace are alternatives to entering the shrine.','ஒரு கோபுரத்தைச் சந்திப்பிடமாகத் தேர்ந்தெடுங்கள். வெளி வீதிகளையும் அரண்மனையையும் காணலாம்.'),
+      chennai:t('Pair a morning on the coast with an indoor museum stop.','காலையில் கடற்கரை, பிறகு அருங்காட்சியகம்.'),
+      ooty:t('Allow time for winding hill roads. Check railway tickets before planning around a train.','மலைப்பாதைக்கு நேரம் ஒதுக்குங்கள். மலை ரயில் பயணச்சீட்டை முன்பே சரிபார்க்கவும்.'),
+      rameswaram:t('Keep a change of clothes handy if you plan to visit the bathing wells.','தீர்த்தக் கிணறுகளில் நீராட மாற்று உடை எடுத்துச் செல்லுங்கள்.'),
+      kanyakumari:t('Plan a shore walk as a backup if ferries are unavailable.','படகு இல்லாவிட்டால் கடற்கரையில் நடைப்பயணம் செய்யலாம்.'),
+      kanchipuram:t('Confirm workshop hours with a weaver before making the trip.','நெசவாளரிடம் நேரத்தை உறுதி செய்தபின் செல்லுங்கள்.')
+    };
+    const tip=pace==='gentle'?t('Allow seated breaks and confirm step-free access.','ஓய்வு நேரமும் படியற்ற வழியும் உறுதி செய்யுங்கள்.'):
+      who==='abroad'?t('Save the destination pin for your driver.','ஓட்டுநருக்கு இடத்தைக் காட்ட வரைபடத்தில் சேமிக்கவும்.'):
+      t('Allow a buffer before your return train or bus.','திரும்பும் ரயில் அல்லது பேருந்துக்குக் கூடுதல் நேரம் ஒதுக்குங்கள்.');
+    const links=el('div',{class:'path-links'});
+    if(guides.includes(to))links.append(el('a',{href:'guides/'+to+'.html'},name+t(' guide →',' வழிகாட்டி →')));
+    if(interest==='culture'){
+      const district=({ooty:'nilgiris',kanyakumari:'kanniyakumari',rameswaram:'ramanathapuram',kanchipuram:'kancheepuram'})[to]||to;
+      links.append(el('a',{href:'experiences.html?district='+district},t('Check local experiences →','உள்ளூர் அனுபவங்கள் →')));
+    }
+    hint.replaceChildren(el('strong',{},name),el('p',{},tips[to]+' '+tip),links);
+  }
+  starter.onchange=recommend;
+  recommend();
+}

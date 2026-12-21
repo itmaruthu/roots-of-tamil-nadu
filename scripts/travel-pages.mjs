@@ -1,3 +1,4 @@
+import { visitorTools,driverCard } from './visitor-tools.mjs';
 import { destinations } from './destinations.mjs';
 
 export const guidePath = g => g ? 'guides/'+g.id+'.html' : 'guides.html';
@@ -50,7 +51,7 @@ export function travelPage(g, {head,header,footer,esc,jsonld,allPlaces,districtD
       <script type="module" src="../assets/js/save-route.js"></script>
       <ol class="route-stops">${g.stops.map(([time,id,text],i)=>`<li>
         <small>${esc(time)}</small><h3><a href="../places/${id}.html">${esc(places[i].name)}</a></h3>
-        <p>${esc(text)}</p></li>`).join('')}</ol>
+        <p>${esc(text)}</p>${driverCard(places[i],district,esc)}</li>`).join('')}</ol>
       <h2>${esc(g.question)}</h2><p>${esc(g.answer)}</p>
       <p class="note">Itinerary by M2P Nexus · <a href="${g.source[1]}">${esc(g.source[0])}</a>
       ${g.id==='thanjavur' ? ' · <a href="https://whc.unesco.org/en/list/250/">UNESCO · Chola temples</a>' : ''}</p>
@@ -79,6 +80,7 @@ ${head({title:title+' | Roots of Tamil Nadu',description,path,base,geoName:g?.na
     <p>${esc(description)}</p></div>
     ${photo?.local ? `<img src="../${esc(photo.local)}" alt="${esc(photo.alt)}" fetchpriority="high">` : ''}
   </header>
+  ${visitorTools(g,destinations)}
   ${body}
   <h2>${g?'Where to go next':'Choose a route'}</h2>
   <div class="route-grid">${links}</div>

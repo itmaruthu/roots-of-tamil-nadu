@@ -1,3 +1,4 @@
+import { tripDesk } from './trip-desk.js';
 import { currentTrip } from './homecoming.js';
 import { comparison, explain } from './guide-comparison.js';
 import { timelineButton } from './travel-book.js';
@@ -10,7 +11,7 @@ const today = (offset = 0) => new Date(Date.now() + (5.5 + 24 * offset) * 360000
 const money = n => '₹' + n.toLocaleString('en-IN');
 
 export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
-  let last;
+  let last, desk;
   const history = [];
   const demo = new URLSearchParams(location.search).has('pitch');
   const form = $('#guide-plan'), city = $('#guide-city'), start = $('#guide-date');
@@ -58,6 +59,8 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
     } catch { /* memory-only browsing */ }
   }
   function reset() {
+    desk?.root.remove();
+    desk=null;
     last = null;
     history.length = 0;
     save();
@@ -73,6 +76,11 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
   function tools() {
     panel.hidden = false;
     prompts();
+    if (!demo) {
+      desk?.root.remove();
+      desk=tripDesk(last,page,plan=>show(plan,plan.sc));
+      actions.after(desk.root);
+    }
     $('#route-compare')?.remove();
     if (history.length) panel.append(comparison(history.at(-1),last,undo));
     $('#trip-context').textContent = last.sc.name + ' · ' + last.days + t(last.days===1?' day':' days',' நாட்கள்') +
@@ -163,6 +171,10 @@ export function guidePlanner({ rank, regions, scope, say, ctx, ready, page }) {
     $('#cc-log').scrollIntoView({block:'nearest'});
   });
   function edit(q) {
+    if (desk && !/clear plan|start over/.test(q) && desk.handle(q)) {
+      say('bot',[t('Use the options above your itinerary.','மேலே உள்ள விருப்பங்களைப் பயன்படுத்தவும்.')]);
+      return true;
+    }
     if (last && /^(compare( plans)?|what changed|ஒப்பிடு)\??$/.test(q)) {
       const diff = $('#route-compare');
       if (diff) {

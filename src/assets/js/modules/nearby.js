@@ -25,6 +25,31 @@ export function initNearby(regions,city,current) {
   let revision=0;
   function clear() { revision++; out.replaceChildren(); }
   form.oninput=clear;
+  form.addEventListener('outing',({detail:x})=>{
+    clear();
+    if(x.city)origin.value=x.city;
+    else if(x.district||x.guide){
+      if(!origin.querySelector('option[value=""]')){
+        const choose=new Option(t('Select a starting point','தொடக்க இடம் தேர்வு'),'');
+        choose.disabled=true;
+        origin.prepend(choose);
+        origin.required=true;
+      }
+      origin.value='';
+    }
+    const duration=$('#near-duration');
+    if(x.duration>480)duration.value="480";
+    if(x.duration>0&&x.duration<=480){
+      if(![...duration.options].some(o=>Number(o.value)===x.duration))
+        duration.add(new Option(x.duration/60+' h',String(x.duration)));
+      duration.value=String(x.duration);
+    }
+    $('#near-pace').value=x.gentle?'gentle':'standard';
+    $('#near-interest').value=x.interest;
+    $('#access-note').hidden=!x.access;
+  });
+  form.dataset.ready='true';
+  form.dispatchEvent(new Event('ready'));
   $('#near-now').onclick=()=>{clear(); now(); form.requestSubmit();};
   form.onsubmit=async event=>{
     event.preventDefault();

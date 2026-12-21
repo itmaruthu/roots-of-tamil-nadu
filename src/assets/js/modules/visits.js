@@ -1,8 +1,9 @@
+import {indiaTime,slotLabel} from './calendar.js';
 import {el,t} from './dom.js';
 
 export const rupees = value => '₹'+Number(value).toLocaleString('en-IN');
 const ist = date => new Date(date.getTime()+19800000).toISOString().slice(0,16);
-export function visitControls(visit,host,button,commit) {
+export function visitControls(visit,host,button,commit,calendar) {
   const state = visit?.state || 'accepted';
   const label = {
     accepted:t('Waiting for a time','நேரம் காத்திருக்கிறது'),proposed:t('Time proposed','பரிந்துரைத்த நேரம்'),
@@ -20,7 +21,10 @@ export function visitControls(visit,host,button,commit) {
     return box;
   }
   if(host && ['accepted','change','proposed','confirmed'].includes(state)) {
-    const when=el('input',{type:'datetime-local',required:true,min:ist(new Date())});
+    const when=calendar?el('select',{required:true},
+      el('option',{value:''},t('Select an open session','காலி நேரம் தேர்வு')),
+      ...calendar.times.map(s=>el('option',{value:indiaTime(s.starts_at),selected:s.id===calendar.selected},
+        slotLabel(s)+(s.id===calendar.selected?t(' · Requested',' · கோரியது'):'')))):el('input',{type:'datetime-local',required:true,min:ist(new Date())});
     const edit=el('details',{open:state==='accepted'||state==='change'},el('summary',{},t('Propose a visit','நேரத்தைப் பரிந்துரைக்கவும்')),
       el('label',{class:'field'},t('Date and time in India · IST','இந்திய தேதி மற்றும் நேரம்'),when),
       el('small',{},t('Choose a future time within a year. Changes require fresh confirmation.','ஓராண்டுக்குள் நேரத்தைத் தேர்ந்தெடுக்கவும். மாற்றத்திற்கு மீண்டும் உறுதி தேவை.')),
@@ -29,7 +33,7 @@ export function visitControls(visit,host,button,commit) {
         if (!when.reportValidity()) return;
         return commit({visit_at:new Date(when.value+'+05:30').toISOString(),...(visit?{state:'proposed'}:{})});
       }));
-    box.append(edit);
+    box.append(calendar&&!calendar.times.length?el('p',{},t('No alternative sessions for this group. Check your calendar.','குழுவுக்கு மாற்று நேரம் இல்லை. நாட்காட்டியைப் பார்க்கவும்.')):edit);
   }
   if (!host && state==='proposed' && date>Date.now()) action(t('Confirm time','நேரத்தை உறுதிசெய்'),'confirmed');
   if(host && state==='confirmed') {

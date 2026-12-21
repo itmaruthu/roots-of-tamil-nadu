@@ -326,3 +326,45 @@ Sign in at [M2P Nexus admin](http://127.0.0.1:8080/admin-login.html) and select 
 - Payments received includes captured bookings even after reversal. After all refunds subtracts both confirmed and outstanding refunds. A pending cancellation with no verified payment is excluded. Only completed paid visits contribute earned platform fees and partner earnings. Awaiting completion shows partner share on paid visits still awaiting completion. No money is disbursed.
 
 Run `npm test` for calculation checks and `node tests/bookings.cjs` with the local build served for mobile and desktop dashboard tests with a simulated backend.
+
+### P9 · Visitor journeys and search
+
+Open [Plan my trip](http://127.0.0.1:8080/#journeys) to choose a domestic getaway, a first visit from abroad or a Tamil family homecoming. The two trip forms send only destination, audience, days, travellers, pace and interest to the extra-day planner. The family path supports self-service planning, memory search and a separate assisted research enquiry.
+
+Search uses a local catalogue and English/Tamil phrase matching. Try “3 hours in Madurai”, “cooking class in Madurai”, “wheelchair in Chennai”, “மதுரையில் ௪ மணி நேரம்” or “my grandfather came from Karaikudi”. Raw queries are never added to search links. Gentle pace adjusts time allowances only. Confirm access with the venue. The short outing planner covers up to eight hours. The six starter destinations are a subset of the full planner.
+
+Run `node tests/personalisation.cjs` with the built site running for Chromium and WebKit checks of search, mobile navigation and itinerary handoff.
+
+### P10 · Verified experience calendars
+
+Apply the experience_calendar migration after scoped_sandbox_booking. Release the updated traveller and partner pages together before adding sessions. Earlier clients support flexible enquiries only.
+
+1. An M2P Nexus operator checks the partner, activity, safety arrangements, consent, public description, capacity and price. In **Ooru Nanbars**, approve the partner and publish the reviewed listing. Scoped test hosts cannot publish. Price changes require retiring the old offer and reviewing a replacement.
+2. Use **Inventory** in the admin desk, or **Manage experience calendar** in the approved partner inbox. Add future session start times in India time and set the seat limit up to the reviewed capacity. Check a specific date in Daily schedule. Refresh before editing. Overlapping sessions across one partner's listings are rejected. Pause and reopen individual times or use the partner's availability switch to hide all listings.
+3. Before its first session, a listing accepts flexible date enquiries. After that it requires a scheduled time, even when all times are full or paused. The traveller's date filter searches scheduled availability only. The India date and group size are validated again on submission. Refresh listings to retrieve the latest availability.
+4. Enquiries do not reserve inventory. M2P Nexus routes the enquiry to the listed partner and reviews the reply. After release, the partner selects an available session in Visits. A proposal holds seats until cancellation, a change request or rescheduling. Traveller confirmation preserves the hold. Unanswered proposals have no automatic timeout. Review them manually. Pausing sales preserves reservations. Resolve pending enquiries before retiring a listing.
+5. Price calculations and the test-only payment ledger remain separate. Calendar totals show future sessions. Reserved seats include outstanding proposals and confirmed visits. No payouts or real charges occur.
+
+Run `node tests/calendar.cjs` against the built site for mocked operator, partner and traveller browser flows. Run the entire `tests/calendar.sql` transaction including rollback to exercise the database with isolated synthetic accounts and competing enquiries. No sample providers are published to the public marketplace.
+
+### P11 · Family research and heritage books
+
+Apply private_family_rooms after family_homecoming_service. Open [Premium homecoming](http://127.0.0.1:8080/roots.html#heritage-service) to compare self-service planning with two proposed pilot packages. The village report is ₹2,499 and the assisted journey is ₹14,999 per family. Enquiries are free. These figures are indicative service fees, separate from any visit quote. Agree scope and costs before work begins. Transport, stays and admission are extra. Both examples are fictional.
+
+1. A family chooses a package, signs in and submits a research enquiry. Research milestones reflect the existing assignment, research, submission and report release timestamps. A possible match is not proof of ancestry.
+2. The requesting account opens the private family room on that ticket and enters a relative's verified account email. Share the generated code through a trusted private channel. The application does not send email. Invitations expire after seven days. There are up to 12 invitations or members per case.
+3. The relative signs in with that same verified address under **My homecoming requests**, opens **Join a family room** and enters the code. Use **Refresh memories** to fetch changes. Members see shared notes only. They cannot read the underlying application, report, internal research, member addresses or booking information by joining. No notes are automatically submitted to researchers.
+4. A room can hold 100 text memories of up to 800 characters. Ask permission before sharing. Members can remove their own notes. The organiser can moderate notes and revoke invitations. Leaving or revoking removes the contributor's room notes and blocks future reads. Previously viewed or saved copies cannot be recalled. Room notes use Supabase account access controls and are distinct from the optional encrypted on-device postcard notebook.
+5. Once a reviewed report is released the organiser may tick individual memories, name the book, preview and download a standalone HTML edition. Unchecked memories and recipient addresses are excluded. The unencrypted download is for private devices only. Open it in a browser and use Print → Save as PDF.
+
+Run `node tests/heritage.cjs` for simulated multi-account mobile and desktop tests. Run the entire tests/family-room.sql transaction with rollback to verify invitation binding, permissions and revocation. The tests do not send emails.
+
+### P12 · International visitor tools
+
+Open [Your Tamil travel kit](http://127.0.0.1:8080/guides.html#visitor-tools) or choose Visiting from abroad on the homepage. The phrasebook includes Tamil script, approximate pronunciation and meanings in English, Hindi, French, German, Spanish and Japanese. The selected reading language is remembered on this device, separately from the website language. Tamil audio uses an installed local Tamil speech voice. If unavailable, show the written card. Translations and pronunciations should receive native-speaker review before commercial use.
+
+Each destination guide and place page includes **Show my driver** with a Tamil request and fare question, a place name, address and district. All 21 featured guide stops have Tamil names as well. Ask venue staff about access, clothing, footwear and photography at each stop.
+
+Download the standalone HTML files for Madurai, Chettinad, Chennai, Thanjavur, Kumbakonam, Ooty and Rameswaram before travelling. Open a saved file in the device browser. Each pack contains a three-stop itinerary, driver cards, etiquette, language reminders and the phrasebook. These static copies contain no accounts, private data, scripts, navigation maps or live information. Recheck hours and access before leaving and download a fresh copy after itinerary updates.
+
+Run `node tests/visitor.cjs` with the local build served. It tests Chromium and WebKit, simulated speech availability, all downloads and opening them with networking and JavaScript disabled. The release checks also enforce standalone pack boundaries.

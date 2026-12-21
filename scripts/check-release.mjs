@@ -65,3 +65,16 @@ for (const file of ['demo.html','admin.html','admin-login.html','dept.html','tab
   assert(!sitemap.includes('/'+file+'</loc>'),file);
 }
 console.log('Verified',titles.size,'guide pages and public search boundaries');
+
+// Offline packs must remain self-contained, script-free and limited to public content.
+const packs=pages.filter(f=>f.startsWith('packs/'));
+assert.equal(packs.length,titles.size-1);
+for(const file of packs){
+  const html=read(file);
+  assert(!sitemap.includes('/'+file+'</loc>'),file);
+  assert.match(html,/name="robots" content="noindex/);
+  assert.doesNotMatch(html,/<(?:script|form|iframe|img|link|embed|object)\b|https?:\/\/|url\(|@import|supabase/i,file);
+  assert.equal((html.match(/class="driver-card visitor-panel"/g)||[]).length,3,file);
+  assert.equal((html.match(/class="phrase-grid"/g)||[]).length,6,file);
+}
+console.log('Verified',packs.length,'standalone visitor packs');

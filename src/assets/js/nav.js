@@ -28,7 +28,7 @@ if (langBtn && offersTamil) {
 const shortcuts = document.querySelectorAll('.quick-nav a');
 function markCurrent() {
   const page = location.pathname.replace(/\/$/, '/index.html');
-  const shortcutHash = ['#explore','#my-journey'].includes(location.hash) ? location.hash : '';
+  const shortcutHash = ['#explore','#my-journey','#journeys'].includes(location.hash) ? location.hash : '';
   for (const link of document.querySelectorAll('.nav a, .nav-drop a')) {
     const url = new URL(link.href);
     const exact = url.hash === location.hash;
@@ -36,9 +36,11 @@ function markCurrent() {
     if (active) link.setAttribute('aria-current', url.hash ? 'location' : 'page');
     else link.removeAttribute('aria-current');
   }
+  const planning=(['#domestic','#first-visit','#nearby'].includes(location.hash)&&page.endsWith('/index.html'))||
+    (page.endsWith('/extend.html')&&!shortcutHash);
   for (const link of shortcuts) {
     const url = new URL(link.href);
-    if (url.pathname === page && url.hash === shortcutHash) link.setAttribute('aria-current', 'page');
+    if (planning ? url.hash==='#journeys' : url.pathname === page && url.hash === shortcutHash) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
 }
