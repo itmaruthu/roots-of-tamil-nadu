@@ -689,8 +689,8 @@ async function renderHome(base, path) {
     site: esc(`${SITE}/`),
     head: head({
       title: 'Roots of Tamil Nadu · Come home to your village, temple and food',
-      description: `Live opening hours and real locations for ${places.length} temples, heritage sites, eateries and stays in Madurai — from 4 am halwa to 1 am parotta.`,
-      path, base, imageAlt: 'Roots of Tamil Nadu: Madurai Never Sleeps',
+      description: `Plan a homecoming to your family's native village and kuladeivam temple in any of Tamil Nadu's 38 districts, with a local friend waiting, or a longer trip around the temple you came for. ${allPlaces.length} places with real opening hours, from Madurai to ${cities.length} more cities.`,
+      path, base, imageAlt: 'Roots of Tamil Nadu: homecoming trips to the native village and family temple',
       extra: [`<link rel="preload" as="image" href="${esc(base + credits[hero.file].local)}" imagesrcset="${esc(base + credits[hero.file].thumb)} 480w, ${esc(base + credits[hero.file].local)} 1200w" imagesizes="100vw">`, ...homeSchema().map(jsonld)].join('\n')
     }),
     header: header(base),
@@ -699,6 +699,7 @@ async function renderHome(base, path) {
     heroSrcset: `${esc(base + credits[hero.file].thumb)} 480w, ${esc(base + credits[hero.file].local)} 1200w`,
     heroAlt: esc(hero.alt),
     heroCredit: '',
+    email: esc(config.contactEmail), phone: esc(config.contactPhone), phoneTel: esc(config.contactPhone.replace(/\s/g, '')),
     count: String(places.length),
     beyond: beyondHtml(base), beyondCount: String(allPlaces.length - places.length), cityCount: String(cities.length),
     templeCount: String(places.filter((p) => p.type === 'temple').length),

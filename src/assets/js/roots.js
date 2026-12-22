@@ -6,6 +6,7 @@ import { TIERS, CURRENCIES, RATES_AS_OF, currencyFor, estimate, split, money } f
 import { drawCard, shareCard, saveCard } from './modules/rootscard.js';
 import { combo } from './modules/combo.js';
 import { districtOptions, OLD_NAMES } from './modules/oldnames.js';
+import { track } from './modules/track.js';
 import { COUNTRIES } from './modules/countries.js';
 import { journey } from './modules/journey.js';
 
@@ -230,7 +231,7 @@ function nanbarCard(n) {
   return el('article', { class: 'nanbar' },
     el('div', { class: 'nanbar-top' },
       el('span', { class: 'nanbar-face', 'aria-hidden': 'true' }, n.name.charAt(0)),
-      el('div', {}, el('h4', {}, n.name, ' ', el('span', { lang: 'ta' }, n.ta)),
+      el('div', {}, el('h3', {}, n.name, ' ', el('span', { lang: 'ta' }, n.ta)),
         el('p', { class: 'nanbar-where' }, `${n.village}, ${d ? d.name : ''}`),
         el('p', { class: 'nanbar-work' }, n.work)),
       el('span', { class: 'nanbar-tag' }, 'Sample')),
@@ -328,7 +329,7 @@ function render(f, res) {
     mailHelp.hidden = false;
   };
   // Browsers cannot tell a page whether a mail app opened, so the other ways appear after every click.
-  const mail = el('a', { class: 'btn btn--ghost', on: { click: () => setTimeout(showMailHelp, 400) } }, 'Email the request');
+  const mail = el('a', { class: 'btn btn--ghost', on: { click: () => { track('request_click', { kind: 'homecoming', via: 'email', district: res.d.id }); setTimeout(showMailHelp, 400); } } }, 'Email the request');
   const setMail = () => mail.setAttribute('href', mailHref());
   const copy = el('button', { class: 'btn btn--ghost', type: 'button', on: { click: async (e) => {
     try { await navigator.clipboard.writeText(fullText()); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
@@ -408,7 +409,7 @@ function render(f, res) {
       el('div', {}, el('p', { class: 'eyebrow' }, `${f.taluk ? `${f.taluk} taluk · ` : ''}${res.d.name} · ${res.d.ta}`), el('h2', {}, title),
         el('p', { class: 'lead' }, `A ${res.days}-day homecoming. Nearest airport: ${res.air.name}, about ${road(res.air, res.d)} km from ${res.d.name}.`)),
       el('div', { class: 'roots-actions' },
-        el('a', { class: 'btn', href: '#journey' }, 'Request my Ooru Nanbar'), mail, copy,
+        el('a', { class: 'btn', href: '#journey', dataset: { track: 'nanbar_request_open', trackDistrict: res.d.id } }, 'Request my Ooru Nanbar'), mail, copy,
         mailHelp,
         el('p', { class: 'note' }, `Or email ${EMAIL}. A Roots team member replies within two working days.`))),
     journey({ f, res, nanbars, districts, places, guide, people: cost.people }),
@@ -454,8 +455,8 @@ function renderResearch(f) {
         el('h2', {}, `${f.family ? `The ${f.family} family` : 'Your family'}: let us find the place together`),
         el('p', { class: 'lead' }, 'Many families only have a name, a temple or an old address. That is enough to start.')),
       el('div', { class: 'roots-actions' },
-        el('a', { class: 'btn', href: mailHref }, 'Email the request'),
-        el('a', { class: 'btn btn--ghost', href: gmailHref, target: '_blank', rel: 'noopener noreferrer' }, 'Write it in Gmail'), copy,
+        el('a', { class: 'btn', href: mailHref, dataset: { track: 'request_click', trackKind: 'research', trackVia: 'email' } }, 'Email the request'),
+        el('a', { class: 'btn btn--ghost', href: gmailHref, target: '_blank', rel: 'noopener noreferrer', dataset: { track: 'request_click', trackKind: 'research', trackVia: 'gmail' } }, 'Write it in Gmail'), copy,
         el('p', { class: 'note' }, `Or email ${EMAIL}. A Roots researcher replies within five working days.`))),
     el('div', { class: 'panel roots-research' },
       el('h3', {}, 'How it works'),
@@ -538,8 +539,10 @@ async function go() {
     const f = Object.fromEntries(new FormData(form));
     f.kids = $('#r-kids').checked; f.tamil = $('#r-tamil').checked;
     for (const k of ['taluk', 'village', 'temple', 'family', 'from']) f[k] = (f[k] || '').trim();
-    if (!f.district) { renderResearch(f); return; }
-    render(f, plan(f));
+    if (!f.district) { renderResearch(f); track('research_shown', { clues: !!(f.clues || '').trim() }); return; }
+    const res = plan(f);
+    render(f, res);
+    track('plan_shown', { district: res.d.id, days: res.days, village: !!f.village, from: currencyFor(f.from), source: pre ? 'link' : 'form' });
   } catch (err) {
     const box = $('#roots-plan');
     box.replaceChildren(el('p', { class: 'note' }, 'Sorry, the plan could not load. Please refresh the page and try again.'));

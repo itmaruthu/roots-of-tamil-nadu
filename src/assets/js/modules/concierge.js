@@ -11,6 +11,7 @@ import { TYPES } from './catalog.js';
 import { EMERGENCY } from './health.js';
 import { estimate, money } from './cost.js';
 import { TOWNS } from './tripbuilder.js';
+import { track } from './track.js';
 
 const DATA = (name) => new URL(`../../../data/${name}.json`, import.meta.url);
 const PAGE = (path) => new URL(`../../../${path}`, import.meta.url).href;
@@ -111,8 +112,12 @@ export function initConcierge(ctx) {
         if (!me) { say('bot', ['I could not get your location, so here is the answer for Madurai. You can also name a town: "food in Thanjavur".', ...answer(q).filter(Boolean)]); return; }
       }
     }
-    say('bot', answer(q).filter(Boolean));
+    const parts = answer(q).filter(Boolean);
+    say('bot', parts);
+    // Whether Roots had an answer: the questions it could not answer are the next things to add.
+    track('guide_ask', { answered: !unknownAnswer(parts) });
   }
+  const unknownAnswer = (parts) => parts.some((x) => typeof x === 'string' && /I don't have that in what Roots knows yet|won't guess one/.test(x));
   function locate() {
     return new Promise((resolve) => {
       if (!('geolocation' in navigator)) { resolve(null); return; }

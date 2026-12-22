@@ -1866,3 +1866,23 @@ h4, h5, h6 { line-height: 1.25; }
   .pb-stats div { padding: 4px 8px; }
   .pb-per { grid-column: 1 / -1; border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--line); padding-top: 12px !important; }
 }
+
+/* How Roots works today: plain facts next to the homecoming form, so a family can judge before they ask. */
+.pilot-note { margin-top: 32px; padding: 24px 0 0; border-top: 1px solid var(--line-strong); max-width: 880px; }
+.pilot-note h3 { font-size: 1.2rem; margin: 0 0 12px; }
+.pilot-note ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; }
+.pilot-note li { color: var(--muted); font-size: 1rem; }
+.pilot-note b { display: block; color: var(--ink); font-weight: 600; }
+.pilot-note a { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 720px) { .pilot-note ul { grid-template-columns: minmax(0, 1fr); } }
+/* Phones: the four ways in stay readable in the first screen; the Tamil line under each stays, its long text goes. */
+@media (max-width: 520px) {
+  .hero .wrap { padding-block: 48px 56px; gap: 16px; }
+  .hero-doors span[lang="ta"] { display: none; }
+  .hero h1#hero-title { font-size: 2.488rem; max-width: none; }
+  .hero-doors a { padding: 12px 16px; gap: 4px; }
+  .hero-doors .door-ta { margin-top: 4px; padding-top: 4px; }
+}
+/* Find your roots on a phone: a way straight to the form, past the explanation. */
+.roots-jump { display: none; }
+@media (max-width: 860px) { .roots-jump { display: inline-flex; margin-top: 16px; } }

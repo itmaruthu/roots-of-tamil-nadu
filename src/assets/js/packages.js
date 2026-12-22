@@ -5,6 +5,7 @@ import { el, $, $$ } from './modules/dom.js';
 import { cabFor, money, CURRENCIES, RATES_AS_OF, ROOM, FOOD, NANBAR_DAY, COMPANION_NIGHT, AIRPORT_TRANSFER, SIM, COORDINATION_FEE, TEMPLE } from './modules/cost.js';
 import { getFares, sampleOrigins } from './modules/fares.js';
 import { planTrip, GATEWAYS, KM_PER_DAY } from './modules/tripbuilder.js';
+import { track } from './modules/track.js';
 
 const DATA_URL = new URL('../../data/packages.json', import.meta.url);
 const PLACES_URL = new URL('../../data/places.json', import.meta.url);
@@ -105,7 +106,7 @@ function card(p) {
     kids.push(el('p', { class: 'pk-roots' }, el('b', {}, 'Add a roots day: '), `+${money(extra)} for your group. A day in your ancestral village with an Ooru Nanbar and a pongal at your Kuladeivam temple. `, el('a', { href: ROOTS }, 'Find your roots →')));
   }
   kids.push(el('div', { class: 'pk-actions' },
-    mail ? el('a', { class: 'btn btn--sm', href: mail }, 'Ask for this package') : '',
+    mail ? el('a', { class: 'btn btn--sm', href: mail, dataset: { track: 'request_click', trackKind: 'package', trackId: p.id, trackWho: state.who } }, 'Ask for this package') : '',
     p.roots ? '' : el('a', { class: 'btn btn--sm btn--ghost', href: '#build', 'data-custom': p.id }, 'Change the places'),
     state.who !== 'india' ? el('a', { class: 'btn btn--sm btn--ghost', href: '#flights', 'data-air': p.airport }, `Flights to ${p.airport}`) : ''));
   return el('article', { class: `pk-card${p.diaspora ? ' pk-card--roots' : ''}`, id: `pk-${p.id}` }, ...kids);
@@ -223,7 +224,9 @@ function renderBuild() {
   const plan = planTrip(picks, $('#pb-start').value);
   if (!plan) { out.replaceChildren(); return; }
 
-  const same = !!seed && $('#pb-start').value === seed.p.airport && picks.length === seed.ids.length && picks.every((x) => seed.ids.includes(x.id));
+  const same0 = !!seed && $('#pb-start').value === seed.p.airport && picks.length === seed.ids.length && picks.every((x) => seed.ids.includes(x.id));
+  const same = same0;
+  if (seed && !same && !seed.changed) { seed.changed = true; track('builder_changed', { from: seed.p.id }); }
   const days = same ? seed.p.days : plan.days.length;
   const fx = state.who === 'intl' || (state.who === 'diaspora' && !state.oci);
   const pr = same ? price(seed.p, state) : price({ days, km: plan.km, tickets: { in: plan.ticketsIn, fx: plan.ticketsFx } }, state);
@@ -278,7 +281,7 @@ function renderBuild() {
           el('tbody', {}, ...pr.lines.map((l) => el('tr', {}, el('td', {}, l.label), el('td', {}, money(l.amt)))),
             el('tr', { class: 'pk-total' }, el('td', {}, `Total for ${pl(pr.n, 'person')}`), el('td', {}, fmt(pr.total))))),
         el('p', { class: 'note' }, `Planned at about 45 km/h door to door and up to 9 hours a day of driving and visiting. Ticket prices use ${fx ? 'foreigner' : 'Indian'} rates. Flights are not included. A planning estimate, not a quote.`),
-        el('div', { class: 'pk-actions' }, mail ? el('a', { class: 'btn', href: mail }, 'Ask for this trip') : ''))));
+        el('div', { class: 'pk-actions' }, mail ? el('a', { class: 'btn', href: mail, dataset: { track: 'request_click', trackKind: same ? 'package' : 'custom', trackId: same ? seed.p.id : '', trackDays: String(days) } }, 'Ask for this trip') : ''))));
 }
 
 function addPick(id) {
@@ -316,6 +319,7 @@ function customise(id) {
   picks.length = 0;
   p.plan.flatMap((d) => d.stops).forEach(addPick);
   seed = { p, ids: picks.map((x) => x.id) };
+  track('package_customise', { id: p.id, who: state.who });
   const start = GATEWAYS.find((g) => g.id === p.airport);
   $('#pb-start').value = start ? start.id : '';
   renderBuild();

@@ -64,3 +64,6 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     marks.forEach((m) => io.observe(m));
   }
 }
+
+// Funnel events from links and buttons marked data-track (see modules/track.js).
+import('./modules/track.js').then((m) => m.trackClicks()).catch(() => {});
