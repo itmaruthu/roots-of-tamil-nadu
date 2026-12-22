@@ -45,3 +45,17 @@ export function trackClicks(root = document) {
     if (f) track(f.dataset.trackForm, { value: f.querySelector('select')?.value, source: 'form' });
   });
 }
+
+/** Records each top-level section of a long page once, when half of it (or 400px) has been on screen. */
+export function trackSections(root = document) {
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting || seen.has(en.target.id) || en.intersectionRect.height < Math.min(400, en.boundingClientRect.height * 0.5)) continue;
+      seen.add(en.target.id); io.unobserve(en.target);
+      track('section_seen', { id: en.target.id, n: seen.size });
+    }
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5] });
+  for (const s of root.querySelectorAll('section[id]')) if (!s.parentElement.closest('section')) io.observe(s);
+}

@@ -12,7 +12,7 @@ const STEPS = [
   { t: 'The share moment and the price', url: FAMILY, hash: 'roots-extras',
     say: 'The roots card goes to the family WhatsApp group. The price is in Singapore dollars, and the split shows what reaches local people, the government and Roots.' },
   { t: 'The Ooru Nanbar', url: FAMILY, hash: 'your-nanbar',
-    say: 'A verified friend in the village: the heart of the idea, and income for a villager from every visit.' },
+    say: 'A friend in the village, checked in person: the heart of the idea, and income for a villager from every visit.' },
   { t: 'The 24-hour city', url: 'index.html', hash: 'clock',
     say: 'Tap 4 am, then 1 am: halwa at dawn, parotta at night. The live layer serves every traveller.' },
   { t: 'A temple page', url: 'places/meenakshi-amman-temple.html',

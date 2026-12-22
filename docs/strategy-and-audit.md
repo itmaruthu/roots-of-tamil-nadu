@@ -211,12 +211,12 @@ Verified after the changes: 303 pages, 0 JavaScript errors, 0 horizontal overflo
 
 ---
 
-## 11. What remains (prioritised)
+## 11. Open issues: what was done
 
-| Priority | Issue | Business impact | Next step |
-| --- | --- | --- | --- |
-| P1 | Requests are `mailto:` links: no confirmation, no count of real requests | The primary KPI cannot be measured | Same-origin form endpoint (the site already supports Netlify Forms for `join.html`) |
-| P1 | "Verified local friend" is used in copy while no friend is verified yet | Trust risk if read without the pilot note | Reword to "a local friend we check in person" until the first are verified |
-| P2 | 32–39 px tap targets on about 290 pages (chips, small buttons) | Mis-taps on phones | Raise to 44 px in the shared button styles |
-| P2 | Many places have no licensed photo | Plainer cards; less desire | Photograph with hosts during verification visits |
-| P3 | Home page is long (about 9,000 px on desktop) | Returning visitors hunt for tools | Measure scroll depth before cutting anything |
+| Priority | Issue | Status |
+| --- | --- | --- |
+| P1 | Requests were `mailto:` links only, with no confirmation and no count | **Fixed.** One shared request box (`modules/send.js`) on Find your roots (plan and research), every package card and the trip builder: one field (email or WhatsApp number), validated on blur, then Send. On the deployed Netlify site it posts to a Netlify form named `request` and shows a reference (for example R-4K7Q). Where sending is not possible (previews, GitHub Pages) it says so and offers the same request by email, Gmail or copy. Events: `request_sent`, `request_unsent`, `request_click`. Tested both paths in a browser; **not yet tested against real Netlify Forms**, which needs one live submission after deploy. |
+| P1 | "Verified local friend" claimed before anyone was verified | **Fixed.** Copy now describes the process ("met and checked in person by the Roots team"), on the home page, Find your roots, Ooru Nanbar, the guide and the plan. Standards lists (what a companion must pass) are unchanged. |
+| P2 | 32–39 px tap targets | **Fixed on touch screens.** Under `(pointer: coarse)` every button, chip, summary, list link, breadcrumb, table link and slider is at least 44 px; the mouse layout keeps its compact sizes (all above WCAG 2.2's 24 px). Re-measured on 11 pages at 375 px with touch: none below 44 px apart from checkboxes inside 44 px labels and links inside sentences (exempt). |
+| P2 | Many places have no licensed photo | **Not fixable in code.** Needs photographs with permission, best taken during Ooru Nanbar verification visits. |
+| P3 | Home page is long | **Measuring first.** `section_seen` records which home sections people reach; cut the ones few reach after four weeks of data. |

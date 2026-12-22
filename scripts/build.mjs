@@ -27,6 +27,9 @@ const SITE = (process.env.SITE_URL || config.siteUrl).replace(/\/$/, '');
 // Hosts that serve the site from a sub-folder (GitHub Pages) set BASE_PATH, e.g. /roots-of-tamil-nadu
 const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/$/, '');
 const FORMS = process.env.FORMS_BACKEND ?? config.formsBackend ?? '';
+// Netlify Forms finds forms in the built HTML. The request box (modules/send.js) posts to this one by name;
+// it stays hidden and is never filled in by hand.
+const REQUEST_FORM = '<form name="request" method="POST" data-netlify="true" netlify-honeypot="company_website" hidden aria-hidden="true"><input name="kind"><input name="subject"><input name="contact"><input name="reference"><textarea name="request"></textarea><input name="company_website"></form>';
 const data = JSON.parse(await readFile(join(SRC, 'data/places.json'), 'utf8'));
 const bus = JSON.parse(await readFile(join(SRC, 'data/bus.json'), 'utf8'));
 const festivals = JSON.parse(await readFile(join(SRC, 'data/festivals.json'), 'utf8'));
@@ -873,15 +876,15 @@ ${footer('')}
   const rootsTpl = await readFile(join(SRC, 'templates/roots.html'), 'utf8');
   await writeFile(join(DIST, 'roots.html'), fill(rootsTpl, {
     base: '',
-    head: head({ title: 'Find your roots: plan a homecoming to your native village | Roots of Tamil Nadu', description: 'Tamil families abroad: tell us your native district, village and kuladeivam temple and get a homecoming trip with a verified local friend, the Ooru Nanbar.', path: '/roots.html', base: '' }),
+    head: head({ title: 'Find your roots: plan a homecoming to your native village | Roots of Tamil Nadu', description: 'Tamil families abroad: tell us your native district, village and kuladeivam temple and get a homecoming trip with a local friend in the village, the Ooru Nanbar.', path: '/roots.html', base: '' }),
     header: header(''), footer: footer(''),
-    email: esc(config.contactEmail),
+    email: esc(config.contactEmail), forms: esc(FORMS), requestForm: REQUEST_FORM,
     districtOptions: districtData.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join('')
   }));
   const nbTpl = await readFile(join(SRC, 'templates/nanbar.html'), 'utf8');
   await writeFile(join(DIST, 'nanbar.html'), fill(nbTpl, {
     base: '',
-    head: head({ title: 'Ooru Nanbar: a friend in your own village | Roots of Tamil Nadu', description: 'An Ooru Nanbar is a verified friend in your native village who finds the family temple and the old house, welcomes you home and looks after things between visits. How it works, the five checks, and how villagers can join.', path: '/nanbar.html', base: '' }),
+    head: head({ title: 'Ooru Nanbar: a friend in your own village | Roots of Tamil Nadu', description: 'An Ooru Nanbar is a friend in your native village, checked in person by the Roots team, who finds the family temple and the old house, welcomes you home and looks after things between visits. How it works, the five checks, and how villagers can join.', path: '/nanbar.html', base: '' }),
     header: header(''), footer: footer(''), email: esc(config.contactEmail)
   }));
   // The owner's answer page for a family table request. Opened from a WhatsApp link; not listed in the menu or sitemap.
@@ -952,8 +955,8 @@ ${footer('')}
   const pkTpl = await readFile(join(SRC, 'templates/packages.html'), 'utf8');
   await writeFile(join(DIST, 'packages.html'), fill(pkTpl, {
     base: '',
-    head: head({ title: 'Trip packages: 1 to 7 days with stay, food, pickup and a travel companion | Roots of Tamil Nadu', description: 'Budget Tamil Nadu trips from one day to a week: hotel, three meals, cab with pickup and drop, entry tickets and a verified companion with you all the time. Separate prices for Indian visitors, international visitors and Tamil families abroad.', path: '/packages.html', base: '' }),
-    header: header(''), footer: footer(''), email: esc(config.contactEmail)
+    head: head({ title: 'Trip packages: 1 to 7 days with stay, food, pickup and a travel companion | Roots of Tamil Nadu', description: 'Budget Tamil Nadu trips from one day to a week: hotel, three meals, cab with pickup and drop, entry tickets and a companion the Roots team has met in person, with you all the time. Separate prices for Indian visitors, international visitors and Tamil families abroad.', path: '/packages.html', base: '' }),
+    header: header(''), footer: footer(''), email: esc(config.contactEmail), forms: esc(FORMS), requestForm: REQUEST_FORM
   }));
   const deptTpl = await readFile(join(SRC, 'templates/dept.html'), 'utf8');
   await writeFile(join(DIST, 'dept.html'), fill(deptTpl, {

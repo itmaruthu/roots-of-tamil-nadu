@@ -1886,3 +1886,39 @@ h4, h5, h6 { line-height: 1.25; }
 /* Find your roots on a phone: a way straight to the form, past the explanation. */
 .roots-jump { display: none; }
 @media (max-width: 860px) { .roots-jump { display: inline-flex; margin-top: 16px; } }
+
+/* Tap targets: on touch screens every control is at least 44px tall, the house rule.
+   With a mouse the compact sizes above stay (all of them are above WCAG 2.2's 24px floor). */
+@media (pointer: coarse) {
+  .btn--sm, .chip, .chip--sm, .crumbs a, .pk-stops a, .feature-more summary, .pk-more summary, .bus-more, .linkbtn,
+  .skip, .site-header .brand, .footer-note .brand, .nav-menu summary, .health-num, .feature-link { min-height: 44px; }
+  .pk-more summary, .bus-more, .linkbtn, .feature-link { display: inline-flex; align-items: center; }
+  .circuit li > a, .health-hosp li > a { min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+  .chip input { width: 20px; height: 20px; }
+  .directory a, .dg-cat li > a, .aat-five li > a, td > a:only-child, th > a:only-child, .dept-table th[scope="row"] a { min-height: 44px; display: flex; align-items: center; }
+  .field input[type="range"] { min-height: 44px; }
+}
+
+/* Request box (modules/send.js): one contact field and Send; the email route appears only when sending is not possible. */
+.roots-actions .roots-ask { flex-basis: 100%; margin: 0; font-size: 1.2rem; }
+.roots-actions .req-box { flex-basis: 100%; }
+.roots-more-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; flex-basis: 100%; }
+.req-box { display: flex; flex-direction: column; gap: 12px; }
+.req-box[hidden] { display: none; }
+.pk-card .req-box, .pb-detail .req-box { margin-top: 12px; }
+.req-form { display: flex; flex-direction: column; gap: 4px; }
+.req-form label { font-weight: 600; }
+.req-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.req-row input { flex: 1 1 220px; min-width: 0; min-height: 44px; padding: 8px 12px; font: 400 1rem var(--font-text); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.req-row input[aria-invalid="true"] { border-color: var(--accent); }
+.req-row .btn { min-height: 44px; flex: 0 0 auto; }
+.req-form small { color: var(--muted); font-size: .875rem; }
+.req-err { margin: 0; color: var(--accent); font-size: .875rem; font-weight: 500; }
+.req-err:empty { display: none; }
+.req-status:empty { display: none; }
+.req-status { padding: 12px 16px; border-left: 4px solid var(--zari, #B58A2E); background: var(--surface); border-radius: var(--radius); display: flex; flex-direction: column; gap: 8px; }
+.req-status p { margin: 0; }
+.req-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.req-done { padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: var(--radius); }
+.req-done p { margin: 0; }
+.req-done-h { font-weight: 600; }

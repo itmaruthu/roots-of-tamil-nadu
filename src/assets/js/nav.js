@@ -66,4 +66,8 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 }
 
 // Funnel events from links and buttons marked data-track (see modules/track.js).
-import('./modules/track.js').then((m) => m.trackClicks()).catch(() => {});
+import('./modules/track.js').then((m) => {
+  m.trackClicks();
+  // The home page is long: record which sections people reach before deciding what to cut.
+  if (document.querySelector('#homecoming')) m.trackSections();
+}).catch(() => {});

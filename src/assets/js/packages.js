@@ -6,12 +6,12 @@ import { cabFor, money, CURRENCIES, RATES_AS_OF, ROOM, FOOD, NANBAR_DAY, COMPANI
 import { getFares, sampleOrigins } from './modules/fares.js';
 import { planTrip, GATEWAYS, KM_PER_DAY } from './modules/tripbuilder.js';
 import { track } from './modules/track.js';
+import { requestBox } from './modules/send.js';
 
 const DATA_URL = new URL('../../data/packages.json', import.meta.url);
 const PLACES_URL = new URL('../../data/places.json', import.meta.url);
 const PLACE = (id) => new URL(`../../places/${id}.html`, import.meta.url).href;
 const ROOTS = new URL('../../roots.html', import.meta.url).href;
-const EMAIL = document.querySelector('script[data-email]')?.dataset.email || '';
 const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 const WHO_NOTE = {
@@ -70,8 +70,7 @@ function stopList(stops) {
 function card(p) {
   const pr = price(p, state);
   const gw = p.roots ? p.airportName : `${p.airportName} (${p.airport})`;
-  const mail = EMAIL && `mailto:${EMAIL}?subject=${encodeURIComponent(`Package enquiry: ${p.title}`)}&body=${encodeURIComponent(
-    `Package: ${p.title} (${pl(p.days, 'day')})\nTravellers: ${state.who === 'india' ? 'From India' : state.who === 'intl' ? 'International' : 'Tamil diaspora'}, ${state.mode === 'group' ? 'small group' : pl(state.people, 'person')}\nEstimate shown: ${money(pr.per)} per person\nPreferred dates: \nPhone or WhatsApp: \n`)}`;
+  const reqText = () => `Package: ${p.title} (${pl(p.days, 'day')})\nTravellers: ${state.who === 'india' ? 'From India' : state.who === 'intl' ? 'International' : 'Tamil diaspora'}, ${state.mode === 'group' ? 'small group' : pl(state.people, 'person')}\nEstimate shown: ${money(pr.per)} per person`;
   const kids = [
     el('div', { class: 'pk-top' },
       el('span', { class: 'pk-days' }, pl(p.days, 'day')),
@@ -106,7 +105,14 @@ function card(p) {
     kids.push(el('p', { class: 'pk-roots' }, el('b', {}, 'Add a roots day: '), `+${money(extra)} for your group. A day in your ancestral village with an Ooru Nanbar and a pongal at your Kuladeivam temple. `, el('a', { href: ROOTS }, 'Find your roots →')));
   }
   kids.push(el('div', { class: 'pk-actions' },
-    mail ? el('a', { class: 'btn btn--sm', href: mail, dataset: { track: 'request_click', trackKind: 'package', trackId: p.id, trackWho: state.who } }, 'Ask for this package') : '',
+    el('button', { class: 'btn btn--sm', type: 'button', 'aria-expanded': 'false', on: { click: (e) => {
+      const b = e.currentTarget; const art = b.closest('article, .pk-card') || b.parentElement.parentElement;
+      let box = art.querySelector('.req-box');
+      if (!box) { box = requestBox({ kind: 'package', subject: `Package enquiry: ${p.title}`, text: reqText, facts: { id: p.id, who: state.who } }); b.parentElement.after(box); }
+      else box.hidden = !box.hidden;
+      b.setAttribute('aria-expanded', String(!box.hidden));
+      if (!box.hidden) box.querySelector('input')?.focus();
+    } } }, 'Ask for this package'),
     p.roots ? '' : el('a', { class: 'btn btn--sm btn--ghost', href: '#build', 'data-custom': p.id }, 'Change the places'),
     state.who !== 'india' ? el('a', { class: 'btn btn--sm btn--ghost', href: '#flights', 'data-air': p.airport }, `Flights to ${p.airport}`) : ''));
   return el('article', { class: `pk-card${p.diaspora ? ' pk-card--roots' : ''}`, id: `pk-${p.id}` }, ...kids);
@@ -253,8 +259,7 @@ function renderBuild() {
   const hm = (h) => { if (h < 0.75) return `${Math.max(5, Math.round(h * 12) * 5)} min`; const m = Math.round(h * 4) * 15; return `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
   const gw = (g) => state.who === 'india' ? `${g.name} (${g.rail} or ${g.id} airport)` : `${g.name} airport (${g.id})`;
   const names = picks.map((p) => p.name).join(', ');
-  const mail = EMAIL && `mailto:${EMAIL}?subject=${encodeURIComponent(`Custom trip: ${pl(days, 'day')}, ${pl(picks.length, 'place')}`)}&body=${encodeURIComponent(
-    `Places: ${names}\nStart: ${plan.start.name}, end: ${plan.end.name}\nDays: ${days}, about ${Math.round(plan.km)} km\nTravellers: ${state.who === 'india' ? 'From India' : state.who === 'intl' ? 'International' : 'Tamil diaspora'}, ${state.mode === 'group' ? 'small group' : pl(state.people, 'person')}\nEstimate shown: ${money(pr.per)} per person\nPreferred dates: \nPhone or WhatsApp: \n`)}`;
+  const reqText = () => `${same ? `Package: ${seed.p.title}\n` : ''}Places: ${names}\nStart: ${plan.start.name}, end: ${plan.end.name}\nDays: ${days}, about ${Math.round(plan.km)} km\nTravellers: ${state.who === 'india' ? 'From India' : state.who === 'intl' ? 'International' : 'Tamil diaspora'}, ${state.mode === 'group' ? 'small group' : pl(state.people, 'person')}\nEstimate shown: ${money(pr.per)} per person`;
 
   out.replaceChildren(
     el('div', { class: 'pb-sum' },
@@ -281,7 +286,9 @@ function renderBuild() {
           el('tbody', {}, ...pr.lines.map((l) => el('tr', {}, el('td', {}, l.label), el('td', {}, money(l.amt)))),
             el('tr', { class: 'pk-total' }, el('td', {}, `Total for ${pl(pr.n, 'person')}`), el('td', {}, fmt(pr.total))))),
         el('p', { class: 'note' }, `Planned at about 45 km/h door to door and up to 9 hours a day of driving and visiting. Ticket prices use ${fx ? 'foreigner' : 'Indian'} rates. Flights are not included. A planning estimate, not a quote.`),
-        el('div', { class: 'pk-actions' }, mail ? el('a', { class: 'btn', href: mail, dataset: { track: 'request_click', trackKind: same ? 'package' : 'custom', trackId: same ? seed.p.id : '', trackDays: String(days) } }, 'Ask for this trip') : ''))));
+        el('h3', {}, 'Ask Roots for this trip'),
+        requestBox({ kind: same ? 'package' : 'custom', subject: same ? `Package enquiry: ${seed.p.title}` : `Custom trip: ${pl(days, 'day')}, ${pl(picks.length, 'place')}`,
+          text: reqText, facts: { id: same ? seed.p.id : '', days } }))));
 }
 
 function addPick(id) {

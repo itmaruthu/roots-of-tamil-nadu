@@ -7,6 +7,7 @@ import { drawCard, shareCard, saveCard } from './modules/rootscard.js';
 import { combo } from './modules/combo.js';
 import { districtOptions, OLD_NAMES } from './modules/oldnames.js';
 import { track } from './modules/track.js';
+import { requestBox } from './modules/send.js';
 import { COUNTRIES } from './modules/countries.js';
 import { journey } from './modules/journey.js';
 
@@ -16,7 +17,6 @@ const VILLAGE_URL = (id) => new URL(`../../data/villages/${id}.json`, import.met
 const NANBAR_URL = new URL('../../data/nanbars.json', import.meta.url);
 const GUIDE_URL = new URL('../../data/districtguide.json', import.meta.url);
 const PLACE_URL = (id) => new URL(`../../places/${id}.html`, import.meta.url).href;
-const EMAIL = document.querySelector('script[data-email]')?.dataset.email || '';
 
 // Murugan's six abodes (Arupadai Veedu): a stamp-passport circuit any family can follow.
 const ARUPADAI = [
@@ -141,9 +141,9 @@ function plan(form) {
   const orText = (arr, text) => (arr.length ? arr : text);
   const guideStays = gText('stay', 2);
   const stayTown = stays.length
-    ? [...asLinks(stays.slice(0, 2), (p) => p.area), 'or a verified Roots homestay']
-    : guideStays.length ? [...guideStays, `or a verified homestay near ${village} arranged by your Ooru Nanbar`]
-    : [`A hotel in ${d.name} town, or a verified homestay near ${village} arranged by your Ooru Nanbar`];
+    ? [...asLinks(stays.slice(0, 2), (p) => p.area), 'or a village homestay checked by the Roots team']
+    : guideStays.length ? [...guideStays, `or a homestay near ${village} that your Ooru Nanbar arranges and the Roots team checks`]
+    : [`A hotel in ${d.name} town, or a homestay near ${village} that your Ooru Nanbar arranges and the Roots team checks`];
   const firstStay = stays[0] ? stays[0].short || stays[0].name : (g.stay?.[0]?.[0] || '');
   const stayVillage = [`A village homestay arranged by your Ooru Nanbar, or back to your hotel${firstStay ? ` (${firstStay})` : ''}`];
 
@@ -154,7 +154,7 @@ function plan(form) {
     shop: ['A local SIM card and a little cash for temples and bus fares'],
     stay: stayTown, gov: [GOV.stay, GOV.bus] });
   out.push({ t: `Come home to ${village}`,
-    see: ['Your Ooru Nanbar, a verified local friend, meets you in the village.', `${temple.charAt(0).toUpperCase()}${temple.slice(1)}: pongal or an abhishekam arranged with the temple.`,
+    see: ['Your Ooru Nanbar, a local friend the Roots team has met in person, meets you in the village.', `${temple.charAt(0).toUpperCase()}${temple.slice(1)}: pongal or an abhishekam arranged with the temple.`,
       'Find the family street or house and meet the elders who remember the family.', ...(form.kids ? ['For the children: their names in Tamil on a family-tree card.'] : [])],
     eat: ['Lunch on a banana leaf in a village home', 'Evening tea and snacks with relatives'],
     shop: ['Flowers, coconuts and a new veshti or saree for the temple offering'],
@@ -313,24 +313,7 @@ function render(f, res) {
       `Tamil-English guide: ${f.tamil ? 'yes' : 'no'}`, `Estimate (${TIERS[cost.tier].label}, flights not included): ${both(e.total)}`,
       '', `The full plan: ${planLink()}`].join('\n');
   };
-  const mailHref = () => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(requestText())}`;
-  const gmailHref = () => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(requestText())}`;
-  const mailHelp = el('div', { class: 'mail-help', hidden: true, role: 'status' });
-  const showMailHelp = () => {
-    const copyReq = el('button', { class: 'btn btn--sm btn--ghost', type: 'button', on: { click: async (e) => {
-      try { await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${subject}\n\n${requestText()}`); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
-    } } }, 'Copy the request');
-    mailHelp.replaceChildren(
-      el('p', {}, 'If no email opened, send it another way:'),
-      el('div', { class: 'mail-help-acts' },
-        el('a', { class: 'btn btn--sm', href: gmailHref(), target: '_blank', rel: 'noopener noreferrer' }, 'Write it in Gmail'),
-        copyReq),
-      el('p', { class: 'note' }, 'Or paste the copied request into any email to ', el('b', {}, EMAIL), '.'));
-    mailHelp.hidden = false;
-  };
-  // Browsers cannot tell a page whether a mail app opened, so the other ways appear after every click.
-  const mail = el('a', { class: 'btn btn--ghost', on: { click: () => { track('request_click', { kind: 'homecoming', via: 'email', district: res.d.id }); setTimeout(showMailHelp, 400); } } }, 'Email the request');
-  const setMail = () => mail.setAttribute('href', mailHref());
+  const request = requestBox({ kind: 'homecoming', subject, text: requestText, facts: { district: res.d.id } });
   const copy = el('button', { class: 'btn btn--ghost', type: 'button', on: { click: async (e) => {
     try { await navigator.clipboard.writeText(fullText()); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
   } } }, 'Copy this plan');
@@ -368,7 +351,6 @@ function render(f, res) {
           el('span', { class: 'split-amt' }, money(x.amt))))),
         el('p', { class: 'note' }, 'An illustration: it assumes GST-registered hotels, restaurants and cabs at 5%, and 18% GST on the Roots fee.')),
       el('p', { class: 'note' }, `Flights to India are not included. A planning estimate, not a quote: your Ooru Nanbar confirms real prices before you book. ${abroad ? `Exchange rate approximate (${RATES_AS_OF}): 1 ${cost.cur} ≈ ₹${CURRENCIES[cost.cur].rate}.` : ''}`));
-    setMail();
   }
   const costPanel = el('div', { class: 'panel cost' },
     el('h3', {}, 'What this trip costs'),
@@ -402,16 +384,16 @@ function render(f, res) {
   const nanbarPanel = mine ? el('div', { class: 'panel nanbar-match', id: 'your-nanbar' },
     el('h3', {}, 'Your Ooru Nanbar'),
     nanbarCard(mine),
-    el('p', { class: 'note' }, `A sample profile. After your request, Roots matches a verified Ooru Nanbar from ${f.village || res.d.name} and sends you their name, photo and phone number.`)) : '';
+    el('p', { class: 'note' }, `A sample profile. After your request, Roots matches an Ooru Nanbar, checked in person by the team, from ${f.village || res.d.name} and sends you their name, photo and phone number.`)) : '';
 
   box.replaceChildren(
     el('div', { class: 'roots-plan-head' },
       el('div', {}, el('p', { class: 'eyebrow' }, `${f.taluk ? `${f.taluk} taluk · ` : ''}${res.d.name} · ${res.d.ta}`), el('h2', {}, title),
         el('p', { class: 'lead' }, `A ${res.days}-day homecoming. Nearest airport: ${res.air.name}, about ${road(res.air, res.d)} km from ${res.d.name}.`)),
       el('div', { class: 'roots-actions' },
-        el('a', { class: 'btn', href: '#journey', dataset: { track: 'nanbar_request_open', trackDistrict: res.d.id } }, 'Request my Ooru Nanbar'), mail, copy,
-        mailHelp,
-        el('p', { class: 'note' }, `Or email ${EMAIL}. A Roots team member replies within two working days.`))),
+        el('h3', { class: 'roots-ask' }, 'Ask Roots for this trip and an Ooru Nanbar'),
+        request,
+        el('p', { class: 'roots-more-acts' }, copy, ' ', el('a', { class: 'btn btn--ghost', href: '#journey', dataset: { track: 'nanbar_request_open', trackDistrict: res.d.id } }, 'What happens after you ask')))),
     journey({ f, res, nanbars, districts, places, guide, people: cost.people }),
     el('div', { class: 'roots-extras', id: 'roots-extras' }, el('div', { class: 'roots-stack' }, cardPanel, nanbarPanel), costPanel),
     dayPlan,
@@ -439,11 +421,6 @@ function renderResearch(f) {
   const text = [`Family: ${f.family || '-'}`, `Name or place they remember: ${typed || '-'}`, `Family temple: ${f.temple || '-'}`,
     `Travelling from: ${f.from || '-'}`, `Days: ${f.days || '-'}`, `With children: ${f.kids ? 'yes' : 'no'}`, `Tamil-English guide: ${f.tamil ? 'yes' : 'no'}`,
     '', 'What the family remembers:', (f.clues || '').trim() || '-'].join('\n');
-  const mailHref = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-  const copy = el('button', { class: 'btn btn--ghost', type: 'button', on: { click: async (e) => {
-    try { await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${subject}\n\n${text}`); e.currentTarget.textContent = 'Copied'; } catch { e.currentTarget.textContent = 'Copy not available'; }
-  } } }, 'Copy the request');
   const steps = [
     ['Send what you remember', 'Names, a temple, a nearby town or river, old letters, passports or ship and estate records. Photos of papers help.'],
     ['We find the place', 'A Roots researcher matches it against old Madras Presidency district maps, temple registers and community records.'],
@@ -455,9 +432,8 @@ function renderResearch(f) {
         el('h2', {}, `${f.family ? `The ${f.family} family` : 'Your family'}: let us find the place together`),
         el('p', { class: 'lead' }, 'Many families only have a name, a temple or an old address. That is enough to start.')),
       el('div', { class: 'roots-actions' },
-        el('a', { class: 'btn', href: mailHref, dataset: { track: 'request_click', trackKind: 'research', trackVia: 'email' } }, 'Email the request'),
-        el('a', { class: 'btn btn--ghost', href: gmailHref, target: '_blank', rel: 'noopener noreferrer', dataset: { track: 'request_click', trackKind: 'research', trackVia: 'gmail' } }, 'Write it in Gmail'), copy,
-        el('p', { class: 'note' }, `Or email ${EMAIL}. A Roots researcher replies within five working days.`))),
+        el('h3', { class: 'roots-ask' }, 'Send what the family remembers'),
+        requestBox({ kind: 'research', subject, text: () => text, reply: 'five working days', facts: { clues: !!(f.clues || '').trim() } }))),
     el('div', { class: 'panel roots-research' },
       el('h3', {}, 'How it works'),
       el('ol', { class: 'roots-steps' }, ...steps.map(([h, p]) => el('li', {}, el('b', {}, h), el('span', {}, p)))),
