@@ -471,15 +471,36 @@ function tripsHtml(base) {
 function beyondHtml(base) {
   const KINDS = [['temple', 'Temples'], ['heritage', 'Heritage'], ['eat', 'Eat and drink'], ['market', 'Shops and crafts'], ['stay', 'Stay'], ['trips', 'Outdoors']];
   const madurai = { id: 'madurai', name: 'Madurai', ta: 'மதுரை', district: 'madurai', lat: MEENAKSHI.lat, lng: MEENAKSHI.lng, line: 'The temple city: Meenakshi, jasmine, jigarthanda and food through the night' };
-  return [madurai, ...cities].map((c, i) => {
+  const highlights = {
+    madurai:['Meenakshi’s temple streets, jasmine markets and late-night parotta.','மீனாட்சி கோயில் வீதிகள், மல்லிகைச் சந்தை, இரவு பரோட்டா.'],
+    trichy:['Climb the Rock Fort, then wander the temple streets of Srirangam.','மலைக்கோட்டையில் ஏறி, ஸ்ரீரங்கம் கோயில் வீதிகளில் உலாவுங்கள்.'],
+    thanjavur:['Chola architecture, palace manuscripts and the sound of the veena.','சோழர் கட்டிடக்கலை, அரண்மனைச் சுவடிகள், வீணையின் இசை.'],
+    kumbakonam:['Discover brass workshops and temple lanes over a cup of degree coffee.','பித்தளைப் பட்டறைகள், கோயில் வீதிகள், டிகிரி காபி.'],
+    thoothukudi:['Seaside shrines, historic churches and the city’s famous macaroons.','கடற்கரைக் கோயில்கள், பழைய தேவாலயங்கள், மக்ரூன் இனிப்புகள்.'],
+    chennai:['Start in Mylapore and follow the sea breeze to Marina Beach.','மயிலாப்பூரில் தொடங்கி மெரினா கடற்கரை வரை உலாவுங்கள்.'],
+    coimbatore:['Taste Kongu cooking and head for the hills of Marudhamalai.','கொங்கு உணவைச் சுவைத்து மருதமலைக்குச் செல்லுங்கள்.'],
+    ooty:['Ride the mountain railway through the tea country of the Nilgiris.','நீலகிரி தேயிலைத் தோட்டங்கள் வழியே மலை ரயிலில் பயணியுங்கள்.'],
+    kanyakumari:['Watch the sunrise and look out to the monuments beyond the shore.','சூரிய உதயத்தையும் கடலில் அமைந்துள்ள நினைவுச் சின்னங்களையும் கண்டு மகிழுங்கள்.'],
+    rameswaram:['Explore the temple corridors and the shores of Dhanushkodi.','கோயில் பிரகாரங்களையும் தனுஷ்கோடி கடற்கரையையும் காணுங்கள்.']
+  };
+  return [madurai, ...cities].map((c) => {
     const here = allPlaces.filter((p) => (p.city || 'madurai') === c.id);
     const groups = KINDS.map(([key, label]) => [label, here.filter((p) => groupOf(p) === key)]).filter(([, list]) => list.length);
-    return `<article class="circuit city city--${i % 6}" id="beyond-${esc(c.id)}" data-other="${esc(c.id)}" data-count="${here.length}" data-lat="${c.lat}" data-lng="${c.lng}"${c.id === 'madurai' ? ' hidden' : ''}>
-      <h3>${esc(c.name)} <span lang="ta">${esc(c.ta)}</span></h3><p class="circuit-note">${esc(c.line)}<span class="city-km"> · ${Math.round(distanceKm(c, MEENAKSHI) / 5) * 5} km from Madurai</span></p>
-      <p class="city-sum">${groups.map(([label, list]) => `<span><b>${list.length}</b> ${esc(label.toLowerCase())}</span>`).join('')}</p>
-      <div class="city-acts"><a class="btn btn--sm" href="${base}index.html?city=${esc(c.id)}#clock">Show ${esc(c.name)}</a><a class="btn btn--sm btn--ghost" href="${base}roots.html?district=${esc(c.district)}">Plan a homecoming</a></div>
-      <details class="city-more"><summary>See all ${here.length} places</summary>
-      ${groups.map(([label, list]) => `<p class="city-kind">${esc(label)}</p><ul>${list.map((p) => `<li><a href="${base}places/${esc(p.id)}.html"><span class="c-name">${esc(p.short || p.name)}</span><span class="c-meta">${esc(p.area)}</span></a></li>`).join('')}</ul>`).join('\n      ')}
+    const [line,ta] = highlights[c.id] || [c.line,c.line];
+    const art = c.id === 'kumbakonam' ? c.id : c.district;
+    return `<article class="circuit city" id="beyond-${esc(c.id)}" data-other="${esc(c.id)}" data-count="${here.length}" data-lat="${c.lat}" data-lng="${c.lng}"${c.id === 'madurai' ? ' hidden' : ''}>
+      <a class="city-print" href="${base}districts.html#${esc(c.district)}" aria-label="${esc(c.name)} ${esc(c.ta)} · District guide">
+        <img loading="lazy" width="1000" height="400" src="${base}assets/img/districts/${esc(art)}.svg" alt="">
+        <h3>${esc(c.name)} <span lang="ta">${esc(c.ta)}</span></h3>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <div class="city-copy">
+        <span class="city-km">${Math.round(distanceKm(c, MEENAKSHI) / 5) * 5} km from Madurai</span>
+        <p data-ta="${esc(ta)}">${esc(line)}</p>
+      </div>
+      <div class="city-acts"><a class="btn btn--sm" href="${base}index.html?city=${esc(c.id)}#clock" data-ta="நகரம் காண்க">Explore city</a><a href="${base}index.html?city=${esc(c.id)}#explore" data-ta="வரைபடம்">View map</a></div>
+      <details class="city-more"><summary data-ta="${here.length} இடங்கள்">See all ${here.length} places</summary>
+      ${groups.map(([label, list]) => `<p class="city-kind">${esc(label)} · ${list.length}</p><ul>${list.map((p) => `<li><a href="${base}places/${esc(p.id)}.html"><span class="c-name">${esc(p.short || p.name)}</span><span class="c-meta">${esc(p.area)}</span></a></li>`).join('')}</ul>`).join('\n      ')}
       </details>
     </article>`;
   }).join('\n');
@@ -488,6 +509,7 @@ function beyondHtml(base) {
 // District guide. Roots places join their district's lists as page links; the rest open a map search.
 const GUIDE_CAT = { heritage: "heritage", temple: "temple", nature: "nature", streetfood: 'street', meal: 'eat', sweet: 'eat', drink: 'eat', stay: 'stay', museum: 'museum', archaeology: 'archaeology',
   beach: 'beach', dam: 'dam', vegetable: 'market', market: 'market', grocery: 'market', shopstreet: 'shopping', dress: 'shopping', jewel: 'shopping', homeware: 'shopping' };
+import { districtLine, districtPrint } from './district-art.mjs';
 import { localities } from './localities.mjs';
 const DISTRICT_ALIAS = { thiruvallur:'tiruvallur', kanchipuram: 'kancheepuram', villupuram: 'viluppuram', kanyakumari: 'kanniyakumari', trichy: 'tiruchirappalli', tuticorin: 'thoothukudi', tiruchirapalli: 'tiruchirappalli' };
 const districtFor = p => districtData.districts.find(d => d.id === districtOf(p));
@@ -512,7 +534,7 @@ function districtsPage() {
   for (const c of cities) cityOf[c.district] ||= c.id;
   let total = 0;
   const counts = {};
-  const sections = districtData.districts.map((d) => {
+  const sections = districtData.districts.map((d, position) => {
     const g = districtGuide.districts[d.id] || {};
     const cats = districtGuide.categories.map(([key, label, icon]) => {
       const roots = (byDistrict[d.id]?.[key] || []);
@@ -528,18 +550,45 @@ function districtsPage() {
           : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n}, ${d.name} district, Tamil Nadu`)}`)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a><span>${esc(note)}</span></li>`)
       ];
       total += items.length; counts[d.id] = (counts[d.id] || 0) + items.length;
-      return items.length ? `<div class="dg-cat" data-cat="${key}"><h3>${ico(icon)}${esc(label)}</h3><ul>${items.join('')}</ul></div>` : '';
+      if (!items.length) return '';
+      const more = items.slice(2);
+      return `<div class="dg-cat" data-cat="${key}">
+        <h3>${ico(icon)}${esc(label)}<small>${items.length}</small></h3>
+        <ul>${items.slice(0,2).join('')}</ul>
+        ${more.length ? `<details><summary data-ta="மேலும் ${more.length}">${more.length} more in ${esc(label)}</summary><ul>${more.join('')}</ul></details>` : ''}
+      </div>`;
     }).join('');
     const city = cityOf[d.id];
+    const tour = guideLinks(g => g.district === d.id);
+    const facts = [['Known for',d.known,'heritage'],['Taste',d.food,'meal'],['Take home',d.shop,'bag']];
     return `<section class="dg" id="${esc(d.id)}" aria-labelledby="dg-${esc(d.id)}">
-    <h2 id="dg-${esc(d.id)}">${esc(d.name)} <span lang="ta">${esc(d.ta)}</span></h2>
-    <p class="dg-known">${esc(d.known.join(' · '))}</p>
-    <p class="dg-links">${city ? `<a class="btn btn--sm" href="index.html?city=${esc(city)}#explore">What's open now on the live map</a>` : ''}<a class="btn btn--sm btn--ghost" href="roots.html?district=${esc(d.id)}">Plan a homecoming here</a></p>
-    <div class="dg-links">${guideLinks(g => g.district === d.id)}</div>
+    <header class="district-print${d.name.length>11?' long-name':''}">
+      <img src="assets/img/districts/${esc(d.id)}.svg" alt="" width="1000" height="400" loading="lazy">
+      <div>
+        <span class="district-no">Tamil Nadu &nbsp; / &nbsp; ${String(position+1).padStart(2,'0')} of 38</span>
+        <h2 id="dg-${esc(d.id)}">${esc(d.name)} <span lang="ta">${esc(d.ta)}</span></h2>
+        <p>${esc(districtLine(d.id))}</p>
+      </div>
+    </header>
+    <dl class="district-notes">${facts.filter(([,items])=>items.length).map(([label,items,icon])=>
+      `<div><dt>${ico(icon)}${label}</dt><dd>${items.map(esc).join(' · ')}</dd></div>`).join('')}</dl>
+    <div class="dg-links">${city ? `<a class="btn" href="index.html?city=${esc(city)}#explore">Explore the map</a>` : ''}
+      <a class="${city?'district-local':'btn'}" href="experiences.html?district=${esc(d.id)}" data-ta="உள்ளூர் அனுபவங்கள்">Local experiences</a>
+      ${tour ? `<div class="district-guides">${tour}</div>` : ''}
+    </div>
+    <div class="district-results"><h3>Explore ${esc(d.name)}</h3><span>${counts[d.id]} listings</span></div>
     <div class="dg-cats">${cats}</div>
+    <a class="district-family" href="roots.html?district=${esc(d.id)}" data-ta="குடும்ப ஊரைத் தேடுங்கள்">Find family roots in ${esc(d.name)} →</a>
+    <nav class="district-turn" aria-label="More districts">${[-1,1].map(step=>{
+      const list = districtData.districts;
+      const next = list[(position+step+list.length)%list.length];
+      return `<a href="#${esc(next.id)}"><small>${step<0?'← Previous':'Next →'}</small>${esc(next.name)}</a>`;
+    }).join('')}</nav>
   </section>`;
   }).join('\n  ');
-  const index = districtData.districts.map((d) => `<li><a href="#${esc(d.id)}" data-name="${esc(d.name.toLowerCase())}"><span>${esc(d.name)} <span lang="ta">${esc(d.ta)}</span></span><small>${counts[d.id] || 0}</small></a></li>`).join('');
+  const aliases = {...DISTRICT_ALIAS,ooty:'nilgiris',tanjore:'thanjavur',madras:'chennai',kovai:'coimbatore'};
+  const terms = d => [d.name,d.ta,d.id,...Object.keys(aliases).filter(key=>aliases[key]===d.id),...d.known,...d.food,...d.shop].join(' ').toLowerCase();
+  const index = districtData.districts.map((d) => `<li><a href="#${esc(d.id)}" data-name="${esc(terms(d))}"><span>${esc(d.name)} <span lang="ta">${esc(d.ta)}</span></span><small>${counts[d.id] || 0}</small></a></li>`).join('');
   const options = districtData.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join('');
   const jump = districtGuide.categories.map(([key, label, icon]) => `<label class="chip chip--sm"><input type="checkbox" name="cat" value="${key}" checked>${ico(icon)}${esc(label)}</label>`).join('');
   return `<!doctype html>
@@ -552,21 +601,28 @@ ${head({ title: 'District guide: street food, restaurants, hotels, museums, beac
 ${header('')}
 <main id="main" class="wrap dg-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Roots of Tamil Nadu</a> › <span aria-current="page">District guide</span></nav>
-  <header class="page-head">
-  <p class="eyebrow">All 38 districts · <span lang="ta">38 மாவட்டங்கள்</span> · ${total} places</p>
-  <h1>District guide</h1>
-  <p class="lead">What each district is famous for: festivals and events, street food, restaurants and messes, places to stay, museums, archaeology, beaches, dams and falls, markets and shopping streets. Places already on Roots open their own page with live hours; the rest open on the map.</p>
+  <header class="district-title">
+    <h1>District guide</h1>
+    <div class="district-switch">
+      <span>38 districts · ${total} listings</span>
+      <a href="#krishnagiri" id="district-prev" aria-label="Previous district">←</a>
+      <a href="#mayiladuthurai" id="district-next" aria-label="Next district">→</a>
+    </div>
   </header>
   <div class="dg-layout">
     <nav class="dg-list" aria-label="Districts">
-      <label class="dg-find"><span class="sr-only">Find a district</span><input type="search" id="dg-search" placeholder="Find a district" autocomplete="off"></label>
+      <label class="dg-find"><span class="sr-only">Find a district</span><input type="search" id="dg-search" placeholder="Search…" autocomplete="off"></label>
+      <p hidden id="dg-empty" role="status">No matches. Try a district name in Tamil or English.</p>
       <ul id="dg-index">${index}</ul>
       <label class="dg-pick field"><span>District</span><select id="dg-pick">${options}</select></label>
     </nav>
     <div class="dg-detail">
-      <form class="dg-filter" id="dg-filter" aria-label="Show only"><p class="dg-l">Show</p><div class="chips">${jump}</div></form>
+      <details class="interest-picker">
+        <summary>Filter by interest <span id="interest-count"></span></summary>
+        <form class="dg-filter" id="dg-filter" aria-label="Show only"><div class="chips">${jump}</div><button class="chip" type="reset">Show all interests</button></form>
+      </details>
       ${sections}
-      <p class="dg-none note" id="dg-none" hidden>Nothing of that kind listed for this district yet. Tick more kinds above.</p>
+      <p class="dg-none note" id="dg-none" hidden>No matches in this district. <button class="chip" type="reset" form="dg-filter">Show all interests</button></p>
     </div>
   </div>
   <p class="note">${esc(districtGuide.note)}</p>
@@ -750,7 +806,8 @@ async function renderHome(base, path) {
       <a href="#how">Concept</a><a href="#live">Queue simulation</a>
       <a href="#hosts">Host simulation</a><a href="dept.html?pitch=8">Department dashboard</a>
       <a href="index.html">Exit demo</a></div></aside>`);
-  else tpl = tpl.replace(/<!-- demo:start -->[\s\S]*?<!-- demo:end -->/g, '');
+  else tpl = tpl.replace('<main id="main">', '<main id="main" class="tourist-home">')
+    .replace(/<!-- demo:start -->[\s\S]*?<!-- demo:end -->/g, '');
   return fill(tpl, {
     domesticPlan: starter('state'), internationalPlan: starter('abroad'),
     districtOptions: districtData.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join(''),
@@ -1030,6 +1087,12 @@ ${footer('')}
 </body>
 </html>
 `);
+  const prints = join(DIST,'assets/img/districts');
+  await mkdir(prints,{recursive:true});
+  for (const [i,d] of districtData.districts.entries()) {
+    await writeFile(join(prints,d.id+'.svg'),districtPrint(d.id,i));
+  }
+  await writeFile(join(prints,'kumbakonam.svg'),districtPrint('kumbakonam',38));
   await writeFile(join(DIST, 'districts.html'), districtsPage());
   // Tourism Department dashboard: real coverage per district, written as data for dept.js.
   const nanbarData = JSON.parse(await readFile(join(SRC, 'data/nanbars.json'), 'utf8'));

@@ -15,7 +15,7 @@ const option=(value,label)=>el('option',{value},label);
 const check=(name,label)=>el('label',{class:'service-check'},el('input',{type:'checkbox',name,required:true}),label);
 const area=(name,max,placeholder='')=>el('textarea',{name,rows:3,minlength:5,maxlength:max,required:true,placeholder});
 const count=(name,max)=>el('select',{name},...Array.from({length:max},(_,i)=>option(String(i+1),String(i+1))));
-const kinds=()=>({report:t('Village report','ஊர் அறிக்கை')+' · ₹2,499',assisted:t('Report + assisted journey','அறிக்கை மற்றும் பயண உதவி')+' · ₹14,999'});
+const kinds=()=>({report:t('Village report','ஊர் அறிக்கை')+' · ₹12,500',assisted:t('Report + assisted journey','அறிக்கை மற்றும் பயண உதவி')+' · ₹17,500'});
 const outcomes=()=>({supported:t('Village match supported','ஆதாரமுள்ள ஊர் பொருத்தம்'),possible:t('Possible match','சாத்தியமான பொருத்தம்'),unresolved:t('Unresolved','உறுதியாகவில்லை')});
 
 export function intake(db,refresh) {

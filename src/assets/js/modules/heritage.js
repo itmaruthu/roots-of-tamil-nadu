@@ -31,9 +31,9 @@ function download(pages){
   const doc=document.implementation.createHTMLDocument(title);
   doc.head.prepend(el('meta',{charset:'utf-8'}),el('meta',{name:'viewport',content:'width=device-width,initial-scale=1'}));
   doc.head.append(el('style',{},`
-    body{margin:auto;max-width:43rem;padding:5%;color:#382329;background:#fffbf2;font:1.1rem/1.65 Georgia,serif;overflow-wrap:anywhere}
+    body{margin:auto;max-width:43rem;padding:5%;color:#20362f;background:#fbfaf6;font:1.1rem/1.65 Georgia,serif;overflow-wrap:anywhere}
     header{padding:12% 5%;text-align:center;border:double 6px #ad7733}
-    h2,h3,strong{color:#782335}h2{font-size:2rem}h3{font-size:1.6rem}
+    h2,h3,strong{color:#174c42}h2{font-size:2rem}h3{font-size:1.6rem}
     p{white-space:pre-wrap}section,article{margin:2rem 0}article div,section article{border-top:1px solid #ad7733;padding-top:1rem;break-inside:avoid}
     @media print{section,.village-report{break-before:page}body{background:white}}
   `));

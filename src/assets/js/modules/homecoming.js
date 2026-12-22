@@ -48,5 +48,7 @@ export function renderTrip() {
     strip.remove();
     document.querySelector('.brand')?.focus();
   };
-  document.querySelector('.site-header')?.after(strip);
+  const family = document.getElementById('family');
+  if (family) family.prepend(strip);
+  else document.querySelector('.site-header')?.after(strip);
 }

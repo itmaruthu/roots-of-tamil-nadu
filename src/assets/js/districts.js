@@ -1,47 +1,92 @@
-// District guide: a list of the 38 districts beside one district's detail.
-// The URL hash names the district, so links and the back button work; the kind filter applies to whichever is open.
-const form = document.getElementById('dg-filter');
+// Hash URLs keep each district shareable and preserve back/forward navigation.
+const form = document.querySelector('#dg-filter');
+const picker = form.closest('details');
 const sections = [...document.querySelectorAll('.dg')];
 const links = [...document.querySelectorAll('#dg-index a')];
-const pick = document.getElementById('dg-pick');
-const none = document.getElementById('dg-none');
-const search = document.getElementById('dg-search');
-let current = null;
+const pick = document.querySelector('#dg-pick');
+const none = document.querySelector('#dg-none');
+const search = document.querySelector('#dg-search');
+const index = document.querySelector('#dg-index');
+const empty = document.querySelector('#dg-empty');
+let current;
 
 function apply() {
-  const on = new Set([...form.querySelectorAll('input:checked')].map((i) => i.value));
-  for (const c of document.querySelectorAll('.dg-cat')) c.hidden = !on.has(c.dataset.cat);
-  none.hidden = !current || !!current.querySelector('.dg-cat:not([hidden])');
+  const on = new Set([...form.querySelectorAll('input:checked')].map(i => i.value));
+  const total = form.querySelectorAll('input').length;
+  document.querySelector('#interest-count').textContent = on.size === total ? 'All interests' : on.size + ' of ' + total;
+  let count = 0;
+  for (const group of current.querySelectorAll('.dg-cat')) {
+    group.hidden = !on.has(group.dataset.cat);
+    if (!group.hidden) count += group.querySelectorAll('li').length;
+  }
+  current.querySelector('.district-results span').textContent = count + (count===1?' listing':' listings');
+  none.hidden = count !== 0;
+}
+
+function filterDistricts(){
+  const q = search.value.trim().normalize().toLowerCase();
+  let matches = 0;
+  for (const a of links) {
+    const hit = a.dataset.name.normalize().includes(q);
+    a.parentElement.hidden = !hit;
+    if (hit) matches++;
+  }
+  empty.hidden = matches !== 0;
+  index.classList.toggle('searching',!!q && matches>0);
 }
 
 function show(id, scroll) {
-  const s = sections.find((x) => x.id === id) || sections.find((x) => x.id === 'madurai') || sections[0];
+  const s = sections.find(x=>x.id===id) || document.getElementById('madurai') || sections[0];
   current = s;
-  for (const x of sections) x.hidden = x !== s;
+  for (const x of sections) x.hidden = x!==s;
   for (const a of links) {
-    const on = a.hash === `#${s.id}`;
-    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    if (a.hash==='#'+s.id) a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
   }
+  const i = sections.indexOf(s);
+  for(const [selector,delta] of [['#district-prev',-1],['#district-next',1]]){
+    const target = sections[(i+delta+sections.length)%sections.length];
+    const link = document.querySelector(selector);
+    link.href = '#'+target.id;
+    link.title = target.querySelector('h2').firstChild.textContent.trim();
+    link.setAttribute('aria-label',(delta<0?'Previous':'Next')+' district, '+link.title);
+  }
+  search.value = '';
+  filterDistricts();
   pick.value = s.id;
+  const title = s.querySelector('h2').firstChild.textContent.trim();
+  document.title = title+' district guide | Roots of Tamil Nadu';
+  s.querySelector('.dg-cats').before(picker,none);
   apply();
-  // Keep the open district in view inside the list, without moving the page.
-  const a = links.find((x) => x.hash === `#${s.id}`); const ul = a?.closest('ul');
-  if (a && ul) ul.scrollTop = a.offsetTop - ul.offsetTop - ul.clientHeight / 2 + a.offsetHeight / 2;
-  if (scroll) document.querySelector('.dg-detail').scrollIntoView({ block: 'start' });
+  const a = index.querySelector('[aria-current]');
+  if(a && index.clientHeight) index.scrollTop += a.getBoundingClientRect().top - index.getBoundingClientRect().top - (index.clientHeight-a.offsetHeight)/2;
+  if(scroll) document.querySelector('.district-title').scrollIntoView({block:'start',behavior:'instant'});
 }
 
-form.addEventListener('change', apply);
-pick.addEventListener('change', () => { location.hash = pick.value; });
-search.addEventListener('input', () => {
-  const q = search.value.trim().toLowerCase();
-  for (const a of links) a.parentElement.hidden = q && !a.dataset.name.includes(q);
-});
-// Enter in the search box opens the first district still listed.
-search.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter') return;
+form.addEventListener('change',apply);
+form.addEventListener('reset',()=>requestAnimationFrame(apply));
+pick.addEventListener('change',()=>{location.hash=pick.value;});
+search.addEventListener('input',filterDistricts);
+function select(link){
+  if(location.hash===link.hash) show(link.hash.slice(1),true);
+  else location.hash=link.hash;
+}
+search.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
   e.preventDefault();
-  const first = links.find((a) => !a.parentElement.hidden);
-  if (first) location.hash = first.hash;
+  const hits=links.filter(a=>!a.parentElement.hidden);
+  const match=hits.find(a=>a.hash.slice(1)===search.value.trim().toLowerCase())||hits[0];
+  if(match)select(match);
 });
-addEventListener('hashchange', () => show(location.hash.slice(1), true));
-show(location.hash.slice(1), false);
+index.addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  select(link);
+});
+addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+show(location.hash.slice(1),false);
+// Let the browser finish its initial fragment jump before framing the selector.
+if(location.hash) addEventListener('load',()=>requestAnimationFrame(()=>{
+  document.querySelector('.district-title').scrollIntoView({block:'start',behavior:'instant'});
+}),{once:true});

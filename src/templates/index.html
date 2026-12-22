@@ -8,20 +8,18 @@
 {{header}}
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="vista">
-      <img id="hero-img" src="{{heroSrc}}" srcset="{{heroSrcset}}" sizes="(max-width: 720px) 100vw, 74vw" alt="{{heroAlt}}" width="1200" height="800" fetchpriority="high">
-    </div>
+  <section class="hero travel-cover" aria-labelledby="hero-title">
     {{heroKolam}}
     <div class="wrap">
       <div class="hero-copy">
         <p class="heritage-label" lang="ta">யாதும் ஊரே · யாவரும் கேளிர்</p>
-        <h1 id="hero-title"><span data-ta="தமிழ்நாடு">Tamil Nadu,</span> <em data-ta="வரைபடம் தாண்டி">beyond the map.</em></h1>
-        <p class="hero-promise" data-ta="உங்கள் நேரத்திற்கேற்ற பயணம், உள்ளூர் அனுபவங்கள் மற்றும் குடும்ப ஊர் தேடல்.">Plan around your time, meet local makers or trace your family’s village.</p>
+        <h1 id="hero-title"><span data-ta="தமிழ்நாடு">Tamil Nadu,</span> <em data-ta="உங்கள் வழியில்">your way.</em></h1>
+        <p class="hero-promise" data-ta="கோயில் நகரங்கள், மலைப்பாதைகள், கடற்கரைகள். உங்கள் பயணத்தை இங்கே தொடங்குங்கள்.">From temple towns to hill trails and quiet beaches, find your next stop.</p>
         <form id="destination" role="search" action="districts.html">
           <label for="where" data-ta="ஊர், மாவட்டம் அல்லது அனுபவத்தைத் தேடுங்கள்">Where would you like to go?</label>
           <div class="home-entry">
-            <input id="where" type="search" autocomplete="off" maxlength="90" placeholder="Try “3 hours in Madurai”" data-ta-ph="மதுரையில் 3 மணி நேரம்" aria-controls="matches">
+            <svg class="search-glass" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="where" type="search" autocomplete="off" maxlength="90" placeholder="Try “Madurai”" data-ta-ph="மதுரை" aria-controls="matches">
             <button type="submit" data-ta="தேடு">Search</button>
           </div>
           <div id="matches" aria-live="polite"></div>
@@ -32,15 +30,20 @@
           <a href="experiences.html" data-ta="அனுபவங்கள்">Experiences</a>
         </div>
       </div>
-      <div class="vista-footer">
-        <a class="vista-place" href="{{base}}places/dindigul-rock-fort.html" aria-live="polite">
-          <svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#pin"/></svg>
-          <span data-ta="திண்டுக்கல் மலைக்கோட்டை">Dindigul Rock Fort</span><span aria-hidden="true">↗</span>
-        </a>
-        <div class="vista-controls" hidden>
-          <button type="button" aria-label="Previous destination">←</button>
-          <span aria-hidden="true"><b>01</b> / 04</span>
-          <button type="button" aria-label="Next destination">→</button>
+      <div class="scene">
+        <div class="vista">
+          <img id="hero-img" src="{{heroSrc}}" srcset="{{heroSrcset}}" sizes="(max-width: 900px) 100vw, 50vw" alt="{{heroAlt}}" width="1200" height="800" fetchpriority="high">
+        </div>
+        <div class="vista-footer">
+          <a class="vista-place" href="{{base}}places/dindigul-rock-fort.html" aria-live="polite">
+            <svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#pin"/></svg>
+            <span data-ta="திண்டுக்கல் மலைக்கோட்டை">Dindigul Rock Fort</span><span aria-hidden="true">↗</span>
+          </a>
+          <div class="vista-controls" hidden>
+            <button type="button" aria-label="Previous destination">←</button>
+            <span aria-hidden="true"><b>01</b> / 04</span>
+            <button type="button" aria-label="Next destination">→</button>
+          </div>
         </div>
       </div>
       <script type="module" src="{{base}}assets/js/vista.js"></script>
@@ -48,9 +51,10 @@
   </section>
 
   <nav id="journeys" class="arrivals wrap" aria-label="Choose your journey">
-    <a href="#domestic"><small data-ta="இந்தியாவிலிருந்து">Travelling within India</small><strong data-ta="விடுமுறைத் திட்டம்">Plan a getaway</strong></a>
-    <a href="#first-visit"><small data-ta="வெளிநாட்டிலிருந்து">Visiting from abroad</small><strong data-ta="முதல் பயண வழிகாட்டி">Plan a first visit</strong></a>
-    <a href="#family"><small data-ta="தமிழ்க் குடும்பங்கள்">Tamil families</small><strong data-ta="குடும்ப ஊரைத் தேடுங்கள்">Trace my roots</strong></a>
+    <h2 data-ta="உங்கள் பயணத்தைத் தேர்ந்தெடுங்கள்">Choose your journey</h2>
+    <a href="#domestic"><img src="{{base}}assets/img/places/thalaiyar-falls-480.webp" width="480" height="320" alt=""><small data-ta="இந்தியாவிலிருந்து">Travelling within India</small><strong data-ta="விடுமுறைத் திட்டம்">Plan a getaway</strong></a>
+    <a href="#first-visit"><img src="{{base}}assets/img/places/meenakshi-amman-temple-480.webp" width="480" height="320" alt=""><small data-ta="வெளிநாட்டிலிருந்து">Visiting from abroad</small><strong data-ta="முதல் பயண வழிகாட்டி">Plan a first visit</strong></a>
+    <a href="#family"><img src="{{base}}assets/img/places/mattuthavani-flower-market-480.webp" width="480" height="320" alt=""><small data-ta="தமிழ்க் குடும்பங்கள்">Tamil families</small><strong data-ta="குடும்ப ஊரைத் தேடுங்கள்">Trace my roots</strong></a>
   </nav>
   <section id="domestic" class="wrap arrival-guide journey-panel" aria-labelledby="domestic-title">
     <h2 id="domestic-title" data-ta="உங்கள் விடுமுறைப் பயணம்">Make the most of your break</h2>
@@ -92,6 +96,7 @@
           </div>
           <div class="home-help">
             <button type="button" id="home-example" data-ta="மாதிரி தேடல்">Try Kanadukathan</button>
+            <a href="#homecoming" data-ta="மாவட்டம் வழியாகத் தேடுங்கள்">Start with a district</a>
             <a href="{{base}}roots.html#family-story" data-ta="பாட்டியிடம் கேளுங்கள்">Ask Paati</a>
           </div>
           <div id="home-results" tabindex="-1" aria-live="polite"></div>
@@ -109,7 +114,7 @@
     <a href="#nearby"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#clock"/></svg><span data-ta="அருகில்">Nearby outings</span></a>
     <a href="{{base}}districts.html"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#heritage"/></svg><span data-ta="38 மாவட்டங்கள்">38 districts</span></a>
     <a href="{{base}}aatruppadai.html"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#mic"/></svg><span data-ta="ஆற்றுப்படை">Ask Aatruppadai</span></a>
-    <a href="guides.html"><span data-ta="பயண வழிகாட்டிகள்">Travel guides</span></a>
+    <a href="guides.html"><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#route"/></svg><span data-ta="பயண வழிகாட்டிகள்">Travel guides</span></a>
   </nav>
 
   <section id="nearby" class="wrap arrival-guide" aria-labelledby="near-title">
@@ -230,6 +235,12 @@
     </div>
   </section>
 
+  <nav class="city-index wrap" aria-label="City guide">
+    <a href="#madurai" data-ta="மதுரையை அறியுங்கள்">Meet Madurai</a>
+    <a href="#temples" data-ta="கோயில்களும் விழாக்களும்">Temples &amp; festivals</a>
+    <a href="#trips" data-ta="ஒரு நாள் பயணங்கள்">Day trips</a>
+    <a href="#directory" data-ta="உள்ளூர் விவரங்கள்">Local directory</a>
+  </nav>
   <section id="madurai" class="madurai-band" aria-labelledby="madurai-title">
     <div class="wrap">
       <p class="eyebrow">Start in Madurai · <span lang="ta">மதுரையிலிருந்து தொடங்குங்கள்</span></p>
@@ -297,8 +308,8 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-ta="சுற்றிப் பார்க்க">Explore</p>
-        <h2 id="explore-title" data-ta="திறந்திருக்கும் இடங்கள்">What's open, and exactly where</h2>
-        <p class="lead"><span data-ta="வரைபடம் · ">Explore places in and around </span><b data-cityname>Madurai</b> (<a href="#clock" data-ta="நகரத்தை மாற்று">change city</a>). <span data-ta="விவரங்களுக்கு ஒரு இடத்தைத் தொடுங்கள்.">Tap one for the story, live status and directions.</span></p>
+        <h2 id="explore-title" data-ta="திறந்திருக்கும் இடங்கள்">Explore the map</h2>
+        <p class="lead"><span data-ta="வரைபடம் · ">Places around </span><b data-cityname>Madurai</b> (<a href="#clock" data-ta="நகரத்தை மாற்று">change city</a>). <span data-ta="விவரங்களுக்கு ஒரு இடத்தைத் தொடுங்கள்.">Choose a place for hours and directions.</span></p>
       </div>
       <div class="chips filters" id="filters" role="group" aria-label="Filter by type"></div>
       <div class="map-card" id="map">
@@ -551,16 +562,18 @@
 
   <section id="beyond" class="section" aria-labelledby="beyond-title">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Beyond <span data-cityname>Madurai</span> · <span id="beyond-count">{{beyondCount}}</span> places in <span id="beyond-cities">{{cityCount}}</span> cities</p>
-        <h2 id="beyond-title">Every district next</h2>
-        <p class="lead">Roots starts in Madurai and grows city by city. Here are the temples, monuments, old eating houses, craft streets and stays that families ask for first in the other cities on Roots.</p>
+      <div class="city-heading">
+        <div>
+          <p class="eyebrow"><span data-ta="தற்போதைய நகரம்">Beyond</span> <span data-cityname>Madurai</span> · <span id="beyond-count">{{beyondCount}}</span> <span data-ta="இடங்கள்">places</span> · <span id="beyond-cities">{{cityCount}}</span> <span data-ta="நகரங்கள்">cities</span></p>
+          <h2 id="beyond-title" data-ta="அடுத்து எந்த ஊருக்கு?">Where to next?</h2>
+        </div>
+        <a class="district-all" href="{{base}}districts.html" data-ta="38 மாவட்டங்களும் →">Explore all 38 districts →</a>
       </div>
       <div class="circuits">
 {{beyond}}
       </div>
-      <p class="beyond-guide"><a class="btn" href="{{base}}districts.html">Open the guide to all 38 districts</a> <span>Street food, restaurants, hotels, museums, archaeology, beaches, dams, markets and shopping streets in every district.</span></p>
-      <p class="note">Hours and map pins for these cities come from public listings and guides, and are confirmed with each host as the city opens.</p>
+      <a href="#beyond" class="more-cities btn btn--ghost" data-ta="அனைத்து நகரங்களும்">Show all cities</a>
+      <p class="note" data-ta="நேர்கோட்டுத் தொலைவு தோராயமானது. பயணத்திற்கு முன் நேரத்தையும் வழியையும் உறுதி செய்யுங்கள்.">Distances are approximate, measured in a straight line. Check opening hours and directions before travelling.</p>
     </div>
   </section>
 

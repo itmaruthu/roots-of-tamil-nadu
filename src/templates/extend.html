@@ -11,23 +11,27 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{base}}index.html">Roots of Tamil Nadu</a> › <span aria-current="page" data-ta="இன்னும் ஒரு நாள்">Stay longer</span></nav>
 
-    <header class="ext-hero page-head">
-      <p class="eyebrow">Stay longer · <span lang="ta">இன்னும் ஒரு நாள்</span></p>
-      <h1 id="ext-title">Stay one more day</h1>
-      <p class="lead" data-ta="பெரும்பாலானோர் ஒரு கோயிலுக்காகவோ ஒரு மலைப் பிரதேசத்துக்காகவோ வந்து இரண்டு மூன்று நாட்களில் கிளம்பிவிடுகிறார்கள். எங்கே செல்கிறீர்கள் என்று சொல்லுங்கள்; ஒரு மணி நேரத் தொலைவில் என்ன இருக்கிறது என்று காட்டுகிறோம்.">Most visitors come to Tamil Nadu for one temple or one hill station and leave in two or three days. Tell us where you are going, and we will show you what is an hour away, and why it is worth one more night.</p>
-      <nav class="book-actions" aria-label="Journey">
-        <a href="index.html#nearby" data-ta="சில மணி நேரம் மட்டுமா?">Only a few hours?</a>
-        <a href="#my-journey" data-ta="என் பயணம்">My Journey</a>
-        <a href="#passport-heading" data-ta="பண்பாட்டுக் கடவுச்சீட்டு">Cultural passport</a>
-        <a href="#ttdc-tours" data-ta="சுற்றுலாக்களை ஒப்பிடு">Compare TTDC tours</a>
-      </nav>
+    <header class="ext-hero page-head travel-intro">
+      <div>
+        <p class="eyebrow">Stay longer · <span lang="ta">இன்னும் ஒரு நாள்</span></p>
+        <h1 id="ext-title">Stay one more day</h1>
+        <p class="lead" data-ta="எங்கு செல்கிறீர்கள்? அருகிலுள்ள இடங்களைப் பார்த்து கூடுதலாக ஒரு நாள் தங்கலாமா என முடிவு செய்யுங்கள்.">Choose your destination to see what’s nearby and what an extra day would cost.</p>
+        <nav class="book-actions" aria-label="Journey">
+          <a href="index.html#nearby" data-ta="சில மணி நேரம் மட்டுமா?">Only a few hours?</a>
+          <a href="#my-journey" data-ta="என் பயணம்">My Journey</a>
+          <a href="#passport-heading" data-ta="பண்பாட்டுக் கடவுச்சீட்டு">Cultural passport</a>
+          <a href="#ttdc-tours" data-ta="சுற்றுலாக்களை ஒப்பிடு">Compare TTDC tours</a>
+        </nav>
+      </div>
+      <img class="intro-photo" src="assets/img/places/samanar-hills.webp" srcset="assets/img/places/samanar-hills-480.webp 480w, assets/img/places/samanar-hills.webp 1200w" sizes="(max-width: 740px) 100vw, 38vw" width="640" height="360" alt="Sunset over Madurai from Samanar Hills">
     </header>
 
+    <h2 class="planner-label" data-ta="எங்கிருந்து வருகிறீர்கள்?">Where are you travelling from?</h2>
     <div class="ext-who" id="day-options" role="group" aria-label="Who is travelling">
-      <button type="button" data-who="roots" aria-pressed="false"><b data-ta="வெளிநாட்டுத் தமிழ்க் குடும்பம்">A Tamil family abroad</b><span data-ta="உங்கள் சொந்த ஊரையும் உறவுகளையும் தேடுங்கள்">Find your village and relatives</span></button>
-      <button type="button" data-who="abroad" aria-pressed="false"><b data-ta="வெளிநாட்டிலிருந்து வருகிறேன்">Visiting from abroad</b><span data-ta="யுனெஸ்கோ தளங்கள், கோயில்கள், மலைகள்">UNESCO sites, temples and hills</span></button>
       <button type="button" data-who="state" aria-pressed="true"><b data-ta="வேறு மாநிலத்திலிருந்து">From another state</b><span data-ta="ஆன்மிகப் பயணத்தை நீட்டியுங்கள்">Make the pilgrimage a holiday</span></button>
       <button type="button" data-who="tn" aria-pressed="false"><b data-ta="தமிழ்நாட்டில் வசிக்கிறேன்">I live in Tamil Nadu</b><span data-ta="உங்கள் மாவட்டத்திலிருந்து வார இறுதிப் பயணங்கள்">Weekends from your own district</span></button>
+      <button type="button" data-who="abroad" aria-pressed="false"><b data-ta="வெளிநாட்டிலிருந்து வருகிறேன்">Visiting from abroad</b><span data-ta="யுனெஸ்கோ தளங்கள், கோயில்கள், மலைகள்">UNESCO sites, temples and hills</span></button>
+      <button type="button" data-who="roots" aria-pressed="false"><b data-ta="வெளிநாட்டுத் தமிழ்க் குடும்பம்">A Tamil family abroad</b><span data-ta="உங்கள் சொந்த ஊரையும் உறவுகளையும் தேடுங்கள்">Find your village and relatives</span></button>
     </div>
 
     <div class="panel ext-roots" id="ext-roots" hidden>
@@ -47,16 +51,21 @@
         <option value="" data-ta="எல்லாம்">Any interest</option><option value="heritage" data-ta="பாரம்பரியம்">Heritage</option>
         <option value="nature" data-ta="இயற்கை">Nature</option><option value="spiritual" data-ta="ஆன்மிகம்">Spirituality</option>
         <option value="culture" data-ta="உணவு, கைவினை">Food &amp; crafts</option></select></label>
-      <label class="field"><span data-ta="விரும்பும் தூரம்">Preferred distance</span><select id="ext-limit">
-        <option value="" data-ta="எந்த தூரமும்">Any distance</option><option value="30">≤ 30 km</option><option value="60">≤ 60 km</option><option value="100">≤ 100 km</option></select></label>
-      <label class="field"><span data-ta="கூடுதல் நேரம்">Extra day length</span><select id="ext-hours">
-        <option value="" data-ta="எந்த நேரமும்">Flexible</option><option value="6">6 h</option><option value="8">8 h</option><option value="10">10 h</option><option value="12">12 h</option></select></label>
-      <label class="field"><span data-ta="வேகம்">Pace</span><select id="ext-pace">
-        <option value="standard" data-ta="இயல்பு">Standard</option><option value="gentle" data-ta="மெதுவாக">Gentle</option></select></label>
-      <label class="field"><span data-ta="தங்கும் வசதி">Travel style</span><select id="ext-tier">
-        <option value="simple" data-ta="எளிமை">Simple</option><option value="comfortable" selected data-ta="வசதி">Comfortable</option><option value="premium" data-ta="சிறப்பு">Premium</option></select></label>
-      <label class="field"><span data-ta="குழுவின் ஒரு நாள் செலவு">Group budget per extra day</span><select id="ext-budget">
-        <option value="" data-ta="வரம்பில்லை">No limit</option><option value="6000">₹6,000</option><option value="10000">₹10,000</option><option value="15000">₹15,000</option><option value="25000">₹25,000</option></select></label>
+      <details class="planner-options">
+        <summary><span data-ta="நேரம், தூரம், வேகம் மற்றும் செலவு">Time, distance, pace &amp; budget</span><small id="selected-preferences"></small></summary>
+        <div class="planner-fields">
+          <label class="field"><span data-ta="விரும்பும் தூரம்">Preferred distance</span><select id="ext-limit">
+            <option value="" data-ta="எந்த தூரமும்">Any distance</option><option value="30">≤ 30 km</option><option value="60">≤ 60 km</option><option value="100">≤ 100 km</option></select></label>
+          <label class="field"><span data-ta="கூடுதல் நேரம்">Extra day length</span><select id="ext-hours">
+            <option value="" data-ta="எந்த நேரமும்">Flexible</option><option value="6">6 h</option><option value="8">8 h</option><option value="10">10 h</option><option value="12">12 h</option></select></label>
+          <label class="field"><span data-ta="வேகம்">Pace</span><select id="ext-pace">
+            <option value="standard" selected data-ta="இயல்பு">Standard</option><option value="gentle" data-ta="மெதுவாக">Gentle</option></select></label>
+          <label class="field"><span data-ta="தங்கும் வசதி">Travel style</span><select id="ext-tier">
+            <option value="simple" data-ta="எளிமை">Simple</option><option value="comfortable" selected data-ta="வசதி">Comfortable</option><option value="premium" data-ta="சிறப்பு">Premium</option></select></label>
+          <label class="field"><span data-ta="குழுவின் ஒரு நாள் செலவு">Group budget per extra day</span><select id="ext-budget">
+            <option value="" data-ta="வரம்பில்லை">No limit</option><option value="6000">₹6,000</option><option value="10000">₹10,000</option><option value="15000">₹15,000</option><option value="25000">₹25,000</option></select></label>
+        </div>
+      </details>
       <button class="btn" type="submit" id="ext-go">Show me what I would miss</button>
     </form>
     <p class="note ext-langnote">Page labels in Tamil, Hindi, Telugu, Kannada and Malayalam. Trip titles and reasons in Hindi, Telugu and Kannada too (draft translations, to be checked by native speakers); place names stay in English.</p>

@@ -14,6 +14,7 @@ const site = require('./site.cjs');
         const fit = async()=> assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         if(width===320 || width===768) await p.addInitScript(()=>localStorage.setItem('roots-lang','ta'));
         await p.goto(site);
+        await p.click('.trip-start');
         await p.click('.arrivals a[href="#family"]');
         await p.click('#home-search a[href$="#family-story"]');
         await p.fill('#memory-0','கானாடுகாத்தான்');

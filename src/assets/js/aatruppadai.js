@@ -31,7 +31,11 @@ async function init() {
 
   // Quick needs, and the "show me the way" buttons in the text, ask the guide.
   const ask = (q) => { guide?.ask(q); $('#cc-log').scrollIntoView({ block: 'nearest' }); };
-  $('#aat-needs').append(...NEEDS.map(([ic, label, ta, q]) => el('button', { type: 'button', class: 'aat-need', on: { click: () => ask(q) } }, icon(ic), el('span', {}, t(label, ta)))));
+  const shortcuts = new Set(['locate', 'meal', 'clock', 'health']);
+  for (const [ic, label, ta, q] of NEEDS) {
+    const group = shortcuts.has(ic) ? $('#aat-needs') : $('#extra-needs');
+    group.append(el('button', { type:'button', class:'aat-need', on:{ click:() => ask(q) } }, icon(ic), el('span', {}, t(label, ta))));
+  }
   for (const b of document.querySelectorAll('[data-ask]')) b.addEventListener('click', () => ask(b.dataset.ask));
 
   initVerse(data, dist);

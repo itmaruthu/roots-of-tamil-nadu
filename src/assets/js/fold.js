@@ -8,6 +8,10 @@
 const TABS = [['temples', 'Temples'], ['only', 'Only here'], ['chithirai', 'Big festival'], ['pongal', 'Pongal'], ['festivals', 'Festival calendar'], ['postcards', 'Heritage walk']];
 const FOLD = new Set(['hosts']);
 const MENU = new Set(['clock', 'explore', 'live', 'cabs', 'how','nearby','first','family','domestic']);
+const demo = location.pathname.endsWith('/demo.html');
+if (!demo) {
+  for (const key of ['homecoming', 'madurai', 'trips', 'directory']) MENU.add(key);
+}
 const keyOf = (s) => s.dataset.sec || s.id.split('-')[0];
 const main = document.querySelector('main');
 const sections = [...main.querySelectorAll(':scope > section')];
@@ -99,10 +103,16 @@ function openHash() {
     else link.removeAttribute('aria-current');
   }
   const t = id && document.getElementById(id);
-  if (!t) { showMenu(null); return; }
-  const s = t.closest('main > section');
-  if (!s) return;
+  const s = t ? t.closest('main > section') : null;
+  if (!demo) {
+    const planning = id === 'journeys' || ['family', 'first-visit', 'domestic', 'homecoming'].includes(s?.id);
+    document.getElementById('journeys')?.classList.toggle('menu-off', !planning);
+    const reading = tabbed.includes(s) || s?.classList.contains('discover');
+    bar?.closest('section').classList.toggle('menu-off', !reading);
+    for (const panel of tabbed) panel.classList.toggle('menu-off', !reading);
+  }
   showMenu(menuSecs.includes(s) ? s : null);
+  if (!t) return;
   if (tabbed.includes(s)) { active = keyOf(s); render(); }
   unfold(s);
   // Scroll once the section is laid out, and again after the map and clock redraw.

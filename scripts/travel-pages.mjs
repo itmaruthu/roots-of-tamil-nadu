@@ -42,6 +42,7 @@ export function travelPage(g, {head,header,footer,esc,jsonld,allPlaces,districtD
     return base+'extend.html?who='+who+(supported?'&amp;to='+g.id+'&amp;days='+g.duration[0]+'#ext-result':'');
   }
   const links = destinations.filter(x=>x!==g).map(x=>`<a class="route-card" href="${base}${guidePath(x)}">
+    <img class="route-art" src="${base}assets/img/districts/${esc(x.id==='kumbakonam'?x.id:x.district)}.svg" alt="" width="1000" height="400" loading="lazy">
     <small>${x.duration} · <span lang="ta">${esc(x.ta)}</span></small>
     <strong>${esc(x.name)} ↗</strong><span>${esc(x.theme)}</span></a>`).join('');
   const body = g ? `<div class="route-columns">
@@ -80,10 +81,16 @@ ${head({title:title+' | Roots of Tamil Nadu',description,path,base,geoName:g?.na
     <p>${esc(description)}</p></div>
     ${photo?.local ? `<img src="../${esc(photo.local)}" alt="${esc(photo.alt)}" fetchpriority="high">` : ''}
   </header>
-  ${visitorTools(g,destinations)}
+  <nav class="guide-shortcuts" aria-label="Guide shortcuts">
+    ${g?'':'<h2 id="routes">Choose a route</h2>'}
+    ${g?'<a href="#routes">More destinations ↓</a>':''}
+    <a href="#visitor-tools">Tamil phrases &amp; offline tools ↓</a>
+  </nav>
   ${body}
-  <h2>${g?'Where to go next':'Choose a route'}</h2>
+  ${g?visitorTools(g,destinations):''}
+  ${g?'<h2 id="routes">Where to go next</h2>':''}
   <div class="route-grid">${links}</div>
   <p><a href="${base}districts.html">Browse all 38 districts →</a></p>
+  ${g?'':visitorTools(g,destinations)}
 </main>${footer(base)}</body></html>`;
 }

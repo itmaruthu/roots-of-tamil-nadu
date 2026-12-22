@@ -118,3 +118,7 @@ if (!location.pathname.endsWith('/demo.html') && !document.body.classList.contai
   startAccount();
   window.addEventListener('storage',startAccount);
 }
+
+// Keep the registration form and partner inbox near the top on small screens.
+const hostIntro = document.querySelector('.host-intro');
+if (hostIntro && matchMedia('(max-width: 860px)').matches) hostIntro.open = false;

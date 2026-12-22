@@ -19,10 +19,10 @@
   /* Named palette */
   --granite: #1B1613; --granite-2: #27201C; --limewash: #FBFAF7; --kavi: #9C2A1C; --zari: #B58A2E; --peacock: #0F5257; --stone: #5E5650;
   /* Roles */
-  --bg: var(--limewash); --surface: #FFFFFF; --surface-2: #F2EEE7; --ink: var(--granite); --muted: var(--stone); --line: #E3DDD3; --line-strong: #CFC6B8;
-  --accent: var(--kavi); --on-accent: #FFFFFF; --gold: #8C6A1F; --marigold: var(--zari); --leaf: #2E6B45;
+  --bg: var(--limewash); --surface: #FFFFFF; --surface-2: #eff3ef; --ink: var(--granite); --muted: var(--stone); --line: #dde4dd; --line-strong: #bdcbc4;
+  --accent: var(--kavi); --on-accent: #FFFFFF; --gold: #785619; --marigold: var(--zari); --leaf: #2E6B45;
   --eat: #A8431A; --temple: #8C6A1F; --heritage: #4A3C80; --stay: #2E6B45; --market: #9B2F6A; --trips: var(--peacock);
-  --night: var(--granite); --on-night: #F4EEE4; --on-night-muted: #B9AE9F;
+  --night: var(--granite); --on-night: #f1f6f3; --on-night-muted: #bacbc4;
   --shadow: 0 1px 0 var(--line);
   --kavi-stripes: repeating-linear-gradient(90deg, var(--kavi) 0 18px, #F4EEE4 18px 36px);
   --font-text: 'Hind Madurai', 'Noto Sans Tamil', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,18 +46,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141110; --surface: #1D1917; --surface-2: #26201D; --ink: #F4EEE4; --muted: #B9AE9F; --line: #352D29; --line-strong: #4A3F39;
+    --bg: #101d1a; --surface: #172824; --surface-2: #203631; --ink: #f1f6f3; --muted: #bacbc4; --line: #2d433d; --line-strong: #475e57;
     --accent: #E0674F; --on-accent: #1B1613; --gold: #D9AE52; --marigold: #D9AE52; --leaf: #7CC79A;
     --eat: #F08A5D; --temple: #D9AE52; --heritage: #A99BF0; --stay: #7CC79A; --market: #E77FB7; --trips: #5FB8BB;
-    --night: #0E0B0A; --kavi-stripes: repeating-linear-gradient(90deg, #8E2A1D 0 18px, #2A221E 18px 36px);
+    --night: #0a1613; --kavi-stripes: repeating-linear-gradient(90deg, #8E2A1D 0 18px, #2A221E 18px 36px);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141110; --surface: #1D1917; --surface-2: #26201D; --ink: #F4EEE4; --muted: #B9AE9F; --line: #352D29; --line-strong: #4A3F39;
+  --bg: #101d1a; --surface: #172824; --surface-2: #203631; --ink: #f1f6f3; --muted: #bacbc4; --line: #2d433d; --line-strong: #475e57;
   --accent: #E0674F; --on-accent: #1B1613; --gold: #D9AE52; --marigold: #D9AE52; --leaf: #7CC79A;
   --eat: #F08A5D; --temple: #D9AE52; --heritage: #A99BF0; --stay: #7CC79A; --market: #E77FB7; --trips: #5FB8BB;
-  --night: #0E0B0A; --kavi-stripes: repeating-linear-gradient(90deg, #8E2A1D 0 18px, #2A221E 18px 36px);
+  --night: #0a1613; --kavi-stripes: repeating-linear-gradient(90deg, #8E2A1D 0 18px, #2A221E 18px 36px);
   color-scheme: dark;
 }
 [data-group="eat"] { --cat: var(--eat); }
@@ -1101,32 +1101,11 @@ section[id] { scroll-margin-top: 84px; }
 @media (prefers-reduced-motion: reduce) { .feature-photo img { transition: none; } .feature:hover .feature-photo img, .feature:focus-within .feature-photo img { transform: none; } }
 
 
-/* ---------- City cards: one deep heritage colour each, the Tamil name set large ---------- */
-#beyond .circuits { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(16px, 1.8vw, 24px); }
-.city { --c: var(--kavi); position: relative; overflow: hidden; isolation: isolate; border: 0; border-radius: var(--radius-lg); padding: 24px 24px 16px; gap: 8px;
-  background: radial-gradient(circle at 1.5px 1.5px, rgb(244 238 228 / 14%) 1.5px, transparent 0) 0 0 / 22px 22px, var(--c); color: #F4EEE4; min-height: 300px; }
-.city--1 { --c: var(--peacock); } .city--2 { --c: #3B2F6B; } .city--3 { --c: #2F5A3A; } .city--4 { --c: #6E4A12; } .city--5 { --c: var(--granite-2); } .city--0 { --c: var(--kavi); }
-.city h3 { font-size: clamp(1.728rem, 3vw, 2.488rem); line-height: 1.1; color: inherit; }
-.city h3 span { position: absolute; right: -6px; top: -14px; z-index: -1; font: 600 clamp(4.3rem, 7vw, 5.16rem)/1 var(--font-tamil); color: rgb(244 238 228 / 13%); white-space: nowrap; pointer-events: none; }
-.city .circuit-note { color: rgb(244 238 228 / 82%); max-width: 36ch; }
-.city .city-km { color: #F2CB72; font-weight: 600; }
-.city .city-sum { color: rgb(244 238 228 / 78%); margin-top: auto; padding-top: 8px; }
-.city .city-sum b { color: #fff; font: 500 1.44rem var(--font-display); margin-right: 2px; }
-.city .city-acts .btn { background: #F4EEE4; color: var(--granite); border-color: #F4EEE4; }
-.city .city-acts .btn--ghost { background: transparent; color: #F4EEE4; border-color: rgb(244 238 228 / 55%); }
-.city .city-acts .btn:hover { filter: brightness(1.06); }
-.city .city-acts .btn--ghost:hover { border-color: #F4EEE4; background: rgb(244 238 228 / 8%); }
-.city .city-more { border-top-color: rgb(244 238 228 / 22%); }
-.city .city-more > summary { color: #F4EEE4; }
-.city .city-more > summary:focus-visible, .city .btn:focus-visible { outline-color: #F2CB72; }
-.city .city-kind { color: #F2CB72; }
-.city li a { background: rgb(0 0 0 / 18%); border-color: rgb(244 238 228 / 14%); color: #F4EEE4; }
-.city li a:hover { border-color: #F2CB72; }
-.city li .c-meta { color: rgb(244 238 228 / 70%); }
+
 
 /* Phone: long card lists become rows you swipe sideways, so the home page stays short */
 @media (max-width: 700px) {
-  .features, .highlights, .circuits, .seasons, .pongal-days, .cab-grid {
+  .features, .highlights, .circuits:where(:not(#beyond .circuits)), .seasons, .pongal-days, .cab-grid {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px;
     overscroll-behavior-x: contain; scrollbar-width: thin;
   }
@@ -1529,8 +1508,6 @@ label:has(> input[type="radio"]), label:has(> input[type="checkbox"]) { min-heig
 .dept-table th[scope="row"] a { display: inline-flex; align-items: center; min-height: 32px; }
 
 /* Home page: city cards and the directory start folded so the page stays scannable. */
-.city-sum { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 2px 0 4px; font-size: .875rem; color: var(--muted); }
-.city-sum b { color: var(--ink); font-weight: 600; }
 .city-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .city-more, .dir-fold, .circuit-more, .lw-more { border-top: 1px solid var(--line); margin-top: 8px; }
 .city-more > summary, .dir-fold > summary, .circuit-more > summary, .lw-more > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; color: var(--ink); }

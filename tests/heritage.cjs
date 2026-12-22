@@ -20,7 +20,7 @@ async function test(browser,width,lang){
     const ok=json=>route.fulfill({json});
     if(method==='token')return ok({access_token:'test.test.test',refresh_token:'test',expires_in:3600,token_type:'bearer',user:{id:role,email:role+'@example.invalid'}});
     if(method==='roots_requests')return ok(owner?[request]:[]);
-    if(method==='family_records')return ok({[ticket]:{service:'report',indicative_inr:2499,milestones:Array(5).fill(at),report,reviewed_at:at}});
+    if(method==='family_records')return ok({[ticket]:{service:'report',indicative_inr:12500,milestones:Array(5).fill(at),report,reviewed_at:at}});
     if(method==='family_room'){
       const {operation,room_id,entry}=req.postDataJSON();
       if(operation==='list')return ok(joined?[{id:ticket}]:[]);
@@ -44,12 +44,14 @@ async function test(browser,width,lang){
   await p.goto(site+'roots.html#heritage-service',{waitUntil:'domcontentloaded'});
   assert.equal(await p.locator('.sample-report').count(),2);
   await p.locator('.sample-report summary').first().click();
+  assert.deepEqual((await p.locator('.package-price').allTextContents()).slice(-2),['₹12,500','₹17,500']);
   await p.click('[data-package=assisted]');
   resume();
   await p.fill('#account [type=email]',role+'@example.invalid');
   await p.fill('#account [type=password]','test-password');
   await p.locator('#account button[type=submit]').first().click();
   await p.waitForSelector('.service-intake[open]');
+  assert.deepEqual((await p.locator('.service-intake [name=kind] option').allTextContents()).map(label=>label.split('₹').pop()),['12,500','17,500']);
   assert.equal(await p.inputValue('.service-intake [name=kind]'),'assisted');
   return p;
  }

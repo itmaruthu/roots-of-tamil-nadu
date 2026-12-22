@@ -95,9 +95,9 @@ export function visitorTools(g,destinations){
 export function pack(g,places,district,esc){
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,nofollow"><title>${esc(g.name)} · Offline travel pack</title>
-    <style>body{margin:auto;max-width:46rem;background:#fcf8ef;color:#30201e;font:1.05rem/1.6 system-ui;padding:1rem;overflow-wrap:anywhere}
-    header{background:#542034;color:#fff3dc;padding:1.4rem;border-radius:18px} h1,h2{font-family:Georgia,serif}h2,h3,summary,a{color:#75243a}
-    article,details{background:white;padding:1rem;margin:1rem 0;border-radius:14px;border:1px solid #c99b59}
+    <style>body{margin:auto;max-width:46rem;background:#fbfaf6;color:#20362f;font:1.05rem/1.6 system-ui;padding:1rem;overflow-wrap:anywhere}
+    header{background:#174c42;color:#fff3dc;padding:1.4rem;border-radius:18px} h1,h2{font-family:Georgia,serif}h2,h3,summary,a{color:#174c42}
+    article,details{background:white;padding:1rem;margin:1rem 0;border-radius:14px;border:1px solid #ccdcd4}
     summary{cursor:pointer;font-weight:bold;min-height:44px;align-content:center}.driver-face strong{display:block;font-size:1.5rem}
     [lang=ta]{font-size:1.25rem}nav a{display:inline-block;padding:.7rem}small{font-size:.95rem}article p{margin:.5rem 0}
     @media print{article,details{break-inside:avoid}}</style></head><body><main>

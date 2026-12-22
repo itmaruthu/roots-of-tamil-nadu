@@ -22,20 +22,6 @@
 
     <section class="aat-ask" id="ask" aria-labelledby="ask-title">
       <h2 id="ask-title" class="sr-only" data-ta="ஆற்றுப்படையிடம் கேளுங்கள்">Ask Aatruppadai</h2>
-      <div id="guide-start" class="chips"></div>
-      <details class="panel ai-tools" id="personalise">
-        <summary data-ta="பயண விருப்பங்கள்">Set dates, pace and budget</summary>
-        <p class="note" data-ta="உங்கள் விருப்பம், தூரம், திறக்கும் நேரம் ஆகியவற்றின் அடிப்படையில் இந்தக் கருவியில் பரிந்துரைக்கப்படும்.">An on-device model ranks places by your interests, distance and listed hours. Or ask below, “Plan two days in Chennai with museums and food”.</p>
-        <form class="join-fields" id="guide-plan">
-          <label class="field"><span data-ta="நகரம்">City</span><select id="guide-city" required></select></label>
-          <label class="field"><span data-ta="முதல் நாள்">Start date</span><input type="date" id="guide-date" required></label>
-          <label class="field"><span data-ta="நாட்கள்">Days</span><select id="guide-length"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
-          <label class="field"><span data-ta="விருப்பங்கள்">Interests</span><input id="guide-interest" maxlength="160" placeholder="Temples, weaving, coffee…" data-ta-ph="கோயில், நெசவு, உணவு…"></label>
-          <label class="field"><span data-ta="ஒருவருக்கான மொத்தச் சுற்றுலா வரம்பு (₹)">Outing budget per person · ₹ for all days</span><input id="guide-budget" type="number" min="0" max="10000000" inputmode="numeric" placeholder="Optional" data-ta-ph="விருப்பம்"></label>
-          <label><input type="checkbox" id="guide-easy"> <span data-ta="மெதுவாக · தினமும் இரண்டு இடங்கள் வரை">Easy pace · up to two stops per day</span></label>
-          <button class="btn" data-ta="திட்டம் உருவாக்கு">Build my itinerary</button>
-        </form>
-      </details>
       <div class="aat-ask-grid">
         <div class="panel concierge">
           <div class="companion" id="companion" hidden>
@@ -49,6 +35,7 @@
             <input id="cc-input" name="q" type="text" maxlength="200" placeholder="Ask in English or Tamil…" data-ta-ph="தமிழிலோ ஆங்கிலத்திலோ கேளுங்கள்…">
             <button class="btn btn--sm" type="submit" data-ta="கேள்">Ask</button>
           </form>
+          <div id="guide-start" class="chips"></div>
           <div class="cc-voice">
             <button class="btn btn--sm btn--ghost" id="cc-mic" type="button" aria-pressed="false" hidden><svg class="i" aria-hidden="true"><use href="{{base}}assets/img/icons.svg#mic"/></svg><span id="cc-mic-text"></span></button>
             <button class="chip" id="cc-speak" type="button" aria-pressed="false" hidden data-ta="பதிலை உரக்கப் படி">Read answers aloud</button>
@@ -57,11 +44,25 @@
           <p class="note" role="status" id="offline-guide" data-ta="இந்தச் சாதனத்தில் வழிகாட்டி இயங்குகிறது.">Planning on this device.</p>
         </div>
         <div class="guide-side">
+          <details class="panel ai-tools" id="personalise">
+            <summary data-ta="பயண விருப்பங்கள்">Set dates, pace and budget</summary>
+            <p class="note" data-ta="உங்கள் விருப்பம், தூரம், திறக்கும் நேரம் ஆகியவற்றின் அடிப்படையில் இந்தக் கருவியில் பரிந்துரைக்கப்படும்.">An on-device model ranks places by your interests, distance and listed hours. Or ask below, “Plan two days in Chennai with museums and food”.</p>
+            <form class="join-fields" id="guide-plan">
+              <label class="field"><span data-ta="நகரம்">City</span><select id="guide-city" required></select></label>
+              <label class="field"><span data-ta="முதல் நாள்">Start date</span><input type="date" id="guide-date" required></label>
+              <label class="field"><span data-ta="நாட்கள்">Days</span><select id="guide-length"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+              <label class="field"><span data-ta="விருப்பங்கள்">Interests</span><input id="guide-interest" maxlength="160" placeholder="Temples, weaving, coffee…" data-ta-ph="கோயில், நெசவு, உணவு…"></label>
+              <label class="field"><span data-ta="ஒருவருக்கான மொத்தச் சுற்றுலா வரம்பு (₹)">Outing budget per person · ₹ for all days</span><input id="guide-budget" type="number" min="0" max="10000000" inputmode="numeric" placeholder="Optional" data-ta-ph="விருப்பம்"></label>
+              <label><input type="checkbox" id="guide-easy"> <span data-ta="மெதுவாக · தினமும் இரண்டு இடங்கள் வரை">Easy pace · up to two stops per day</span></label>
+              <button class="btn" data-ta="திட்டம் உருவாக்கு">Build my itinerary</button>
+            </form>
+          </details>
           <h3 data-ta="உள்ளூர் வழிகாட்டி">Local guide</h3>
           <p class="note" data-ta="அருகிலுள்ள இடங்களுக்கு மட்டும் இருப்பிடம் தேவை.">“Near me” uses your location on this device.</p>
           <div class="aat-needs" id="aat-needs" role="group" aria-label="Common needs"></div>
           <details class="guide-more">
             <summary data-ta="மேலும் கேள்விகள்">More questions to try</summary>
+            <div class="aat-needs" id="extra-needs"></div>
             <div class="chips" id="cc-chips"></div>
           </details>
         </div>

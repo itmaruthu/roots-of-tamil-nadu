@@ -9,7 +9,7 @@ begin
  insert into auth.users(id,email,email_confirmed_at) values(buyer,buyer::text||'@example.invalid',now()),(relative,addr,null),(stranger,stranger::text||'@example.invalid',now());
  perform set_config('request.jwt.claim.sub',buyer::text,true);
  ticket:=public.family_intake('report','madurai','Sample','Private clue','Find temple',1,1,null,true);
- assert (public.family_records(array[ticket])->ticket::text->>'indicative_inr')::int=2499;
+ assert (public.family_records(array[ticket])->ticket::text->>'indicative_inr')::int=12500;
  invitation:=(public.family_room('invite',ticket,addr)#>>'{}')::uuid;
  assert invitation is not null;
  assert public.family_room('write',ticket,'Our festival')='true'::jsonb;

@@ -95,7 +95,7 @@ function showCity() {
     if (!on) continue;
     others += 1; total += Number(c.dataset.count);
     const km = distanceKm(FOCUS, { lat: Number(c.dataset.lat), lng: Number(c.dataset.lng) });
-    c.querySelector('.city-km').textContent = ` · ${Math.round(km / 5) * 5} km from ${city.name}`;
+    c.querySelector('.city-km').textContent = t(`${Math.round(km / 5) * 5} km from ${city.name}`, `${city.ta || city.name} · ${Math.round(km / 5) * 5} கி.மீ.`);
   }
   if (others) { $('#beyond-count').textContent = String(total); $('#beyond-cities').textContent = String(others); }
   $('#map-svg').setAttribute('aria-label', `Places in and around ${city.name}`);
