@@ -26,6 +26,7 @@ const base=require('./site.cjs');
         return p;
       }
       if(i!=null) {
+        if (p.url().includes('roots.html')) await p.click('.research-links [data-view=track]');
         await p.fill('#account input[type=email]',emails[i]);
         await p.fill('#account input[type=password]',password);
         await p.click('#account button[type=submit]');

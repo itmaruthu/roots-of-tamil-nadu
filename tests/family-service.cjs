@@ -34,7 +34,18 @@ async function journey(browser,width,lang,kind) {
       if(method==='market_workspace')return ok(model);
       if(method==='family_records')return ok({ticket:service});
       if(method==='case_action'){
-        const {action_name,body}=req.postDataJSON();
+        const {action_name,body,chosen}=req.postDataJSON();
+        if(action_name==='assign'){
+          assert.equal(role,'admin');
+          assert.equal(r.stage,'received');
+          assert.equal(chosen,host.user_id);
+          Object.assign(r,{researcher:chosen,stage:'assigned'});
+        }
+        if(action_name==='start'){
+          assert.equal(role,'provider');
+          assert.equal(r.stage,'assigned');
+          r.stage='research';
+        }
         if(action_name==='submit'){r.stage='review';r.findings=JSON.parse(body).source;}
         if(action_name==='release'){
           report=JSON.parse(body);
@@ -62,9 +73,13 @@ async function journey(browser,width,lang,kind) {
     }
   };
   const family=await page('family');
-  await family.click('.service-intake summary');
+  await family.click('.research-links [data-view=research]');
+  await family.click('[data-package='+kind+']');
+  await family.waitForSelector('.service-intake[open]');
   const form=family.locator('#service-start form');
+  assert.equal(await form.locator('button.chip:visible').count(),0);
   await form.locator('[name=kind]').selectOption(kind);
+  assert.equal(await form.locator('[name=travel_month]').isVisible(),kind==='assisted');
   await form.locator('[name=region]').selectOption('madurai');
   await form.locator('[name=place_hint]').fill('Village A');
   await form.locator('[name=clues]').fill('A school by a tank');
@@ -77,18 +92,33 @@ async function journey(browser,width,lang,kind) {
   assert.equal(submitted,undefined);
   await form.locator('input[type=checkbox]').check();
   await fits(family);
+  await form.locator('[name=goal]').fill('   ab  ');
   await form.locator('button[type=submit]').click();
+  assert.equal(submitted,undefined);
+  assert(await form.locator('[name=goal]').evaluate(input=>input.validity.customError));
+  await form.locator('[name=goal]').fill('Verify the landmark');
+  await form.locator('button[type=submit]').click();
+  await family.waitForSelector('.service-form [role=status] a');
+  await family.click('#track-cases');
   await family.waitForSelector('[data-request]');
+  await family.waitForURL('**/roots.html#request-data');
   assert.equal(submitted.consent,true);
   assert.equal(submitted.travel_month,kind==='assisted'?'2032-01-01':null);
-  Object.assign(model.requests[0],{researcher:host.user_id,stage:'research'});
+  const admin=await page('admin');
+  const ticket=admin.locator('[data-ticket="ticket"]');
+  await ticket.locator('select').first().selectOption(host.user_id);
+  await ticket.getByRole('button',{name:/Assign request|ஒப்படை/}).first().click();
+  await ticket.locator('select').first().waitFor({state:'detached'});
+  assert.equal(model.requests[0].stage,'assigned');
   const provider=await page('provider');
+  await provider.getByRole('button',{name:/Start research|தகவல் சேகரிப்பைத் தொடங்கு/}).click();
   const notes=provider.locator('.service-form');
   for(const key of ['source','finding','uncertain'])await notes.locator('[name='+key+']').fill('Private notes '+key);
   await fits(provider);
   await notes.locator('button').click();
   await notes.waitFor({state:'detached'});
-  const admin=await page('admin');
+  assert.equal(model.requests[0].stage,'review');
+  await admin.reload();
   const release=admin.locator('.service-form');
   await release.locator('select').selectOption('possible');
   for(const key of ['source','finding','uncertain','next'])await release.locator('[name='+key+']').fill('Reviewed '+key);

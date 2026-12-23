@@ -83,8 +83,8 @@ export function initPaati(finder) {
     return input;
   });
   const prompts = [
-    t('Paati, what did you call our village? Even the first few sounds help.',
-      'பாட்டி, நம் ஊரை எப்படி அழைப்பீர்கள்? முதல் சில எழுத்துகள் போதும்.'),
+    t('Paati, what did you call our village? Try the first few sounds or skip this question.',
+      'பாட்டி, நம் ஊரை எப்படி அழைப்பீர்கள்? தெரியாவிட்டால் அடுத்த கேள்விக்குச் செல்லலாம்.'),
     t('Do you remember a nearby town or taluk? Leave this blank if you’re unsure.',
       'அருகில் எந்த ஊர் அல்லது வட்டம் இருந்தது? தெரியாவிட்டால் விட்டுவிடலாம்.'),
     t('Was there a family temple? We’ll keep it for your planner. It won’t change the matches.',
@@ -126,7 +126,7 @@ export function initPaati(finder) {
   guide.onclick = () => { guided = !guided; showTurn(0); };
   $('#paati-prev').onclick = () => showTurn(turn-1);
   next.onclick = () => {
-    if (!turn && !fields[0].value.trim()) return $('#use-memory').click();
+
     if (turn < fields.length-1) return showTurn(turn+1);
     guided = false;
     showTurn(0);
@@ -161,7 +161,9 @@ export function initPaati(finder) {
   };
   open();
   addEventListener('hashchange',open);
-  document.querySelector('a[href="#ask-paati"]').onclick = () => { panel.open = true; guided = true; showTurn(0); };
+  for (const link of document.querySelectorAll('a[href="#ask-paati"]')) {
+    link.onclick = () => { panel.open = true; guided = true; showTurn(0); };
+  }
   panel.ontoggle = () => { if (!panel.open) stop(); };
   addEventListener('pagehide',stop);
   $('#clear-paati').onclick = () => {
@@ -175,11 +177,20 @@ export function initPaati(finder) {
     stop();
     const [village,town,temple] = fields.map(input => input.value.trim());
     if (!village) {
-      if (guided) showTurn(0,false);
-      fields[0].focus();
-      status.textContent = t('Enter at least part of the village name.','ஊரின் பெயரில் ஒரு பகுதியையாவது எழுதுங்கள்.');
+      const area = $('#area-search');
+      const note = $('#clue-note');
+      if (temple && !note.value) note.value = temple;
+      if (town) {
+        area.elements.town.value = town;
+        area.elements.town.dispatchEvent(new Event('input',{bubbles:true}));
+        area.requestSubmit();
+      }
+      panel.open = false;
+      $('#limited-clues').open = true;
+      location.hash = 'limited-clues';
       return;
     }
+    $('#area-selection').hidden = $('#use-area').hidden = true;
     $('#village-clue').value = village;
     $('#village-near').value = town;
     $('#village-area').value = '';

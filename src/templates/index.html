@@ -13,8 +13,8 @@
     <div class="wrap">
       <div class="hero-copy">
         <p class="heritage-label" lang="ta">யாதும் ஊரே · யாவரும் கேளிர்</p>
-        <h1 id="hero-title"><span data-ta="தமிழ்நாடு">Tamil Nadu,</span> <em data-ta="உங்கள் வழியில்">your way.</em></h1>
-        <p class="hero-promise" data-ta="கோயில் நகரங்கள், மலைப்பாதைகள், கடற்கரைகள். உங்கள் பயணத்தை இங்கே தொடங்குங்கள்.">From temple towns to hill trails and quiet beaches, find your next stop.</p>
+        <h1 id="hero-title"><span data-ta="தமிழ்நாட்டை">Explore</span> <em data-ta="அறிவோம்">Tamil Nadu</em></h1>
+        <p class="hero-promise" data-ta="அருகில் பார்க்க வேண்டிய இடங்கள், பயண நேரம், உங்கள் குழுவுக்கான செலவு ஆகியவற்றை ஒப்பிடுங்கள்.">Compare nearby places, travel time and costs for your group.</p>
         <form id="destination" role="search" action="districts.html">
           <label for="where" data-ta="ஊர், மாவட்டம் அல்லது அனுபவத்தைத் தேடுங்கள்">Where would you like to go?</label>
           <div class="home-entry">
@@ -32,7 +32,7 @@
       </div>
       <div class="scene">
         <div class="vista">
-          <img id="hero-img" src="{{heroSrc}}" srcset="{{heroSrcset}}" sizes="(max-width: 900px) 100vw, 50vw" alt="{{heroAlt}}" width="1200" height="800" fetchpriority="high">
+          <img id="hero-img" src="{{heroSrc}}" srcset="{{heroSrcset}}" sizes="{{heroSizes}}" alt="{{heroAlt}}" width="1200" height="800" fetchpriority="high">
         </div>
         <div class="vista-footer">
           <a class="vista-place" href="{{base}}places/dindigul-rock-fort.html" aria-live="polite">
@@ -57,7 +57,7 @@
     <a href="#family"><img src="{{base}}assets/img/places/mattuthavani-flower-market-480.webp" width="480" height="320" alt=""><small data-ta="தமிழ்க் குடும்பங்கள்">Tamil families</small><strong data-ta="குடும்ப ஊரைத் தேடுங்கள்">Trace my roots</strong></a>
   </nav>
   <section id="domestic" class="wrap arrival-guide journey-panel" aria-labelledby="domestic-title">
-    <h2 id="domestic-title" data-ta="உங்கள் விடுமுறைப் பயணம்">Make the most of your break</h2>
+    <h2 id="domestic-title" data-ta="உங்கள் விடுமுறைப் பயணம்">What would one more day cost?</h2>
     <p data-ta="குழுவின் நேரம், விருப்பம் மற்றும் வேகத்திற்கேற்ப கூடுதல் நாளைத் திட்டமிடுங்கள்.">Compare an extra day by group cost, pace and travel time.</p>
     {{domesticPlan}}
     <p class="path-links"><a href="#nearby" data-ta="சில மணிநேரப் பயணம்">A few hours before your train?</a><a href="extend.html?who=tn" data-ta="என் மாவட்டத்திலிருந்து">Start from my home district</a></p>
@@ -145,7 +145,7 @@
 
   <section id="experiences" class="collection wrap" aria-labelledby="collection-heading">
     <div class="row-between">
-      <h2 id="collection-heading" data-ta="தமிழ்நாட்டின் சிறப்புகள்">A taste of Tamil Nadu</h2>
+      <h2 id="collection-heading" data-ta="மதுரை, சிறுமலை, செட்டிநாடு">Madurai, Sirumalai and Chettinad</h2>
       <a href="{{base}}packages.html" data-ta="பயணத் தொகுப்புகள் →">View trip packages →</a>
     </div>
     <div class="postcard-grid">

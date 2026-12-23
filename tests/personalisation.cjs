@@ -20,7 +20,23 @@ const site=require('./site.cjs');
       await fits();
       await link.click();
     }
+    await page.route('**/data/discover.json', route => route.fulfill({status:503}), {times:1});
     await page.goto(site);
+    const field = page.locator('#where');
+    await field.fill('Madurai');
+    await page.waitForSelector('#matches p');
+    assert.equal(await page.locator('#matches a').count(), 1);
+    await field.fill('zzzzzzzz');
+    await page.waitForSelector('#matches a[href="aatruppadai.html"]');
+    const violations = await page.evaluate(async () =>
+      (await axe.run('#matches', {runOnly:['color-contrast']})).violations.map(v => v.id));
+    assert.deepEqual(violations, []);
+    await field.press('ArrowDown');
+    assert(await page.locator('#matches a:first-of-type:focus').count());
+    await page.keyboard.press('ArrowUp');
+    assert(await page.locator('#where:focus').count());
+    await field.press('Escape');
+    assert.equal(await page.locator('#matches a').count(), 0);
     await search('மதுரையில் ௪ மணி நேரம்','a[href="#nearby"]');
     await page.waitForSelector('#near-form');
     assert.equal(await page.inputValue('#near-duration'),'240');

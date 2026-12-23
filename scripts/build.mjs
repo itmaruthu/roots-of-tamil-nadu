@@ -131,7 +131,7 @@ const NAV_GROUPS = [
     ['guides.html#visitor-tools','Visitor tools','பயணி உதவி','Tamil phrases, etiquette and offline packs','தமிழ் சொற்றொடர்கள், வழக்கங்கள், இணையமில்லா வழிகாட்டிகள்'],
     ['index.html#first-visit', 'First visit', 'முதல் பயணம்', 'International visitor guide', 'வெளிநாட்டுப் பயணிகளுக்கு'],
     ['districts.html', 'Districts', 'மாவட்டங்கள்', 'Explore all 38 districts', '38 மாவட்டங்கள்'],
-    ['index.html#explore', 'Map', 'வரைபடம்', "What's open, and exactly where", 'திறந்திருக்கும் இடங்கள்'],
+    ['index.html#explore', 'Map', 'வரைபடம்', "Places and listed opening hours", 'திறந்திருக்கும் இடங்கள்'],
     ['index.html#nearby', 'Nearby outings', 'அருகில்', 'Fit a visit into your free time', 'நேரத்திற்கேற்ற இடங்கள்'],
     ['index.html#clock', '24 hours', '24 மணி நேரம்', 'What to do at any hour', 'நேரத்திற்கேற்ற இடங்கள்']]],
   ['Plan a trip', 'பயணம்', [
@@ -139,7 +139,7 @@ const NAV_GROUPS = [
     ['packages.html', 'Trip packages', 'பயணத் தொகுப்புகள்', '1 to 7 days, estimated prices', 'ஒருவருக்கான கட்டணம், 1 முதல் 7 நாட்கள்'],
     ['extend.html#ttdc-tours', 'Official TTDC tours', 'அரசுச் சுற்றுலாக்கள் (TTDC)', 'Government tours, booked on ttdcbooking.com', 'அரசுச் சுற்றுலாவை முன்பதிவு செய்யுங்கள்'],
     ['extend.html', 'One more day', 'இன்னும் ஒரு நாள்', 'Compare time and group costs', 'கோயிலுக்கு அருகே இன்னொரு நாள்'],
-    ['index.html#cabs', 'Cabs', 'வாடகை வண்டி', 'Fair fares and trusted drivers', 'வண்டிகளும் கட்டணங்களும்'],
+    ['index.html#cabs', 'Cabs', 'வாடகை வண்டி', 'Cab options and estimated fares', 'வண்டிகளும் கட்டணங்களும்'],
     ['health.html', 'Health &amp; safety', 'உடல்நலம் &amp; பாதுகாப்பு', 'Hospitals and emergency numbers', 'மருத்துவமனைகள், அவசர எண்கள்']]],
   ['Experiences', 'அனுபவங்கள்', [
     ['experiences.html', 'Local experiences', 'உள்ளூர் அனுபவங்கள்', 'Workshops, cooking and village visits', 'கைவினை, சமையல், கிராமம்'],
@@ -150,9 +150,11 @@ const NAV_GROUPS = [
 ];
 const PARTNERS = [['join.html', 'List your place', 'இடத்தைச் சேர்க்க'], ['index.html#first-visit', 'Visitor guide', 'வழிகாட்டி']];
 const navLinks = (base, links) => links.map(([href, label, ta, hint, taHint]) => `<a href="${base}${href}"><b data-ta="${ta}">${label}</b><span data-ta="${esc(taHint)}">${esc(hint)}</span></a>`).join('');
+const brand = base => `<a class="brand" href="${base}index.html"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots <small>of Tamil Nadu</small></span></a>`;
+const partnerLinks = base => PARTNERS.map(([href, label, ta]) => `<a href="${base}${href}" data-ta="${ta}">${label}</a>`).join('');
 const header = (base) => `<header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${base}index.html"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots <small>of Tamil Nadu</small></span></a>
+    ${brand(base)}
     <nav class="nav" aria-label="Primary">
 
       ${NAV_GROUPS.map(([label, ta, links]) => `<details class="nav-group">
@@ -171,7 +173,7 @@ const header = (base) => `<header class="site-header">
         <a class="nav-drop-top" href="${base}experiences.html" data-ta="உள்ளூர் அனுபவங்கள்">Local experiences</a>
         ${NAV_GROUPS.map(([label, ta, links]) => `<details class="nav-fold"><summary data-ta="${ta}">${label}</summary>${navLinks(base, links.filter(([href])=>href!=='experiences.html'))}</details>`).join('\n        ')}
         <p class="nav-drop-h" data-ta="கூட்டாளிகளுக்கு">For partners</p>
-        <div class="nav-drop-small">${PARTNERS.map(([href, label, ta]) => `<a href="${base}${href}" data-ta="${ta}">${label}</a>`).join('')}</div>
+        <div class="nav-drop-small">${partnerLinks(base)}</div>
         <a class="nav-top" href="${base}roots.html" data-ta="வேர்களைத் தேடி">Find my roots</a>
       <a class="nav-cta" href="${base}extend.html#my-journey" data-ta="என் பயணம்">My trips</a>
       </nav>
@@ -192,14 +194,21 @@ function footer(base) {
   return `<footer class="site-footer">
   <div class="wrap">
     <div class="footer-note">
-      <a class="brand" href="${base}index.html"><img src="${base}assets/img/brand/logo.svg" alt="" width="36" height="36"><span>Roots <small>of Tamil Nadu</small></span></a>
-      <p>Explore Tamil Nadu’s places, local traditions and family histories with M2P Nexus.</p>
-      <p>Opening hours come from public listings and shop signboards (last checked ${esc(config.dataCheckedOn)}). Hosts confirm their own details before launch; always check before you travel.</p>
-      <p>No cookies, no ads, no trackers. "Near me" uses your location only on your device.</p>
-      <p>Built by Team M2P Nexus, Madurai. <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a> · <a href="tel:${esc(config.contactPhone.replace(/\s/g, ''))}">${esc(config.contactPhone)}</a></p>
-      <p><a href="${base}admin-login.html" data-ta="M2P Nexus நிர்வாக உள்நுழைவு">M2P Nexus team sign in</a></p>
-      <p>For partners: ${PARTNERS.map(([href, label]) => `<a href="${base}${href}">${label}</a>`).join(' · ')}</p>
-      <p>© ${new Date().getFullYear()} Roots of Tamil Nadu. <a href="${base}health.html">Health &amp; safety</a> · <a href="${base}credits.html">Photo credits</a></p>
+      ${brand(base)}
+      <p>M2P Nexus · Madurai</p>
+      <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a>
+      <a href="tel:${esc(config.contactPhone.replace(/\s/g, ''))}">${esc(config.contactPhone)}</a>
+    </div>
+    <nav class="footer-links" aria-label="Visitor and partner links">
+      ${partnerLinks(base)}
+      <a href="${base}health.html" data-ta="உடல்நலம் மற்றும் பாதுகாப்பு">Health &amp; safety</a>
+      <a href="${base}credits.html" data-ta="புகைப்பட உதவி">Photo credits</a>
+      <a href="${base}admin-login.html" data-ta="M2P Nexus நிர்வாக உள்நுழைவு">M2P Nexus team sign in</a>
+    </nav>
+    <div class="footer-info">
+      <p>Hours from public listings and signboards, checked ${esc(config.dataCheckedOn)}. Confirm times and host availability before travelling.</p>
+      <p>“Near me” checks distances on your device.</p>
+      <p>© ${new Date().getFullYear()} Roots of Tamil Nadu</p>
     </div>
   </div>
 </footer>`;
@@ -594,7 +603,7 @@ function districtsPage() {
   return `<!doctype html>
 <html lang="en-IN" data-sprite="assets/img/icons.svg">
 <head>
-${head({ title: 'District guide: street food, restaurants, hotels, museums, beaches and dams in all 38 districts | Roots of Tamil Nadu', description: 'Every district of Tamil Nadu in one guide: festivals and events, famous street food, restaurants and messes, hotels, museums, archaeological sites, beaches, dams and falls, markets and shopping streets, with map links.', path: '/districts.html', base: '' })}
+${head({ title: 'Tamil Nadu district guide | Roots of Tamil Nadu', description: 'Browse all 38 districts for local food, markets, museums and day trips. Check the map for directions.', path: '/districts.html', base: '' })}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -611,7 +620,7 @@ ${header('')}
   </header>
   <div class="dg-layout">
     <nav class="dg-list" aria-label="Districts">
-      <label class="dg-find"><span class="sr-only">Find a district</span><input type="search" id="dg-search" placeholder="Search…" autocomplete="off"></label>
+      <label class="dg-find"><span class="sr-only">Find a district</span><input type="search" id="dg-search" placeholder="Find a district" autocomplete="off"></label>
       <p hidden id="dg-empty" role="status">No matches. Try a district name in Tamil or English.</p>
       <ul id="dg-index">${index}</ul>
       <label class="dg-pick field"><span>District</span><select id="dg-pick">${options}</select></label>
@@ -808,6 +817,10 @@ async function renderHome(base, path) {
       <a href="index.html">Exit demo</a></div></aside>`);
   else tpl = tpl.replace('<main id="main">', '<main id="main" class="tourist-home">')
     .replace(/<!-- demo:start -->[\s\S]*?<!-- demo:end -->/g, '');
+  const heroPhoto = credits[hero.file];
+  const heroSrc = esc(base + heroPhoto.local);
+  const heroSrcset = `${esc(base + heroPhoto.thumb)} 480w, ${heroSrc} 1200w`;
+  const heroSizes = '(max-width: 900px) 100vw, 50vw';
   return fill(tpl, {
     domesticPlan: starter('state'), internationalPlan: starter('abroad'),
     districtOptions: districtData.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.ta)}</option>`).join(''),
@@ -817,14 +830,12 @@ async function renderHome(base, path) {
       title: demo ? 'Hackathon rehearsal | Roots of Tamil Nadu' : 'Roots of Tamil Nadu · Travel guides, experiences and family journeys',
       description: `Explore 38 districts, plan a first visit to Tamil Nadu, discover crafts and food or trace your family village.`,
       path, base, imageAlt: 'Roots of Tamil Nadu',
-      extra: [`<link rel="preload" as="image" href="${esc(base + credits[hero.file].local)}" imagesrcset="${esc(base + credits[hero.file].thumb)} 480w, ${esc(base + credits[hero.file].local)} 1200w" imagesizes="(max-width: 720px) 100vw, 74vw">`, ...homeSchema().map(jsonld)].join('\n')
+      extra: [`<link rel="preload" as="image" href="${heroSrc}" imagesrcset="${heroSrcset}" imagesizes="${heroSizes}">`, ...homeSchema().map(jsonld)].join('\n')
     }),
     header: header(base),
     footer: footer(base),
-    heroSrc: esc(base + credits[hero.file].local),
-    heroSrcset: `${esc(base + credits[hero.file].thumb)} 480w, ${esc(base + credits[hero.file].local)} 1200w`,
+    heroSrc, heroSrcset, heroSizes,
     heroAlt: esc(hero.alt),
-    heroCredit: '',
     count: String(places.length),
     beyond: beyondHtml(base), beyondCount: String(allPlaces.length - places.length), cityCount: String(cities.length),
     templeCount: String(places.filter((p) => p.type === 'temple').length),
@@ -1077,7 +1088,6 @@ ${header('')}
 <main id="main" class="wrap health-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Roots of Tamil Nadu</a> › <span aria-current="page">Health &amp; safety</span></nav>
   <header class="page-head">
-  <p class="eyebrow">Travel with peace of mind</p>
   <h1>Health &amp; safety</h1>
   <p class="lead">In an emergency, call <a href="tel:108"><b>108</b></a> for a free ambulance anywhere in Tamil Nadu, or <a href="tel:112"><b>112</b></a>. For a hospital, clinic or pharmacy, tap a button below: it opens the map around your current location, with what is open now.</p>
   </header>

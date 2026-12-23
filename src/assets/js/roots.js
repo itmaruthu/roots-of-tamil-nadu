@@ -1,3 +1,4 @@
+import { initRootsViews, initAreaSearch } from './modules/roots-views.js';
 import { initPostcard } from './modules/postcard.js';
 import { timelineButton } from './modules/travel-book.js';
 // Find your roots: builds a homecoming trip for a diaspora family from their native district,
@@ -400,6 +401,8 @@ function render(f, res) {
 }
 
 // Load data once; the button works even if clicked before the data arrives.
+initRootsViews();
+initAreaSearch();
 const openCard = initPostcard();
 if (location.hash==='#living-card') requestAnimationFrame(()=>$('#living-card').scrollIntoView());
 const ready = load();
@@ -562,6 +565,8 @@ $('#village-search').addEventListener('submit', async event => {
     };
     if (area.value) output.append(el('button',{type:'button',class:'chip',on:{click:()=>refine('')}},
       t('Search all districts','அனைத்து மாவட்டங்களிலும் தேடு')));
+    if (!matches.length) output.append(el('a',{href:'#limited-clues'},
+      t('Try a nearby town or landmark →','அருகிலுள்ள ஊர் அல்லது அடையாளம் கொண்டு தேடுங்கள் →')));
     if (matches.length) output.append(memoryMap(districts,matches,async (match,d) => {
       districtBox.set(d.name);
       await setDistrict(d);
@@ -571,8 +576,13 @@ $('#village-search').addEventListener('submit', async event => {
       finder.open = false;
       $('#ask-paati').open = false;
       showStep(0,false);
+      $('#area-selection').hidden = $('#use-area').hidden = true;
       rememberTrip(d,match.name,match.taluk);
+      if (!qs.has('pitch')) location.hash = 'welcome-home';
       welcome(match,d);
+      $('#welcome-home').append(el('p',{class:'match-next'},
+        t('This is a possible match. Plan a visit below or ', 'இது ஒரு சாத்தியமான பொருத்தம். கீழே பயணத்தைத் திட்டமிடலாம் அல்லது '),
+        el('a',{href:'#heritage-service'},t('ask for a village report →','ஊர் ஆய்வறிக்கை கோரலாம் →'))));
       origin.querySelector('h2').focus({preventScroll:true});
       $('#welcome-home').scrollIntoView({block:'start'});
     }, {area:area.value, near, refine:qs.has('pitch') ? null : refine}));

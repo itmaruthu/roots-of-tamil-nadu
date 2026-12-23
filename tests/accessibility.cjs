@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const files=fs.readdirSync('dist').filter(f=>f.endsWith('.html'));
 files.push(...fs.readdirSync('dist/guides').map(f=>'guides/'+f));
-files.push('roots.html#living-card','roots.html?pitch=9','places/meenakshi-amman-temple.html','index.html#explore','roots.html#ask-paati','extend.html?who=state&to=madurai','aatruppadai.html#personalise','?pitch=1');
+files.push('roots.html#limited-clues','roots.html#live-requests','roots.html#roots-form','roots.html#heritage-service','roots.html#living-card','roots.html?pitch=9','places/meenakshi-amman-temple.html','index.html#explore','roots.html#ask-paati','extend.html?who=state&to=madurai','aatruppadai.html#personalise','?pitch=1');
 (async()=>{
  const browser=await chromium.launch(), issues={};
  try {
@@ -15,6 +15,9 @@ files.push('roots.html#living-card','roots.html?pitch=9','places/meenakshi-amman
   await p.goto(require('./site.cjs')+file);
   await p.waitForTimeout(300);
   if (file==='index.html') await p.locator(width===375?'.nav-menu summary':'.nav-group summary').first().click();
+  if(file==='roots.html#heritage-service'){
+    await p.locator('.sample-report summary').first().click();
+  }
   if(file==='roots.html#living-card'){
     await p.click('#easy-read');
     await p.click('#family-book > summary');

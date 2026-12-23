@@ -98,9 +98,11 @@ function renderAccount() {
   const start=$('#service-start');
   if(start) {
     start.replaceChildren();
+    $('#track-cases').hidden = !user || Boolean(recoveryId || resetSession);
     const shared=$('#family-collaboration');
     shared.replaceChildren();
     if(user&&!recoveryId&&!resetSession){
+      $('#service-choice').hidden = true;
       start.append(intake(db,refresh));
       shared.append(joinRooms(db));
       choosePackage();
@@ -392,7 +394,15 @@ const callbackMessage=await emailCallback();
 const market=$('#market') ? (await import('./modules/market.js')).marketplace(db,()=>!!user&&!recoveryId&&!resetSession,refresh) : null;
 db.auth.onAuthStateChange((event, session) => {
   if (event !== 'INITIAL_SESSION' && user?.id === session?.user.id) return;
-  if (user && user.id !== session?.user?.id) delete panel.plan;
+  if (user && user.id !== session?.user?.id) {
+    delete panel.plan;
+    const start = $('#service-start');
+    if (start) {
+      delete start.dataset.choice;
+      $('#clue-note').value = '';
+      $('#service-choice').textContent = '';
+    }
+  }
   if(user && user.id!==session?.user?.id)market?.();
   user = session?.user;
   if(!resetSession && user?.id!==recoveryId) recoveryId=null;

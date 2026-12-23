@@ -55,7 +55,9 @@ async function scenario(browser, width) {
   await fits('#village-finder');
   await snapshot('village');
   await p.click('#village-results button:has-text("Kanadukathan")');
-  await p.waitForSelector('#village-finder:not([open])');
+  await p.waitForSelector('[data-screen=plan] #welcome-home .welcome-card');
+  assert(await p.isHidden('#village-finder'));
+  assert.equal(await p.locator('#village-finder').evaluate(el=>el.open),false);
   assert.equal(await p.inputValue('#r-district'),'sivaganga');
   assert.equal(await p.inputValue('#r-village'),'Kanadukathan');
   await p.click('#next-step');

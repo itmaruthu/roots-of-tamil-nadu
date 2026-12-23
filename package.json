@@ -24,6 +24,7 @@
     "test:webkit": "WEBKIT=1 node tests/browser.cjs",
     "check:release": "node scripts/check-release.mjs",
     "release": "npm run validate && npm test && npm run build && npm run check:release",
+    "test:roots": "node tests/roots-views.cjs && node tests/family-service.cjs && node tests/heritage.cjs",
     "test:homecoming": "node tests/homecoming.cjs",
     "test:atlas": "node tests/atlas.cjs",
     "test:guide-edits": "node tests/guide-edits.cjs",

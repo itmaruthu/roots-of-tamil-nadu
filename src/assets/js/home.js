@@ -175,7 +175,11 @@ async function discover() {
     if (!links.length&&!smart.length) matches.prepend(el('p',{},t('No matching places. Try a district.','இடங்கள் இல்லை. மாவட்டத்தைத் தேடுங்கள்.')));
   } catch {
     catalogue = undefined;
-    if (version===searchVersion) matches.replaceChildren(directory);
+    if (version !== searchVersion) return;
+    matches.replaceChildren(el('p', {}, t(
+      'Search couldn’t load. Try again or browse the district guide.',
+      'தேடலை ஏற்ற முடியவில்லை. மீண்டும் முயலுங்கள் அல்லது மாவட்டப் பட்டியலைப் பாருங்கள்.'
+    )), directory);
   }
 }
 where.addEventListener('input',discover);
@@ -186,9 +190,24 @@ $('#destination').onsubmit = async event => {
   await pending;
   if(current===searchVersion)matches.querySelector('a')?.focus();
 };
-$('#destination').onkeydown = event => {
-  if (event.key === 'Escape') { searchVersion++; matches.replaceChildren(); where.focus(); }
-};
+$('#destination').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && (matches.childElementCount || where.value)) {
+    event.preventDefault();
+    searchVersion++;
+    matches.replaceChildren();
+    where.focus();
+    return;
+  }
+  if (!['ArrowDown', 'ArrowUp'].includes(event.key) || event.isComposing) return;
+  const links = [...matches.querySelectorAll('a')];
+  if (!links.length) return;
+  const index = links.indexOf(event.target);
+  if (index < 0 && event.target !== where) return;
+  event.preventDefault();
+  if (event.key === 'ArrowDown') links[Math.min(index + 1, links.length - 1)].focus();
+  else if (index === 0) where.focus();
+  else links.at(index < 0 ? -1 : index - 1).focus();
+});
 
 // Use the actual choices, without inferring nationality or storing the visitor's profile.
 for(const starter of document.querySelectorAll('.trip-starter')){

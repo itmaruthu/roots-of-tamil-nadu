@@ -72,6 +72,7 @@ async function exercise(browser, width) {
   await click('#pb-clear');
   assert.equal(await page.textContent('#pb-count'), '');
   await go('roots.html');
+  await click('[data-view=plan][href]');
   await checkLayout();
   await page.fill('#r-district-name', 'Sivaganga');
   await click('#r-district-name + ul .combo-opt');

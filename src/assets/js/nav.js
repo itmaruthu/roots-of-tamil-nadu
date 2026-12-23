@@ -29,12 +29,12 @@ const shortcuts = document.querySelectorAll('.quick-nav a');
 function markCurrent() {
   const page = location.pathname.replace(/\/$/, '/index.html');
   const shortcutHash = ['#explore','#my-journey','#journeys'].includes(location.hash) ? location.hash : '';
-  for (const link of document.querySelectorAll('.nav a, .nav-drop a')) {
-    const url = new URL(link.href);
-    const exact = url.hash === location.hash;
-    const active = url.pathname === page && (exact || (!url.hash && !['#ttdc-tours','#my-journey'].includes(location.hash)));
-    if (active) link.setAttribute('aria-current', url.hash ? 'location' : 'page');
-    else link.removeAttribute('aria-current');
+  // A section link takes precedence over the page link in the same menu.
+  for (const nav of document.querySelectorAll('.site-header .nav, .site-header .nav-drop')) {
+    const links = [...nav.querySelectorAll('a')].filter(link => link.pathname === page);
+    const current = links.find(link => link.hash === location.hash) || links.find(link => !link.hash);
+    nav.querySelectorAll('a[aria-current]').forEach(link => link.removeAttribute('aria-current'));
+    if (current) current.setAttribute('aria-current', current.hash ? 'location' : 'page');
   }
   const planning=(['#domestic','#first-visit','#nearby'].includes(location.hash)&&page.endsWith('/index.html'))||
     (page.endsWith('/extend.html')&&!shortcutHash);

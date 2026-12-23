@@ -6,7 +6,7 @@
 @font-face { font-family: 'Hind Madurai'; font-weight: 400; font-display: swap; src: url('../fonts/hind-madurai-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20B9, U+2190-21FF; }
 @font-face { font-family: 'Hind Madurai'; font-weight: 500; font-display: swap; src: url('../fonts/hind-madurai-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20B9; }
 @font-face { font-family: 'Hind Madurai'; font-weight: 600; font-display: swap; src: url('../fonts/hind-madurai-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20B9; }
-@font-face { font-family: 'Hind Madurai'; font-weight: 600; font-display: swap; src: url('../fonts/hind-madurai-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20B9; }
+@font-face { font-family: 'Hind Madurai'; font-weight: 700; font-display: swap; src: url('../fonts/hind-madurai-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20B9; }
 @font-face { font-family: 'Hind Madurai'; font-weight: 400; font-display: swap; src: url('../fonts/hind-madurai-tamil-400-normal.woff2') format('woff2'); unicode-range: U+0B80-0BFF; }
 @font-face { font-family: 'Hind Madurai'; font-weight: 600; font-display: swap; src: url('../fonts/hind-madurai-tamil-600-normal.woff2') format('woff2'); unicode-range: U+0B80-0BFF; }
 @font-face { font-family: 'Bodoni Moda'; font-weight: 500; font-display: swap; src: url('../fonts/bodoni-moda-latin-500-normal.woff2') format('woff2'); }
@@ -364,13 +364,19 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; heigh
 .directory a { text-decoration: none; color: var(--muted); display: flex; align-items: center; min-height: 32px; padding: 4px 0; }
 .directory a:hover { color: var(--ink); text-decoration: underline; }
 .site-footer { background: var(--night); color: #D8C6AF; padding-block: 48px; font-size: .875rem; }
-.site-footer .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; }
-@media (max-width: 760px) { .site-footer .wrap { grid-template-columns: minmax(0, 1fr); } }
-.site-footer a { color: #F6E7CF; }
-.site-footer h2 { font: italic 500 1.2rem/1.2 var(--font-display); color: var(--zari); margin-bottom: 8px; }
-.site-footer .brand small, .site-footer .note { color: #BFAE9F; }
-.credits { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
-.footer-note { display: flex; flex-direction: column; gap: 8px; }
+.site-footer .wrap { display:grid; gap:24px; }
+.site-footer a { color:#fff7eb; text-underline-offset:.25em; }
+.site-footer a:focus-visible { outline-color:#ffda96; }
+.site-footer .brand small { color:inherit; }
+.footer-links,.footer-note { display:flex; flex-direction:column; align-items:flex-start; }
+.footer-note .brand { margin-bottom:12px; }
+.footer-links a,.footer-note a { display:inline-flex; align-items:center; min-height:40px; }
+.footer-info { border-top:1px solid #ffffff40; padding-top:20px; }
+.footer-info p,.footer-note p { margin:0 0 6px; }
+@media (min-width:761px) {
+  .site-footer .wrap { grid-template-columns:1fr 1fr 1.5fr; }
+  .footer-info { border:0; padding:0; max-width:48ch; }
+}
 
 /* ---------- Place page ---------- */
 .h3 { font-family: var(--font-display); font-size: 1.728rem; font-weight: 500; letter-spacing: -0.01em; }
@@ -1703,76 +1709,11 @@ h4, h5, h6 { line-height: 1.25; }
 @media (max-width: 640px) { .fly-table caption { display: block; } }
 .fly-result { display: flex; flex-direction: column; gap: 12px; }
 
-/* Kolam in the home hero: the dots are set first, then one unbroken line is drawn round them,
-   the way a kolam is made at the doorstep each morning. A faint glint then travels the line. */
-.hero-kolam { position: absolute; z-index: 0; top: 45%; right: max(-3vw, -40px); width: min(34vw, 470px); height: auto; transform: translateY(-50%); pointer-events: none; overflow: visible; }
-.hero .wrap { position: relative; z-index: 1; }
-.hero-kolam .kolam-line { fill: none; stroke: var(--zari); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
-.hero-kolam .kolam-dot { fill: #F4EBDD; opacity: .75; transform-box: fill-box; transform-origin: center; }
-.hero-kolam .kolam-glint { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-kolam .kolam-dot { animation: kolam-dot .45s calc(.3s + var(--i) * 22ms) cubic-bezier(.2, .9, .3, 1.3) both; }
-  .hero-kolam .kolam-line { stroke-dasharray: 1; animation: kolam-draw 7s 1.6s cubic-bezier(.45, .05, .35, 1) both; }
-  .hero-kolam .kolam-glint { display: inline; fill: none; stroke: #FFF3D1; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .025 .975; animation: kolam-glint 16s 8.6s linear infinite both; opacity: 0; }
-}
-/* Dot order for the stagger (the site's CSP forbids inline style attributes). */
-.kolam-dot:nth-child(1) { --i: 0; }
-.kolam-dot:nth-child(2) { --i: 1; }
-.kolam-dot:nth-child(3) { --i: 2; }
-.kolam-dot:nth-child(4) { --i: 3; }
-.kolam-dot:nth-child(5) { --i: 4; }
-.kolam-dot:nth-child(6) { --i: 5; }
-.kolam-dot:nth-child(7) { --i: 6; }
-.kolam-dot:nth-child(8) { --i: 7; }
-.kolam-dot:nth-child(9) { --i: 8; }
-.kolam-dot:nth-child(10) { --i: 9; }
-.kolam-dot:nth-child(11) { --i: 10; }
-.kolam-dot:nth-child(12) { --i: 11; }
-.kolam-dot:nth-child(13) { --i: 12; }
-.kolam-dot:nth-child(14) { --i: 13; }
-.kolam-dot:nth-child(15) { --i: 14; }
-.kolam-dot:nth-child(16) { --i: 15; }
-.kolam-dot:nth-child(17) { --i: 16; }
-.kolam-dot:nth-child(18) { --i: 17; }
-.kolam-dot:nth-child(19) { --i: 18; }
-.kolam-dot:nth-child(20) { --i: 19; }
-.kolam-dot:nth-child(21) { --i: 20; }
-.kolam-dot:nth-child(22) { --i: 21; }
-.kolam-dot:nth-child(23) { --i: 22; }
-.kolam-dot:nth-child(24) { --i: 23; }
-.kolam-dot:nth-child(25) { --i: 24; }
-.kolam-dot:nth-child(26) { --i: 25; }
-.kolam-dot:nth-child(27) { --i: 26; }
-.kolam-dot:nth-child(28) { --i: 27; }
-.kolam-dot:nth-child(29) { --i: 28; }
-.kolam-dot:nth-child(30) { --i: 29; }
-.kolam-dot:nth-child(31) { --i: 30; }
-.kolam-dot:nth-child(32) { --i: 31; }
-.kolam-dot:nth-child(33) { --i: 32; }
-.kolam-dot:nth-child(34) { --i: 33; }
-.kolam-dot:nth-child(35) { --i: 34; }
-.kolam-dot:nth-child(36) { --i: 35; }
-.kolam-dot:nth-child(37) { --i: 36; }
-.kolam-dot:nth-child(38) { --i: 37; }
-.kolam-dot:nth-child(39) { --i: 38; }
-.kolam-dot:nth-child(40) { --i: 39; }
-.kolam-dot:nth-child(41) { --i: 40; }
-.kolam-dot:nth-child(42) { --i: 41; }
-.kolam-dot:nth-child(43) { --i: 42; }
-.kolam-dot:nth-child(44) { --i: 43; }
-.kolam-dot:nth-child(45) { --i: 44; }
-.kolam-dot:nth-child(46) { --i: 45; }
-.kolam-dot:nth-child(47) { --i: 46; }
-.kolam-dot:nth-child(48) { --i: 47; }
-@keyframes kolam-dot { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: .75; } }
-@keyframes kolam-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes kolam-glint { 0% { stroke-dashoffset: 1; opacity: .9; } 100% { stroke-dashoffset: 0; opacity: .9; } }
-@media (max-width: 860px) {
-  .hero-kolam { width: 92vw; right: -56vw; top: 64px; transform: none; }
-  .hero-kolam .kolam-line { opacity: .4; }
-  .hero-kolam .kolam-dot { opacity: .45; }
-  @keyframes kolam-dot { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: .45; } }
-}
+/* Keep the kolam static so it never competes with the search field. */
+.hero-kolam { position:absolute; height:auto; transform:translateY(-50%); }
+.hero .wrap { position:relative; z-index:1; }
+.hero-kolam .kolam-line { fill:none; stroke:var(--zari); stroke-width:2.25; }
+.hero-kolam .kolam-dot { fill:var(--zari); }
 
 /* Gopuram marks build themselves from the base up when their card comes into view. */
 .js-draw .feature-mark path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(.45, .05, .35, 1); }

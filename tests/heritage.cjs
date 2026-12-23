@@ -42,17 +42,35 @@ async function test(browser,width,lang){
     await route.fallback();
   });
   await p.goto(site+'roots.html#heritage-service',{waitUntil:'domcontentloaded'});
+  if(owner && width===390){
+    await p.click('.find-village');
+    await p.fill('#village-clue','Kanadukathan');
+    await p.click('#village-search button');
+    await p.click('.pin-option:has-text("Kanadukathan")');
+    await p.click('.match-next a');
+  }
   assert.equal(await p.locator('.sample-report').count(),2);
   await p.locator('.sample-report summary').first().click();
   assert.deepEqual((await p.locator('.package-price').allTextContents()).slice(-2),['₹12,500','₹17,500']);
   await p.click('[data-package=assisted]');
+  assert.match(await p.innerText('#service-choice'), /₹17,500/);
   resume();
   await p.fill('#account [type=email]',role+'@example.invalid');
   await p.fill('#account [type=password]','test-password');
   await p.locator('#account button[type=submit]').first().click();
   await p.waitForSelector('.service-intake[open]');
+  assert(await p.isHidden('#service-choice'));
   assert.deepEqual((await p.locator('.service-intake [name=kind] option').allTextContents()).map(label=>label.split('₹').pop()),['12,500','17,500']);
   assert.equal(await p.inputValue('.service-intake [name=kind]'),'assisted');
+  if(owner && width===390){
+    await p.click('.service-intake button.chip:visible');
+    assert.equal(await p.inputValue('.service-intake [name=region]'),'sivaganga');
+    assert.match(await p.inputValue('.service-intake [name=place_hint]'),/Kanadukathan/i);
+    assert.equal(await p.inputValue('.service-intake [name=clues]'),'');
+    assert.equal(await p.isChecked('.service-intake [name=consent]'),false);
+  }
+  await p.click('#track-cases');
+  await p.waitForSelector('#tracking-content');
   return p;
  }
  const owner=await open('owner');

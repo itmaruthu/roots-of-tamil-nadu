@@ -86,7 +86,7 @@ export function initConcierge(ctx) {
   });
 
   if ($('#guide-start')) {
-    say('bot',[t('Vanakkam! Try “Two days in Madurai with temples and food”. We can adjust your plan as we go.',
+    say('bot',[t('Try “Two days in Madurai with temples and food”. Then ask for a slower pace or a lower budget.',
       'வணக்கம்! “மதுரையில் இரண்டு நாட்கள் கோயில்கள் உணவு” எனக் கேளுங்கள்.')],true);
   } else {
   say('bot', [t('Vanakkam! I\'m Aatruppadai, your guide, like the Sangam bards who showed travellers the way. Ask me where to eat, what a town is famous for, what to see near you, how long the queue is, or how to plan a homecoming. I answer from what Roots knows, for this hour in Madurai.',
